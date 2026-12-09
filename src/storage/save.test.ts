@@ -41,6 +41,29 @@ describe('저장과 불러오기', () => {
     expect(store.data[CORRUPT_PREFIX + now.toISOString()]).toBe('{망가진')
   })
 
+  it('1번 양식 일기장을 2번 양식으로 이사 (기록은 그대로, 맞힌 만큼 XP)', () => {
+    const v1 = {
+      version: 1,
+      createdAt: '2026-12-01T00:00:00.000Z',
+      history: [
+        { q: 'a', ok: true, at: '2026-12-01T00:00:00.000Z', retry: false },
+        { q: 'b', ok: false, at: '2026-12-01T00:00:00.000Z', retry: false },
+        { q: 'b', ok: true, at: '2026-12-01T00:00:00.000Z', retry: true },
+      ],
+      lessons: { sample: { bestCorrect: 1, total: 2, timesCompleted: 1, lastCompletedAt: '2026-12-01T00:00:00.000Z' } },
+    }
+    const store = fakeStore({ [STORAGE_KEY]: JSON.stringify(v1) })
+    const { data, recovered } = loadSave(store, now)
+    expect(recovered).toBe(false)
+    expect(data.version).toBe(2)
+    expect(data.history).toEqual(v1.history)
+    expect(data.lessons).toEqual(v1.lessons)
+    expect(data.xp).toBe(15)
+    expect(data.hearts).toBe(5)
+    expect(data.streak.freezes).toBe(1)
+    expect(data.settings.sound).toBe(true)
+  })
+
   it('모르는 버전은 알아볼 수 없는 데이터로 처리', () => {
     expect(migrate({ version: 99 })).toBeNull()
     expect(migrate(null)).toBeNull()

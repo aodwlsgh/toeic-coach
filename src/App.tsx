@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react'
-import { coach, lessons } from './content'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { coach, curriculum, lessonsInOrder, questionPool, unlockedLessonIds } from './content'
+import type { Lesson, Question } from './content/types'
 import { pick } from './engine/grade'
 import type { SessionState } from './engine/session'
+import { applySession, loseHeart, settleOnOpen, type Reward, type SessionKind } from './game/progress'
+import { buildDailyQuest, buildRecoveryQuest } from './game/quest'
+import type { StreakEvent } from './game/streak'
+import HeartsOutScreen from './screens/HeartsOutScreen'
 import HomeScreen from './screens/HomeScreen'
 import LessonScreen from './screens/LessonScreen'
 import ResultScreen from './screens/ResultScreen'
-import { addAnswers, completeLesson, loadSave, writeSave, type SaveData } from './storage/save'
+import { playSfx } from './sound/sfx'
+import { loadSave, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
 /** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
@@ -16,69 +22,151 @@ function isInstalled(): boolean {
 
 type Screen =
   | { name: 'home' }
-  | { name: 'lesson'; round: number }
-  | { name: 'result'; correct: number; total: number; message: string }
+  | { name: 'play'; kind: SessionKind; lessonId?: string; questions: Question[]; round: number }
+  | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
+  | { name: 'hearts-out' }
+
+/** 앱을 열 때 달콩이가 할 말 */
+function greeting(save: SaveData, events: StreakEvent[]): string {
+  const used = events.find((e) => e.kind === 'freeze-used')
+  if (used && used.kind === 'freeze-used') return `🧊 보호권 ${used.used}개로 연속 기록을 지켰어요! 오늘도 이어 가요`
+  const broken = events.find((e) => e.kind === 'broken')
+  if (broken && broken.kind === 'broken') return `연속 기록이 끊겼지만 괜찮아요! 오늘부터 다시 시작해요 🔥`
+  if (save.hearts === 0) return '하트를 먼저 채워 볼까요? 틀렸던 문제를 다시 풀면 돼요 ❤️'
+  if (save.daily.questDone) return '오늘 퀘스트 완료! 정말 대단해요 🐚'
+  if (save.streak.count > 0) return `연속 ${save.streak.count}일째! 오늘도 퀘스트 하나 해 볼까요? 🔥`
+  return '안녕하세요! 오늘의 퀘스트부터 시작해 봐요 🐚'
+}
+
+/** 앱을 열 때: 불러오기 → 이사(버전 업) → 빼먹은 날 처리 → 바로 저장 */
+function loadInitial(): { save: SaveData; events: StreakEvent[]; saved: boolean } {
+  const now = new Date()
+  const loaded = loadSave(window.localStorage, now).data
+  const { save, events } = settleOnOpen(loaded, now)
+  return { save, events, saved: writeSave(window.localStorage, save) }
+}
 
 export default function App() {
-  const lesson = lessons[0]
-  const [save, setSave] = useState<SaveData>(() => loadSave(window.localStorage, new Date()).data)
+  const [initial] = useState(loadInitial)
+  const [save, setSave] = useState<SaveData>(initial.save)
+  const [coachMessage, setCoachMessage] = useState(() => greeting(initial.save, initial.events))
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
-  const [saveFailed, setSaveFailed] = useState(false)
+  const [saveFailed, setSaveFailed] = useState(!initial.saved)
+  // 이벤트(다른 앱 갔다 오기 등)에서 최신 일기장을 읽기 위한 메모
+  const saveRef = useRef(initial.save)
+
+  /** 일기장을 바꾸고 바로 폰에 저장 */
+  const commit = useCallback((next: SaveData) => {
+    saveRef.current = next
+    setSave(next)
+    setSaveFailed(!writeSave(window.localStorage, next))
+  }, [])
+
+  // 다른 앱에 갔다가 돌아왔을 때 날짜가 바뀌었으면 처리 (새벽 4시 기준)
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return
+      const { save: settled, events } = settleOnOpen(saveRef.current, new Date())
+      if (settled === saveRef.current) return
+      commit(settled)
+      setCoachMessage(greeting(settled, events))
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [commit])
 
   // 화면이 바뀌면 맨 위부터 보여 준다
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [screen])
 
-  const finish = (session: SessionState) => {
-    const now = new Date()
-    const updated = completeLesson(addAnswers(save, session.records), lesson.id, session.firstTryCorrect, session.total, now)
-    setSave(updated)
-    setSaveFailed(!writeSave(window.localStorage, updated))
-    const good = session.firstTryCorrect >= Math.ceil(session.total * 0.7)
-    setScreen({
-      name: 'result',
-      correct: session.firstTryCorrect,
-      total: session.total,
-      message: pick(good ? coach.finishGood : coach.finishOkay, Math.random),
-    })
-  }
+  const completed = useMemo(() => new Set(Object.keys(save.lessons)), [save.lessons])
+  const unlocked = useMemo(() => unlockedLessonIds(completed), [completed])
+  const pool = useMemo(() => questionPool(completed), [completed])
+  const questSize = Math.min(pool.length, 15)
 
-  /** 중간에 그만두면 푼 데까지만 기록한다 (레슨 완료 표시와 보상은 없음) */
-  const quit = (session: SessionState) => {
-    if (session.records.length > 0) {
-      const updated = addAnswers(save, session.records)
-      setSave(updated)
-      setSaveFailed(!writeSave(window.localStorage, updated))
+  const play = (kind: SessionKind, questions: Question[], lessonId?: string) => {
+    if (kind !== 'recovery' && save.hearts === 0) {
+      setScreen({ name: 'hearts-out' })
+      return
     }
-    setScreen({ name: 'home' })
+    setScreen({ name: 'play', kind, lessonId, questions, round: Date.now() })
   }
 
-  const startLesson = () => setScreen({ name: 'lesson', round: Date.now() })
+  const startQuest = () => play('quest', buildDailyQuest(pool, save.history, Math.random))
+  const startRecovery = () => play('recovery', buildRecoveryQuest(pool, save.history))
+  const startLesson = (lesson: Lesson) => play('lesson', lesson.questions, lesson.id)
+
+  const finish = (kind: SessionKind, lessonId: string | undefined, session: SessionState) => {
+    const { save: next, reward } = applySession(saveRef.current, { kind, lessonId, session, completed: true }, new Date())
+    commit(next)
+    playSfx(reward.levelAfter > reward.levelBefore ? 'levelup' : 'complete', next.settings.sound)
+    const good = session.firstTryCorrect >= Math.ceil(session.total * 0.7)
+    const message =
+      kind === 'recovery'
+        ? '하트가 돌아왔어요! 다시 힘내서 가 봐요 💪'
+        : pick(good ? coach.finishGood : coach.finishOkay, Math.random)
+    setCoachMessage(greeting(next, []))
+    setScreen({ name: 'result', kind, reward, correct: session.firstTryCorrect, total: session.total, message })
+  }
+
+  /** 중간에 멈춤 (그만두기 / 하트 0): 푼 데까지만 기록 */
+  const stopEarly = (kind: SessionKind, lessonId: string | undefined, session: SessionState, next: Screen) => {
+    if (session.records.length > 0) {
+      const result = applySession(saveRef.current, { kind, lessonId, session, completed: false }, new Date())
+      commit(result.save)
+      setCoachMessage(greeting(result.save, []))
+    }
+    setScreen(next)
+  }
 
   return (
     <>
       {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {screen.name === 'home' && (
-        <HomeScreen lesson={lesson} save={save} installed={isInstalled()} onStart={startLesson} />
+        <HomeScreen
+          save={save}
+          curriculum={curriculum}
+          lessons={lessonsInOrder}
+          unlocked={unlocked}
+          questSize={questSize}
+          coachMessage={coachMessage}
+          installed={isInstalled()}
+          onStartQuest={startQuest}
+          onStartRecovery={startRecovery}
+          onStartLesson={startLesson}
+          onToggleSound={() => {
+            const cur = saveRef.current
+            commit({ ...cur, settings: { ...cur.settings, sound: !cur.settings.sound } })
+          }}
+        />
       )}
-      {screen.name === 'lesson' && (
+      {screen.name === 'play' && (
         <LessonScreen
           key={screen.round}
-          lesson={lesson}
+          kind={screen.kind}
+          questions={screen.questions}
           coach={coach}
-          onFinish={finish}
-          onQuit={quit}
+          hearts={save.hearts}
+          sound={save.settings.sound}
+          onWrong={() => commit(loseHeart(saveRef.current))}
+          onFinish={(s) => finish(screen.kind, screen.lessonId, s)}
+          onQuit={(s) => stopEarly(screen.kind, screen.lessonId, s, { name: 'home' })}
+          onHeartsOut={(s) => stopEarly(screen.kind, screen.lessonId, s, { name: 'hearts-out' })}
         />
       )}
       {screen.name === 'result' && (
         <ResultScreen
+          kind={screen.kind}
+          reward={screen.reward}
           correct={screen.correct}
           total={screen.total}
           message={screen.message}
-          onRetry={startLesson}
           onHome={() => setScreen({ name: 'home' })}
         />
+      )}
+      {screen.name === 'hearts-out' && (
+        <HeartsOutScreen onRecover={startRecovery} onHome={() => setScreen({ name: 'home' })} />
       )}
     </>
   )

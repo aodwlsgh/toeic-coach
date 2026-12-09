@@ -2,20 +2,31 @@ import { useMemo, useState } from 'react'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
 import OrderAnswer from '../components/OrderAnswer'
-import type { CoachLines, Lesson, Question } from '../content/types'
+import type { CoachLines, Question } from '../content/types'
+import type { SessionKind } from '../game/progress'
+import { playSfx } from '../sound/sfx'
 import { correctAnswerText, pick, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, startSession, submitAnswer, type SessionState } from '../engine/session'
 
 type Props = {
-  lesson: Lesson
+  kind: SessionKind
+  questions: Question[]
   coach: CoachLines
+  hearts: number
+  sound: boolean
+  /** 틀렸을 때 (하트 -1) */
+  onWrong: () => void
   onFinish: (session: SessionState) => void
   /** 그만두기: 그때까지 푼 기록을 넘겨준다 */
   onQuit: (session: SessionState) => void
+  /** 하트가 0이 됐을 때 */
+  onHeartsOut: (session: SessionState) => void
 }
 
-export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props) {
-  const [session, setSession] = useState(() => startSession(lesson.questions))
+export default function LessonScreen(props: Props) {
+  const { kind, questions, coach, hearts, sound, onWrong, onFinish, onQuit, onHeartsOut } = props
+  const [session, setSession] = useState(() => startSession(questions))
+  const usesHearts = kind !== 'recovery'
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
   const question = currentQuestion(session)
@@ -26,6 +37,8 @@ export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props)
   const check = (answer: UserAnswer) => {
     const next = submitAnswer(session, answer, new Date())
     setCoachLine(pick(next.lastCorrect ? coach.praise : coach.encourage, Math.random))
+    playSfx(next.lastCorrect ? 'correct' : 'wrong', sound)
+    if (!next.lastCorrect && usesHearts) onWrong()
     setSession(next)
     // 작은 화면에서도 코치의 칭찬/힌트가 보이도록 맨 위로
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -34,6 +47,7 @@ export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props)
   const next = () => {
     const after = goNext(session)
     if (after.finished) onFinish(after)
+    else if (usesHearts && hearts === 0) onHeartsOut(after)
     else setSession(after)
     window.scrollTo({ top: 0 })
   }
@@ -51,6 +65,15 @@ export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props)
         <div className="progress" role="progressbar" aria-valuenow={Math.round(progress(session) * 100)}>
           <div className="progress-fill" style={{ width: `${progress(session) * 100}%` }} />
         </div>
+        {usesHearts ? (
+          <span key={hearts} className={`lesson-hearts ${hearts <= 1 ? 'is-low' : ''}`} aria-label={`하트 ${hearts}개`}>
+            ❤️ {hearts}
+          </span>
+        ) : (
+          <span className="lesson-hearts recovery" aria-label="하트 충전 중">
+            ❤️ +{session.records.filter((r) => r.ok).length}
+          </span>
+        )}
       </header>
 
       <QuestionTurn

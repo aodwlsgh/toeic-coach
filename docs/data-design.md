@@ -30,14 +30,23 @@ content/
 
 ## 2. 학습 기록 = "일기장" (폰 안의 LocalStorage, 이름표 `toeic-coach:save`)
 
+지금은 **2번 양식** (Phase 3에서 1번 → 2번으로 이사)
+
 ```json
 {
-  "version": 1,
+  "version": 2,
   "createdAt": "처음 시작한 시각",
   "history": [ { "q": "sample-005", "ok": true, "at": "푼 시각", "retry": false } ],
-  "lessons": { "sample": { "bestCorrect": 8, "total": 10, "timesCompleted": 1, "lastCompletedAt": "…" } }
+  "lessons": { "sample": { "bestCorrect": 8, "total": 10, "timesCompleted": 1, "lastCompletedAt": "…" } },
+  "xp": 160,
+  "hearts": 5,
+  "streak": { "count": 3, "best": 5, "lastDay": "2026-12-09", "freezes": 1 },
+  "daily": { "day": "2026-12-09", "questDone": true, "xp": 160 },
+  "settings": { "sound": true }
 }
 ```
+
+- 1번 → 2번 이사: 기록은 그대로, 지금까지 맞힌 문제만큼 XP를 쳐 주고(맞힘 10, 다시 맞힘 5), 하트 5개, 보호권 1개로 시작
 
 - **version(버전 번호)**: 일기장 양식 번호. 나중에 하트·XP·스트릭이 추가되면 2번 양식이 되고,
   `migrate()`(이사 함수)가 1번 양식 일기장을 2번 양식으로 옮겨 적는다. 기록은 사라지지 않는다.
@@ -48,6 +57,5 @@ content/
 
 | Phase | 추가될 것 |
 |---|---|
-| 3 | xp, level, hearts, streak(연속일, 하루 기준 새벽 4시), freeze(보호권) |
 | 4 | 문제별 복습 상자 번호와 다음 복습 날짜 (라이트너: 1→3→7→14→30일) |
 | 8 | 백업 코드 내보내기/불러오기 (이 일기장 전체를 글자 묶음으로 바꾸기) |

@@ -21,3 +21,4 @@
 ## 점검 명령
 - npm run lint / npm run check:content / npm test / npm run build (CI에서도 같은 순서로 실행)
 - 화면 점검: vite preview 후 Playwright로 iPhone 13, iPhone SE 흉내 내서 레슨 끝까지 풀어 보기
+- 학습 지도의 "지금 레슨" 동그라미는 숨 쉬듯 움직여서 Playwright 클릭에 { force: true } 가 필요

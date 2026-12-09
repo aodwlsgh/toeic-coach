@@ -2,10 +2,13 @@
 // 저장 데이터에는 version(버전 번호)이 붙어 있어서, 나중에 모양이 바뀌어도
 // migrate(이사) 함수가 옛날 모양을 새 모양으로 안전하게 옮겨 준다.
 import type { AnswerRecord } from '../engine/session.ts'
+import { newStreak, type Streak } from '../game/streak.ts'
+import { XP } from '../game/level.ts'
 
 export const STORAGE_KEY = 'toeic-coach:save'
 export const CORRUPT_PREFIX = 'toeic-coach:corrupt:'
-export const CURRENT_VERSION = 1
+export const CURRENT_VERSION = 2
+export const MAX_HEARTS = 5
 /** 문제 풀이 기록은 최근 것만 남긴다 (서랍이 넘치지 않게) */
 export const MAX_HISTORY = 2000
 
@@ -26,13 +29,35 @@ export type SaveDataV1 = {
   lessons: Record<string, LessonRecord>
 }
 
-export type SaveData = SaveDataV1
+export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
+  version: 2
+  /** 누적 경험치 */
+  xp: number
+  /** 하트 (0~5) */
+  hearts: number
+  streak: Streak
+  /** 오늘 하루 기록 (날이 바뀌면 새로 시작) */
+  daily: { day: string | null; questDone: boolean; xp: number }
+  settings: { sound: boolean }
+}
+
+export type SaveData = SaveDataV2
 
 /** 저장 공간 흉내 (테스트에서 가짜 서랍을 넣기 위해) */
 export type KeyValueStore = Pick<Storage, 'getItem' | 'setItem'>
 
 export function createEmptySave(now: Date): SaveData {
-  return { version: CURRENT_VERSION, createdAt: now.toISOString(), history: [], lessons: {} }
+  return {
+    version: 2,
+    createdAt: now.toISOString(),
+    history: [],
+    lessons: {},
+    xp: 0,
+    hearts: MAX_HEARTS,
+    streak: newStreak(),
+    daily: { day: null, questDone: false, xp: 0 },
+    settings: { sound: true },
+  }
 }
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -46,11 +71,41 @@ function isObject(v: unknown): v is Record<string, unknown> {
  */
 export function migrate(raw: unknown): SaveData | null {
   if (!isObject(raw) || typeof raw.version !== 'number') return null
+  let data: unknown = raw
   if (raw.version === 1) {
-    if (typeof raw.createdAt !== 'string' || !Array.isArray(raw.history) || !isObject(raw.lessons)) return null
-    return raw as SaveDataV1
+    if (!isValidV1(raw)) return null
+    data = migrateV1toV2(raw as SaveDataV1)
   }
-  return null
+  return isValidV2(data) ? data : null
+}
+
+function isValidV1(raw: Record<string, unknown>): boolean {
+  return typeof raw.createdAt === 'string' && Array.isArray(raw.history) && isObject(raw.lessons)
+}
+
+function isValidV2(data: unknown): data is SaveDataV2 {
+  if (!isObject(data) || data.version !== 2 || !isValidV1(data)) return false
+  return (
+    typeof data.xp === 'number' &&
+    typeof data.hearts === 'number' &&
+    isObject(data.streak) &&
+    isObject(data.daily) &&
+    isObject(data.settings)
+  )
+}
+
+/** 1번 양식 → 2번 양식: 지금까지 맞힌 문제만큼 XP를 쳐 주고, 하트는 가득, 보호권 1개로 시작 */
+export function migrateV1toV2(v1: SaveDataV1): SaveDataV2 {
+  const earned = v1.history.reduce((sum, r) => sum + (r.ok ? (r.retry ? XP.retryCorrect : XP.correct) : 0), 0)
+  return {
+    ...v1,
+    version: 2,
+    xp: earned,
+    hearts: MAX_HEARTS,
+    streak: newStreak(),
+    daily: { day: null, questDone: false, xp: 0 },
+    settings: { sound: true },
+  }
 }
 
 export type LoadResult = {

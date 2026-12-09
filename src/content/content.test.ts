@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadContentFromDisk, loadDictionary } from './load-from-disk.ts'
-import { validateCoach, validateLessons } from './validate.ts'
+import { validateCoach, validateCurriculum, validateLessons } from './validate.ts'
 import type { Lesson } from './types.ts'
 
 const root = process.cwd()
@@ -10,6 +10,17 @@ describe('콘텐츠 자동 검사 (content/ 폴더 전체)', () => {
   it('레슨 JSON에 문제가 없음', () => {
     const { lessons } = loadContentFromDisk(root)
     expect(validateLessons(lessons, dictionary)).toEqual([])
+  })
+  it('학습 지도에 문제가 없음', () => {
+    const { lessons, curriculum } = loadContentFromDisk(root)
+    expect(validateCurriculum(curriculum, lessons)).toEqual([])
+  })
+  it('지도에 없는 레슨 / 없는 레슨 파일을 잡아냄', () => {
+    const { lessons } = loadContentFromDisk(root)
+    const bad = { stages: [{ id: 's', title: 't', units: [{ id: 'u', title: 't', lessons: ['nope'] }] }] }
+    const messages = validateCurriculum(bad, lessons).map((p) => p.message).join()
+    expect(messages).toContain('"nope" 파일이 없음')
+    expect(messages).toContain('지도(curriculum.json)에 없음')
   })
   it('코치 대사 JSON에 문제가 없음', () => {
     expect(validateCoach(loadContentFromDisk(root).coach)).toEqual([])

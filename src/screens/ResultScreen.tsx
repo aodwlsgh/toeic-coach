@@ -1,31 +1,83 @@
+import Confetti from '../components/Confetti'
 import Dalkong from '../components/Dalkong'
+import type { Reward, SessionKind } from '../game/progress'
 
 type Props = {
+  kind: SessionKind
+  reward: Reward
   correct: number
   total: number
   message: string
-  onRetry: () => void
   onHome: () => void
 }
 
-export default function ResultScreen({ correct, total, message, onRetry, onHome }: Props) {
+const TITLES: Record<SessionKind, string> = {
+  lesson: '레슨 완료! 🎉',
+  quest: '오늘의 퀘스트 완료! 🏆',
+  recovery: '하트 충전 완료! ❤️',
+}
+
+export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {
+  const levelUp = reward.levelAfter > reward.levelBefore
+  const extended = reward.streakEvents.find((e) => e.kind === 'extended')
+  const freezeEarned = reward.streakEvents.some((e) => e.kind === 'freeze-earned')
+
   return (
     <main className="screen result">
-      <div className="bubble">{message}</div>
-      <Dalkong size={140} mood="happy" className="mascot" />
-      <h1 className="title">레슨 완료! 🎉</h1>
-      <p className="score">
-        처음에 맞힌 문제 <strong>{correct}</strong> / {total}
-      </p>
-      <p className="shells" aria-label={`조개 ${correct}개`}>
-        {'🐚'.repeat(correct)}
-        <span className="shell-empty">{'🐚'.repeat(total - correct)}</span>
-      </p>
+      <Confetti pieces={levelUp ? 70 : 40} />
+      {levelUp && (
+        <div className="levelup" role="status">
+          🎊 레벨 업! <strong>Lv.{reward.levelAfter}</strong>
+        </div>
+      )}
+      <h1 className="title">{TITLES[kind]}</h1>
+
+      <ul className="reward-list">
+        <li>
+          <span>⭐ 얻은 경험치</span>
+          <strong>+{reward.xp} XP</strong>
+        </li>
+        {kind !== 'recovery' && (
+          <li>
+            <span>🐚 한 번에 맞힘</span>
+            <strong>
+              {correct} / {total}
+            </strong>
+          </li>
+        )}
+        {reward.heartsGained > 0 && (
+          <li>
+            <span>❤️ 하트 회복</span>
+            <strong>+{reward.heartsGained}</strong>
+          </li>
+        )}
+        {extended && extended.kind === 'extended' && (
+          <li>
+            <span>🔥 연속 학습</span>
+            <strong>{extended.count}일째!</strong>
+          </li>
+        )}
+        {freezeEarned && (
+          <li>
+            <span>🧊 보호권 선물</span>
+            <strong>+1</strong>
+          </li>
+        )}
+        {reward.questCompletedNow && (
+          <li>
+            <span>📜 퀘스트 보너스</span>
+            <strong>포함!</strong>
+          </li>
+        )}
+      </ul>
+
+      <div className="result-coach">
+        <Dalkong size={90} mood="happy" className="mascot" />
+        <div className="coach-bubble">{message}</div>
+      </div>
+
       <button className="big-button" onClick={onHome}>
-        처음으로
-      </button>
-      <button className="text-button" onClick={onRetry}>
-        한 번 더 풀기
+        계속
       </button>
     </main>
   )

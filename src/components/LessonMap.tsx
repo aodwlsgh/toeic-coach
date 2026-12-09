@@ -1,0 +1,70 @@
+import type { Curriculum, Lesson } from '../content/types'
+import type { SaveData } from '../storage/save'
+
+type Props = {
+  curriculum: Curriculum
+  lessons: Lesson[]
+  save: SaveData
+  unlocked: Set<string>
+  onStartLesson: (lesson: Lesson) => void
+}
+
+/** 학습 지도: 단계 → 유닛 → 레슨 동그라미 */
+/** 동그라미마다 지그재그 위치 번호(0~3)를 미리 정해 둔다 */
+function zigzagOffsets(curriculum: Curriculum): Map<string, number> {
+  const offsets = new Map<string, number>()
+  let i = 0
+  for (const stage of curriculum.stages) {
+    for (const unit of stage.units) {
+      if (unit.lessons.length === 0) offsets.set(unit.id, i++ % 4)
+      for (const id of unit.lessons) offsets.set(id, i++ % 4)
+    }
+  }
+  return offsets
+}
+
+export default function LessonMap({ curriculum, lessons, save, unlocked, onStartLesson }: Props) {
+  const offsets = zigzagOffsets(curriculum)
+  return (
+    <section className="map" aria-label="학습 지도">
+      {curriculum.stages.map((stage) => (
+        <div key={stage.id} className="map-stage">
+          <h2 className="map-stage-title">{stage.title}</h2>
+          {stage.units.map((unit) => (
+            <div key={unit.id} className="map-unit">
+              <h3 className="map-unit-title">{unit.title}</h3>
+              <div className="map-nodes">
+                {unit.lessons.length === 0 && (
+                  <div className={`map-node-wrap offset-${offsets.get(unit.id)}`}>
+                    <div className="map-node is-soon" aria-label="준비 중">🚧</div>
+                    <span className="map-node-label">준비 중</span>
+                  </div>
+                )}
+                {unit.lessons.map((id) => {
+                  const lesson = lessons.find((l) => l.id === id)
+                  if (!lesson) return null
+                  const done = Boolean(save.lessons[id])
+                  const open = unlocked.has(id)
+                  const state = done ? 'is-done' : open ? 'is-current' : 'is-locked'
+                  return (
+                    <div key={id} className={`map-node-wrap offset-${offsets.get(id)}`}>
+                      <button
+                        className={`map-node ${state}`}
+                        disabled={!open}
+                        onClick={() => onStartLesson(lesson)}
+                        aria-label={`${lesson.title} ${done ? '완료' : open ? '시작하기' : '잠김'}`}
+                      >
+                        {done ? '⭐' : open ? '▶' : '🔒'}
+                      </button>
+                      <span className="map-node-label">{lesson.title}</span>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  )
+}

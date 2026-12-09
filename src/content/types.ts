@@ -63,3 +63,12 @@ export type CoachLines = {
   finishGood: string[]
   finishOkay: string[]
 }
+
+/** 학습 지도: 단계 → 유닛 → 레슨 순서 */
+export type Curriculum = {
+  stages: {
+    id: string
+    title: string
+    units: { id: string; title: string; lessons: string[] }[]
+  }[]
+}

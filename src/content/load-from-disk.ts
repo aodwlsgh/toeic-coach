@@ -1,14 +1,20 @@
 // (개발자용) 디스크에서 콘텐츠와 영어 사전을 읽는다. 검사 스크립트와 테스트에서 쓴다.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import type { CoachLines, Lesson } from './types.ts'
+import type { CoachLines, Curriculum, Lesson } from './types.ts'
 
-export function loadContentFromDisk(root: string): { lessons: Lesson[]; coach: CoachLines; files: string[] } {
+export function loadContentFromDisk(root: string): {
+  lessons: Lesson[]
+  coach: CoachLines
+  curriculum: Curriculum
+  files: string[]
+} {
   const dir = join(root, 'content', 'lessons')
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
   const lessons = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as Lesson)
   const coach = JSON.parse(readFileSync(join(root, 'content', 'coach.json'), 'utf8')) as CoachLines
-  return { lessons, coach, files }
+  const curriculum = JSON.parse(readFileSync(join(root, 'content', 'curriculum.json'), 'utf8')) as Curriculum
+  return { lessons, coach, curriculum, files }
 }
 
 export function loadDictionary(root: string): Set<string> {

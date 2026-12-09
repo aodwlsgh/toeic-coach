@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest'
+import type { ChoiceQuestion } from '../content/types.ts'
+import { goNext, startSession, submitAnswer, type SessionState } from '../engine/session.ts'
+import { createEmptySave } from '../storage/save.ts'
+import { applySession, loseHeart, settleOnOpen } from './progress.ts'
+
+const q = (id: string): ChoiceQuestion => ({
+  id, type: 'choice', level: 1, prompt: 'p', hint: 'h', explanation: 'e', question: id, choices: ['O', 'X'], answer: 0,
+})
+const now = new Date(2026, 11, 9, 20, 0)
+const tomorrow = new Date(2026, 11, 10, 20, 0)
+
+/** answers: true=맞힘, false=틀림 순서대로 풀어서 끝낸 세션 */
+function play(ids: string[], answers: boolean[]): SessionState {
+  let s = startSession(ids.map(q))
+  for (const ok of answers) s = goNext(submitAnswer(s, { kind: 'choice', index: ok ? 0 : 1 }, now))
+  return s
+}
+
+describe('보상 계산', () => {
+  it('레슨 완벽하게 완료: 문제당 10 + 완료 20 + 만점 10, 연속 1일', () => {
+    const session = play(['a', 'b'], [true, true])
+    const { save, reward } = applySession(createEmptySave(now), { kind: 'lesson', lessonId: 'L', session, completed: true }, now)
+    expect(reward.xp).toBe(10 + 10 + 20 + 10)
+    expect(save.xp).toBe(50)
+    expect(save.daily.xp).toBe(50)
+    expect(save.streak.count).toBe(1)
+    expect(save.lessons.L.timesCompleted).toBe(1)
+  })
+  it('틀렸다가 다시 맞히면 5 XP, 만점 보너스 없음', () => {
+    const session = play(['a', 'b'], [false, true, true])
+    const { reward } = applySession(createEmptySave(now), { kind: 'lesson', lessonId: 'L', session, completed: true }, now)
+    expect(reward.xp).toBe(10 + 5 + 20)
+  })
+  it('중간에 그만두면: 푼 문제 XP만, 연속일·완료 기록 없음', () => {
+    let s = startSession([q('a'), q('b')])
+    s = goNext(submitAnswer(s, { kind: 'choice', index: 0 }, now))
+    const { save, reward } = applySession(createEmptySave(now), { kind: 'lesson', lessonId: 'L', session: s, completed: false }, now)
+    expect(reward.xp).toBe(10)
+    expect(save.streak.count).toBe(0)
+    expect(save.lessons.L).toBeUndefined()
+    expect(save.history).toHaveLength(1)
+  })
+  it('오늘의 퀘스트는 하루 한 번만 보너스 30', () => {
+    const session = play(['a'], [true])
+    const first = applySession(createEmptySave(now), { kind: 'quest', session, completed: true }, now)
+    expect(first.reward.questCompletedNow).toBe(true)
+    expect(first.reward.xp).toBe(10 + 20 + 10 + 30)
+    const second = applySession(first.save, { kind: 'quest', session, completed: true }, now)
+    expect(second.reward.questCompletedNow).toBe(false)
+    expect(second.reward.xp).toBe(10 + 20 + 10)
+  })
+  it('하트 충전 퀘스트: 맞힌 만큼 하트 회복 (최대 5), 연속일에는 영향 없음', () => {
+    let save = createEmptySave(now)
+    for (let i = 0; i < 5; i++) save = loseHeart(save)
+    expect(save.hearts).toBe(0)
+    const session = play(['a', 'b', 'c'], [true, false, true, true])
+    const r = applySession(save, { kind: 'recovery', session, completed: true }, now)
+    expect(r.save.hearts).toBe(3)
+    expect(r.reward.heartsGained).toBe(3)
+    expect(r.save.streak.count).toBe(0)
+  })
+  it('레벨 업 감지', () => {
+    const session = play(['a', 'b', 'c', 'd', 'e'], [true, true, true, true, true])
+    const r = applySession(createEmptySave(now), { kind: 'quest', session, completed: true }, now)
+    expect(r.reward.levelBefore).toBe(1)
+    expect(r.reward.levelAfter).toBe(2)
+  })
+  it('하트는 0 아래로 내려가지 않음', () => {
+    let save = { ...createEmptySave(now), hearts: 0 }
+    save = loseHeart(save)
+    expect(save.hearts).toBe(0)
+  })
+  it('날이 바뀌면 오늘 기록(퀘스트 완료, 오늘 XP)이 새로 시작', () => {
+    const session = play(['a'], [true])
+    const done = applySession(createEmptySave(now), { kind: 'quest', session, completed: true }, now).save
+    const next = settleOnOpen(done, tomorrow).save
+    expect(next.daily).toEqual({ day: '2026-12-10', questDone: false, xp: 0 })
+    expect(next.streak.count).toBe(1)
+  })
+})

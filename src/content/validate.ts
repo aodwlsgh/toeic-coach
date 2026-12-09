@@ -1,6 +1,6 @@
 // 콘텐츠 자동 검사기: 사람이 실수하기 쉬운 것들을 기계가 대신 찾아낸다.
 // 브라우저 기능을 쓰지 않으므로 node 스크립트와 테스트 양쪽에서 쓸 수 있다.
-import type { CoachLines, Lesson, Question } from './types.ts'
+import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
 
 export type Problem = { where: string; message: string }
 
@@ -138,6 +138,32 @@ export function validateCoach(coach: CoachLines): Problem[] {
       continue
     }
     lines.forEach((line, i) => checkText('coach.json', `${key} ${i + 1}`, line, problems))
+  }
+  return problems
+}
+
+/** 학습 지도 검사: 지도에 적힌 레슨이 실제로 있는지, 모든 레슨이 지도에 있는지 */
+export function validateCurriculum(curriculum: Curriculum, lessons: Lesson[]): Problem[] {
+  const problems: Problem[] = []
+  const lessonIds = new Set(lessons.map((l) => l.id))
+  const placed = new Set<string>()
+  const ids = new Set<string>()
+  for (const stage of curriculum.stages) {
+    checkText(`단계 ${stage.id}`, 'title', stage.title, problems)
+    for (const unit of stage.units) {
+      const where = `유닛 ${unit.id}`
+      if (ids.has(unit.id)) problems.push({ where, message: '유닛 id가 겹침' })
+      ids.add(unit.id)
+      checkText(where, 'title', unit.title, problems)
+      for (const id of unit.lessons) {
+        if (!lessonIds.has(id)) problems.push({ where, message: `레슨 "${id}" 파일이 없음` })
+        if (placed.has(id)) problems.push({ where, message: `레슨 "${id}"가 지도에 두 번 나옴` })
+        placed.add(id)
+      }
+    }
+  }
+  for (const id of lessonIds) {
+    if (!placed.has(id)) problems.push({ where: `레슨 ${id}`, message: '학습 지도(curriculum.json)에 없음' })
   }
   return problems
 }

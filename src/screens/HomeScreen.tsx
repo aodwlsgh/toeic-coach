@@ -1,20 +1,43 @@
 import Dalkong from '../components/Dalkong'
+import LessonMap from '../components/LessonMap'
+import StatusBar from '../components/StatusBar'
+import type { Curriculum, Lesson } from '../content/types'
+import { DAILY_QUEST_SIZE } from '../game/quest'
 import { applyUpdate, checkForUpdate, useUpdateStatus, type UpdateStatus } from '../pwa/appUpdate'
-import type { Lesson } from '../content/types'
 import type { SaveData } from '../storage/save'
 
 type Props = {
-  lesson: Lesson
   save: SaveData
+  curriculum: Curriculum
+  lessons: Lesson[]
+  unlocked: Set<string>
+  questSize: number
+  coachMessage: string
   installed: boolean
-  onStart: () => void
+  onStartQuest: () => void
+  onStartRecovery: () => void
+  onStartLesson: (lesson: Lesson) => void
+  onToggleSound: () => void
 }
 
-export default function HomeScreen({ lesson, save, installed, onStart }: Props) {
-  const record = save.lessons[lesson.id]
+export default function HomeScreen(props: Props) {
+  const { save, questSize, coachMessage, installed } = props
   const update = useUpdateStatus()
+  const questDone = save.daily.questDone
+  const noHearts = save.hearts === 0
+  const minutes = Math.max(5, Math.round(questSize))
+
   return (
     <main className="screen home">
+      <StatusBar
+        streak={save.streak.count}
+        freezes={save.streak.freezes}
+        hearts={save.hearts}
+        xp={save.xp}
+        sound={save.settings.sound}
+        onToggleSound={props.onToggleSound}
+      />
+
       {update === 'ready' && (
         <div className="update-banner" role="status">
           <span>🎁 새 버전이 도착했어요!</span>
@@ -23,21 +46,51 @@ export default function HomeScreen({ lesson, save, installed, onStart }: Props) 
           </button>
         </div>
       )}
-      <div className="bubble">안녕하세요! 오늘도 같이 공부해요 🐚</div>
-      <Dalkong size={180} className="mascot" />
 
-      <section className="lesson-card">
-        <h2>{lesson.title}</h2>
-        <p>문제 {lesson.questions.length}개 · 약 5분</p>
-        {record && (
-          <p className="lesson-record">
-            최고 기록 {record.bestCorrect}/{record.total} · {record.timesCompleted}번 완료
-          </p>
+      <div className="home-coach">
+        <Dalkong size={96} mood={noHearts ? 'sad' : questDone ? 'happy' : 'normal'} className="mascot" />
+        <div className="coach-bubble">{coachMessage}</div>
+      </div>
+
+      <section className={`quest-card ${questDone ? 'is-done' : ''}`}>
+        <p className="quest-label">📜 오늘의 퀘스트</p>
+        {noHearts ? (
+          <>
+            <h2>하트가 다 떨어졌어요</h2>
+            <p>틀렸던 문제를 다시 풀면 하트가 돌아와요 ❤️</p>
+            <button className="big-button" onClick={props.onStartRecovery}>
+              하트 충전 퀘스트
+            </button>
+          </>
+        ) : questDone ? (
+          <>
+            <h2>오늘 퀘스트 완료! ✅</h2>
+            <p>오늘 {save.daily.xp} XP를 모았어요. 내일도 만나요!</p>
+            <button className="text-button" onClick={props.onStartQuest}>
+              한 번 더 연습하기
+            </button>
+          </>
+        ) : (
+          <>
+            <h2>문제 {questSize}개 풀기</h2>
+            <p>
+              약 {minutes}분 · 완료하면 보너스 XP 🎁
+              {questSize < DAILY_QUEST_SIZE && <span className="quest-note"> (문제가 더 생기면 {DAILY_QUEST_SIZE}개가 돼요)</span>}
+            </p>
+            <button className="big-button" onClick={props.onStartQuest}>
+              퀘스트 시작
+            </button>
+          </>
         )}
-        <button className="big-button" onClick={onStart}>
-          {record ? '다시 풀기' : '시작하기'}
-        </button>
       </section>
+
+      <LessonMap
+        curriculum={props.curriculum}
+        lessons={props.lessons}
+        save={save}
+        unlocked={props.unlocked}
+        onStartLesson={props.onStartLesson}
+      />
 
       {!installed && <p className="status">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
       <div className="version">
