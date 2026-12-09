@@ -1,0 +1,143 @@
+// 콘텐츠 자동 검사기: 사람이 실수하기 쉬운 것들을 기계가 대신 찾아낸다.
+// 브라우저 기능을 쓰지 않으므로 node 스크립트와 테스트 양쪽에서 쓸 수 있다.
+import type { CoachLines, Lesson, Question } from './types.ts'
+
+export type Problem = { where: string; message: string }
+
+const HANGUL = /[ㄱ-ㆎ가-힣]/
+const ENGLISH_WORD = /[A-Za-z]+(?:'[A-Za-z]+)?/g
+
+function checkText(where: string, field: string, value: unknown, problems: Problem[]) {
+  if (typeof value !== 'string' || value.trim() === '') {
+    problems.push({ where, message: `${field}: 비어 있음` })
+    return
+  }
+  if (value !== value.trim()) problems.push({ where, message: `${field}: 앞이나 뒤에 빈칸이 있음` })
+  if (/ {2,}/.test(value)) problems.push({ where, message: `${field}: 빈칸이 두 번 연속 있음` })
+}
+
+/** 영어 문장/단어에 한글이 섞였거나 사전에 없는 단어(오타 의심)가 있는지 검사 */
+function checkEnglish(
+  where: string,
+  field: string,
+  value: string,
+  dictionary: Set<string>,
+  problems: Problem[],
+) {
+  if (HANGUL.test(value)) problems.push({ where, message: `${field}: 영어 자리에 한글이 섞여 있음 ("${value}")` })
+  for (const word of value.match(ENGLISH_WORD) ?? []) {
+    const lower = word.toLowerCase()
+    if (lower === 'i' || dictionary.has(lower)) continue
+    problems.push({ where, message: `${field}: 사전에 없는 단어 "${word}" (오타 의심)` })
+  }
+}
+
+function checkChoices(
+  where: string,
+  choices: unknown,
+  answer: unknown,
+  english: boolean,
+  dictionary: Set<string>,
+  problems: Problem[],
+) {
+  if (!Array.isArray(choices) || choices.length < 2 || choices.length > 4) {
+    problems.push({ where, message: '보기: 2~4개여야 함' })
+    return
+  }
+  const seen = new Set<string>()
+  choices.forEach((c, i) => {
+    checkText(where, `보기 ${i + 1}`, c, problems)
+    if (typeof c !== 'string') return
+    const key = c.trim().toLowerCase()
+    if (seen.has(key)) problems.push({ where, message: `보기: "${c}"가 두 번 나옴 (정답이 둘이 될 수 있음)` })
+    seen.add(key)
+    if (english) checkEnglish(where, `보기 ${i + 1}`, c, dictionary, problems)
+  })
+  if (!Number.isInteger(answer) || (answer as number) < 0 || (answer as number) >= choices.length) {
+    problems.push({ where, message: `정답 번호 ${String(answer)}: 보기 범위를 벗어남 (정답 없음)` })
+  }
+}
+
+function isEnglishChoices(choices: unknown): boolean {
+  return Array.isArray(choices) && choices.every((c) => typeof c === 'string' && !HANGUL.test(c))
+}
+
+function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]) {
+  const where = `문제 ${q.id ?? '(id 없음)'}`
+  for (const field of ['prompt', 'hint', 'explanation'] as const) checkText(where, field, q[field], problems)
+  if (![1, 2, 3].includes(q.level)) problems.push({ where, message: `level: 1, 2, 3 중 하나여야 함` })
+
+  switch (q.type) {
+    case 'choice':
+      checkText(where, 'question', q.question, problems)
+      checkChoices(where, q.choices, q.answer, isEnglishChoices(q.choices), dictionary, problems)
+      if (!HANGUL.test(q.question)) checkEnglish(where, 'question', q.question, dictionary, problems)
+      break
+    case 'blank': {
+      checkText(where, 'sentence', q.sentence, problems)
+      checkText(where, 'translation', q.translation, problems)
+      const blanks = (q.sentence.match(/___/g) ?? []).length
+      if (blanks !== 1) problems.push({ where, message: `빈칸(___)이 ${blanks}개 있음. 정확히 1개여야 함` })
+      if (/_{4,}/.test(q.sentence)) problems.push({ where, message: '빈칸은 밑줄 3개(___)로만 표시해야 함' })
+      if (!/^[A-Z_]/.test(q.sentence)) problems.push({ where, message: '문장이 대문자로 시작하지 않음' })
+      if (!/[.?!]$/.test(q.sentence)) problems.push({ where, message: '문장 끝에 . ? ! 가 없음' })
+      checkEnglish(where, 'sentence', q.sentence.replace('___', ''), dictionary, problems)
+      checkChoices(where, q.choices, q.answer, true, dictionary, problems)
+      break
+    }
+    case 'order': {
+      checkText(where, 'translation', q.translation, problems)
+      if (!Array.isArray(q.words) || q.words.length < 2) {
+        problems.push({ where, message: '단어가 2개 이상이어야 함' })
+        break
+      }
+      q.words.forEach((w, i) => {
+        checkText(where, `단어 ${i + 1}`, w, problems)
+        if (/[.?!,]/.test(w)) problems.push({ where, message: `단어 "${w}"에 문장 부호가 들어 있음 (ending에 따로 적기)` })
+        if (/\s/.test(w.trim())) problems.push({ where, message: `단어 "${w}"에 빈칸이 있음 (한 칸에 한 단어)` })
+        checkEnglish(where, `단어 ${i + 1}`, w, dictionary, problems)
+      })
+      if (!/^[A-Z]/.test(q.words[0])) problems.push({ where, message: '첫 단어가 대문자로 시작하지 않음' })
+      if (!['.', '?', '!'].includes(q.ending)) problems.push({ where, message: 'ending은 . ? ! 중 하나여야 함' })
+      break
+    }
+    default:
+      problems.push({ where, message: `알 수 없는 문제 유형 "${(q as { type: string }).type}"` })
+  }
+}
+
+export function validateLessons(lessons: Lesson[], dictionary: Set<string>): Problem[] {
+  const problems: Problem[] = []
+  const lessonIds = new Set<string>()
+  const questionIds = new Set<string>()
+  for (const lesson of lessons) {
+    const where = `레슨 ${lesson.id}`
+    if (lessonIds.has(lesson.id)) problems.push({ where, message: '레슨 id가 겹침' })
+    lessonIds.add(lesson.id)
+    checkText(where, 'title', lesson.title, problems)
+    checkText(where, 'intro', lesson.intro, problems)
+    if (!Array.isArray(lesson.questions) || lesson.questions.length === 0) {
+      problems.push({ where, message: '문제가 하나도 없음' })
+      continue
+    }
+    for (const q of lesson.questions) {
+      if (questionIds.has(q.id)) problems.push({ where: `문제 ${q.id}`, message: '문제 id가 다른 문제와 겹침' })
+      questionIds.add(q.id)
+      checkQuestion(q, dictionary, problems)
+    }
+  }
+  return problems
+}
+
+export function validateCoach(coach: CoachLines): Problem[] {
+  const problems: Problem[] = []
+  for (const key of ['praise', 'encourage', 'finishGood', 'finishOkay'] as const) {
+    const lines = coach[key]
+    if (!Array.isArray(lines) || lines.length === 0) {
+      problems.push({ where: 'coach.json', message: `${key}: 대사가 하나도 없음` })
+      continue
+    }
+    lines.forEach((line, i) => checkText('coach.json', `${key} ${i + 1}`, line, problems))
+  }
+  return problems
+}

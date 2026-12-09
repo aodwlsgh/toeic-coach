@@ -16,4 +16,8 @@
 - 사용자가 폰에서 이상한 점을 말하면: 원인 추측 → 확인 → 고침 순서로 쉽게 설명.
 
 ## 결정 사항과 진행 상황
-- docs/decisions.md, docs/roadmap.md 참고.
+- docs/decisions.md, docs/roadmap.md, docs/data-design.md 참고.
+
+## 점검 명령
+- npm run lint / npm run check:content / npm test / npm run build (CI에서도 같은 순서로 실행)
+- 화면 점검: vite preview 후 Playwright로 iPhone 13, iPhone SE 흉내 내서 레슨 끝까지 풀어 보기

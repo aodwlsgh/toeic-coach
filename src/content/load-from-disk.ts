@@ -1,0 +1,29 @@
+// (개발자용) 디스크에서 콘텐츠와 영어 사전을 읽는다. 검사 스크립트와 테스트에서 쓴다.
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import type { CoachLines, Lesson } from './types.ts'
+
+export function loadContentFromDisk(root: string): { lessons: Lesson[]; coach: CoachLines; files: string[] } {
+  const dir = join(root, 'content', 'lessons')
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+  const lessons = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as Lesson)
+  const coach = JSON.parse(readFileSync(join(root, 'content', 'coach.json'), 'utf8')) as CoachLines
+  return { lessons, coach, files }
+}
+
+export function loadDictionary(root: string): Set<string> {
+  const words = JSON.parse(
+    readFileSync(join(root, 'node_modules', 'an-array-of-english-words', 'index.json'), 'utf8'),
+  ) as string[]
+  // 사전에 없지만 우리가 쓰는 말(고유명사 등)은 content/extra-words.txt 에 한 줄에 하나씩 적는다
+  let extra: string[] = []
+  try {
+    extra = readFileSync(join(root, 'content', 'extra-words.txt'), 'utf8')
+      .split('\n')
+      .map((w) => w.trim().toLowerCase())
+      .filter((w) => w && !w.startsWith('#'))
+  } catch {
+    // 파일이 없으면 넘어감
+  }
+  return new Set([...words, ...extra])
+}

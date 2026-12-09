@@ -1,0 +1,65 @@
+// 학습 콘텐츠(JSON)의 모양을 정의한다. JSON 파일은 content/ 폴더에 있다.
+
+/** 1 = 초등 필수, 2 = 중학 기초, 3 = 토익 빈출 기초 */
+export type Level = 1 | 2 | 3
+
+type QuestionBase = {
+  /** 문제마다 하나뿐인 이름표. 한 번 정하면 바꾸지 않는다 (학습 기록이 이 이름표로 저장됨) */
+  id: string
+  level: Level
+  /** 화면 위 코치 말풍선에 나오는 한국어 지시문 */
+  prompt: string
+  /** 틀렸을 때 코치가 주는 힌트 (한국어) */
+  hint: string
+  /** 답을 확인한 뒤 보여 주는 쉬운 설명 (한국어) */
+  explanation: string
+}
+
+/** 4지선다 / 뜻 고르기: 보기 중 하나를 고른다 */
+export type ChoiceQuestion = QuestionBase & {
+  type: 'choice'
+  /** 크게 보여 줄 단어나 문장 */
+  question: string
+  choices: string[]
+  /** 정답 보기의 순서 번호 (0부터 시작) */
+  answer: number
+}
+
+/** 빈칸 채우기: 문장 속 ___ 자리에 들어갈 말을 고른다 */
+export type BlankQuestion = QuestionBase & {
+  type: 'blank'
+  /** ___ 가 정확히 한 번 들어 있는 영어 문장 */
+  sentence: string
+  /** 문장의 한국어 뜻 */
+  translation: string
+  choices: string[]
+  answer: number
+}
+
+/** 단어 순서 맞추기: 섞인 단어를 눌러 문장을 완성한다 */
+export type OrderQuestion = QuestionBase & {
+  type: 'order'
+  /** 만들 문장의 한국어 뜻 */
+  translation: string
+  /** 올바른 순서의 단어들 (문장 부호 제외) */
+  words: string[]
+  /** 문장 끝 부호 */
+  ending: '.' | '?' | '!'
+}
+
+export type Question = ChoiceQuestion | BlankQuestion | OrderQuestion
+
+export type Lesson = {
+  id: string
+  title: string
+  /** 레슨 시작 전에 코치가 하는 한마디 */
+  intro: string
+  questions: Question[]
+}
+
+export type CoachLines = {
+  praise: string[]
+  encourage: string[]
+  finishGood: string[]
+  finishOkay: string[]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "sample",
+  "title": "맛보기 레슨",
+  "intro": "가볍게 10문제만 풀어 볼까요? 틀려도 괜찮아요!",
+  "questions": [
+    {
+      "id": "sample-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이 영어 단어의 뜻을 골라 보세요.",
+      "question": "apple",
+      "choices": ["사과", "바나나", "포도", "딸기"],
+      "answer": 0,
+      "hint": "빨갛고 동그란 과일이에요 🍎",
+      "explanation": "apple(애플)은 '사과'예요."
+    },
+    {
+      "id": "sample-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이 영어 단어의 뜻을 골라 보세요.",
+      "question": "happy",
+      "choices": ["슬픈", "행복한", "배고픈", "졸린"],
+      "answer": 1,
+      "hint": "기분이 아주 좋을 때 쓰는 말이에요 😄",
+      "explanation": "happy(해피)는 '행복한, 기쁜'이라는 뜻이에요."
+    },
+    {
+      "id": "sample-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'고양이'를 영어로 하면 무엇일까요?",
+      "question": "고양이 🐱",
+      "choices": ["dog", "cup", "cat", "car"],
+      "answer": 2,
+      "hint": "'캣'이라고 읽는 단어예요.",
+      "explanation": "cat(캣)이 '고양이'예요. dog는 개, cup은 컵, car는 자동차예요."
+    },
+    {
+      "id": "sample-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "움직임을 나타내는 말(동사)을 골라 보세요.",
+      "question": "다음 중 동사는?",
+      "choices": ["apple", "eat", "happy", "big"],
+      "answer": 1,
+      "hint": "몸으로 '하는 것'을 찾아보세요. 🍽️",
+      "explanation": "eat(먹다)은 하는 일을 나타내는 동사예요. apple은 이름(명사), happy와 big은 모양이나 상태(형용사)예요."
+    },
+    {
+      "id": "sample-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ a student.",
+      "translation": "나는 학생이에요.",
+      "choices": ["am", "is", "are"],
+      "answer": 0,
+      "hint": "I(나) 뒤에는 짝꿍처럼 붙어 다니는 말이 있어요.",
+      "explanation": "I 뒤에는 항상 am을 써요. 'I am'은 '나는 ~이에요'라는 뜻이에요."
+    },
+    {
+      "id": "sample-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ happy.",
+      "translation": "그녀는 행복해요.",
+      "choices": ["am", "is", "are"],
+      "answer": 1,
+      "hint": "She(그녀)처럼 한 사람을 말할 때 쓰는 말이에요.",
+      "explanation": "She, He, It처럼 '한 명/한 개'를 말할 때는 is를 써요."
+    },
+    {
+      "id": "sample-007",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They ___ my friends.",
+      "translation": "그들은 내 친구들이에요.",
+      "choices": ["am", "is", "are"],
+      "answer": 2,
+      "hint": "They(그들)는 여러 명이에요.",
+      "explanation": "They, We, You처럼 여럿이거나 '너'를 말할 때는 are를 써요."
+    },
+    {
+      "id": "sample-008",
+      "type": "order",
+      "level": 1,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 배고파요.",
+      "words": ["I", "am", "hungry"],
+      "ending": ".",
+      "hint": "영어는 '누가 → 이다 → 어떤' 순서예요.",
+      "explanation": "I(나는) am(~이다) hungry(배고픈) → I am hungry."
+    },
+    {
+      "id": "sample-009",
+      "type": "order",
+      "level": 1,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 키가 커요.",
+      "words": ["He", "is", "tall"],
+      "ending": ".",
+      "hint": "'누가'를 맨 앞에 두세요.",
+      "explanation": "He(그는) is(~이다) tall(키가 큰) → He is tall."
+    },
+    {
+      "id": "sample-010",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ milk every day.",
+      "translation": "그는 매일 우유를 마셔요.",
+      "choices": ["drink", "drinks"],
+      "answer": 1,
+      "hint": "He(그)처럼 한 사람이 하는 일에는 동사 끝에 무언가 붙어요.",
+      "explanation": "He, She처럼 한 사람이 평소에 하는 일을 말할 때는 동사 끝에 s를 붙여요. drink → drinks."
+    }
+  ]
+}

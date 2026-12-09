@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import { VitePWA } from 'vite-plugin-pwa'
+import pkg from './package.json' with { type: 'json' }
 
 // GitHub Pages 주소가 https://aodwlsgh.github.io/toeic-coach/ 이므로
 // 모든 파일 경로 앞에 /toeic-coach/ 를 붙인다.
@@ -8,6 +9,13 @@ const BASE = '/toeic-coach/'
 
 export default defineConfig({
   base: BASE,
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILD_ID__: JSON.stringify((process.env.GITHUB_SHA ?? 'local').slice(0, 7)),
+  },
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
   plugins: [
     react(),
     VitePWA({

@@ -1,13 +1,12 @@
-import { useState } from 'react'
-import Dalkong from './components/Dalkong'
+import { useEffect, useState } from 'react'
+import { coach, lessons } from './content'
+import { pick } from './engine/grade'
+import type { SessionState } from './engine/session'
+import HomeScreen from './screens/HomeScreen'
+import LessonScreen from './screens/LessonScreen'
+import ResultScreen from './screens/ResultScreen'
+import { addAnswers, completeLesson, loadSave, writeSave, type SaveData } from './storage/save'
 import './App.css'
-
-const CHEERS = [
-  '좋아요! 오늘도 한 걸음 💪',
-  '조개 하나 획득! 🐚',
-  '천천히 해도 괜찮아요 😊',
-  '우리 꼭 같이 해내요! ✨',
-]
 
 /** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
 function isInstalled(): boolean {
@@ -15,28 +14,62 @@ function isInstalled(): boolean {
   return iosStandalone || window.matchMedia('(display-mode: standalone)').matches
 }
 
+type Screen =
+  | { name: 'home' }
+  | { name: 'lesson'; round: number }
+  | { name: 'result'; correct: number; total: number; message: string }
+
 export default function App() {
-  const [cheer, setCheer] = useState(0)
-  const installed = isInstalled()
+  const lesson = lessons[0]
+  const [save, setSave] = useState<SaveData>(() => loadSave(window.localStorage, new Date()).data)
+  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  const [saveFailed, setSaveFailed] = useState(false)
+
+  // 화면이 바뀌면 맨 위부터 보여 준다
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [screen])
+
+  const finish = (session: SessionState) => {
+    const now = new Date()
+    const updated = completeLesson(addAnswers(save, session.records), lesson.id, session.firstTryCorrect, session.total, now)
+    setSave(updated)
+    setSaveFailed(!writeSave(window.localStorage, updated))
+    const good = session.firstTryCorrect >= Math.ceil(session.total * 0.7)
+    setScreen({
+      name: 'result',
+      correct: session.firstTryCorrect,
+      total: session.total,
+      message: pick(good ? coach.finishGood : coach.finishOkay, Math.random),
+    })
+  }
+
+  const startLesson = () => setScreen({ name: 'lesson', round: Date.now() })
 
   return (
-    <main className="screen">
-      <div className="bubble" aria-live="polite">
-        {cheer === 0 ? '안녕하세요! 저는 코치 달콩이예요.' : CHEERS[(cheer - 1) % CHEERS.length]}
-      </div>
-      <Dalkong size={200} className="mascot" />
-      <h1 className="title">Hello! 👋</h1>
-      <p className="subtitle">왕초보 토익 코치 앱이 폰에 왔어요</p>
-
-      <button className="big-button" onClick={() => setCheer((n) => n + 1)}>
-        달콩이 쓰다듬기
-      </button>
-
-      <p className={installed ? 'status ok' : 'status'}>
-        {installed
-          ? '✅ 홈 화면 앱으로 실행 중이에요!'
-          : '📌 홈 화면에 추가하면 앱처럼 쓸 수 있어요'}
-      </p>
-    </main>
+    <>
+      {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
+      {screen.name === 'home' && (
+        <HomeScreen lesson={lesson} save={save} installed={isInstalled()} onStart={startLesson} />
+      )}
+      {screen.name === 'lesson' && (
+        <LessonScreen
+          key={screen.round}
+          lesson={lesson}
+          coach={coach}
+          onFinish={finish}
+          onQuit={() => setScreen({ name: 'home' })}
+        />
+      )}
+      {screen.name === 'result' && (
+        <ResultScreen
+          correct={screen.correct}
+          total={screen.total}
+          message={screen.message}
+          onRetry={startLesson}
+          onHome={() => setScreen({ name: 'home' })}
+        />
+      )}
+    </>
   )
 }

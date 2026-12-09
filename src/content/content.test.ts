@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { loadContentFromDisk, loadDictionary } from './load-from-disk.ts'
+import { validateCoach, validateLessons } from './validate.ts'
+import type { Lesson } from './types.ts'
+
+const root = process.cwd()
+const dictionary = loadDictionary(root)
+
+describe('콘텐츠 자동 검사 (content/ 폴더 전체)', () => {
+  it('레슨 JSON에 문제가 없음', () => {
+    const { lessons } = loadContentFromDisk(root)
+    expect(validateLessons(lessons, dictionary)).toEqual([])
+  })
+  it('코치 대사 JSON에 문제가 없음', () => {
+    expect(validateCoach(loadContentFromDisk(root).coach)).toEqual([])
+  })
+})
+
+describe('검사기가 실수를 진짜로 잡아내는지', () => {
+  const ok = { id: 'x', type: 'blank', level: 1, prompt: 'p', hint: 'h', explanation: 'e',
+    sentence: 'I ___ a student.', translation: '나는 학생이에요.', choices: ['am', 'is'], answer: 0 }
+  const run = (q: object) =>
+    validateLessons([{ id: 'l', title: 't', intro: 'i', questions: [q] } as Lesson], dictionary).map((p) => p.message)
+
+  it('정상 문제는 통과', () => expect(run(ok)).toEqual([]))
+  it('보기 중복', () => expect(run({ ...ok, choices: ['am', 'Am'] }).join()).toContain('두 번 나옴'))
+  it('정답 없음', () => expect(run({ ...ok, answer: 5 }).join()).toContain('정답 없음'))
+  it('빈칸 개수 오류', () => expect(run({ ...ok, sentence: 'I ___ a ___.' }).join()).toContain('빈칸(___)이 2개'))
+  it('오타', () => expect(run({ ...ok, sentence: 'I ___ a studnet.' }).join()).toContain('studnet'))
+  it('보기 오타', () => expect(run({ ...ok, choices: ['am', 'iss'] }).join()).toContain('iss'))
+  it('문장 부호 빠짐', () => expect(run({ ...ok, sentence: 'I ___ a student' }).join()).toContain('문장 끝'))
+  it('id 중복', () => {
+    const problems = validateLessons(
+      [{ id: 'l', title: 't', intro: 'i', questions: [ok, ok] } as unknown as Lesson],
+      dictionary,
+    )
+    expect(problems.map((p) => p.message).join()).toContain('겹침')
+  })
+  it('순서 문제에 문장 부호가 단어에 붙음', () => {
+    const order = { id: 'o', type: 'order', level: 1, prompt: 'p', hint: 'h', explanation: 'e',
+      translation: 't', words: ['I', 'am', 'hungry.'], ending: '.' }
+    expect(run(order).join()).toContain('문장 부호')
+  })
+})
