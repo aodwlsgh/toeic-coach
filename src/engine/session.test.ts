@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ChoiceQuestion } from '../content/types.ts'
-import { currentQuestion, goNext, progress, startSession, submitAnswer } from './session.ts'
+import { currentQuestion, goNext, progress, resumeSession, startSession, submitAnswer, toBookmark } from './session.ts'
 
 const q = (id: string): ChoiceQuestion => ({
   id, type: 'choice', level: 1, prompt: 'p', hint: 'h', explanation: 'e', question: id, choices: ['O', 'X'], answer: 0,
@@ -59,5 +59,48 @@ describe('레슨 진행', () => {
     s = submitAnswer(s, wrong, now)
     expect(s.records).toHaveLength(1)
     expect(s.lastCorrect).toBe(true)
+  })
+})
+
+describe('책갈피 (이어 풀기)', () => {
+  const qs = [q('a'), q('b'), q('c'), q('d')]
+  const find = (id: string) => qs.find((x) => x.id === id)
+
+  it('3문제 풀고 멈추면 4번째 문제부터 이어서', () => {
+    let s = startSession(qs)
+    for (let i = 0; i < 3; i++) s = goNext(submitAnswer(s, right, now))
+    const resumed = resumeSession(toBookmark(s), find)!
+    expect(currentQuestion(resumed)?.id).toBe('d')
+    expect(resumed.firstTryCorrect).toBe(3)
+    expect(progress(resumed)).toBeCloseTo(3 / 4)
+    expect(resumed.records).toEqual([]) // 이미 저장된 기록은 다시 넣지 않음
+  })
+
+  it('답 확인 직후(계속 누르기 전)에 멈춰도 그 문제는 푼 것으로', () => {
+    let s = startSession(qs)
+    s = submitAnswer(s, right, now) // 1번 맞힘, 아직 '계속' 안 누름
+    expect(currentQuestion(resumeSession(toBookmark(s), find)!)?.id).toBe('b')
+  })
+
+  it('틀린 문제는 이어 풀 때도 맨 뒤에 다시 나옴', () => {
+    let s = startSession(qs)
+    s = submitAnswer(s, wrong, now)
+    const resumed = resumeSession(toBookmark(s), find)!
+    expect(resumed.queue.map((x) => [x.question.id, x.retry])).toEqual([['b', 0], ['c', 0], ['d', 0], ['a', 1]])
+  })
+
+  it('이어 풀어서 끝까지 하면 처음부터 맞힌 수가 합쳐짐', () => {
+    let s = startSession(qs)
+    s = goNext(submitAnswer(s, right, now))
+    let r = resumeSession(toBookmark(s), find)!
+    for (let i = 0; i < 3; i++) r = goNext(submitAnswer(r, right, now))
+    expect(r.finished).toBe(true)
+    expect(r.firstTryCorrect).toBe(4)
+    expect(r.records).toHaveLength(3)
+  })
+
+  it('문제 파일이 바뀌어 문제를 못 찾으면 null (처음부터)', () => {
+    const s = startSession(qs)
+    expect(resumeSession(toBookmark(s), () => undefined)).toBeNull()
   })
 })

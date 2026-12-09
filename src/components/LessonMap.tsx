@@ -45,6 +45,7 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, onStart
                   if (!lesson) return null
                   const done = Boolean(save.lessons[id])
                   const open = unlocked.has(id)
+                  const bm = save.bookmarks[`lesson:${id}`]
                   const state = done ? 'is-done' : open ? 'is-current' : 'is-locked'
                   return (
                     <div key={id} className={`map-node-wrap offset-${offsets.get(id)}`}>
@@ -57,6 +58,11 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, onStart
                         {done ? '⭐' : open ? '▶' : '🔒'}
                       </button>
                       <span className="map-node-label">{lesson.title}</span>
+                      {bm && (
+                        <span className="map-node-resume">
+                          🔖 이어서 {bm.answeredCount}/{bm.answeredCount + bm.queue.length}
+                        </span>
+                      )}
                     </div>
                   )
                 })}

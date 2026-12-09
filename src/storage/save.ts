@@ -1,7 +1,7 @@
 // 학습 기록을 폰 안(LocalStorage = 브라우저 속 작은 서랍)에 저장하고 불러온다.
 // 저장 데이터에는 version(버전 번호)이 붙어 있어서, 나중에 모양이 바뀌어도
 // migrate(이사) 함수가 옛날 모양을 새 모양으로 안전하게 옮겨 준다.
-import type { AnswerRecord } from '../engine/session.ts'
+import type { AnswerRecord, Bookmark } from '../engine/session.ts'
 import { newStreak, type Streak } from '../game/streak.ts'
 import { XP } from '../game/level.ts'
 
@@ -39,6 +39,21 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   /** 오늘 하루 기록 (날이 바뀌면 새로 시작) */
   daily: { day: string | null; questDone: boolean; xp: number }
   settings: { sound: boolean }
+  /** 책갈피: 중간에 멈춘 레슨/퀘스트를 이어 풀기 위한 정보 (이름표 → 책갈피) */
+  bookmarks: Record<string, SavedBookmark>
+}
+
+export type SavedBookmark = Bookmark & {
+  kind: 'lesson' | 'quest' | 'recovery'
+  lessonId?: string
+  /** 시작한 날 */
+  day: string
+  /** 시작할 때 XP (레벨 업 확인용) */
+  xpAtStart: number
+  /** 이번 판에서 지금까지 얻은 XP */
+  xpEarned: number
+  /** 이번 판에서 지금까지 회복한 하트 */
+  heartsGained: number
 }
 
 export type SaveData = SaveDataV2
@@ -57,6 +72,7 @@ export function createEmptySave(now: Date): SaveData {
     streak: newStreak(),
     daily: { day: null, questDone: false, xp: 0 },
     settings: { sound: true },
+    bookmarks: {},
   }
 }
 
@@ -76,6 +92,10 @@ export function migrate(raw: unknown): SaveData | null {
     if (!isValidV1(raw)) return null
     data = migrateV1toV2(raw as SaveDataV1)
   }
+  if (isObject(data) && data.version === 2 && !isObject(data.bookmarks)) {
+    // 책갈피가 생기기 전(v0.3.0)에 저장된 일기장: 빈 책갈피를 붙여 준다
+    data = { ...data, bookmarks: {} }
+  }
   return isValidV2(data) ? data : null
 }
 
@@ -90,7 +110,8 @@ function isValidV2(data: unknown): data is SaveDataV2 {
     typeof data.hearts === 'number' &&
     isObject(data.streak) &&
     isObject(data.daily) &&
-    isObject(data.settings)
+    isObject(data.settings) &&
+    isObject(data.bookmarks)
   )
 }
 
@@ -105,6 +126,7 @@ export function migrateV1toV2(v1: SaveDataV1): SaveDataV2 {
     streak: newStreak(),
     daily: { day: null, questDone: false, xp: 0 },
     settings: { sound: true },
+    bookmarks: {},
   }
 }
 

@@ -6,26 +6,26 @@ import type { CoachLines, Question } from '../content/types'
 import type { SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
 import { correctAnswerText, pick, shuffleWords, type UserAnswer } from '../engine/grade'
-import { currentQuestion, goNext, progress, startSession, submitAnswer, type SessionState } from '../engine/session'
+import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
 
 type Props = {
   kind: SessionKind
-  questions: Question[]
+  /** 처음 시작하거나 책갈피에서 이어 가는 상태 */
+  initialSession: SessionState
   coach: CoachLines
   hearts: number
   sound: boolean
-  /** 틀렸을 때 (하트 -1) */
-  onWrong: () => void
+  /** 문제 하나를 풀 때마다 (바로 저장) */
+  onAnswered: (record: AnswerRecord, session: SessionState) => void
   onFinish: (session: SessionState) => void
-  /** 그만두기: 그때까지 푼 기록을 넘겨준다 */
-  onQuit: (session: SessionState) => void
+  onQuit: () => void
   /** 하트가 0이 됐을 때 */
-  onHeartsOut: (session: SessionState) => void
+  onHeartsOut: () => void
 }
 
 export default function LessonScreen(props: Props) {
-  const { kind, questions, coach, hearts, sound, onWrong, onFinish, onQuit, onHeartsOut } = props
-  const [session, setSession] = useState(() => startSession(questions))
+  const { kind, initialSession, coach, hearts, sound, onAnswered, onFinish, onQuit, onHeartsOut } = props
+  const [session, setSession] = useState(initialSession)
   const usesHearts = kind !== 'recovery'
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
@@ -38,7 +38,7 @@ export default function LessonScreen(props: Props) {
     const next = submitAnswer(session, answer, new Date())
     setCoachLine(pick(next.lastCorrect ? coach.praise : coach.encourage, Math.random))
     playSfx(next.lastCorrect ? 'correct' : 'wrong', sound)
-    if (!next.lastCorrect && usesHearts) onWrong()
+    onAnswered(next.records[next.records.length - 1], next)
     setSession(next)
     // 작은 화면에서도 코치의 칭찬/힌트가 보이도록 맨 위로
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -47,13 +47,13 @@ export default function LessonScreen(props: Props) {
   const next = () => {
     const after = goNext(session)
     if (after.finished) onFinish(after)
-    else if (usesHearts && hearts === 0) onHeartsOut(after)
+    else if (usesHearts && hearts === 0) onHeartsOut()
     else setSession(after)
     window.scrollTo({ top: 0 })
   }
 
   const quit = () => {
-    if (window.confirm('레슨을 그만둘까요?\n푼 문제까지는 기록되고, 틀린 문제는 나중에 복습으로 다시 나와요.')) onQuit(session)
+    if (window.confirm('잠깐 멈출까요?\n지금까지 푼 문제는 저장돼요. 다음에 누르면 이어서 풀 수 있어요.')) onQuit()
   }
 
   return (

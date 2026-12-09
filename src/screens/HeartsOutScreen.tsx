@@ -1,9 +1,9 @@
 import Dalkong from '../components/Dalkong'
 
-type Props = { onRecover: () => void; onHome: () => void }
+type Props = { resumeCount?: number; onRecover: () => void; onHome: () => void }
 
 /** 하트가 0개가 됐을 때 */
-export default function HeartsOutScreen({ onRecover, onHome }: Props) {
+export default function HeartsOutScreen({ resumeCount, onRecover, onHome }: Props) {
   return (
     <main className="screen result">
       <div className="bubble">
@@ -14,7 +14,7 @@ export default function HeartsOutScreen({ onRecover, onHome }: Props) {
       <Dalkong size={150} mood="sad" className="mascot" />
       <p className="hearts-out-info">한 문제 맞힐 때마다 ❤️ 1개 회복 (최대 5개)</p>
       <button className="big-button" onClick={onRecover}>
-        하트 충전 퀘스트 시작
+        {resumeCount ? '하트 충전 이어서 하기' : '하트 충전 퀘스트 시작'}
       </button>
       <button className="text-button" onClick={onHome}>
         나중에 할게요

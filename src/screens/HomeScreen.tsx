@@ -26,6 +26,8 @@ export default function HomeScreen(props: Props) {
   const questDone = save.daily.questDone
   const noHearts = save.hearts === 0
   const minutes = Math.max(5, Math.round(questSize))
+  const questBm = save.bookmarks.quest
+  const recoveryBm = save.bookmarks.recovery
 
   return (
     <main className="screen home">
@@ -59,7 +61,7 @@ export default function HomeScreen(props: Props) {
             <h2>하트가 다 떨어졌어요</h2>
             <p>틀렸던 문제를 다시 풀면 하트가 돌아와요 ❤️</p>
             <button className="big-button" onClick={props.onStartRecovery}>
-              하트 충전 퀘스트
+              {recoveryBm ? '하트 충전 이어서 하기' : '하트 충전 퀘스트'}
             </button>
           </>
         ) : questDone ? (
@@ -77,8 +79,9 @@ export default function HomeScreen(props: Props) {
               약 {minutes}분 · 완료하면 보너스 XP 🎁
               {questSize < DAILY_QUEST_SIZE && <span className="quest-note"> (문제가 더 생기면 {DAILY_QUEST_SIZE}개가 돼요)</span>}
             </p>
+            {questBm && <ResumeNote done={questBm.answeredCount} left={questBm.queue.length} />}
             <button className="big-button" onClick={props.onStartQuest}>
-              퀘스트 시작
+              {questBm ? '이어서 하기' : '퀘스트 시작'}
             </button>
           </>
         )}
@@ -109,6 +112,18 @@ export default function HomeScreen(props: Props) {
         {UPDATE_MESSAGES[update] && <span className="update-message">{UPDATE_MESSAGES[update]}</span>}
       </div>
     </main>
+  )
+}
+
+/** "지난번에 여기까지 풀었어요" 표시 */
+function ResumeNote({ done, left }: { done: number; left: number }) {
+  return (
+    <div className="resume-note">
+      <span>🔖 지난번에 {done}문제 풀었어요</span>
+      <div className="resume-bar">
+        <div className="resume-fill" style={{ width: `${(done / (done + left)) * 100}%` }} />
+      </div>
+    </div>
   )
 }
 

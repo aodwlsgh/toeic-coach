@@ -64,6 +64,15 @@ describe('저장과 불러오기', () => {
     expect(data.settings.sound).toBe(true)
   })
 
+  it('책갈피 칸이 없는 2번 양식(v0.3.0)도 빈 책갈피를 붙여서 불러옴', () => {
+    const old = { ...createEmptySave(now) } as Record<string, unknown>
+    delete old.bookmarks
+    const store = fakeStore({ [STORAGE_KEY]: JSON.stringify(old) })
+    const { data, recovered } = loadSave(store, now)
+    expect(recovered).toBe(false)
+    expect(data.bookmarks).toEqual({})
+  })
+
   it('모르는 버전은 알아볼 수 없는 데이터로 처리', () => {
     expect(migrate({ version: 99 })).toBeNull()
     expect(migrate(null)).toBeNull()

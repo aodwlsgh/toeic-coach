@@ -1,6 +1,7 @@
 // 게임 진행을 일기장(SaveData)에 반영하는 계산들. 화면과 분리해서 테스트할 수 있게 한다.
-import type { SessionState } from '../engine/session.ts'
-import { addAnswers, completeLesson, MAX_HEARTS, type SaveData } from '../storage/save.ts'
+// 원칙: 문제를 하나 풀 때마다 바로 저장한다 (중간에 앱이 꺼져도 잃어버리지 않게).
+import type { AnswerRecord, Bookmark, SessionState } from '../engine/session.ts'
+import { addAnswers, completeLesson, MAX_HEARTS, type SaveData, type SavedBookmark } from '../storage/save.ts'
 import { dayKey } from './day.ts'
 import { levelInfo, XP } from './level.ts'
 import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
@@ -17,84 +18,150 @@ export type Reward = {
   questCompletedNow: boolean
 }
 
+/** 책갈피 이름: 퀘스트 1칸, 하트 충전 1칸, 레슨마다 1칸 */
+export function bookmarkKey(kind: SessionKind, lessonId?: string): string {
+  return kind === 'lesson' ? `lesson:${lessonId}` : kind
+}
+
 /** 오늘 날짜가 아니면 오늘 기록을 새로 시작 */
 function freshDaily(save: SaveData, today: string): SaveData['daily'] {
   return save.daily.day === today ? save.daily : { day: today, questDone: false, xp: 0 }
 }
 
-/** 앱을 열 때/다시 볼 때: 빼먹은 날 처리 + 오늘 기록 준비 */
-export function settleOnOpen(save: SaveData, now: Date): { save: SaveData; events: StreakEvent[] } {
+/** 문제 하나를 풀었을 때: 기록 저장, XP, 하트 */
+export function applyAnswer(
+  save: SaveData,
+  record: AnswerRecord,
+  kind: SessionKind,
+  now: Date,
+): { save: SaveData; xp: number; heartsChange: number } {
+  const xp = !record.ok ? 0 : kind === 'recovery' ? XP.recoveryCorrect : record.retry ? XP.retryCorrect : XP.correct
+  let hearts = save.hearts
+  if (kind === 'recovery' && record.ok) hearts = Math.min(MAX_HEARTS, hearts + 1)
+  if (kind !== 'recovery' && !record.ok) hearts = Math.max(0, hearts - 1)
+  const daily = freshDaily(save, dayKey(now))
+  return {
+    save: { ...addAnswers(save, [record]), xp: save.xp + xp, hearts, daily: { ...daily, xp: daily.xp + xp } },
+    xp,
+    heartsChange: hearts - save.hearts,
+  }
+}
+
+/** 레슨/퀘스트를 끝까지 했을 때: 완료 보너스, 레슨 완료 기록, 오늘의 퀘스트, 연속일 */
+export function applyCompletion(
+  save: SaveData,
+  params: { kind: SessionKind; lessonId?: string; firstTryCorrect: number; total: number },
+  now: Date,
+): { save: SaveData; bonusXp: number; streakEvents: StreakEvent[]; questCompletedNow: boolean } {
+  const { kind, lessonId, firstTryCorrect, total } = params
+  if (kind === 'recovery') return { save, bonusXp: 0, streakEvents: [], questCompletedNow: false }
+
   const today = dayKey(now)
-  const { streak, events } = settleStreak(save.streak, today)
-  const daily = freshDaily(save, today)
-  if (streak === save.streak && daily === save.daily) return { save, events }
-  return { save: { ...save, streak, daily }, events }
+  let next = save
+  let daily = freshDaily(save, today)
+  let bonusXp = XP.lessonComplete + (firstTryCorrect === total ? XP.perfectBonus : 0)
+  let questCompletedNow = false
+
+  if (kind === 'lesson' && lessonId) next = completeLesson(next, lessonId, firstTryCorrect, total, now)
+  if (kind === 'quest' && !daily.questDone) {
+    bonusXp += XP.questComplete
+    daily = { ...daily, questDone: true }
+    questCompletedNow = true
+  }
+  const { streak, events } = recordStudyDay(next.streak, today)
+  next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp } }
+  return { save: next, bonusXp, streakEvents: events, questCompletedNow }
 }
 
-export function loseHeart(save: SaveData): SaveData {
-  return { ...save, hearts: Math.max(0, save.hearts - 1) }
+/** 새로 시작할 때 책갈피 만들기 */
+export function createBookmark(
+  save: SaveData,
+  kind: SessionKind,
+  lessonId: string | undefined,
+  bookmark: Bookmark,
+  now: Date,
+): SaveData {
+  const saved: SavedBookmark = { ...bookmark, kind, lessonId, day: dayKey(now), xpAtStart: save.xp, xpEarned: 0, heartsGained: 0 }
+  return { ...save, bookmarks: { ...save.bookmarks, [bookmarkKey(kind, lessonId)]: saved } }
 }
 
-/** 문제 풀이 기록으로 얻은 XP (하트 충전 퀘스트는 조금만) */
-export function xpFromRecords(session: SessionState, kind: SessionKind): number {
-  return session.records.reduce((sum, r) => {
-    if (!r.ok) return sum
-    if (kind === 'recovery') return sum + XP.recoveryCorrect
-    return sum + (r.retry ? XP.retryCorrect : XP.correct)
-  }, 0)
+/** 문제를 풀 때마다: 기록 저장 + 책갈피 갱신 */
+export function answerAndBookmark(
+  save: SaveData,
+  key: string,
+  record: AnswerRecord,
+  sessionBookmark: Bookmark,
+  now: Date,
+): SaveData {
+  const current = save.bookmarks[key]
+  if (!current) return save
+  const { save: next, xp, heartsChange } = applyAnswer(save, record, current.kind, now)
+  const updated: SavedBookmark = {
+    ...current,
+    ...sessionBookmark,
+    xpEarned: current.xpEarned + xp,
+    heartsGained: current.heartsGained + Math.max(0, heartsChange),
+  }
+  return { ...next, bookmarks: { ...next.bookmarks, [key]: updated } }
+}
+
+/** 끝까지 풀었을 때: 완료 처리 + 책갈피 지우기 + 보상 정리 */
+export function finishBookmark(save: SaveData, key: string, now: Date): { save: SaveData; reward: Reward } | null {
+  const bm = save.bookmarks[key]
+  if (!bm) return null
+  const done = applyCompletion(save, { kind: bm.kind, lessonId: bm.lessonId, firstTryCorrect: bm.firstTryCorrect, total: bm.total }, now)
+  const bookmarks = { ...done.save.bookmarks }
+  delete bookmarks[key]
+  const next = { ...done.save, bookmarks }
+  return {
+    save: next,
+    reward: {
+      xp: bm.xpEarned + done.bonusXp,
+      levelBefore: levelInfo(bm.xpAtStart).level,
+      levelAfter: levelInfo(next.xp).level,
+      heartsGained: bm.heartsGained,
+      streakEvents: done.streakEvents,
+      questCompletedNow: done.questCompletedNow,
+    },
+  }
 }
 
 /**
- * 레슨/퀘스트가 끝났을 때(또는 중간에 그만뒀을 때) 보상을 계산해 일기장에 반영한다.
- * - completed=false(중간 그만두기/하트 0): 푼 문제 기록과 문제당 XP만. 완료 보너스·연속일 없음
+ * 앱을 열 때/다시 볼 때:
+ * - 빼먹은 날 처리(보호권), 오늘 기록 준비
+ * - 마지막 문제까지 풀고 '계속'을 못 누른 채 꺼진 책갈피는 완료 처리
+ * - 어제 만든 오늘의 퀘스트 책갈피는 버림 (퀘스트는 매일 새로)
  */
-export function applySession(
+export function settleOnOpen(save: SaveData, now: Date): { save: SaveData; events: StreakEvent[] } {
+  const today = dayKey(now)
+  let next = save
+  for (const [key, bm] of Object.entries(save.bookmarks)) {
+    if (bm.queue.length === 0) {
+      next = finishBookmark(next, key, now)?.save ?? next
+    } else if (bm.kind === 'quest' && bm.day !== today) {
+      const bookmarks = { ...next.bookmarks }
+      delete bookmarks[key]
+      next = { ...next, bookmarks }
+    }
+  }
+  const { streak, events } = settleStreak(next.streak, today)
+  const daily = freshDaily(next, today)
+  if (streak === next.streak && daily === next.daily) return { save: next, events }
+  return { save: { ...next, streak, daily }, events }
+}
+
+/** (테스트용) 세션 하나를 처음부터 끝까지 반영 */
+export function applyWholeSession(
   save: SaveData,
-  params: { kind: SessionKind; lessonId?: string; session: SessionState; completed: boolean },
+  kind: SessionKind,
+  lessonId: string | undefined,
+  session: SessionState,
   now: Date,
 ): { save: SaveData; reward: Reward } {
-  const { kind, lessonId, session, completed } = params
-  const today = dayKey(now)
-  let next = addAnswers(save, session.records)
-  let daily = freshDaily(next, today)
-
-  let xp = xpFromRecords(session, kind)
-  let streakEvents: StreakEvent[] = []
-  let questCompletedNow = false
-  let heartsGained = 0
-
-  if (kind === 'recovery') {
-    // 하트 충전: 맞힌 문제 하나당 하트 1개
-    const correct = session.records.filter((r) => r.ok).length
-    const hearts = Math.min(MAX_HEARTS, next.hearts + correct)
-    heartsGained = hearts - next.hearts
-    next = { ...next, hearts }
+  const key = bookmarkKey(kind, lessonId)
+  let next = createBookmark(save, kind, lessonId, { queue: [], answeredCount: 0, firstTryCorrect: 0, total: session.total }, now)
+  for (const record of session.records) {
+    next = answerAndBookmark(next, key, record, { queue: [], answeredCount: 0, firstTryCorrect: session.firstTryCorrect, total: session.total }, now)
   }
-
-  if (completed) {
-    if (kind !== 'recovery') {
-      xp += XP.lessonComplete
-      if (session.firstTryCorrect === session.total) xp += XP.perfectBonus
-    }
-    if (kind === 'lesson' && lessonId) {
-      next = completeLesson(next, lessonId, session.firstTryCorrect, session.total, now)
-    }
-    if (kind === 'quest' && !daily.questDone) {
-      xp += XP.questComplete
-      daily = { ...daily, questDone: true }
-      questCompletedNow = true
-    }
-    if (kind !== 'recovery') {
-      const result = recordStudyDay(next.streak, today)
-      next = { ...next, streak: result.streak }
-      streakEvents = result.events
-    }
-  }
-
-  const levelBefore = levelInfo(save.xp).level
-  next = { ...next, xp: next.xp + xp, daily: { ...daily, xp: daily.xp + xp } }
-  return {
-    save: next,
-    reward: { xp, levelBefore, levelAfter: levelInfo(next.xp).level, heartsGained, streakEvents, questCompletedNow },
-  }
+  return finishBookmark(next, key, now)!
 }

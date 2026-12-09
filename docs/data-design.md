@@ -42,9 +42,14 @@ content/
   "hearts": 5,
   "streak": { "count": 3, "best": 5, "lastDay": "2026-12-09", "freezes": 1 },
   "daily": { "day": "2026-12-09", "questDone": true, "xp": 160 },
-  "settings": { "sound": true }
+  "settings": { "sound": true },
+  "bookmarks": {
+    "lesson:sample": { "kind": "lesson", "lessonId": "sample", "queue": [{ "q": "sample-004", "retry": 0 }], "answeredCount": 3, "firstTryCorrect": 3, "total": 10, "day": "2026-12-09", "xpAtStart": 0, "xpEarned": 30, "heartsGained": 0 }
+  }
 }
 ```
+
+- **bookmarks(책갈피)**: 멈춘 레슨/퀘스트를 이어 풀기 위한 칸. 이 칸이 없는 옛 2번 양식은 불러올 때 빈 칸을 붙여 준다
 
 - 1번 → 2번 이사: 기록은 그대로, 지금까지 맞힌 문제만큼 XP를 쳐 주고(맞힘 10, 다시 맞힘 5), 하트 5개, 보호권 1개로 시작
 

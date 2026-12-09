@@ -84,3 +84,49 @@ export function goNext(state: SessionState): SessionState {
       : rest
   return { ...state, queue, phase: 'answering', lastCorrect: false, finished: queue.length === 0 }
 }
+
+/** 책갈피: 레슨을 중간에 멈췄을 때 이어 풀기 위해 저장하는 정보 */
+export type Bookmark = {
+  /** 남은 문제 (문제 id와 다시 도전 횟수) */
+  queue: { q: string; retry: number }[]
+  answeredCount: number
+  firstTryCorrect: number
+  total: number
+}
+
+/**
+ * 지금 상태를 책갈피로 만든다.
+ * 답을 확인한 직후(feedback)라면 그 문제는 이미 푼 것이므로 "다음으로 넘어간 상태"로 저장한다.
+ */
+export function toBookmark(state: SessionState): Bookmark {
+  const s = state.phase === 'feedback' ? goNext(state) : state
+  return {
+    queue: s.queue.map((item) => ({ q: item.question.id, retry: item.retry })),
+    answeredCount: s.answeredCount,
+    firstTryCorrect: s.firstTryCorrect,
+    total: s.total,
+  }
+}
+
+/**
+ * 책갈피에서 이어 풀기. 문제를 찾을 수 없으면(문제 파일이 바뀐 경우) null.
+ * records는 비어 있다: 이전에 푼 기록은 이미 일기장에 저장돼 있기 때문.
+ */
+export function resumeSession(bookmark: Bookmark, findQuestion: (id: string) => Question | undefined): SessionState | null {
+  const queue: SessionState['queue'] = []
+  for (const item of bookmark.queue) {
+    const question = findQuestion(item.q)
+    if (!question) return null
+    queue.push({ question, retry: item.retry })
+  }
+  return {
+    queue,
+    answeredCount: bookmark.answeredCount,
+    firstTryCorrect: bookmark.firstTryCorrect,
+    total: bookmark.total,
+    phase: 'answering',
+    lastCorrect: false,
+    records: [],
+    finished: queue.length === 0,
+  }
+}
