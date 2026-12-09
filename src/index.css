@@ -1,9 +1,52 @@
 :root {
+  /* 색깔과 모양은 모두 여기(디자인 토큰)에서 정한다. 테마는 src/themes.css 에서 이 값들을 바꾼다. */
   --bg: #fff8ec;
+  --surface: #fff;
   --ink: #3b2618;
+  --ink-soft: #6b5a4a;
+  --ink-warm: #6b4a2f;
+  --muted: #9a8f80;
+  --muted-strong: #8a7a68;
+  --faint: #b3a693;
+  --line: #e6dccb;
+  --line-soft: #f0e3cc;
+  --track: #eee4d3;
+  --track-dark: #d9cdb8;
+  --dashed: #d0c3ab;
+  --disabled-bg: #e9e2d6;
+  --disabled-shadow: #d4cbbb;
+
   --accent: #ffb547;
   --accent-dark: #e8932a;
+  --on-accent: #3b2618;
+  --accent-soft: #fff0d6;
+  --accent-softer: #ffe7bd;
+  --accent-line: #f3c97c;
+  --accent-ink: #c46f00;
+
   --ok: #2f9e5b;
+  --on-ok: #fff;
+  --ok-bg: #e6f7ec;
+  --ok-line: #bfe8cd;
+  --ok-line-strong: #8ed3a6;
+  --bad: #e5484d;
+  --bad-ink: #c62f35;
+  --bad-bg: #ffecec;
+  --bad-line: #f7c5c5;
+  --warn-bg: #ffe1e1;
+  --warn-ink: #a12a2a;
+  --select: #6fb4ff;
+  --select-bg: #eef6ff;
+
+  --gold: #ffe066;
+  --gold-dark: #e0b800;
+  --xp: #ffc94d;
+  --levelup-bg: #fff3c4;
+  --levelup-line: #ffd43b;
+
+  /* 모양: 둥글기 배율, 입체 버튼 두께 배율 */
+  --round: 1;
+  --depth: 1;
   font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
   font-size: 20px;
   line-height: 1.5;
