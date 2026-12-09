@@ -1,135 +1,266 @@
 import Dalkong from '../components/Dalkong'
-import LessonMap from '../components/LessonMap'
-import StatusBar from '../components/StatusBar'
-import type { Curriculum, Lesson } from '../content/types'
+import type { Tab } from '../components/TabBar'
+import type { Lesson } from '../content/types'
+import { dayKey } from '../game/day'
 import { DAILY_QUEST_SIZE } from '../game/quest'
-import { applyUpdate, checkForUpdate, useUpdateStatus, type UpdateStatus } from '../pwa/appUpdate'
+import { studyDays, thisWeek, weeklyMinutes, type StageSummary } from '../game/stats'
 import type { SaveData } from '../storage/save'
+
+export type Greeting = { small: string; big: string }
 
 type Props = {
   save: SaveData
-  curriculum: Curriculum
-  lessons: Lesson[]
-  unlocked: Set<string>
+  /** 지금 시각 (이번 주 계산용) */
+  now: Date
+  stages: StageSummary[]
+  nextLesson: Lesson | null
   questSize: number
-  coachMessage: string
+  greeting: Greeting
   installed: boolean
   onStartQuest: () => void
   onStartRecovery: () => void
   onStartLesson: (lesson: Lesson) => void
-  onToggleSound: () => void
+  onGo: (tab: Tab) => void
 }
 
+const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
+
+/** 홈 탭: 인사 → 오늘의 퀘스트 → 로드맵 → 이번 주 기록 → 바로가기 */
 export default function HomeScreen(props: Props) {
-  const { save, questSize, coachMessage, installed } = props
-  const update = useUpdateStatus()
-  const questDone = save.daily.questDone
+  const { save, greeting } = props
   const noHearts = save.hearts === 0
-  const minutes = Math.max(5, Math.round(questSize))
-  const questBm = save.bookmarks.quest
-  const recoveryBm = save.bookmarks.recovery
+  const questDone = save.daily.questDone
+  const mood = noHearts ? 'sad' : questDone ? 'happy' : 'normal'
 
   return (
-    <main className="screen home">
-      <StatusBar
-        streak={save.streak.count}
-        freezes={save.streak.freezes}
-        hearts={save.hearts}
-        xp={save.xp}
-        sound={save.settings.sound}
-        onToggleSound={props.onToggleSound}
-      />
-
-      {update === 'ready' && (
-        <div className="update-banner" role="status">
-          <span>🎁 새 버전이 도착했어요!</span>
-          <button className="update-now" onClick={applyUpdate}>
-            지금 바꾸기
-          </button>
+    <>
+      <section className="hero-card">
+        <div className="hero-text">
+          <p className="hero-small">{greeting.small}</p>
+          <p className="hero-big">{greeting.big}</p>
         </div>
-      )}
-
-      <div className="home-coach">
-        <Dalkong size={96} mood={noHearts ? 'sad' : questDone ? 'happy' : 'normal'} className="mascot" />
-        <div className="coach-bubble">{coachMessage}</div>
-      </div>
-
-      <section className={`quest-card ${questDone ? 'is-done' : ''}`}>
-        <p className="quest-label">📜 오늘의 퀘스트</p>
-        {noHearts ? (
-          <>
-            <h2>하트가 다 떨어졌어요</h2>
-            <p>틀렸던 문제를 다시 풀면 하트가 돌아와요 ❤️</p>
-            <button className="big-button" onClick={props.onStartRecovery}>
-              {recoveryBm ? '하트 충전 이어서 하기' : '하트 충전 퀘스트'}
-            </button>
-          </>
-        ) : questDone ? (
-          <>
-            <h2>오늘 퀘스트 완료! ✅</h2>
-            <p>오늘 {save.daily.xp} XP를 모았어요. 내일도 만나요!</p>
-            <button className="text-button" onClick={props.onStartQuest}>
-              한 번 더 연습하기
-            </button>
-          </>
-        ) : (
-          <>
-            <h2>문제 {questSize}개 풀기</h2>
-            <p>
-              약 {minutes}분 · 완료하면 보너스 XP 🎁
-              {questSize < DAILY_QUEST_SIZE && <span className="quest-note"> (문제가 더 생기면 {DAILY_QUEST_SIZE}개가 돼요)</span>}
-            </p>
-            {questBm && <ResumeNote done={questBm.answeredCount} left={questBm.queue.length} />}
-            <button className="big-button" onClick={props.onStartQuest}>
-              {questBm ? '이어서 하기' : '퀘스트 시작'}
-            </button>
-          </>
-        )}
+        <div className="hero-art" aria-hidden="true">
+          <span className="spark s1">✦</span>
+          <span className="spark s2">✦</span>
+          <span className="spark s3">✦</span>
+          <Dalkong size={112} mood={mood} className="mascot" />
+        </div>
       </section>
 
-      <LessonMap
-        curriculum={props.curriculum}
-        lessons={props.lessons}
-        save={save}
-        unlocked={props.unlocked}
-        onStartLesson={props.onStartLesson}
-      />
+      <MissionCard {...props} />
+      <RoadmapCard {...props} />
 
-      {!installed && <p className="status">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
-      <div className="version">
-        <span>
-          v{__APP_VERSION__} · {__BUILD_ID__}
-        </span>
-        {update === 'ready' ? (
-          <button className="update-now" onClick={applyUpdate}>
-            🎁 새 버전으로 바꾸기
-          </button>
-        ) : (
-          <button className="update-check" onClick={() => void checkForUpdate()} disabled={update === 'checking'}>
-            🔄 업데이트 확인
-          </button>
-        )}
-        {UPDATE_MESSAGES[update] && <span className="update-message">{UPDATE_MESSAGES[update]}</span>}
+      <div className="two-cards">
+        <WeekCard save={save} now={props.now} onGo={props.onGo} />
+        <TimeCard save={save} now={props.now} />
       </div>
-    </main>
+
+      <div className="tiles">
+        <Tile color="peach" icon="📖" title="학습하기" sub="레슨 지도" onClick={() => props.onGo('learn')} />
+        <Tile color="blue" icon="📒" title="오답노트" sub="틀린 문제 복습" onClick={() => props.onGo('wrong')} />
+        <Tile color="green" icon="🎯" title="리뷰 테스트" sub="곧 열려요" onClick={() => props.onGo('review')} />
+        <Tile color="purple" icon="🏅" title="내 기록" sub="레벨·연속일" onClick={() => props.onGo('my')} />
+      </div>
+
+      {!props.installed && <p className="status">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
+    </>
   )
 }
 
-/** "지난번에 여기까지 풀었어요" 표시 */
-function ResumeNote({ done, left }: { done: number; left: number }) {
+function MissionCard({ save, questSize, onStartQuest, onStartRecovery }: Props) {
+  const noHearts = save.hearts === 0
+  const questDone = save.daily.questDone
+  const bm = save.bookmarks.quest
+  const recoveryBm = save.bookmarks.recovery
+  const total = bm ? bm.total : questSize
+  const done = bm ? Math.min(bm.answeredCount, bm.total) : questDone ? total : 0
+
   return (
-    <div className="resume-note">
-      <span>🔖 지난번에 {done}문제 풀었어요</span>
-      <div className="resume-bar">
-        <div className="resume-fill" style={{ width: `${(done / (done + left)) * 100}%` }} />
-      </div>
-    </div>
+    <section className={`mission-card ${questDone ? 'is-done' : ''} ${noHearts ? 'is-empty' : ''}`}>
+      <p className="mission-label">🎯 TODAY&apos;S MISSION</p>
+      {noHearts ? (
+        <>
+          <h2>하트가 다 떨어졌어요</h2>
+          <p className="mission-sub">틀렸던 문제를 다시 풀면 하트가 돌아와요 ❤️</p>
+          <button className="big-button" onClick={onStartRecovery}>
+            {recoveryBm ? '하트 충전 이어서 하기' : '하트 충전 퀘스트'} <span aria-hidden="true">›</span>
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="mission-head">
+            <div>
+              <h2>{questDone ? '오늘 퀘스트 완료!' : `문제 ${questSize}개 풀기`}</h2>
+              <p className="mission-sub">
+                {questDone ? `오늘 ${save.daily.xp} XP를 모았어요 ✅` : `약 ${Math.max(5, questSize)}분 · 완료하면 보너스 XP 🎁`}
+              </p>
+              {bm && <span className="mission-bubble">🔖 {bm.answeredCount}문제 풀었어요!</span>}
+            </div>
+            <div className="mission-art" aria-hidden="true">
+              📋
+            </div>
+          </div>
+          <Steps total={total} done={done} />
+          {!questDone && questSize < DAILY_QUEST_SIZE && (
+            <p className="quest-note">문제가 더 생기면 하루 {DAILY_QUEST_SIZE}개가 돼요</p>
+          )}
+          {questDone ? (
+            <button className="text-button" onClick={onStartQuest}>
+              한 번 더 연습하기
+            </button>
+          ) : (
+            <button className="big-button" onClick={onStartQuest}>
+              {bm ? '이어서 하기' : '퀘스트 시작'} <span aria-hidden="true">›</span>
+            </button>
+          )}
+        </>
+      )}
+    </section>
   )
 }
 
-const UPDATE_MESSAGES: Partial<Record<UpdateStatus, string>> = {
-  checking: '확인하는 중…',
-  latest: '✅ 지금 최신 버전이에요',
-  offline: '📶 인터넷 연결을 확인해 주세요',
-  unsupported: '홈 화면 앱을 껐다 켜 주세요',
+/** 1 → 2 → 3 … 진행 동그라미 */
+function Steps({ total, done }: { total: number; done: number }) {
+  const showNumbers = total <= 10
+  return (
+    <ol className="steps" aria-label={`${total}문제 중 ${done}문제 풀었어요`}>
+      {Array.from({ length: total }, (_, i) => {
+        const state = i < done ? 'is-done' : i === done ? 'is-now' : ''
+        return (
+          <li key={i} className={`step ${state}`}>
+            <span className="step-dot">{i < done ? '✓' : ''}</span>
+            {showNumbers && <span className="step-num">{i + 1}</span>}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
+  const current = stages.find((s) => s.state === 'current') ?? stages[stages.length - 1]
+  const pct = current ? (current.doneUnits / current.totalUnits) * 100 : 0
+  return (
+    <section className="roadmap-card">
+      <div className="roadmap-head">
+        <h2>🚩 토익 600 로드맵</h2>
+        <button className="roadmap-all" onClick={() => onGo('learn')}>
+          전체 보기 ›
+        </button>
+      </div>
+      <div className="roadmap-body">
+        <ol className="road">
+          {stages.map((s, i) => {
+            const icon = s.state === 'done' ? '⭐' : s.state === 'current' ? '🚩' : i === stages.length - 1 ? '🏆' : '🔒'
+            return (
+              <li key={s.id} className={`road-stop is-${s.state}`}>
+                <span className="road-dot" aria-hidden="true">
+                  {icon}
+                </span>
+                <span className="road-step">{s.step}</span>
+                <span className="road-name">{s.name}</span>
+              </li>
+            )
+          })}
+        </ol>
+        <div className="road-next">
+          <span className="road-next-label">다음 레슨</span>
+          {nextLesson ? (
+            <button className="road-next-button" onClick={() => onStartLesson(nextLesson)}>
+              ▶ {nextLesson.title}
+            </button>
+          ) : (
+            <span className="road-next-soon">🚧 준비 중</span>
+          )}
+        </div>
+      </div>
+      {current && (
+        <div className="road-progress">
+          <span>{current.step} 진행률</span>
+          <div className="road-bar">
+            <div className="road-fill" style={{ width: `${pct}%` }} />
+          </div>
+          <b>
+            {current.doneUnits} / {current.totalUnits}
+          </b>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function WeekCard({ save, now, onGo }: { save: SaveData; now: Date; onGo: (tab: Tab) => void }) {
+  const today = dayKey(now)
+  const studied = studyDays(save.history)
+  const week = thisWeek(now)
+  const count = week.filter((d) => studied.has(d)).length
+  return (
+    <section className="small-card week-card">
+      <div className="small-head">
+        <h2>📊 이번 주</h2>
+        <button className="more" onClick={() => onGo('my')} aria-label="내 기록 자세히 보기">
+          ›
+        </button>
+      </div>
+      <ol className="week">
+        {week.map((d, i) => {
+          const state = studied.has(d) ? 'is-done' : d === today ? 'is-today' : d > today ? 'is-future' : ''
+          return (
+            <li key={d} className={`week-day ${state}`}>
+              <span className="week-name">{WEEKDAYS[i]}</span>
+              <span className="week-dot">{studied.has(d) ? '✓' : ''}</span>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="small-note">{count > 0 ? `이번 주 ${count}일 공부했어요!` : '꾸준함이 실력을 만들어요!'}</p>
+    </section>
+  )
+}
+
+function TimeCard({ save, now: date }: { save: SaveData; now: Date }) {
+  const weeks = weeklyMinutes(save.history, date, 4)
+  const now = weeks[weeks.length - 1]
+  const prev = weeks[weeks.length - 2]
+  const diff = now - prev
+  const max = Math.max(...weeks, 1)
+  return (
+    <section className="small-card time-card">
+      <h2>⏱️ 학습 시간</h2>
+      <div className="time-body">
+        <div>
+          <p className="time-big">
+            {now}
+            <small>분</small>
+          </p>
+          <p className="small-note">
+            {diff > 0 ? (
+              <>
+                지난주보다 <b className="up">+{diff}분 ↑</b>
+              </>
+            ) : (
+              `지난주 ${prev}분`
+            )}
+          </p>
+        </div>
+        <div className="time-bars" aria-hidden="true">
+          {weeks.map((m, i) => (
+            <span key={i} className={i === weeks.length - 1 ? 'is-now' : ''} style={{ height: `${12 + (m / max) * 48}px` }} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Tile(props: { color: string; icon: string; title: string; sub: string; onClick: () => void }) {
+  return (
+    <button className={`tile tile-${props.color}`} onClick={props.onClick}>
+      <span className="tile-icon" aria-hidden="true">
+        {props.icon}
+      </span>
+      <b>{props.title}</b>
+      <span className="tile-sub">{props.sub}</span>
+    </button>
+  )
 }

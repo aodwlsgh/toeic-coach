@@ -1,28 +1,28 @@
 :root {
-  /* 색깔과 모양은 모두 여기(디자인 토큰)에서 정한다. 테마는 src/themes.css 에서 이 값들을 바꾼다. */
-  --bg: #fff8ec;
+  /* 색깔과 모양은 모두 여기(디자인 토큰)에서 정한다. 색을 바꾸고 싶으면 여기만 고치면 앱 전체가 바뀐다. */
+  --bg: #fffaf4;
   --surface: #fff;
-  --ink: #3b2618;
-  --ink-soft: #6b5a4a;
-  --ink-warm: #6b4a2f;
-  --muted: #9a8f80;
-  --muted-strong: #8a7a68;
+  --ink: #2b1d12;
+  --ink-soft: #5e4c3c;
+  --ink-warm: #5e4430;
+  --muted: #7d6b58;
+  --muted-strong: #75624f;
   --faint: #b3a693;
-  --line: #e6dccb;
-  --line-soft: #f0e3cc;
-  --track: #eee4d3;
+  --line: #f1e3d1;
+  --line-soft: #f5eadc;
+  --track: #efe6da;
   --track-dark: #d9cdb8;
   --dashed: #d0c3ab;
   --disabled-bg: #e9e2d6;
   --disabled-shadow: #d4cbbb;
 
-  --accent: #ffb547;
-  --accent-dark: #e8932a;
-  --on-accent: #3b2618;
-  --accent-soft: #fff0d6;
-  --accent-softer: #ffe7bd;
-  --accent-line: #f3c97c;
-  --accent-ink: #c46f00;
+  --accent: #ee6c00;
+  --accent-dark: #c95600;
+  --on-accent: #fff;
+  --accent-soft: #fff0e0;
+  --accent-softer: #ffe6cc;
+  --accent-line: #ffd2a8;
+  --accent-ink: #b85000;
 
   --ok: #2f9e5b;
   --on-ok: #fff;
@@ -38,14 +38,20 @@
   --select: #6fb4ff;
   --select-bg: #eef6ff;
 
-  --gold: #ffe066;
-  --gold-dark: #e0b800;
-  --xp: #ffc94d;
+  --gold: #ffd84d;
+  --gold-dark: #e0ad00;
+  --xp: #ff8a1f;
   --levelup-bg: #fff3c4;
   --levelup-line: #ffd43b;
 
+  /* 로드맵 카드(남색) */
+  --navy: #16213a;
+  --navy-2: #22304f;
+  --navy-line: #3a4766;
+  --navy-ink: #c6cddb;
+
   /* 모양: 둥글기 배율, 입체 버튼 두께 배율 */
-  --round: 1;
+  --round: 1.1;
   --depth: 1;
   font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
   font-size: 20px;

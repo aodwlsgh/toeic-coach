@@ -13,9 +13,17 @@ import {
   type SessionKind,
 } from './game/progress'
 import { buildDailyQuest, buildRecoveryQuest } from './game/quest'
+import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
-import HomeScreen from './screens/HomeScreen'
+import StatusBar from './components/StatusBar'
+import TabBar, { type Tab } from './components/TabBar'
+import { UpdateBanner } from './components/UpdatePanel'
+import HomeScreen, { type Greeting } from './screens/HomeScreen'
+import LearnScreen from './screens/LearnScreen'
+import MyScreen from './screens/MyScreen'
+import ReviewScreen from './screens/ReviewScreen'
+import WrongNoteScreen from './screens/WrongNoteScreen'
 import LessonScreen from './screens/LessonScreen'
 import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
@@ -29,7 +37,7 @@ function isInstalled(): boolean {
 }
 
 type Screen =
-  | { name: 'home' }
+  | { name: 'home'; tab: Tab }
   | { name: 'play'; kind: SessionKind; key: string; session: SessionState; round: number }
   | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
   | { name: 'hearts-out' }
@@ -37,16 +45,16 @@ type Screen =
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
 
-/** 앱을 열 때 달콩이가 할 말 */
-function greeting(save: SaveData, events: StreakEvent[]): string {
+/** 앱을 열 때 달콩이가 할 말 (작은 줄 + 큰 줄) */
+function greeting(save: SaveData, events: StreakEvent[]): Greeting {
   const used = events.find((e) => e.kind === 'freeze-used')
-  if (used && used.kind === 'freeze-used') return `🧊 보호권 ${used.used}개로 연속 기록을 지켰어요! 오늘도 이어 가요`
+  if (used && used.kind === 'freeze-used') return { small: `🧊 보호권 ${used.used}개 사용!`, big: '연속 기록을 지켰어요. 오늘도 이어 가요' }
   const broken = events.find((e) => e.kind === 'broken')
-  if (broken && broken.kind === 'broken') return `연속 기록이 끊겼지만 괜찮아요! 오늘부터 다시 시작해요 🔥`
-  if (save.hearts === 0) return '하트를 먼저 채워 볼까요? 틀렸던 문제를 다시 풀면 돼요 ❤️'
-  if (save.daily.questDone) return '오늘 퀘스트 완료! 정말 대단해요 🐚'
-  if (save.streak.count > 0) return `연속 ${save.streak.count}일째! 오늘도 퀘스트 하나 해 볼까요? 🔥`
-  return '안녕하세요! 오늘의 퀘스트부터 시작해 봐요 🐚'
+  if (broken && broken.kind === 'broken') return { small: '괜찮아요!', big: '오늘부터 다시 연속 기록을 쌓아 봐요 🔥' }
+  if (save.hearts === 0) return { small: '하트 충전이 필요해요', big: '틀렸던 문제를 다시 풀면 하트가 돌아와요' }
+  if (save.daily.questDone) return { small: '오늘 목표 달성! 🎉', big: '정말 대단해요. 내일도 만나요' }
+  if (save.streak.count > 0) return { small: `연속 ${save.streak.count}일째 🔥`, big: '오늘도 목표 달성 도전해 볼까요?' }
+  return { small: '안녕하세요!', big: '오늘도 목표 달성 도전해 볼까요?' }
 }
 
 /** 앱을 열 때: 불러오기 → 이사(버전 업) → 빼먹은 날 처리 → 바로 저장 */
@@ -61,8 +69,10 @@ export default function App() {
   const [initial] = useState(loadInitial)
   const [save, setSave] = useState<SaveData>(initial.save)
   const [coachMessage, setCoachMessage] = useState(() => greeting(initial.save, initial.events))
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  const [screen, setScreen] = useState<Screen>({ name: 'home', tab: 'home' })
   const [saveFailed, setSaveFailed] = useState(!initial.saved)
+  // 홈 화면의 "이번 주" 계산에 쓰는 지금 시각 (앱을 다시 볼 때, 홈으로 올 때 새로 잰다)
+  const [now, setNow] = useState(() => new Date())
   // 이벤트(다른 앱 갔다 오기 등)에서 최신 일기장을 읽기 위한 메모
   const saveRef = useRef(initial.save)
 
@@ -77,6 +87,7 @@ export default function App() {
   useEffect(() => {
     const onVisible = () => {
       if (document.visibilityState !== 'visible') return
+      setNow(new Date())
       const { save: settled, events } = settleOnOpen(saveRef.current, new Date())
       if (settled === saveRef.current) return
       commit(settled)
@@ -95,6 +106,16 @@ export default function App() {
   const unlocked = useMemo(() => unlockedLessonIds(completed), [completed])
   const pool = useMemo(() => questionPool(completed), [completed])
   const questSize = Math.min(pool.length, 15)
+  const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
+  const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
+  const goHome = (tab: Tab = 'home') => {
+    setNow(new Date())
+    setScreen({ name: 'home', tab })
+  }
+  const toggleSound = () => {
+    const cur = saveRef.current
+    commit({ ...cur, settings: { ...cur.settings, sound: !cur.settings.sound } })
+  }
 
   /**
    * 레슨/퀘스트 시작: 책갈피가 있으면 이어서, 없으면 새로.
@@ -130,7 +151,7 @@ export default function App() {
   const finish = (kind: SessionKind, key: string, session: SessionState) => {
     const result = finishBookmark(saveRef.current, key, new Date())
     if (!result) {
-      setScreen({ name: 'home' })
+      goHome()
       return
     }
     const { save: next, reward } = result
@@ -155,22 +176,45 @@ export default function App() {
     <>
       {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {screen.name === 'home' && (
-        <HomeScreen
-          save={save}
-          curriculum={curriculum}
-          lessons={lessonsInOrder}
-          unlocked={unlocked}
-          questSize={questSize}
-          coachMessage={coachMessage}
-          installed={isInstalled()}
-          onStartQuest={startQuest}
-          onStartRecovery={startRecovery}
-          onStartLesson={startLesson}
-          onToggleSound={() => {
-            const cur = saveRef.current
-            commit({ ...cur, settings: { ...cur.settings, sound: !cur.settings.sound } })
-          }}
-        />
+        <>
+          <main className="screen main-screen">
+            <StatusBar
+              streak={save.streak.count}
+              freezes={save.streak.freezes}
+              hearts={save.hearts}
+              xp={save.xp}
+            />
+            <UpdateBanner />
+            {screen.tab === 'home' && (
+              <HomeScreen
+                save={save}
+                now={now}
+                stages={stages}
+                nextLesson={nextLesson}
+                questSize={questSize}
+                greeting={coachMessage}
+                installed={isInstalled()}
+                onStartQuest={startQuest}
+                onStartRecovery={startRecovery}
+                onStartLesson={startLesson}
+                onGo={goHome}
+              />
+            )}
+            {screen.tab === 'learn' && (
+              <LearnScreen
+                save={save}
+                curriculum={curriculum}
+                lessons={lessonsInOrder}
+                unlocked={unlocked}
+                onStartLesson={startLesson}
+              />
+            )}
+            {screen.tab === 'wrong' && <WrongNoteScreen save={save} findQuestion={(id) => questionById.get(id)} />}
+            {screen.tab === 'review' && <ReviewScreen save={save} onGo={goHome} />}
+            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggleSound={toggleSound} />}
+          </main>
+          <TabBar tab={screen.tab} onChange={goHome} />
+        </>
       )}
       {screen.name === 'play' && (
         <LessonScreen
@@ -182,7 +226,7 @@ export default function App() {
           sound={save.settings.sound}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
-          onQuit={() => pause({ name: 'home' })}
+          onQuit={() => pause({ name: 'home', tab: 'home' })}
           onHeartsOut={() => pause({ name: 'hearts-out' })}
         />
       )}
@@ -193,14 +237,14 @@ export default function App() {
           correct={screen.correct}
           total={screen.total}
           message={screen.message}
-          onHome={() => setScreen({ name: 'home' })}
+          onHome={() => goHome()}
         />
       )}
       {screen.name === 'hearts-out' && (
         <HeartsOutScreen
           resumeCount={save.bookmarks.recovery?.answeredCount}
           onRecover={startRecovery}
-          onHome={() => setScreen({ name: 'home' })}
+          onHome={() => goHome()}
         />
       )}
     </>
