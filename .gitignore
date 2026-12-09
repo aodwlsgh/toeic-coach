@@ -5,3 +5,5 @@ dev-dist/
 *.log
 .env
 .env.*
+dist-ssr/
+*.local
