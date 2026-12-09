@@ -44,6 +44,16 @@ export default function App() {
     })
   }
 
+  /** 중간에 그만두면 푼 데까지만 기록한다 (레슨 완료 표시와 보상은 없음) */
+  const quit = (session: SessionState) => {
+    if (session.records.length > 0) {
+      const updated = addAnswers(save, session.records)
+      setSave(updated)
+      setSaveFailed(!writeSave(window.localStorage, updated))
+    }
+    setScreen({ name: 'home' })
+  }
+
   const startLesson = () => setScreen({ name: 'lesson', round: Date.now() })
 
   return (
@@ -58,7 +68,7 @@ export default function App() {
           lesson={lesson}
           coach={coach}
           onFinish={finish}
-          onQuit={() => setScreen({ name: 'home' })}
+          onQuit={quit}
         />
       )}
       {screen.name === 'result' && (

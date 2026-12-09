@@ -32,3 +32,8 @@
 - 배포: main에 push하면 GitHub Actions가 자동으로 조립(build)해서 Pages에 올림 (.github/workflows/deploy.yml)
 - 앱 이름: "달콩이 토익 코치" (홈 화면 아이콘 이름: 달콩이토익)
 - 아이콘: scripts/make-icons.mjs 로 Dalkong.tsx 그림에서 PNG 생성
+
+## Phase 2 결정 (2026-12-09)
+
+- 레슨 중간에 그만두면: 푼 문제까지 기록 저장 (레슨 완료 표시·보상은 없음). 틀린 문제는 Phase 4 복습에 사용
+- 틀린 문제: 레슨 맨 끝에 한 번 더 출제 (최대 1번)

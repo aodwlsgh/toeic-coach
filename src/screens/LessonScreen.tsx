@@ -10,7 +10,8 @@ type Props = {
   lesson: Lesson
   coach: CoachLines
   onFinish: (session: SessionState) => void
-  onQuit: () => void
+  /** 그만두기: 그때까지 푼 기록을 넘겨준다 */
+  onQuit: (session: SessionState) => void
 }
 
 export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props) {
@@ -38,7 +39,7 @@ export default function LessonScreen({ lesson, coach, onFinish, onQuit }: Props)
   }
 
   const quit = () => {
-    if (window.confirm('레슨을 그만둘까요? 지금 레슨의 기록은 저장되지 않아요.')) onQuit()
+    if (window.confirm('레슨을 그만둘까요?\n푼 문제까지는 기록되고, 틀린 문제는 나중에 복습으로 다시 나와요.')) onQuit(session)
   }
 
   return (
