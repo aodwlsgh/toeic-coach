@@ -5,3 +5,7 @@ Mina
 Monday
 Saturday
 Sunday
+Mr
+Ms
+Kim
+Lee

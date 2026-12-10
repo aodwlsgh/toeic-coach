@@ -1,0 +1,154 @@
+{
+  "id": "s3-story-monday",
+  "title": "📖 이야기: 바쁜 월요일",
+  "intro": "지난 월요일 이야기예요. 모양이 바뀐 과거형과 ly 부사를 찾아보세요!",
+  "story": {
+    "title": "바쁜 월요일",
+    "picture": "📆",
+    "lines": [
+      {
+        "en": "Last Monday was a busy day.",
+        "ko": "지난 월요일은 바쁜 날이었어요."
+      },
+      {
+        "en": "I went to the office early.",
+        "ko": "나는 일찍 사무실에 갔어요."
+      },
+      {
+        "en": "I wrote a report quickly.",
+        "ko": "나는 보고서를 빠르게 썼어요."
+      },
+      {
+        "en": "Then, I met a customer.",
+        "ko": "그다음에 나는 고객을 만났어요."
+      },
+      {
+        "en": "We ate lunch at a nice restaurant.",
+        "ko": "우리는 멋진 식당에서 점심을 먹었어요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s3-story-monday-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "지난 월요일은 어떤 날이었나요?",
+      "choices": [
+        "바쁜 날",
+        "쉬는 날",
+        "생일"
+      ],
+      "answer": 0,
+      "hint": "첫 줄의 busy를 떠올려 보세요.",
+      "explanation": "Last Monday was a busy day. busy = 바쁜"
+    },
+    {
+      "id": "s3-story-monday-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 사무실에 언제 갔나요?",
+      "choices": [
+        "일찍",
+        "늦게",
+        "밤에"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 early를 떠올려 보세요.",
+      "explanation": "I went to the office early. early = 일찍"
+    },
+    {
+      "id": "s3-story-monday-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 보고서를 어떻게 썼나요?",
+      "choices": [
+        "빠르게",
+        "천천히",
+        "꼼꼼히"
+      ],
+      "answer": 0,
+      "hint": "세 번째 줄의 quickly를 떠올려 보세요.",
+      "explanation": "I wrote a report quickly. quickly = 빠르게"
+    },
+    {
+      "id": "s3-story-monday-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "점심은 어디에서 먹었나요?",
+      "choices": [
+        "멋진 식당",
+        "사무실",
+        "공원"
+      ],
+      "answer": 0,
+      "hint": "마지막 줄을 떠올려 보세요.",
+      "explanation": "We ate lunch at a nice restaurant. 멋진 식당에서 먹었어요."
+    },
+    {
+      "id": "s3-story-monday-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ to the office early.",
+      "translation": "나는 일찍 사무실에 갔어요.",
+      "choices": [
+        "go",
+        "went"
+      ],
+      "answer": 1,
+      "hint": "'갔어요'는 지난 일이에요.",
+      "explanation": "I went to the office early. go의 지난 일은 went!"
+    },
+    {
+      "id": "s3-story-monday-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I wrote a report ___.",
+      "translation": "나는 보고서를 빠르게 썼어요.",
+      "choices": [
+        "quick",
+        "quickly"
+      ],
+      "answer": 1,
+      "hint": "동사(wrote)를 꾸미는 자리예요.",
+      "explanation": "I wrote a report quickly. 동사를 꾸미니까 quickly!"
+    },
+    {
+      "id": "s3-story-monday-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 고객을 만났어요.",
+      "words": [
+        "I",
+        "met",
+        "a",
+        "customer"
+      ],
+      "ending": ".",
+      "hint": "누가 → 만났다 → 누구를",
+      "explanation": "I met a customer. meet의 지난 일은 met!"
+    },
+    {
+      "id": "s3-story-monday-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "We ate lunch at a nice restaurant.",
+      "translation": "우리는 멋진 식당에서 점심을 먹었어요.",
+      "choices": [
+        "We ate lunch at a nice restaurant.",
+        "We eat lunch at a nice restaurant."
+      ],
+      "answer": 0,
+      "hint": "\"에잇\"이었나요, \"잇\"이었나요?",
+      "explanation": "We ate lunch at a nice restaurant. ate는 eat의 지난 일이에요."
+    }
+  ]
+}

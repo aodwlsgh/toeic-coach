@@ -221,3 +221,15 @@
   - 문장 모양 5가지: 1·2(look, feel) → 3·4(me, him, her, us, them) → 5(make, call) / 이야기 "생일 선물"
 - 일부러 뺀 것 (나중 단계): 모양이 바뀌는 과거형(went, ate…), 철자가 바뀌는 과거형(studied, stopped…), 줄임말(can't, won't), at night 같은 시간 예외
 - 이름·요일(Korea, Kong, Mina, Monday, Saturday, Sunday)은 content/extra-words.txt 에 추가
+
+## 3단계 토익 맛보기 (2026-12-10, v0.15.0)
+
+- 다음 순서: 3단계 → 4단계 → 5번 따라 말하기 → Phase 8 (사용자 선택 A)
+- 2단계와 같은 틀: 레슨 12문제, 유닛마다 이야기 하나(8문제), 유닛 맨 끝
+- 유닛 3개 × (레슨 3개 + 이야기) = 레슨 12개, 문제 132개
+  - 비즈니스 기초 어휘: 사무실 단어(+Please) → 회사 사람과 일정(Mr., Ms.) → 가게·식당·여행 / 이야기 "회사에서의 하루"
+  - 듣기 Part 1·2: be + ing(~하고 있어요, 사진은 이모지+설명) → Who·What·Where·When → 알맞은 대답(Yes/No, Sure, 소리 함정) / 이야기 "회의실 찾기"
+  - Part 5 기초: 빈칸 자리(명사·형용사·부사 ly) → 모양이 바뀌는 과거형(went, came, had, ate, sent, made, met, wrote) → 섞어 풀기(단서 단어, my·your·his·her·our·their) / 이야기 "바쁜 월요일"
+- Part 2 문제는 질문 글자도 보여 주는 고르기 문제 (🔊로 들을 수 있음). 글자를 숨긴 진짜 듣기 방식은 4단계 이후 검토
+- an은 "a·e·i·o·u 소리 앞에서 a 대신"으로만 짧게 소개 (s3-adv-007)
+- 앱 파일(자바스크립트)이 500KB를 넘어 빌드 경고가 남. 압축하면 150KB. Phase 8에서 레슨 파일 나눠 싣기 검토

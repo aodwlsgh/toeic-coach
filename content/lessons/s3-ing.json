@@ -1,0 +1,298 @@
+{
+  "id": "s3-ing",
+  "title": "Part 1: ~하고 있어요",
+  "intro": "토익 Part 1은 사진을 보고 알맞은 설명을 고르는 문제예요. \"~하고 있어요\" 모양이 꼭 나와요!",
+  "cards": [
+    {
+      "title": "지금 하고 있어요: be + ing",
+      "picture": "📸",
+      "body": [
+        "\"지금 ~하고 있어요\"는 be동사(am·is·are) + 동사ing로 말해요.",
+        "read(읽다) → is reading(읽고 있어요)"
+      ],
+      "table": {
+        "head": [
+          "동사",
+          "~하고 있어요"
+        ],
+        "rows": [
+          [
+            "read",
+            "is reading"
+          ],
+          [
+            "talk",
+            "is talking"
+          ],
+          [
+            "work",
+            "is working"
+          ],
+          [
+            "walk",
+            "is walking"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "사진 속 사람 설명하기",
+      "picture": "🧑‍💼",
+      "body": [
+        "Part 1에서는 사진 속 사람이 무엇을 하고 있는지 들어요.",
+        "A man(한 남자), A woman(한 여자), People(사람들)로 시작할 때가 많아요.",
+        "talk on the phone은 \"통화하다\"예요. 통째로 외워요!"
+      ],
+      "examples": [
+        {
+          "en": "A man is reading a document.",
+          "ko": "한 남자가 서류를 읽고 있어요.",
+          "marks": [
+            {
+              "word": "reading",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "A woman is talking on the phone.",
+          "ko": "한 여자가 통화하고 있어요.",
+          "marks": [
+            {
+              "word": "talking",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "People are walking in the park.",
+          "ko": "사람들이 공원에서 걷고 있어요.",
+          "marks": [
+            {
+              "word": "walking",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "혼자면 is, 여럿이면 are",
+      "picture": "👫",
+      "body": [
+        "한 사람이면 is, 여러 사람이면 are예요.",
+        "be동사를 빼먹으면 안 돼요!"
+      ],
+      "examples": [
+        {
+          "en": "The workers are eating lunch.",
+          "ko": "직원들이 점심을 먹고 있어요.",
+          "marks": [
+            {
+              "word": "are",
+              "tag": "be"
+            },
+            {
+              "word": "eating",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "A man reading a book.",
+          "ko": "(틀린 문장) is가 빠졌어요.",
+          "wrong": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-ing-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'is reading'의 뜻은?",
+      "question": "is reading",
+      "choices": [
+        "읽고 있어요",
+        "읽었어요",
+        "읽을 거예요"
+      ],
+      "answer": 0,
+      "hint": "be + ing = ~하고 있어요",
+      "explanation": "is reading = 읽고 있어요"
+    },
+    {
+      "id": "s3-ing-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "A man is ___ a book.",
+      "translation": "한 남자가 책을 읽고 있어요.",
+      "choices": [
+        "reading",
+        "read"
+      ],
+      "answer": 0,
+      "hint": "is 뒤에는 ing!",
+      "explanation": "A man is reading a book. is + reading = 읽고 있어요"
+    },
+    {
+      "id": "s3-ing-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "A woman ___ talking on the phone.",
+      "translation": "한 여자가 통화하고 있어요.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "hint": "한 사람이에요.",
+      "explanation": "A woman is talking on the phone. 한 사람이라 is!"
+    },
+    {
+      "id": "s3-ing-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "People ___ walking in the park.",
+      "translation": "사람들이 공원에서 걷고 있어요.",
+      "choices": [
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "hint": "People(사람들)은 여럿이에요.",
+      "explanation": "People are walking in the park. 여럿이라 are!"
+    },
+    {
+      "id": "s3-ing-005",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "A man is walking.",
+      "translation": "한 남자가 걷고 있어요.",
+      "choices": [
+        "A man is walking.",
+        "A man is working."
+      ],
+      "answer": 0,
+      "hint": "walk는 \"웍\", work는 혀를 굴린 \"워얼크\"에 가까워요.",
+      "explanation": "A man is walking. walking(걷고 있어요)과 working(일하고 있어요)은 소리가 비슷해서 Part 1 함정으로 자주 나와요."
+    },
+    {
+      "id": "s3-ing-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "그림에 맞는 설명을 골라 보세요.",
+      "question": "👩‍💻 (컴퓨터 앞에 앉은 여자)",
+      "choices": [
+        "A woman is working at a computer.",
+        "A woman is eating lunch.",
+        "A woman is opening a door."
+      ],
+      "answer": 0,
+      "hint": "여자가 컴퓨터로 무엇을 하고 있나요?",
+      "explanation": "A woman is working at a computer. 한 여자가 컴퓨터로 일하고 있어요."
+    },
+    {
+      "id": "s3-ing-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "그림에 맞는 설명을 골라 보세요.",
+      "question": "🍽️ (함께 점심을 먹는 사람들)",
+      "choices": [
+        "People are eating lunch.",
+        "People are cleaning the room.",
+        "People are walking to the store."
+      ],
+      "answer": 0,
+      "hint": "사람들이 무엇을 하고 있나요?",
+      "explanation": "People are eating lunch. 사람들이 점심을 먹고 있어요."
+    },
+    {
+      "id": "s3-ing-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The workers are ___ lunch.",
+      "translation": "직원들이 점심을 먹고 있어요.",
+      "choices": [
+        "eating",
+        "eat",
+        "eats"
+      ],
+      "answer": 0,
+      "hint": "are 뒤에는 ing!",
+      "explanation": "The workers are eating lunch."
+    },
+    {
+      "id": "s3-ing-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "A woman is holding a cup.",
+      "translation": "한 여자가 컵을 들고 있어요.",
+      "choices": [
+        "A woman is holding a cup.",
+        "A woman is washing a cup."
+      ],
+      "answer": 0,
+      "hint": "\"홀딩\"이었나요, \"워싱\"이었나요?",
+      "explanation": "A woman is holding a cup. hold = (손에) 들다"
+    },
+    {
+      "id": "s3-ing-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "한 남자가 서류를 읽고 있어요.",
+      "words": [
+        "A",
+        "man",
+        "is",
+        "reading",
+        "a",
+        "document"
+      ],
+      "ending": ".",
+      "hint": "누가 → is → ~하고 있는 → 무엇을",
+      "explanation": "A man is reading a document."
+    },
+    {
+      "id": "s3-ing-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "사람들이 공원에서 걷고 있어요.",
+      "words": [
+        "People",
+        "are",
+        "walking",
+        "in",
+        "the",
+        "park"
+      ],
+      "ending": ".",
+      "hint": "누가 → are → 걷고 있는 → 어디에서",
+      "explanation": "People are walking in the park."
+    },
+    {
+      "id": "s3-ing-012",
+      "type": "listen",
+      "level": 3,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "A man is opening a window.",
+      "translation": "한 남자가 창문을 열고 있어요.",
+      "choices": [
+        "A man is opening a window.",
+        "A man is cleaning a window."
+      ],
+      "answer": 0,
+      "hint": "\"오프닝\"이었나요, \"클리닝\"이었나요?",
+      "explanation": "A man is opening a window. 한 남자가 창문을 열고 있어요."
+    }
+  ]
+}

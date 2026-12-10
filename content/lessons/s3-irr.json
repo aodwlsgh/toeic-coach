@@ -1,0 +1,333 @@
+{
+  "id": "s3-irr",
+  "title": "모양이 바뀌는 과거형",
+  "intro": "모든 동사가 ed를 붙이는 건 아니에요. 자주 쓰는 \"모양이 확 바뀌는\" 과거형을 배워요!",
+  "cards": [
+    {
+      "title": "ed 대신 모양이 바뀌어요",
+      "picture": "🔀",
+      "body": [
+        "몇몇 동사는 지난 일을 말할 때 ed를 붙이지 않고 모양이 바뀌어요.",
+        "자주 쓰는 것부터 외워요!"
+      ],
+      "table": {
+        "head": [
+          "지금",
+          "지난 일"
+        ],
+        "rows": [
+          [
+            "go (가다)",
+            "went"
+          ],
+          [
+            "come (오다)",
+            "came"
+          ],
+          [
+            "have (가지다)",
+            "had"
+          ],
+          [
+            "eat (먹다)",
+            "ate"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "went",
+          "ko": "갔다"
+        },
+        {
+          "en": "came",
+          "ko": "왔다"
+        },
+        {
+          "en": "had",
+          "ko": "가졌다"
+        },
+        {
+          "en": "ate",
+          "ko": "먹었다"
+        }
+      ]
+    },
+    {
+      "title": "회사에서 자주 쓰는 바뀌는 과거형",
+      "picture": "💼",
+      "body": [
+        "토익 문장에 정말 자주 나오는 것들이에요."
+      ],
+      "table": {
+        "head": [
+          "지금",
+          "지난 일"
+        ],
+        "rows": [
+          [
+            "send (보내다)",
+            "sent"
+          ],
+          [
+            "make (만들다)",
+            "made"
+          ],
+          [
+            "meet (만나다)",
+            "met"
+          ],
+          [
+            "write (쓰다)",
+            "wrote"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I sent the email yesterday.",
+          "ko": "나는 어제 이메일을 보냈어요.",
+          "marks": [
+            {
+              "word": "sent",
+              "tag": "verb"
+            },
+            {
+              "word": "email",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "She wrote the report.",
+          "ko": "그녀는 보고서를 썼어요.",
+          "marks": [
+            {
+              "word": "wrote",
+              "tag": "verb"
+            },
+            {
+              "word": "report",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "어제 일이면 바뀐 모양으로",
+      "picture": "🚫",
+      "body": [
+        "바뀐 모양(went)에는 ed를 또 붙이지 않아요.",
+        "yesterday처럼 지난 일을 알려 주는 말이 있으면 바뀐 모양을 써요."
+      ],
+      "examples": [
+        {
+          "en": "We went to the airport.",
+          "ko": "우리는 공항에 갔어요.",
+          "marks": [
+            {
+              "word": "went",
+              "tag": "verb"
+            },
+            {
+              "word": "airport",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "We go to the airport yesterday.",
+          "ko": "(틀린 문장) 어제 일인데 go를 썼어요.",
+          "wrong": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-irr-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'go(가다)'의 지난 일 모양은?",
+      "question": "go",
+      "choices": [
+        "went",
+        "goes"
+      ],
+      "answer": 0,
+      "hint": "ed가 아니라 모양이 확 바뀌어요.",
+      "explanation": "go → went(갔다)"
+    },
+    {
+      "id": "s3-irr-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'eat(먹다)'의 지난 일 모양은?",
+      "question": "eat",
+      "choices": [
+        "ate",
+        "eats"
+      ],
+      "answer": 0,
+      "hint": "ed가 아니라 모양이 확 바뀌어요.",
+      "explanation": "eat → ate(먹었다)"
+    },
+    {
+      "id": "s3-irr-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'had'는 어떤 동사의 지난 일 모양일까요?",
+      "question": "had",
+      "choices": [
+        "have",
+        "hold",
+        "help"
+      ],
+      "answer": 0,
+      "hint": "\"가지다, 있다\"라는 뜻의 동사예요.",
+      "explanation": "have → had. I had a meeting. = 나는 회의가 있었어요."
+    },
+    {
+      "id": "s3-irr-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ to the office yesterday.",
+      "translation": "나는 어제 사무실에 갔어요.",
+      "choices": [
+        "go",
+        "went"
+      ],
+      "answer": 1,
+      "hint": "yesterday는 지난 일!",
+      "explanation": "I went to the office yesterday. go의 지난 일은 went예요."
+    },
+    {
+      "id": "s3-irr-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "sent",
+      "translation": "보냈다",
+      "choices": [
+        "send",
+        "sent"
+      ],
+      "answer": 1,
+      "hint": "끝이 \"드\"였나요, \"트\"였나요?",
+      "explanation": "sent(보냈다)예요. send의 지난 일 모양이에요."
+    },
+    {
+      "id": "s3-irr-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ the report last week.",
+      "translation": "그녀는 지난주에 보고서를 썼어요.",
+      "choices": [
+        "writes",
+        "wrote",
+        "will write"
+      ],
+      "answer": 1,
+      "hint": "last week(지난주)는 지난 일!",
+      "explanation": "She wrote the report last week. write의 지난 일은 wrote예요."
+    },
+    {
+      "id": "s3-irr-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ lunch at noon.",
+      "translation": "우리는 정오에 점심을 먹었어요.",
+      "choices": [
+        "eat",
+        "ate"
+      ],
+      "answer": 1,
+      "hint": "'먹었어요'는 지난 일이에요.",
+      "explanation": "We ate lunch at noon. eat의 지난 일은 ate예요."
+    },
+    {
+      "id": "s3-irr-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mr. Lee ___ a customer yesterday.",
+      "translation": "이 씨는 어제 고객을 만났어요.",
+      "choices": [
+        "meets",
+        "met"
+      ],
+      "answer": 1,
+      "hint": "yesterday는 지난 일!",
+      "explanation": "Mr. Lee met a customer yesterday. meet의 지난 일은 met예요."
+    },
+    {
+      "id": "s3-irr-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "She came early.",
+      "translation": "그녀는 일찍 왔어요.",
+      "choices": [
+        "She came early.",
+        "She comes early."
+      ],
+      "answer": 0,
+      "hint": "\"케임\"이었나요, \"컴즈\"였나요?",
+      "explanation": "She came early. come의 지난 일은 came이에요."
+    },
+    {
+      "id": "s3-irr-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 어제 이메일을 보냈어요.",
+      "words": [
+        "I",
+        "sent",
+        "the",
+        "email",
+        "yesterday"
+      ],
+      "ending": ".",
+      "hint": "누가 → 보냈다 → 무엇을 → 언제",
+      "explanation": "I sent the email yesterday."
+    },
+    {
+      "id": "s3-irr-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리는 공항에 갔어요.",
+      "words": [
+        "We",
+        "went",
+        "to",
+        "the",
+        "airport"
+      ],
+      "ending": ".",
+      "hint": "누가 → 갔다 → 어디로",
+      "explanation": "We went to the airport."
+    },
+    {
+      "id": "s3-irr-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Kim ___ a new schedule yesterday.",
+      "translation": "김 씨는 어제 새 일정을 만들었어요.",
+      "choices": [
+        "makes",
+        "made",
+        "make"
+      ],
+      "answer": 1,
+      "hint": "yesterday는 지난 일!",
+      "explanation": "Ms. Kim made a new schedule yesterday. make의 지난 일은 made예요."
+    }
+  ]
+}

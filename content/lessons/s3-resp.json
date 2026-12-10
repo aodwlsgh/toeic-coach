@@ -1,0 +1,260 @@
+{
+  "id": "s3-resp",
+  "title": "Part 2: 알맞은 대답 고르기",
+  "intro": "여러 가지 질문에 알맞은 대답을 골라 봐요. 질문의 첫 단어에 귀를 쫑긋!",
+  "cards": [
+    {
+      "title": "Yes·No 질문에는 Yes·No로",
+      "picture": "👍",
+      "body": [
+        "Do, Is, Can, Will로 시작하는 질문에는 Yes나 No로 대답할 수 있어요.",
+        "Do you ~? → Yes, I do. / Is it ~? → Yes, it is."
+      ],
+      "examples": [
+        {
+          "en": "Do you work here?",
+          "ko": "여기서 일하세요?",
+          "marks": [
+            {
+              "word": "work",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Yes, I do.",
+          "ko": "네, 그래요."
+        },
+        {
+          "en": "Is the store open?",
+          "ko": "가게 문 열었나요?",
+          "marks": [
+            {
+              "word": "store",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "No, it is not.",
+          "ko": "아니요, 안 열었어요."
+        }
+      ]
+    },
+    {
+      "title": "부탁에는 Sure!",
+      "picture": "🤝",
+      "body": [
+        "Can you ~? 처럼 부탁하는 질문에는 Sure.(물론이죠) 같은 대답이 자연스러워요."
+      ],
+      "examples": [
+        {
+          "en": "Can you call Mr. Lee?",
+          "ko": "이 씨에게 전화해 줄 수 있나요?",
+          "marks": [
+            {
+              "word": "call",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Sure.",
+          "ko": "물론이죠."
+        }
+      ]
+    },
+    {
+      "title": "비슷한 소리 함정",
+      "picture": "🪤",
+      "body": [
+        "Part 2에는 질문에 나온 단어를 그대로 쓰거나 소리가 비슷한 단어로 헷갈리게 하는 보기가 자주 나와요.",
+        "같은 단어가 들린다고 바로 고르지 말고, 질문에 맞는 대답인지 생각해요!"
+      ],
+      "tip": "질문의 단어가 그대로 나오는 보기는 함정일 때가 많아요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-resp-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Do you work here?",
+      "choices": [
+        "Yes, I do.",
+        "At nine.",
+        "In Room 5."
+      ],
+      "answer": 0,
+      "hint": "Do로 묻는 질문이에요.",
+      "explanation": "Do you work here? → Yes, I do. Do 질문에는 Yes/No로 대답할 수 있어요."
+    },
+    {
+      "id": "s3-resp-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Is the store open?",
+      "choices": [
+        "Yes, it is.",
+        "Ten dollars.",
+        "Mr. Lee."
+      ],
+      "answer": 0,
+      "hint": "Is로 묻는 질문이에요.",
+      "explanation": "Is the store open? → Yes, it is."
+    },
+    {
+      "id": "s3-resp-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Can you call Mr. Lee?",
+      "choices": [
+        "Sure.",
+        "In the office.",
+        "At three."
+      ],
+      "answer": 0,
+      "hint": "부탁하는 질문이에요.",
+      "explanation": "Can you call Mr. Lee? → Sure. 부탁에는 \"물론이죠\"!"
+    },
+    {
+      "id": "s3-resp-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Do you work here? Yes, I ___.",
+      "translation": "여기서 일하세요? 네, 그래요.",
+      "choices": [
+        "do",
+        "am",
+        "is"
+      ],
+      "answer": 0,
+      "hint": "Do로 물으면 do로 대답해요.",
+      "explanation": "Yes, I do. Do 질문에는 do로 대답해요."
+    },
+    {
+      "id": "s3-resp-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Is the bank open? No, it is ___.",
+      "translation": "은행 문 열었나요? 아니요, 안 열었어요.",
+      "choices": [
+        "not",
+        "no"
+      ],
+      "answer": 0,
+      "hint": "is 뒤에 붙는 \"아니에요\"는?",
+      "explanation": "No, it is not. is 뒤에는 not!"
+    },
+    {
+      "id": "s3-resp-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Where is the printer?",
+      "choices": [
+        "It is near my desk.",
+        "Yes, it is.",
+        "At ten."
+      ],
+      "answer": 0,
+      "hint": "Where = 장소를 물어요.",
+      "explanation": "Where is the printer? → It is near my desk. 장소로 대답해요."
+    },
+    {
+      "id": "s3-resp-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "When will Ms. Kim come?",
+      "choices": [
+        "Tomorrow.",
+        "To the office.",
+        "Yes, she will."
+      ],
+      "answer": 0,
+      "hint": "When = 시간을 물어요.",
+      "explanation": "When will Ms. Kim come? → Tomorrow. 시간으로 대답해요."
+    },
+    {
+      "id": "s3-resp-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Who will print the report?",
+      "choices": [
+        "Mina will.",
+        "On the desk.",
+        "At seven."
+      ],
+      "answer": 0,
+      "hint": "Who = 사람을 물어요.",
+      "explanation": "Who will print the report? → Mina will. 사람으로 대답해요."
+    },
+    {
+      "id": "s3-resp-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Where is the station?",
+      "translation": "역은 어디에 있나요?",
+      "choices": [
+        "Where is the station?",
+        "When is the station?"
+      ],
+      "answer": 0,
+      "hint": "첫 단어가 \"웨어\"였나요, \"웬\"이었나요?",
+      "explanation": "Where is the station? 첫 단어를 잘 들어야 정답을 고를 수 있어요."
+    },
+    {
+      "id": "s3-resp-010",
+      "type": "listen",
+      "level": 3,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "When does the bank open?",
+      "translation": "은행은 언제 문을 여나요?",
+      "choices": [
+        "When does the bank open?",
+        "Where does the bank open?"
+      ],
+      "answer": 0,
+      "hint": "첫 단어를 잘 들어 보세요.",
+      "explanation": "When does the bank open? When = 언제"
+    },
+    {
+      "id": "s3-resp-011",
+      "type": "choice",
+      "level": 3,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "What time is the flight?",
+      "choices": [
+        "At seven.",
+        "At the airport.",
+        "Yes, it is."
+      ],
+      "answer": 0,
+      "hint": "What time = 몇 시",
+      "explanation": "What time is the flight? → At seven. What time은 \"몇 시\"예요."
+    },
+    {
+      "id": "s3-resp-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "질문에 알맞은 대답을 골라 보세요. (🔊로 질문을 들을 수 있어요)",
+      "question": "Is the meeting today?",
+      "choices": [
+        "Yes, at three.",
+        "I like meat.",
+        "It is a meeting room."
+      ],
+      "answer": 0,
+      "hint": "같은 단어(meeting)나 비슷한 소리(meat)는 함정!",
+      "explanation": "Is the meeting today? → Yes, at three. meeting이 들어간 보기와 meat는 함정이에요."
+    }
+  ]
+}

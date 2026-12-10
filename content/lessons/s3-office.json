@@ -1,0 +1,324 @@
+{
+  "id": "s3-office",
+  "title": "사무실 단어",
+  "intro": "토익에는 회사 이야기가 아주 많이 나와요. 사무실에 있는 물건부터 알아볼까요?",
+  "cards": [
+    {
+      "title": "사무실에 있는 물건",
+      "picture": "🏢",
+      "body": [
+        "office는 \"사무실\"이에요. 토익 문제의 절반쯤은 회사가 무대예요.",
+        "먼저 사무실 물건 이름을 익혀 봐요."
+      ],
+      "chips": [
+        {
+          "en": "office",
+          "ko": "사무실"
+        },
+        {
+          "en": "computer",
+          "ko": "컴퓨터"
+        },
+        {
+          "en": "printer",
+          "ko": "인쇄기, 프린터"
+        },
+        {
+          "en": "phone",
+          "ko": "전화기"
+        },
+        {
+          "en": "document",
+          "ko": "서류"
+        },
+        {
+          "en": "email",
+          "ko": "이메일"
+        }
+      ]
+    },
+    {
+      "title": "사무실에서 하는 일",
+      "picture": "💼",
+      "body": [
+        "회사에서 자주 쓰는 동사예요."
+      ],
+      "table": {
+        "head": [
+          "단어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "print",
+            "인쇄하다"
+          ],
+          [
+            "send",
+            "보내다"
+          ],
+          [
+            "call",
+            "전화하다"
+          ],
+          [
+            "check",
+            "확인하다"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I check my email.",
+          "ko": "나는 내 이메일을 확인해요.",
+          "marks": [
+            {
+              "word": "check",
+              "tag": "verb"
+            },
+            {
+              "word": "email",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "We print the document.",
+          "ko": "우리는 그 서류를 인쇄해요.",
+          "marks": [
+            {
+              "word": "print",
+              "tag": "verb"
+            },
+            {
+              "word": "document",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "부탁할 때: Please",
+      "picture": "🙏",
+      "body": [
+        "Please를 동사 앞에 붙이면 \"~해 주세요\"가 돼요.",
+        "회사에서 정말 많이 쓰는 말이에요!"
+      ],
+      "examples": [
+        {
+          "en": "Please call me.",
+          "ko": "저에게 전화해 주세요.",
+          "marks": [
+            {
+              "word": "call",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Please send the document.",
+          "ko": "그 서류를 보내 주세요.",
+          "marks": [
+            {
+              "word": "send",
+              "tag": "verb"
+            },
+            {
+              "word": "document",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-office-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'office'의 뜻은?",
+      "question": "office",
+      "choices": [
+        "사무실",
+        "학교",
+        "공원"
+      ],
+      "answer": 0,
+      "hint": "회사에서 일하는 곳이에요.",
+      "explanation": "office는 \"사무실\"이에요."
+    },
+    {
+      "id": "s3-office-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'서류'를 뜻하는 단어는?",
+      "question": "서류",
+      "choices": [
+        "document",
+        "computer",
+        "phone"
+      ],
+      "answer": 0,
+      "hint": "종이에 적힌 회사 문서예요.",
+      "explanation": "document는 \"서류\"예요."
+    },
+    {
+      "id": "s3-office-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'printer'의 뜻은?",
+      "question": "printer",
+      "choices": [
+        "인쇄기",
+        "전화기",
+        "책상"
+      ],
+      "answer": 0,
+      "hint": "print(인쇄하다) + er",
+      "explanation": "printer는 \"인쇄기(프린터)\"예요."
+    },
+    {
+      "id": "s3-office-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "computer",
+      "translation": "컴퓨터",
+      "choices": [
+        "computer",
+        "printer"
+      ],
+      "answer": 0,
+      "hint": "\"컴\"으로 시작했나요?",
+      "explanation": "computer(컴퓨터)예요."
+    },
+    {
+      "id": "s3-office-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ my email every day.",
+      "translation": "나는 매일 이메일을 확인해요.",
+      "choices": [
+        "check",
+        "print"
+      ],
+      "answer": 0,
+      "hint": "'확인하다'는 어떤 말일까요?",
+      "explanation": "I check my email every day. check = 확인하다"
+    },
+    {
+      "id": "s3-office-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ the document.",
+      "translation": "그 서류를 인쇄해 주세요.",
+      "choices": [
+        "print",
+        "call",
+        "check"
+      ],
+      "answer": 0,
+      "hint": "'인쇄하다'예요.",
+      "explanation": "Please print the document. Please + 동사 = ~해 주세요."
+    },
+    {
+      "id": "s3-office-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ me tomorrow.",
+      "translation": "내일 저에게 전화해 주세요.",
+      "choices": [
+        "call",
+        "print",
+        "send"
+      ],
+      "answer": 0,
+      "hint": "'전화하다'예요.",
+      "explanation": "Please call me tomorrow. call = 전화하다"
+    },
+    {
+      "id": "s3-office-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "document",
+      "translation": "서류",
+      "choices": [
+        "document",
+        "department"
+      ],
+      "answer": 0,
+      "hint": "\"다큐\"로 시작했나요, \"디파\"로 시작했나요?",
+      "explanation": "document(서류)예요. department는 \"부서\"예요."
+    },
+    {
+      "id": "s3-office-009",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'Please send the document.'의 뜻은?",
+      "question": "Please send the document.",
+      "choices": [
+        "그 서류를 보내 주세요.",
+        "그 서류를 인쇄했어요.",
+        "서류가 책상 위에 있어요."
+      ],
+      "answer": 0,
+      "hint": "Please + send(보내다)",
+      "explanation": "Please send the document. = 그 서류를 보내 주세요."
+    },
+    {
+      "id": "s3-office-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 서류를 보내 주세요.",
+      "words": [
+        "Please",
+        "send",
+        "the",
+        "document"
+      ],
+      "ending": ".",
+      "hint": "Please → 동사 → 무엇을",
+      "explanation": "Please send the document. Please는 맨 앞!"
+    },
+    {
+      "id": "s3-office-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 매일 이메일을 확인해요.",
+      "words": [
+        "I",
+        "check",
+        "my",
+        "email",
+        "every",
+        "day"
+      ],
+      "ending": ".",
+      "hint": "누가 → 확인해요 → 무엇을 → 언제",
+      "explanation": "I check my email every day."
+    },
+    {
+      "id": "s3-office-012",
+      "type": "listen",
+      "level": 3,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The printer is on the desk.",
+      "translation": "인쇄기가 책상 위에 있어요.",
+      "choices": [
+        "The printer is on the desk.",
+        "The phone is on the desk."
+      ],
+      "answer": 0,
+      "hint": "두 번째 단어를 잘 들어 보세요.",
+      "explanation": "The printer is on the desk. 인쇄기가 책상 위에 있어요."
+    }
+  ]
+}

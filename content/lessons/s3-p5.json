@@ -1,0 +1,310 @@
+{
+  "id": "s3-p5",
+  "title": "Part 5 맛보기: 섞어 풀기",
+  "intro": "지금까지 배운 문법으로 토익 Part 5 스타일 문제를 풀어 봐요. 빈칸 앞뒤를 먼저 보세요!",
+  "cards": [
+    {
+      "title": "Part 5 푸는 순서",
+      "picture": "🔍",
+      "body": [
+        "1. 빈칸 앞뒤 단어를 먼저 봐요.",
+        "2. 보기들이 어떻게 다른지 봐요. (언제 일? 품사? 전치사?)",
+        "3. 단서(yesterday, tomorrow, a, the…)를 찾아요."
+      ]
+    },
+    {
+      "title": "단서 단어 모음",
+      "picture": "🕵️",
+      "body": [
+        "이런 단서가 보이면 정답이 거의 정해져요."
+      ],
+      "table": {
+        "head": [
+          "단서",
+          "정답 힌트"
+        ],
+        "rows": [
+          [
+            "yesterday, last week",
+            "지난 일 (ed, went)"
+          ],
+          [
+            "tomorrow, next week",
+            "will + 원래 모양"
+          ],
+          [
+            "He·She·It + 늘 하는 일",
+            "동사 끝에 s"
+          ],
+          [
+            "a, the 뒤",
+            "명사"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "\"누구의\"도 모양이 있어요",
+      "picture": "👜",
+      "body": [
+        "\"그의, 그녀의, 그들의\"처럼 누구의 것인지 말하는 모양이 따로 있어요."
+      ],
+      "table": {
+        "head": [
+          "누가",
+          "누구의"
+        ],
+        "rows": [
+          [
+            "I",
+            "my"
+          ],
+          [
+            "you",
+            "your"
+          ],
+          [
+            "he",
+            "his"
+          ],
+          [
+            "she",
+            "her"
+          ],
+          [
+            "we",
+            "our"
+          ],
+          [
+            "they",
+            "their"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She checked her email.",
+          "ko": "그녀는 자기 이메일을 확인했어요.",
+          "marks": [
+            {
+              "word": "checked",
+              "tag": "verb"
+            },
+            {
+              "word": "email",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "They finished their project.",
+          "ko": "그들은 그들의 프로젝트를 끝냈어요.",
+          "marks": [
+            {
+              "word": "finished",
+              "tag": "verb"
+            },
+            {
+              "word": "project",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-p5-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Kim ___ the report yesterday.",
+      "translation": "김 씨는 어제 보고서를 보냈어요.",
+      "choices": [
+        "sends",
+        "sent",
+        "will send"
+      ],
+      "answer": 1,
+      "hint": "단서: yesterday",
+      "explanation": "Ms. Kim sent the report yesterday. yesterday가 있으니 지난 일 모양!"
+    },
+    {
+      "id": "s3-p5-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The meeting will ___ at nine tomorrow.",
+      "translation": "회의는 내일 9시에 시작할 거예요.",
+      "choices": [
+        "start",
+        "starts",
+        "started"
+      ],
+      "answer": 0,
+      "hint": "단서: will",
+      "explanation": "The meeting will start at nine tomorrow. will 뒤에는 원래 모양!"
+    },
+    {
+      "id": "s3-p5-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mr. Lee ___ in the office every day.",
+      "translation": "이 씨는 매일 사무실에서 일해요.",
+      "choices": [
+        "work",
+        "works",
+        "worked"
+      ],
+      "answer": 1,
+      "hint": "단서: Mr. Lee(그) + every day",
+      "explanation": "Mr. Lee works in the office every day. 그(He)가 늘 하는 일이라 끝에 s!"
+    },
+    {
+      "id": "s3-p5-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The store opens ___ Monday.",
+      "translation": "그 가게는 월요일에 문을 열어요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "hint": "단서: Monday(요일)",
+      "explanation": "The store opens on Monday. 요일 앞에는 on!"
+    },
+    {
+      "id": "s3-p5-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please check the document ___.",
+      "translation": "서류를 꼼꼼히 확인해 주세요.",
+      "choices": [
+        "careful",
+        "carefully",
+        "care"
+      ],
+      "answer": 1,
+      "hint": "동사(check)를 꾸미는 자리예요.",
+      "explanation": "Please check the document carefully. 동사를 꾸미니까 부사!"
+    },
+    {
+      "id": "s3-p5-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She checked ___ email.",
+      "translation": "그녀는 자기 이메일을 확인했어요.",
+      "choices": [
+        "she",
+        "her",
+        "hers"
+      ],
+      "answer": 1,
+      "hint": "'그녀의'는 어떤 모양일까요?",
+      "explanation": "She checked her email. \"그녀의\"는 her예요."
+    },
+    {
+      "id": "s3-p5-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They finished ___ project last week.",
+      "translation": "그들은 지난주에 그들의 프로젝트를 끝냈어요.",
+      "choices": [
+        "they",
+        "them",
+        "their"
+      ],
+      "answer": 2,
+      "hint": "'그들의'는 어떤 모양일까요?",
+      "explanation": "They finished their project last week. \"그들의\"는 their예요."
+    },
+    {
+      "id": "s3-p5-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We need a new ___.",
+      "translation": "우리는 새 인쇄기가 필요해요.",
+      "choices": [
+        "printer",
+        "print",
+        "printed"
+      ],
+      "answer": 0,
+      "hint": "단서: a new + 명사 자리",
+      "explanation": "We need a new printer. a new 뒤에는 명사(printer)가 와요."
+    },
+    {
+      "id": "s3-p5-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The report is on your desk.",
+      "translation": "보고서는 당신 책상 위에 있어요.",
+      "choices": [
+        "The report is on your desk.",
+        "The report is under your desk."
+      ],
+      "answer": 0,
+      "hint": "\"온\"이었나요, \"언더\"였나요?",
+      "explanation": "The report is on your desk. on = ~위에"
+    },
+    {
+      "id": "s3-p5-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The manager will ___ the schedule tomorrow.",
+      "translation": "매니저는 내일 일정을 확인할 거예요.",
+      "choices": [
+        "checks",
+        "check",
+        "checked"
+      ],
+      "answer": 1,
+      "hint": "단서: will",
+      "explanation": "The manager will check the schedule tomorrow. will 뒤에는 원래 모양!"
+    },
+    {
+      "id": "s3-p5-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 어제 보고서를 썼어요.",
+      "words": [
+        "She",
+        "wrote",
+        "the",
+        "report",
+        "yesterday"
+      ],
+      "ending": ".",
+      "hint": "누가 → 썼다 → 무엇을 → 언제",
+      "explanation": "She wrote the report yesterday. write의 지난 일은 wrote!"
+    },
+    {
+      "id": "s3-p5-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Our team ___ the project quickly last month.",
+      "translation": "우리 팀은 지난달에 그 프로젝트를 빠르게 끝냈어요.",
+      "choices": [
+        "finish",
+        "finishes",
+        "finished"
+      ],
+      "answer": 2,
+      "hint": "단서: last month(지난달)",
+      "explanation": "Our team finished the project quickly last month. 지난 일이라 finished!"
+    }
+  ]
+}

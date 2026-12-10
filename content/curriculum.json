@@ -105,17 +105,32 @@
         {
           "id": "s3-u1",
           "title": "비즈니스 기초 어휘",
-          "lessons": []
+          "lessons": [
+            "s3-office",
+            "s3-work",
+            "s3-out",
+            "s3-story-work"
+          ]
         },
         {
           "id": "s3-u2",
           "title": "짧은 듣기·응답 패턴 (Part 1·2)",
-          "lessons": []
+          "lessons": [
+            "s3-ing",
+            "s3-wh",
+            "s3-resp",
+            "s3-story-room5"
+          ]
         },
         {
           "id": "s3-u3",
           "title": "기초 문법 문제 (Part 5)",
-          "lessons": []
+          "lessons": [
+            "s3-adv",
+            "s3-irr",
+            "s3-p5",
+            "s3-story-monday"
+          ]
         }
       ]
     },

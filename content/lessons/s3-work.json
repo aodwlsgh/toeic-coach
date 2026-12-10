@@ -1,0 +1,333 @@
+{
+  "id": "s3-work",
+  "title": "회사 사람과 일정",
+  "intro": "회사에는 어떤 사람들이 있고, 어떤 일정이 있을까요? 토익 단골 단어를 배워요.",
+  "cards": [
+    {
+      "title": "회사 사람들",
+      "picture": "👥",
+      "body": [
+        "토익에는 회사 사람들이 자주 나와요.",
+        "Mr.는 남자, Ms.는 여자 이름 앞에 붙여요. Mr. Lee = 이 씨(남자), Ms. Kim = 김 씨(여자)"
+      ],
+      "chips": [
+        {
+          "en": "manager",
+          "ko": "매니저, 관리자"
+        },
+        {
+          "en": "employee",
+          "ko": "직원"
+        },
+        {
+          "en": "customer",
+          "ko": "고객, 손님"
+        },
+        {
+          "en": "team",
+          "ko": "팀"
+        }
+      ]
+    },
+    {
+      "title": "일정 단어",
+      "picture": "📅",
+      "body": [
+        "회의, 일정, 보고서는 토익에 매일 나오는 단어예요."
+      ],
+      "table": {
+        "head": [
+          "단어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "meeting",
+            "회의"
+          ],
+          [
+            "schedule",
+            "일정"
+          ],
+          [
+            "report",
+            "보고서"
+          ],
+          [
+            "project",
+            "프로젝트, 업무"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "The meeting is at ten.",
+          "ko": "회의는 10시에 있어요.",
+          "marks": [
+            {
+              "word": "meeting",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "Mr. Lee is the manager.",
+          "ko": "이 씨가 매니저예요.",
+          "marks": [
+            {
+              "word": "manager",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "회사에서 쓰는 동사",
+      "picture": "⏱️",
+      "body": [
+        "일을 시작하고, 끝내고, 무언가가 필요할 때 쓰는 말이에요."
+      ],
+      "table": {
+        "head": [
+          "단어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "start",
+            "시작하다"
+          ],
+          [
+            "finish",
+            "끝내다"
+          ],
+          [
+            "work",
+            "일하다"
+          ],
+          [
+            "need",
+            "필요하다"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "We need a new printer.",
+          "ko": "우리는 새 인쇄기가 필요해요.",
+          "marks": [
+            {
+              "word": "need",
+              "tag": "verb"
+            },
+            {
+              "word": "new",
+              "tag": "adj"
+            },
+            {
+              "word": "printer",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "I finish work at six.",
+          "ko": "나는 6시에 일을 끝내요.",
+          "marks": [
+            {
+              "word": "finish",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-work-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'meeting'의 뜻은?",
+      "question": "meeting",
+      "choices": [
+        "회의",
+        "점심",
+        "휴가"
+      ],
+      "answer": 0,
+      "hint": "사람들이 모여 이야기하는 것이에요.",
+      "explanation": "meeting은 \"회의\"예요."
+    },
+    {
+      "id": "s3-work-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'고객, 손님'을 뜻하는 단어는?",
+      "question": "고객, 손님",
+      "choices": [
+        "customer",
+        "manager",
+        "team"
+      ],
+      "answer": 0,
+      "hint": "물건을 사러 오는 사람이에요.",
+      "explanation": "customer는 \"고객, 손님\"이에요."
+    },
+    {
+      "id": "s3-work-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'Ms. Kim'은 어떤 사람일까요?",
+      "question": "Ms. Kim",
+      "choices": [
+        "김 씨 (여자)",
+        "김 씨 (남자)",
+        "김 씨네 가게"
+      ],
+      "answer": 0,
+      "hint": "Ms.는 여자 이름 앞에 붙여요.",
+      "explanation": "Ms. Kim = 김 씨(여자). 남자는 Mr.를 붙여요."
+    },
+    {
+      "id": "s3-work-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "manager",
+      "translation": "매니저, 관리자",
+      "choices": [
+        "manager",
+        "customer"
+      ],
+      "answer": 0,
+      "hint": "\"매\"로 시작했나요, \"커\"로 시작했나요?",
+      "explanation": "manager(매니저)예요."
+    },
+    {
+      "id": "s3-work-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The ___ is at ten.",
+      "translation": "회의는 10시에 있어요.",
+      "choices": [
+        "meeting",
+        "printer"
+      ],
+      "answer": 0,
+      "hint": "'회의'는 어떤 단어일까요?",
+      "explanation": "The meeting is at ten. meeting = 회의"
+    },
+    {
+      "id": "s3-work-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mr. Lee is the ___.",
+      "translation": "이 씨가 매니저예요.",
+      "choices": [
+        "manager",
+        "meeting",
+        "report"
+      ],
+      "answer": 0,
+      "hint": "사람을 뜻하는 단어예요.",
+      "explanation": "Mr. Lee is the manager. manager = 매니저"
+    },
+    {
+      "id": "s3-work-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ a new printer.",
+      "translation": "우리는 새 인쇄기가 필요해요.",
+      "choices": [
+        "need",
+        "finish"
+      ],
+      "answer": 0,
+      "hint": "'필요하다'예요.",
+      "explanation": "We need a new printer. need = 필요하다"
+    },
+    {
+      "id": "s3-work-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'report'의 뜻은?",
+      "question": "report",
+      "choices": [
+        "보고서",
+        "일정",
+        "고객"
+      ],
+      "answer": 0,
+      "hint": "회사에서 쓰는 문서예요.",
+      "explanation": "report는 \"보고서\"예요."
+    },
+    {
+      "id": "s3-work-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The meeting is at ten.",
+      "translation": "회의는 10시에 있어요.",
+      "choices": [
+        "The meeting is at ten.",
+        "The meeting is at two."
+      ],
+      "answer": 0,
+      "hint": "마지막 숫자를 잘 들어 보세요.",
+      "explanation": "The meeting is at ten. ten은 10이에요."
+    },
+    {
+      "id": "s3-work-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 고객은 친절해요.",
+      "words": [
+        "The",
+        "customer",
+        "is",
+        "kind"
+      ],
+      "ending": ".",
+      "hint": "누가 → is → 어때",
+      "explanation": "The customer is kind."
+    },
+    {
+      "id": "s3-work-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 6시에 일을 끝내요.",
+      "words": [
+        "I",
+        "finish",
+        "work",
+        "at",
+        "six"
+      ],
+      "ending": ".",
+      "hint": "누가 → 끝내요 → 무엇을 → 언제",
+      "explanation": "I finish work at six."
+    },
+    {
+      "id": "s3-work-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The meeting ___ at nine and finishes at ten.",
+      "translation": "회의는 9시에 시작해서 10시에 끝나요.",
+      "choices": [
+        "starts",
+        "start"
+      ],
+      "answer": 0,
+      "hint": "The meeting(그것) 뒤에서는 끝에 s!",
+      "explanation": "The meeting starts at nine and finishes at ten. 둘 다 끝에 s가 붙어요."
+    }
+  ]
+}

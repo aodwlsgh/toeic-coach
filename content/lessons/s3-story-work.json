@@ -1,0 +1,157 @@
+{
+  "id": "s3-story-work",
+  "title": "📖 이야기: 회사에서의 하루",
+  "intro": "회사에서 보내는 하루예요. 사무실 단어를 찾아보세요!",
+  "story": {
+    "title": "회사에서의 하루",
+    "picture": "💼",
+    "lines": [
+      {
+        "en": "I work in a big office.",
+        "ko": "나는 큰 사무실에서 일해요."
+      },
+      {
+        "en": "Mr. Lee is my manager.",
+        "ko": "이 씨는 나의 매니저예요."
+      },
+      {
+        "en": "The meeting is at nine.",
+        "ko": "회의는 9시에 있어요."
+      },
+      {
+        "en": "I print the report.",
+        "ko": "나는 보고서를 인쇄해요."
+      },
+      {
+        "en": "At ten, I call a customer.",
+        "ko": "10시에 나는 고객에게 전화해요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s3-story-work-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 어디에서 일하나요?",
+      "choices": [
+        "큰 사무실",
+        "작은 가게",
+        "공항"
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 떠올려 보세요.",
+      "explanation": "I work in a big office. 나는 큰 사무실에서 일해요."
+    },
+    {
+      "id": "s3-story-work-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"의 매니저는 누구인가요?",
+      "choices": [
+        "이 씨",
+        "김 씨",
+        "미나"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄을 떠올려 보세요.",
+      "explanation": "Mr. Lee is my manager. 이 씨가 나의 매니저예요."
+    },
+    {
+      "id": "s3-story-work-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "회의는 몇 시에 있나요?",
+      "choices": [
+        "9시",
+        "10시",
+        "7시"
+      ],
+      "answer": 0,
+      "hint": "The meeting is at nine.",
+      "explanation": "The meeting is at nine. nine은 9예요."
+    },
+    {
+      "id": "s3-story-work-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "10시에 \"나\"는 무엇을 하나요?",
+      "choices": [
+        "고객에게 전화해요.",
+        "보고서를 인쇄해요.",
+        "회의를 해요."
+      ],
+      "answer": 0,
+      "hint": "마지막 줄을 떠올려 보세요.",
+      "explanation": "At ten, I call a customer. 10시에 고객에게 전화해요."
+    },
+    {
+      "id": "s3-story-work-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The meeting is ___ nine.",
+      "translation": "회의는 9시에 있어요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "hint": "nine(9시)은 시각이에요.",
+      "explanation": "The meeting is at nine. 시각 앞에는 at!"
+    },
+    {
+      "id": "s3-story-work-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ the report.",
+      "translation": "나는 보고서를 인쇄해요.",
+      "choices": [
+        "print",
+        "call"
+      ],
+      "answer": 0,
+      "hint": "'인쇄하다'예요.",
+      "explanation": "I print the report. print = 인쇄하다"
+    },
+    {
+      "id": "s3-story-work-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 큰 사무실에서 일해요.",
+      "words": [
+        "I",
+        "work",
+        "in",
+        "a",
+        "big",
+        "office"
+      ],
+      "ending": ".",
+      "hint": "누가 → 일해요 → 어디에서",
+      "explanation": "I work in a big office."
+    },
+    {
+      "id": "s3-story-work-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "At ten, I call a customer.",
+      "translation": "10시에 나는 고객에게 전화해요.",
+      "choices": [
+        "At ten, I call a customer.",
+        "At two, I call a customer."
+      ],
+      "answer": 0,
+      "hint": "첫 숫자를 잘 들어 보세요.",
+      "explanation": "At ten, I call a customer. ten은 10이에요."
+    }
+  ]
+}

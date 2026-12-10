@@ -1,0 +1,328 @@
+{
+  "id": "s3-out",
+  "title": "가게·식당·여행",
+  "intro": "토익에는 가게, 식당, 호텔, 공항도 자주 나와요. 회사 밖 단어를 배워요!",
+  "cards": [
+    {
+      "title": "어디에 가요?",
+      "picture": "🗺️",
+      "body": [
+        "회사 밖 장소 이름이에요. 듣기 문제에 아주 자주 나와요."
+      ],
+      "chips": [
+        {
+          "en": "restaurant",
+          "ko": "식당"
+        },
+        {
+          "en": "hotel",
+          "ko": "호텔"
+        },
+        {
+          "en": "airport",
+          "ko": "공항"
+        },
+        {
+          "en": "store",
+          "ko": "가게"
+        },
+        {
+          "en": "bank",
+          "ko": "은행"
+        },
+        {
+          "en": "station",
+          "ko": "역"
+        }
+      ]
+    },
+    {
+      "title": "가게와 식당에서",
+      "picture": "🛒",
+      "body": [
+        "물건을 사고, 음식을 주문할 때 쓰는 말이에요."
+      ],
+      "table": {
+        "head": [
+          "단어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "price",
+            "가격"
+          ],
+          [
+            "order",
+            "주문하다"
+          ],
+          [
+            "open",
+            "(문을) 열다"
+          ],
+          [
+            "close",
+            "(문을) 닫다"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "The store opens at nine.",
+          "ko": "그 가게는 9시에 문을 열어요.",
+          "marks": [
+            {
+              "word": "store",
+              "tag": "noun"
+            },
+            {
+              "word": "opens",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "We order coffee.",
+          "ko": "우리는 커피를 주문해요.",
+          "marks": [
+            {
+              "word": "order",
+              "tag": "verb"
+            },
+            {
+              "word": "coffee",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "여행할 때",
+      "picture": "✈️",
+      "body": [
+        "ticket(표), flight(비행기 편)도 자주 나와요."
+      ],
+      "chips": [
+        {
+          "en": "ticket",
+          "ko": "표"
+        },
+        {
+          "en": "flight",
+          "ko": "비행기 편"
+        }
+      ],
+      "examples": [
+        {
+          "en": "The flight is at seven.",
+          "ko": "비행기는 7시에 있어요.",
+          "marks": [
+            {
+              "word": "flight",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "I have two tickets.",
+          "ko": "나는 표 두 장이 있어요.",
+          "marks": [
+            {
+              "word": "tickets",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s3-out-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'restaurant'의 뜻은?",
+      "question": "restaurant",
+      "choices": [
+        "식당",
+        "은행",
+        "공항"
+      ],
+      "answer": 0,
+      "hint": "음식을 먹는 곳이에요.",
+      "explanation": "restaurant는 \"식당\"이에요."
+    },
+    {
+      "id": "s3-out-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'공항'을 뜻하는 단어는?",
+      "question": "공항",
+      "choices": [
+        "airport",
+        "hotel",
+        "station"
+      ],
+      "answer": 0,
+      "hint": "air(하늘) + port(항구)",
+      "explanation": "airport는 \"공항\"이에요."
+    },
+    {
+      "id": "s3-out-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'price'의 뜻은?",
+      "question": "price",
+      "choices": [
+        "가격",
+        "주문",
+        "표"
+      ],
+      "answer": 0,
+      "hint": "물건이 얼마인지예요.",
+      "explanation": "price는 \"가격\"이에요."
+    },
+    {
+      "id": "s3-out-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "hotel",
+      "translation": "호텔",
+      "choices": [
+        "hotel",
+        "hospital"
+      ],
+      "answer": 0,
+      "hint": "\"호텔\"이었나요, \"하스피털\"이었나요?",
+      "explanation": "hotel(호텔)이에요. hospital은 \"병원\"이에요."
+    },
+    {
+      "id": "s3-out-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The store ___ at nine.",
+      "translation": "그 가게는 9시에 문을 열어요.",
+      "choices": [
+        "opens",
+        "closes"
+      ],
+      "answer": 0,
+      "hint": "'문을 열어요'예요.",
+      "explanation": "The store opens at nine. open = (문을) 열다"
+    },
+    {
+      "id": "s3-out-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The restaurant ___ at ten.",
+      "translation": "그 식당은 10시에 문을 닫아요.",
+      "choices": [
+        "opens",
+        "closes"
+      ],
+      "answer": 1,
+      "hint": "'문을 닫아요'예요.",
+      "explanation": "The restaurant closes at ten. close = (문을) 닫다"
+    },
+    {
+      "id": "s3-out-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ coffee.",
+      "translation": "우리는 커피를 주문해요.",
+      "choices": [
+        "order",
+        "open"
+      ],
+      "answer": 0,
+      "hint": "'주문하다'예요.",
+      "explanation": "We order coffee. order = 주문하다"
+    },
+    {
+      "id": "s3-out-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'The flight is at seven.'의 뜻은?",
+      "question": "The flight is at seven.",
+      "choices": [
+        "비행기는 7시에 있어요.",
+        "호텔은 7층에 있어요.",
+        "표가 7장 있어요."
+      ],
+      "answer": 0,
+      "hint": "flight는 \"비행기 편\"이에요.",
+      "explanation": "The flight is at seven. = 비행기는 7시에 있어요."
+    },
+    {
+      "id": "s3-out-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I have two tickets.",
+      "translation": "나는 표 두 장이 있어요.",
+      "choices": [
+        "I have two tickets.",
+        "I have three tickets."
+      ],
+      "answer": 0,
+      "hint": "숫자를 잘 들어 보세요.",
+      "explanation": "I have two tickets. two는 2예요."
+    },
+    {
+      "id": "s3-out-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 가게는 9시에 문을 열어요.",
+      "words": [
+        "The",
+        "store",
+        "opens",
+        "at",
+        "nine"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → 열어요 → 언제",
+      "explanation": "The store opens at nine."
+    },
+    {
+      "id": "s3-out-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 식당은 공항 안에 있어요.",
+      "words": [
+        "The",
+        "restaurant",
+        "is",
+        "in",
+        "the",
+        "airport"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → is → 어디에",
+      "explanation": "The restaurant is in the airport."
+    },
+    {
+      "id": "s3-out-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The bank ___ at four on Saturday.",
+      "translation": "그 은행은 토요일에는 4시에 문을 닫아요.",
+      "choices": [
+        "close",
+        "closes",
+        "closed"
+      ],
+      "answer": 1,
+      "hint": "The bank(그것) + 늘 그런 일",
+      "explanation": "The bank closes at four on Saturday. 늘 그런 일이고 그것(It)이라 closes예요."
+    }
+  ]
+}

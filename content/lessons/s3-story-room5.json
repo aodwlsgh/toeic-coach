@@ -1,0 +1,155 @@
+{
+  "id": "s3-story-room5",
+  "title": "📖 이야기: 회의실 찾기",
+  "intro": "회의실을 찾는 짧은 대화예요. Where, When 질문과 대답을 찾아보세요!",
+  "story": {
+    "title": "회의실 찾기",
+    "picture": "🚪",
+    "lines": [
+      {
+        "en": "Where is Room 5?",
+        "ko": "5번 방은 어디에 있나요?"
+      },
+      {
+        "en": "It is near the printer.",
+        "ko": "인쇄기 근처에 있어요."
+      },
+      {
+        "en": "When is the meeting?",
+        "ko": "회의는 언제인가요?"
+      },
+      {
+        "en": "It is at three.",
+        "ko": "3시에 있어요."
+      },
+      {
+        "en": "People are waiting in the room.",
+        "ko": "사람들이 방에서 기다리고 있어요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s3-story-room5-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "5번 방은 어디에 있나요?",
+      "choices": [
+        "인쇄기 근처",
+        "은행 근처",
+        "공항 안"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄을 떠올려 보세요.",
+      "explanation": "It is near the printer. near = ~근처에"
+    },
+    {
+      "id": "s3-story-room5-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "회의는 몇 시인가요?",
+      "choices": [
+        "3시",
+        "9시",
+        "10시"
+      ],
+      "answer": 0,
+      "hint": "It is at three.",
+      "explanation": "It is at three. three는 3이에요."
+    },
+    {
+      "id": "s3-story-room5-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "사람들은 무엇을 하고 있나요?",
+      "choices": [
+        "방에서 기다리고 있어요.",
+        "점심을 먹고 있어요.",
+        "공원에서 걷고 있어요."
+      ],
+      "answer": 0,
+      "hint": "마지막 줄을 떠올려 보세요.",
+      "explanation": "People are waiting in the room. 사람들이 방에서 기다리고 있어요."
+    },
+    {
+      "id": "s3-story-room5-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "'Where is Room 5?'는 무엇을 묻는 질문인가요?",
+      "choices": [
+        "장소",
+        "시간",
+        "사람"
+      ],
+      "answer": 0,
+      "hint": "Where는 \"어디\"예요.",
+      "explanation": "Where = 어디. 장소를 묻는 질문이에요."
+    },
+    {
+      "id": "s3-story-room5-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ is the meeting?",
+      "translation": "회의는 언제인가요?",
+      "choices": [
+        "When",
+        "Where",
+        "Who"
+      ],
+      "answer": 0,
+      "hint": "'언제'는 어떤 말일까요?",
+      "explanation": "When is the meeting? When = 언제"
+    },
+    {
+      "id": "s3-story-room5-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "People are ___ in the room.",
+      "translation": "사람들이 방에서 기다리고 있어요.",
+      "choices": [
+        "waiting",
+        "wait"
+      ],
+      "answer": 0,
+      "hint": "are 뒤에는 ing!",
+      "explanation": "People are waiting in the room. are + waiting = 기다리고 있어요"
+    },
+    {
+      "id": "s3-story-room5-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "3시에 있어요.",
+      "words": [
+        "It",
+        "is",
+        "at",
+        "three"
+      ],
+      "ending": ".",
+      "hint": "그것은 → is → 언제",
+      "explanation": "It is at three."
+    },
+    {
+      "id": "s3-story-room5-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "It is near the printer.",
+      "translation": "인쇄기 근처에 있어요.",
+      "choices": [
+        "It is near the printer.",
+        "It is near the phone."
+      ],
+      "answer": 0,
+      "hint": "마지막 단어를 잘 들어 보세요.",
+      "explanation": "It is near the printer. 인쇄기 근처에 있어요."
+    }
+  ]
+}
