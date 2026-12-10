@@ -38,7 +38,7 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   streak: Streak
   /** 오늘 하루 기록 (날이 바뀌면 새로 시작) */
   daily: { day: string | null; questDone: boolean; xp: number }
-  /** autoSpeak: 답을 확인하면 영어 자동으로 읽기(없으면 켜짐) / slowSpeak: 천천히 읽기(없으면 꺼짐) */
+  /** autoSpeak: 답을 확인하면 영어 자동으로 읽기(없으면 꺼짐) / slowSpeak: 천천히 읽기(없으면 꺼짐) */
   settings: { sound: boolean; autoSpeak?: boolean; slowSpeak?: boolean }
   /** 책갈피: 중간에 멈춘 레슨/퀘스트를 이어 풀기 위한 정보 (이름표 → 책갈피) */
   bookmarks: Record<string, SavedBookmark>

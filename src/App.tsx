@@ -143,7 +143,7 @@ export default function App() {
     setNow(new Date())
     setScreen({ name: 'home', tab })
   }
-  const DEFAULTS = { sound: true, autoSpeak: true, slowSpeak: false }
+  const DEFAULTS = { sound: true, autoSpeak: false, slowSpeak: false }
   const toggleSetting = (key: 'sound' | 'autoSpeak' | 'slowSpeak') => {
     const cur = saveRef.current
     const now = cur.settings[key] ?? DEFAULTS[key]
@@ -275,7 +275,7 @@ export default function App() {
           coach={coach}
           hearts={save.hearts}
           sound={save.settings.sound}
-          autoSpeak={save.settings.autoSpeak ?? true}
+          autoSpeak={save.settings.autoSpeak ?? false}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
           onQuit={() => pause({ name: 'home', tab: 'home' })}

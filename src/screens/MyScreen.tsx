@@ -52,7 +52,7 @@ export default function MyScreen({ save, installed, onToggle }: Props) {
       <section className="setting-card">
         <h2>설정</h2>
         <Switch label="🔔 효과음" on={save.settings.sound} onClick={() => onToggle('sound')} />
-        <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? true} onClick={() => onToggle('autoSpeak')} />
+        <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
         <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
         <VoiceCheck />
         <p className="small-note">백업(기록 옮기기) 기능은 나중 단계에서 여기에 생겨요.</p>

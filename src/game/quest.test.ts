@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChoiceQuestion, Level } from '../content/types.ts'
+import type { ChoiceQuestion, Level, ListenQuestion } from '../content/types.ts'
 import type { AnswerRecord } from '../engine/session.ts'
 import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, difficultyLabel } from './quest.ts'
 
@@ -97,5 +97,32 @@ describe('difficultyLabel', () => {
   it('정답률과 응원 문구', () => {
     expect(difficultyLabel({ level: 'easier', rate: 0.5 }).note).toBe('최근 정답률 50% · 기초부터 탄탄하게!')
     expect(difficultyLabel({ level: 'harder', rate: 0.9 })).toMatchObject({ icon: '🔥', name: '어렵게' })
+  })
+})
+
+describe('오늘의 퀘스트: 듣기 문제 꼭 넣기', () => {
+  const listen = (id: string): ListenQuestion => ({
+    id, type: 'listen', level: 1, prompt: 'p', hint: 'h', explanation: 'e', audio: 'cat', translation: '고양이', choices: ['고양이', '개'], answer: 0,
+  })
+  const mixed = [...pool, listen('L1'), listen('L2'), listen('L3'), listen('L4')]
+  const count = (qs: { type: string }[]) => qs.filter((x) => x.type === 'listen').length
+  it('듣기 문제가 뒤에 있어도 3개는 들어감', () => {
+    const quest = buildDailyQuest(mixed, [], first, TODAY)
+    expect(quest).toHaveLength(15)
+    expect(count(quest)).toBe(3)
+    expect(new Set(quest.map((x) => x.id)).size).toBe(15)
+  })
+  it('듣기 문제가 1개뿐이면 1개', () => expect(count(buildDailyQuest([...pool, listen('L1')], [], first, TODAY))).toBe(1))
+  it('복습 문제는 빼지 않음', () => {
+    const history = pool.slice(0, 5).map((x) => rec(x.id, false, '2026-12-09'))
+    const ids = buildDailyQuest(mixed, history, first, TODAY).map((x) => x.id)
+    for (const x of pool.slice(0, 5)) expect(ids).toContain(x.id)
+    expect(ids.filter((id) => id.startsWith('L'))).toHaveLength(3)
+  })
+  it('안 풀어 본 듣기 문제를 먼저 (복습 날이 된 듣기 문제도 개수에 셈)', () => {
+    // L1: 어제 맞힘 → 3일 뒤 복습이라 오늘은 아님 / L2: 지난주에 맞힘 → 오늘 복습 날
+    const history = [rec('L1', true, '2026-12-09'), rec('L2', true, '2026-12-01')]
+    const ids = buildDailyQuest(mixed, history, first, TODAY).map((x) => x.id)
+    expect(ids.filter((id) => id.startsWith('L')).sort()).toEqual(['L2', 'L3', 'L4'])
   })
 })

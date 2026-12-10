@@ -9,6 +9,8 @@ export const DAILY_QUEST_SIZE = 15
 export const REVIEW_IN_QUEST = 5
 export const REVIEW_QUEST_SIZE = 15
 export const RECOVERY_QUEST_SIZE = 5
+/** 오늘의 퀘스트에 꼭 넣을 듣기 문제 수 (있는 만큼) */
+export const LISTEN_IN_QUEST = 3
 
 /** 난이도 조절에 쓰는 최근 풀이 수 */
 export const RECENT_FOR_LEVEL = 20
@@ -113,7 +115,34 @@ export function buildDailyQuest(
   )
   const old = oldestSeenFirst(pool, seen).filter((q) => !reviewIds.has(q.id))
   const fresh = takeUnique([unseen, old], size - review.length)
-  return interleave(fresh, review, random)
+  return ensureListening(interleave(fresh, review, random), pool, seen, reviewIds)
+}
+
+/**
+ * 듣기 문제가 LISTEN_IN_QUEST개보다 적으면, 듣기 문제로 몇 개를 바꿔 넣는다.
+ * 안 풀어 본 듣기 문제 → 오래전에 푼 듣기 문제 순서로 고르고,
+ * 복습 문제는 빼지 않으며, 바꿀 자리는 퀘스트 전체에 고르게 퍼뜨린다.
+ */
+function ensureListening(quest: Question[], pool: Question[], seen: Map<string, Seen>, keep: Set<string>): Question[] {
+  const need = LISTEN_IN_QUEST - quest.filter((q) => q.type === 'listen').length
+  if (need <= 0) return quest
+  const inQuest = new Set(quest.map((q) => q.id))
+  const listens = pool.filter((q) => q.type === 'listen' && !inQuest.has(q.id))
+  const candidates = takeUnique(
+    [listens.filter((q) => !seen.has(q.id)), oldestSeenFirst(listens, seen)],
+    need,
+  )
+  if (candidates.length === 0) return quest
+  const out = [...quest]
+  // 남는 자리가 있으면(문제가 적은 날) 그냥 뒤에 붙이지 않고, 바꿀 수 있는 자리부터 고르게 바꾼다
+  const slots = out.map((_, i) => i).filter((i) => out[i].type !== 'listen' && !keep.has(out[i].id))
+  candidates.forEach((c, k) => {
+    if (slots.length === 0) return
+    const pos = Math.min(slots.length - 1, Math.floor(((k + 1) * slots.length) / (candidates.length + 1)))
+    out[slots[pos]] = c
+    slots.splice(pos, 1)
+  })
+  return out
 }
 
 /** 복습 퀘스트(리뷰 테스트): 복습 날이 된 문제만, 최대 15개 */
