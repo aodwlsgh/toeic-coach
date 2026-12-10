@@ -3,6 +3,8 @@
 import coachJson from '../../content/coach.json'
 import curriculumJson from '../../content/curriculum.json'
 import wordsJson from '../../content/words.json'
+import type { FinishContext, StageInfo } from '../game/progress.ts'
+import type { PlacementUnit } from '../game/placement.ts'
 import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
 import { openLessons, questLessons } from './unlock.ts'
 import type { WordDict } from './words.ts'
@@ -18,10 +20,29 @@ export const lessonsInOrder: Lesson[] = curriculum.stages.flatMap((s) =>
   s.units.flatMap((u) => u.lessons.map((id) => lessons.find((l) => l.id === id)!)),
 )
 
-/** 열려 있는 레슨: 이미 끝낸 레슨 + 아직 안 끝낸 레슨 중 맨 앞의 하나 */
-export function unlockedLessonIds(completed: Set<string>): Set<string> {
-  return openLessons(completed, lessonsInOrder)
+/**
+ * 열려 있는 레슨: 이미 끝낸 레슨 + 진단 테스트로 건너뛸 수 있게 된 레슨 + 그 밖의 레슨 중 맨 앞의 하나
+ */
+export function unlockedLessonIds(completed: Set<string>, placed: Set<string> = new Set()): Set<string> {
+  return openLessons(new Set([...completed, ...placed]), lessonsInOrder)
 }
+
+/** 단계마다 들어 있는 레슨 (단계 완료 선물 계산용) */
+export const stageInfos: StageInfo[] = curriculum.stages.map((s) => ({
+  id: s.id,
+  title: s.title,
+  lessons: s.units.flatMap((u) => u.lessons),
+}))
+
+/** 수준 진단 테스트로 볼 유닛: 1단계의 유닛 (맛보기 유닛은 빼고, 유닛을 하나라도 통과하면 맛보기도 연다) */
+const WARMUP_UNIT = 's1-u0'
+export const placementUnits: PlacementUnit[] = curriculum.stages[0].units
+  .filter((u) => u.id !== WARMUP_UNIT && u.lessons.length > 0)
+  .map((u) => ({ id: u.id, title: u.title, lessons: u.lessons.map((id) => lessons.find((l) => l.id === id)!) }))
+const warmupLessons = curriculum.stages[0].units.find((u) => u.id === WARMUP_UNIT)?.lessons ?? []
+
+/** 끝낼 때 넘겨줄 학습 지도 정보 */
+export const finishContext: FinishContext = { stages: stageInfos, placement: { units: placementUnits, warmup: warmupLessons } }
 
 /** 레슨 id로 그 레슨 찾기 + 문제 id로 그 문제가 들어 있는 레슨 찾기 */
 export const lessonOfQuestion = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, l] as const)))
@@ -30,8 +51,8 @@ export const lessonOfQuestion = new Map(lessons.flatMap((l) => l.questions.map((
  * 퀘스트·복습에 쓸 문제: 열린 레슨 중 시작해 본 레슨의 문제들.
  * started = 끝냈거나, 문제를 풀어 봤거나, 책갈피가 있는 레슨 id
  */
-export function questionPool(completed: Set<string>, started: Set<string>): Question[] {
-  return questLessons(lessonsInOrder, unlockedLessonIds(completed), started).flatMap((l) => l.questions)
+export function questionPool(completed: Set<string>, started: Set<string>, placed: Set<string> = new Set()): Question[] {
+  return questLessons(lessonsInOrder, unlockedLessonIds(completed, placed), started).flatMap((l) => l.questions)
 }
 
 export function findLesson(id: string): Lesson | undefined {

@@ -31,7 +31,8 @@ export const SHOP_ITEMS: ShopItem[] = [
 ]
 
 export type Look = Partial<Record<ItemSlot, string>>
-export type ShopState = { spent: number; owned: string[]; equipped: Look }
+/** bonus: 단계 완료 선물로 받은 조개 */
+export type ShopState = { spent: number; owned: string[]; equipped: Look; bonus?: number }
 
 export function shopState(save: SaveData): ShopState {
   return save.shop ?? { spent: 0, owned: [], equipped: {} }
@@ -44,7 +45,8 @@ export function shellsEarned(xp: number): number {
 
 /** 쓸 수 있는 조개 */
 export function shellBalance(save: SaveData): number {
-  return Math.max(0, shellsEarned(save.xp) - shopState(save).spent)
+  const shop = shopState(save)
+  return Math.max(0, shellsEarned(save.xp) + (shop.bonus ?? 0) - shop.spent)
 }
 
 /** XP가 before → after 로 늘었을 때 새로 받은 조개 */
@@ -69,7 +71,7 @@ export function buyItem(save: SaveData, id: string): BuyResult {
     ok: true,
     save: {
       ...save,
-      shop: { spent: shop.spent + item.price, owned: [...shop.owned, id], equipped: { ...shop.equipped, [item.slot]: id } },
+      shop: { ...shop, spent: shop.spent + item.price, owned: [...shop.owned, id], equipped: { ...shop.equipped, [item.slot]: id } },
     },
   }
 }
@@ -93,4 +95,10 @@ export function currentLook(save: SaveData): Look {
     if (shop.owned.includes(id) && findItem(id)?.slot === slot) look[slot] = id
   }
   return look
+}
+
+/** 선물 조개 받기 */
+export function addBonusShells(save: SaveData, shells: number): SaveData {
+  const shop = shopState(save)
+  return { ...save, shop: { ...shop, bonus: (shop.bonus ?? 0) + shells } }
 }

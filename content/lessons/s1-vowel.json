@@ -1,0 +1,255 @@
+{
+  "id": "s1-vowel",
+  "title": "모음 소리: a e i o u",
+  "intro": "a, e, i, o, u는 입을 벌려 내는 소리예요. 소리 하나로 뜻이 바뀌는 마법을 볼까요?",
+  "cards": [
+    {
+      "title": "모음 5형제: a e i o u",
+      "picture": "🍎 🥚",
+      "body": [
+        "a, e, i, o, u 다섯 글자를 '모음'이라고 해요. (모음 = 입을 벌려서 내는 소리 글자)",
+        "짧은 단어 속에서 모음은 이름과 다른 소리가 나요.",
+        "A의 이름은 \"에이\"지만, cat 속에서는 \"애\" 소리가 나요."
+      ],
+      "table": {
+        "head": [
+          "모음",
+          "짧은 단어 속 소리"
+        ],
+        "rows": [
+          [
+            "a",
+            "애 (cat)"
+          ],
+          [
+            "e",
+            "에 (bed)"
+          ],
+          [
+            "i",
+            "이 (pig)"
+          ],
+          [
+            "o",
+            "아 (hot)"
+          ],
+          [
+            "u",
+            "어 (cup)"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "cat",
+          "ko": "고양이"
+        },
+        {
+          "en": "bed",
+          "ko": "침대"
+        },
+        {
+          "en": "pig",
+          "ko": "돼지"
+        },
+        {
+          "en": "hot",
+          "ko": "뜨거운"
+        },
+        {
+          "en": "cup",
+          "ko": "컵"
+        }
+      ],
+      "tip": "o는 \"오\"가 아니라 입을 크게 벌린 \"아\"에 가까워요."
+    },
+    {
+      "title": "모음 하나로 뜻이 바뀌어요",
+      "picture": "🔁",
+      "body": [
+        "앞뒤 글자는 그대로인데 모음만 바뀌면 전혀 다른 단어가 돼요.",
+        "hat(모자)과 hot(뜨거운)은 a와 o 하나만 달라요.",
+        "그래서 모음 소리를 잘 들어야 해요!"
+      ],
+      "chips": [
+        {
+          "en": "hat",
+          "ko": "모자"
+        },
+        {
+          "en": "hot",
+          "ko": "뜨거운"
+        },
+        {
+          "en": "pen",
+          "ko": "펜"
+        },
+        {
+          "en": "pin",
+          "ko": "핀"
+        },
+        {
+          "en": "cap",
+          "ko": "야구 모자"
+        },
+        {
+          "en": "cup",
+          "ko": "컵"
+        }
+      ],
+      "tip": "단어 칩을 짝끼리 눌러서 소리를 비교해 보세요 🔊"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-vowel-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "cat의 a는 단어 속에서 어떤 소리가 날까요?",
+      "question": "cat",
+      "choices": [
+        "애",
+        "에",
+        "오"
+      ],
+      "answer": 0,
+      "hint": "입을 옆으로 크게 벌려 보세요.",
+      "explanation": "cat의 a는 \"애\" 소리예요. cat은 \"캣\"처럼 읽어요."
+    },
+    {
+      "id": "s1-vowel-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "bed의 e는 단어 속에서 어떤 소리가 날까요?",
+      "question": "bed",
+      "choices": [
+        "아",
+        "에",
+        "우"
+      ],
+      "answer": 1,
+      "hint": "E의 이름 \"이\"가 아니에요.",
+      "explanation": "bed의 e는 \"에\" 소리예요. bed는 \"베드\"처럼 읽어요."
+    },
+    {
+      "id": "s1-vowel-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "cup의 u는 단어 속에서 어떤 소리가 날까요?",
+      "question": "cup",
+      "choices": [
+        "어",
+        "유",
+        "오"
+      ],
+      "answer": 0,
+      "hint": "U의 이름 \"유\"가 아니에요.",
+      "explanation": "cup의 u는 \"어\" 소리예요. cup은 \"컵\"처럼 읽어요."
+    },
+    {
+      "id": "s1-vowel-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "hot의 o는 어떤 소리에 가까울까요?",
+      "question": "hot",
+      "choices": [
+        "오",
+        "아",
+        "우"
+      ],
+      "answer": 1,
+      "hint": "입을 크게 벌려서 내는 소리예요.",
+      "explanation": "hot의 o는 입을 크게 벌린 \"아\"에 가까워요. hot은 \"핫\"처럼 읽어요."
+    },
+    {
+      "id": "s1-vowel-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "hat",
+      "translation": "모자",
+      "choices": [
+        "hat",
+        "hot"
+      ],
+      "answer": 0,
+      "hint": "\"애\" 소리였나요, \"아\" 소리였나요?",
+      "explanation": "hat(모자)이에요. a는 \"애\", o는 \"아\" 소리예요."
+    },
+    {
+      "id": "s1-vowel-006",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "pin",
+      "translation": "핀",
+      "choices": [
+        "pen",
+        "pin"
+      ],
+      "answer": 1,
+      "hint": "\"에\" 소리였나요, \"이\" 소리였나요?",
+      "explanation": "pin(핀)이에요. e는 \"에\", i는 \"이\" 소리예요."
+    },
+    {
+      "id": "s1-vowel-007",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "cup",
+      "translation": "컵",
+      "choices": [
+        "cap",
+        "cup"
+      ],
+      "answer": 1,
+      "hint": "\"애\" 소리였나요, \"어\" 소리였나요?",
+      "explanation": "cup(컵)이에요. cap(야구 모자)의 a는 \"애\", cup의 u는 \"어\" 소리예요."
+    },
+    {
+      "id": "s1-vowel-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "sit",
+      "translation": "앉다",
+      "choices": [
+        "set",
+        "sit"
+      ],
+      "answer": 1,
+      "hint": "\"에\" 소리였나요, \"이\" 소리였나요?",
+      "explanation": "sit(앉다)이에요. i는 \"이\" 소리예요."
+    },
+    {
+      "id": "s1-vowel-009",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'뜨거운'이라는 뜻의 단어를 골라 보세요.",
+      "question": "뜨거운",
+      "choices": [
+        "hat",
+        "hot",
+        "hut"
+      ],
+      "answer": 1,
+      "hint": "입을 크게 벌린 \"아\" 소리 단어예요.",
+      "explanation": "hot(뜨거운)이에요. hat은 모자, hut은 오두막이에요. 모음 하나로 뜻이 달라져요."
+    },
+    {
+      "id": "s1-vowel-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "map",
+      "translation": "지도",
+      "choices": [
+        "map",
+        "mop"
+      ],
+      "answer": 0,
+      "hint": "\"애\" 소리였나요, \"아\" 소리였나요?",
+      "explanation": "map(지도)이에요. a는 \"애\", o는 \"아\" 소리예요."
+    }
+  ]
+}

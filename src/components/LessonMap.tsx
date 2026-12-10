@@ -6,6 +6,10 @@ type Props = {
   lessons: Lesson[]
   save: SaveData
   unlocked: Set<string>
+  /** 진단 테스트로 건너뛸 수 있게 된 레슨 */
+  placed: Set<string>
+  /** 지금 할 차례인 레슨 (숨 쉬듯 움직이는 동그라미) */
+  currentId: string | null
   onStartLesson: (lesson: Lesson) => void
   /** 끝낸 레슨의 설명 카드만 다시 보기 */
   onOpenCards: (lesson: Lesson) => void
@@ -25,7 +29,7 @@ function zigzagOffsets(curriculum: Curriculum): Map<string, number> {
   return offsets
 }
 
-export default function LessonMap({ curriculum, lessons, save, unlocked, onStartLesson, onOpenCards }: Props) {
+export default function LessonMap({ curriculum, lessons, save, unlocked, placed, currentId, onStartLesson, onOpenCards }: Props) {
   const offsets = zigzagOffsets(curriculum)
   return (
     <section className="map" aria-label="학습 지도">
@@ -48,7 +52,8 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, onStart
                   const done = Boolean(save.lessons[id])
                   const open = unlocked.has(id)
                   const bm = save.bookmarks[`lesson:${id}`]
-                  const state = done ? 'is-done' : open ? 'is-current' : 'is-locked'
+                  const skippable = !done && placed.has(id) && id !== currentId
+                  const state = done ? 'is-done' : !open ? 'is-locked' : skippable ? 'is-open' : id === currentId ? 'is-current' : 'is-open'
                   return (
                     <div key={id} className={`map-node-wrap offset-${offsets.get(id)}`}>
                       <button
@@ -60,6 +65,7 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, onStart
                         {done ? '⭐' : open ? '▶' : '🔒'}
                       </button>
                       <span className="map-node-label">{lesson.title}</span>
+                      {skippable && <span className="map-node-skip">✅ 건너뛰기 가능</span>}
                       {bm && (
                         <span className="map-node-resume">
                           🔖 이어서 {bm.answeredCount}/{bm.answeredCount + bm.queue.length}

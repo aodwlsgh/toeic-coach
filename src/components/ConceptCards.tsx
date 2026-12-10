@@ -108,7 +108,7 @@ function CardView({ card }: { card: ConceptCard }) {
       )}
 
       {card.table && (
-        <table className="concept-table">
+        <table className={`concept-table${card.table.rows.some(([, b]) => b.length > 8) ? ' is-long' : ''}`}>
           <thead>
             <tr>
               <th>{card.table.head[0]}</th>

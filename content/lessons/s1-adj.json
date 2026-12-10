@@ -1,0 +1,268 @@
+{
+  "id": "s1-adj",
+  "title": "형용사: 꾸미는 자리 두 곳",
+  "intro": "꾸미기 스티커(형용사)는 붙는 자리가 딱 두 곳이에요. 찾아볼까요?",
+  "cards": [
+    {
+      "title": "자리 ①: 이름표 바로 앞",
+      "picture": "🎨",
+      "body": [
+        "형용사는 꾸며 줄 이름표(명사) 바로 앞에 와요.",
+        "한국어 '큰 개'처럼 순서가 같아서 쉬워요!"
+      ],
+      "examples": [
+        {
+          "en": "It is a big dog.",
+          "ko": "그것은 큰 개예요.",
+          "marks": [
+            {
+              "word": "big",
+              "tag": "adj"
+            },
+            {
+              "word": "dog",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "I have a red car.",
+          "ko": "나는 빨간 차가 있어요.",
+          "marks": [
+            {
+              "word": "red",
+              "tag": "adj"
+            },
+            {
+              "word": "car",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "자리 ②: be동사 뒤",
+      "picture": "🌉",
+      "body": [
+        "be동사 다리(am, is, are) 건너편에 형용사가 오면 \"~해요\"가 돼요."
+      ],
+      "examples": [
+        {
+          "en": "My dog is big.",
+          "ko": "내 개는 커요.",
+          "marks": [
+            {
+              "word": "is",
+              "tag": "be"
+            },
+            {
+              "word": "big",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "My cat is small.",
+          "ko": "내 고양이는 작아요.",
+          "marks": [
+            {
+              "word": "is",
+              "tag": "be"
+            },
+            {
+              "word": "small",
+              "tag": "adj"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "순서를 바꾸면 안 돼요",
+      "picture": "🚫",
+      "body": [
+        "a + 꾸미기 + 이름표 순서를 꼭 지켜요.",
+        "이름표 뒤에 꾸미기를 붙이면 틀린 문장이에요."
+      ],
+      "examples": [
+        {
+          "en": "It is a dog big.",
+          "ko": "(틀린 문장) 꾸미기가 이름표 뒤에 있어요.",
+          "wrong": true
+        },
+        {
+          "en": "It is a big dog.",
+          "ko": "그것은 큰 개예요.",
+          "marks": [
+            {
+              "word": "big",
+              "tag": "adj"
+            }
+          ]
+        }
+      ],
+      "tip": "a big dog: a → 꾸미기 → 이름표!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-adj-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "꾸며 주는 말(형용사)을 골라 보세요.",
+      "question": "a big dog",
+      "choices": [
+        "a",
+        "big",
+        "dog"
+      ],
+      "answer": 1,
+      "hint": "\"어떤\" 개인지 알려 주는 말이에요.",
+      "explanation": "big(큰)이 dog(개)를 꾸며 줘요. a big dog = 큰 개."
+    },
+    {
+      "id": "s1-adj-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'빨간 차'를 영어로 바르게 쓴 것을 골라 보세요.",
+      "question": "빨간 차",
+      "choices": [
+        "a red car",
+        "a car red",
+        "red a car"
+      ],
+      "answer": 0,
+      "hint": "a → 꾸미기 → 이름표 순서예요.",
+      "explanation": "a red car가 맞아요. 꾸미기(red)는 이름표(car) 바로 앞에 와요."
+    },
+    {
+      "id": "s1-adj-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "It is a ___ cat.",
+      "translation": "그것은 작은 고양이예요.",
+      "choices": [
+        "small",
+        "sing",
+        "eat"
+      ],
+      "answer": 0,
+      "hint": "고양이를 꾸며 주는 말을 찾아요.",
+      "explanation": "small(작은)이 cat을 꾸며 줘요. sing, eat은 움직임(동사)이에요."
+    },
+    {
+      "id": "s1-adj-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My dog is ___.",
+      "translation": "내 개는 커요.",
+      "choices": [
+        "big",
+        "play",
+        "eat"
+      ],
+      "answer": 0,
+      "hint": "be동사(is) 뒤에 꾸미기가 와요.",
+      "explanation": "is 뒤에 big(큰)이 와서 \"커요\"가 돼요. My dog is big."
+    },
+    {
+      "id": "s1-adj-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She is ___.",
+      "translation": "그녀는 키가 커요.",
+      "choices": [
+        "tall",
+        "eat",
+        "read"
+      ],
+      "answer": 0,
+      "hint": "그녀가 어떤지 알려 주는 말이에요.",
+      "explanation": "She is tall. tall은 \"키가 큰\"이라는 꾸미기예요."
+    },
+    {
+      "id": "s1-adj-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "맞는 문장을 골라 보세요.",
+      "question": "그것은 큰 책이에요.",
+      "choices": [
+        "It is a big book.",
+        "It is a book big.",
+        "It is big a book."
+      ],
+      "answer": 0,
+      "hint": "a → 꾸미기 → 이름표 순서예요.",
+      "explanation": "It is a big book. big은 book 바로 앞에 와요."
+    },
+    {
+      "id": "s1-adj-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 빨간 자동차예요.",
+      "words": [
+        "It",
+        "is",
+        "a",
+        "red",
+        "car"
+      ],
+      "ending": ".",
+      "hint": "a → 빨간(red) → 자동차(car) 순서예요.",
+      "explanation": "It is a red car. 꾸미기 red가 car 앞에 와요."
+    },
+    {
+      "id": "s1-adj-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "내 고양이는 작아요.",
+      "words": [
+        "My",
+        "cat",
+        "is",
+        "small"
+      ],
+      "ending": ".",
+      "hint": "내 고양이는(My cat) → 이에요(is) → 작은(small) 순서예요.",
+      "explanation": "My cat is small. be동사 뒤에 꾸미기가 와요."
+    },
+    {
+      "id": "s1-adj-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "It is a small dog.",
+      "translation": "그것은 작은 개예요.",
+      "choices": [
+        "It is a small dog.",
+        "It is a big dog.",
+        "It is a small cat."
+      ],
+      "answer": 0,
+      "hint": "꾸미기 말과 동물 이름을 잘 들어 보세요.",
+      "explanation": "It is a small dog. 그것은 작은 개예요."
+    },
+    {
+      "id": "s1-adj-010",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They are ___ students.",
+      "translation": "그들은 행복한 학생들이에요.",
+      "choices": [
+        "happy",
+        "sing",
+        "a"
+      ],
+      "answer": 0,
+      "hint": "students를 꾸며 주는 말이에요.",
+      "explanation": "They are happy students. happy가 students를 꾸며 줘요. 여럿이라 a는 쓰지 않아요."
+    }
+  ]
+}

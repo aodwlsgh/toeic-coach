@@ -1,0 +1,242 @@
+{
+  "id": "s1-th",
+  "title": "두 글자 소리: sh · ch · th",
+  "intro": "글자 두 개가 손잡으면 새로운 소리가 생겨요. 같이 들어 볼까요?",
+  "cards": [
+    {
+      "title": "두 글자가 만나면 새 소리",
+      "picture": "🤝",
+      "body": [
+        "s와 h가 붙으면 \"sh\" 한 소리가 돼요. 조용히 하라고 할 때 \"쉬~\" 소리예요.",
+        "c와 h가 붙으면 \"ch\", 기차 \"칙칙\" 할 때의 \"취\" 소리예요.",
+        "t와 h가 붙으면 \"th\", 혀를 이 사이로 살짝 내밀고 내는 소리예요."
+      ],
+      "table": {
+        "head": [
+          "두 글자",
+          "소리"
+        ],
+        "rows": [
+          [
+            "sh",
+            "쉬 (ship, fish)"
+          ],
+          [
+            "ch",
+            "취 (chair, lunch)"
+          ],
+          [
+            "th",
+            "혀를 살짝 내밀고 \"쓰\" (three, math)"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "ship",
+          "ko": "배"
+        },
+        {
+          "en": "fish",
+          "ko": "물고기"
+        },
+        {
+          "en": "chair",
+          "ko": "의자"
+        },
+        {
+          "en": "lunch",
+          "ko": "점심"
+        },
+        {
+          "en": "three",
+          "ko": "셋"
+        },
+        {
+          "en": "math",
+          "ko": "수학"
+        }
+      ]
+    },
+    {
+      "title": "th는 혀를 살짝 내밀어요",
+      "picture": "👅",
+      "body": [
+        "윗니와 아랫니 사이로 혀끝을 살짝 내밀고, 바람을 \"쓰~\" 내보내요.",
+        "혀를 입 안에 두면 s 소리가 되어 버려요.",
+        "sink(싱크대)와 think(생각하다)는 s와 th 하나 차이예요."
+      ],
+      "chips": [
+        {
+          "en": "sink",
+          "ko": "싱크대"
+        },
+        {
+          "en": "think",
+          "ko": "생각하다"
+        },
+        {
+          "en": "tree",
+          "ko": "나무"
+        },
+        {
+          "en": "three",
+          "ko": "셋"
+        }
+      ],
+      "tip": "this처럼 \"ㄷ\"에 가까운 th도 있지만, 그건 나중에 배워요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-th-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "ship의 sh는 어떤 소리일까요?",
+      "question": "ship",
+      "choices": [
+        "쉬",
+        "스",
+        "치"
+      ],
+      "answer": 0,
+      "hint": "조용히 하라고 할 때 내는 소리예요.",
+      "explanation": "sh는 \"쉬\" 소리예요. ship(배)은 \"쉽\"처럼 읽어요."
+    },
+    {
+      "id": "s1-th-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "chair의 ch는 어떤 소리일까요?",
+      "question": "chair",
+      "choices": [
+        "크",
+        "취",
+        "쉬"
+      ],
+      "answer": 1,
+      "hint": "기차 \"칙칙\"의 첫소리예요.",
+      "explanation": "ch는 \"취\" 소리예요. chair(의자)는 \"체어\"처럼 읽어요."
+    },
+    {
+      "id": "s1-th-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "three의 th를 낼 때 혀는 어디에 있을까요?",
+      "question": "three",
+      "choices": [
+        "이 사이로 살짝 내밀어요",
+        "입천장에 붙여요",
+        "목 안쪽으로 말아요"
+      ],
+      "answer": 0,
+      "hint": "거울을 보면 혀끝이 살짝 보여요.",
+      "explanation": "th는 혀끝을 윗니와 아랫니 사이로 살짝 내밀고 바람을 내보내요."
+    },
+    {
+      "id": "s1-th-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "ship",
+      "translation": "배",
+      "choices": [
+        "ship",
+        "chip"
+      ],
+      "answer": 0,
+      "hint": "\"쉬\"였나요, \"취\"였나요?",
+      "explanation": "ship(배)이에요. sh는 \"쉬\", ch는 \"취\" 소리예요."
+    },
+    {
+      "id": "s1-th-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "chair",
+      "translation": "의자",
+      "choices": [
+        "share",
+        "chair"
+      ],
+      "answer": 1,
+      "hint": "\"쉬\"였나요, \"취\"였나요?",
+      "explanation": "chair(의자)예요. ch는 \"취\" 소리예요."
+    },
+    {
+      "id": "s1-th-006",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "think",
+      "translation": "생각하다",
+      "choices": [
+        "sink",
+        "think"
+      ],
+      "answer": 1,
+      "hint": "혀를 내밀고 내는 소리였나요?",
+      "explanation": "think(생각하다)예요. th는 혀를 살짝 내밀고, s는 혀를 입 안에 두고 내요."
+    },
+    {
+      "id": "s1-th-007",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "fish",
+      "translation": "물고기",
+      "choices": [
+        "fit",
+        "fish"
+      ],
+      "answer": 1,
+      "hint": "끝소리가 \"쉬\"였나요?",
+      "explanation": "fish(물고기)예요. 끝의 sh가 \"쉬\" 소리예요."
+    },
+    {
+      "id": "s1-th-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'셋(3)'이라는 뜻의 단어를 골라 보세요.",
+      "question": "셋 (3)",
+      "choices": [
+        "tree",
+        "three",
+        "free"
+      ],
+      "answer": 1,
+      "hint": "혀를 내밀고 내는 th가 들어 있어요.",
+      "explanation": "three(셋)예요. tree는 나무, free는 자유로운이에요."
+    },
+    {
+      "id": "s1-th-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "three",
+      "translation": "셋 (3)",
+      "choices": [
+        "tree",
+        "three"
+      ],
+      "answer": 1,
+      "hint": "혀를 내미는 소리가 들렸나요?",
+      "explanation": "three(셋)예요. tree(나무)에는 th가 없어요."
+    },
+    {
+      "id": "s1-th-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "math",
+      "translation": "수학",
+      "choices": [
+        "mass",
+        "math"
+      ],
+      "answer": 1,
+      "hint": "끝에서 혀를 내미는 소리가 들렸나요?",
+      "explanation": "math(수학)예요. 끝의 th는 혀를 살짝 내밀고 내요."
+    }
+  ]
+}

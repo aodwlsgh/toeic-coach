@@ -19,6 +19,7 @@ const TITLES: Record<SessionKind, string> = {
   retry: '오답 다시 풀기 완료! 📒',
   words: '단어 퀴즈 완료! ⭐',
   weak: '약점 연습 완료! 💪',
+  placement: '진단 테스트 결과 🧭',
 }
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {
@@ -26,15 +27,55 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
   const extended = reward.streakEvents.find((e) => e.kind === 'extended')
   const freezeEarned = reward.streakEvents.some((e) => e.kind === 'freeze-earned')
 
+  if (kind === 'placement') {
+    const units = reward.placement?.units ?? []
+    return (
+      <main className="screen result">
+        <h1 className="title">{TITLES.placement}</h1>
+        <p className="placement-score">
+          {correct} / {total} 맞혔어요
+        </p>
+        <ul className="reward-list placement-list">
+          {units.map((u) => (
+            <li key={u.id} className={u.passed ? 'is-passed' : ''}>
+              <span>{u.title}</span>
+              <strong>{u.passed ? '✅ 건너뛰기 가능' : '📖 배워요'}</strong>
+            </li>
+          ))}
+        </ul>
+        <p className="placement-note">건너뛸 수 있는 레슨도 열려만 있어요. 직접 끝내야 ⭐와 단계 완료 선물을 받아요.</p>
+        <div className="result-coach">
+          <Dalkong size={90} mood="happy" className="mascot" />
+          <div className="coach-bubble">{message}</div>
+        </div>
+        <button className="big-button" onClick={onHome}>
+          학습 지도 보기
+        </button>
+      </main>
+    )
+  }
+
+  const cleared = reward.stagesCleared ?? []
+
   return (
     <main className="screen result">
-      <Confetti pieces={levelUp ? 70 : 40} />
+      <Confetti pieces={levelUp || (reward.stagesCleared ?? []).length > 0 ? 80 : 40} />
       {levelUp && (
         <div className="levelup" role="status">
           🎊 레벨 업! <strong>Lv.{reward.levelAfter}</strong>
         </div>
       )}
       <h1 className="title">{TITLES[kind]}</h1>
+      {cleared.map((c) => (
+        <div key={c.id} className="stage-clear" role="status">
+          <span className="stage-clear-medal">🏅</span>
+          <strong>{c.title} 완료!</strong>
+          <span>
+            선물: ⭐ +{c.xp} XP · 🐚 +{c.shells}
+            {c.freeze ? ' · 🧊 보호권 +1' : ''}
+          </span>
+        </div>
+      ))}
 
       <ul className="reward-list">
         <li>

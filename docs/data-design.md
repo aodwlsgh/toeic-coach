@@ -90,3 +90,9 @@ content/
 - `shop.spent`: 지금까지 쓴 조개 수 (남은 조개 = floor(xp/10) − spent)
 - `shop.owned`: 산 아이템 id 목록 (예: "hat-ribbon")
 - `shop.equipped`: 지금 입은 것 `{ hat?, glasses?, bg? }`
+
+### placement / stageRewards / shop.bonus (v0.12.0, 선택 칸)
+- `placement`: 수준 진단 테스트 결과 `{ doneAt, lessons: 건너뛰기 가능 레슨 id[], units: { id, title, passed }[] }`
+- `stageRewards`: 완료 선물을 받은 단계 id 목록 (예: ["stage1"])
+- `shop.bonus`: 단계 완료 선물로 받은 조개 (남은 조개 = floor(xp/10) + bonus − spent)
+- 책갈피 `placement`: 진단 테스트 이어 풀기. `results`(문제 id → 처음에 맞혔는지), `noRetry: true`

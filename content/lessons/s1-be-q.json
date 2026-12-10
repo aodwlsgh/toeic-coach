@@ -1,0 +1,235 @@
+{
+  "id": "s1-be-q",
+  "title": "be동사로 물어보기",
+  "intro": "be동사를 맨 앞으로 보내면 질문이 돼요. 자리 바꾸기 놀이를 해 볼까요?",
+  "cards": [
+    {
+      "title": "자리를 바꾸면 질문이 돼요",
+      "picture": "❓",
+      "body": [
+        "be동사(am, is, are)를 맨 앞으로 보내요.",
+        "끝에 물음표(?)를 붙이면 '~이에요?' 질문 완성!"
+      ],
+      "table": {
+        "head": [
+          "보통 문장",
+          "질문"
+        ],
+        "rows": [
+          [
+            "You are happy.",
+            "Are you happy?"
+          ],
+          [
+            "She is a teacher.",
+            "Is she a teacher?"
+          ],
+          [
+            "They are hungry.",
+            "Are they hungry?"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Are you hungry?",
+          "ko": "너는 배고프니?",
+          "marks": [
+            {
+              "word": "Are",
+              "tag": "be"
+            }
+          ]
+        },
+        {
+          "en": "Is he tall?",
+          "ko": "그는 키가 크니?",
+          "marks": [
+            {
+              "word": "Is",
+              "tag": "be"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "대답은 Yes / No",
+      "picture": "🙋",
+      "body": [
+        "맞으면 Yes, 아니면 No로 대답해요.",
+        "Are you…? 라고 물으면 I am으로 대답해요. (너? → 나!)"
+      ],
+      "examples": [
+        {
+          "en": "Are you a student?",
+          "ko": "너는 학생이니?"
+        },
+        {
+          "en": "Yes, I am.",
+          "ko": "응, 나는 학생이야."
+        },
+        {
+          "en": "No, I am not.",
+          "ko": "아니, 나는 학생이 아니야."
+        }
+      ],
+      "tip": "Is she…? 라고 물으면 she is로 대답해요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-be-q-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "너는 행복하니?",
+      "choices": [
+        "Are you happy?",
+        "Is you happy?",
+        "Am you happy?"
+      ],
+      "answer": 0,
+      "hint": "you의 be동사 짝꿍을 맨 앞으로!",
+      "explanation": "Are you happy? you의 짝꿍 are가 맨 앞으로 왔어요."
+    },
+    {
+      "id": "s1-be-q-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "그녀는 선생님이니?",
+      "choices": [
+        "Is she a teacher?",
+        "Are she a teacher?",
+        "Am she a teacher?"
+      ],
+      "answer": 0,
+      "hint": "she의 짝꿍은 is예요.",
+      "explanation": "Is she a teacher? she의 짝꿍 is가 맨 앞으로 왔어요."
+    },
+    {
+      "id": "s1-be-q-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "그들은 학생이니?",
+      "choices": [
+        "Is they students?",
+        "Are they students?",
+        "Am they students?"
+      ],
+      "answer": 1,
+      "hint": "they의 짝꿍은 are예요.",
+      "explanation": "Are they students? they의 짝꿍 are가 맨 앞으로 왔어요."
+    },
+    {
+      "id": "s1-be-q-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "그는 키가 크니?",
+      "choices": [
+        "Is he tall?",
+        "Are he tall?",
+        "Am he tall?"
+      ],
+      "answer": 0,
+      "hint": "he는 she, it과 같은 옷을 입어요.",
+      "explanation": "Is he tall? he의 짝꿍 is가 맨 앞으로 왔어요."
+    },
+    {
+      "id": "s1-be-q-005",
+      "type": "choice",
+      "level": 1,
+      "prompt": "질문에 맞는 대답을 골라 보세요.",
+      "question": "Are you hungry?",
+      "choices": [
+        "Yes, I am.",
+        "Yes, you are.",
+        "Yes, it is."
+      ],
+      "answer": 0,
+      "hint": "\"너?\"라고 물으면 \"나!\"로 대답해요.",
+      "explanation": "Are you hungry? → Yes, I am. you로 물으면 I로 대답해요."
+    },
+    {
+      "id": "s1-be-q-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "질문에 맞는 대답을 골라 보세요.",
+      "question": "Is she happy?",
+      "choices": [
+        "No, he is not.",
+        "No, she is not.",
+        "No, I am not."
+      ],
+      "answer": 1,
+      "hint": "그녀(she)에 대해 물었어요.",
+      "explanation": "Is she happy? → No, she is not. she로 물으면 she로 대답해요."
+    },
+    {
+      "id": "s1-be-q-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "너는 배고프니?",
+      "words": [
+        "Are",
+        "you",
+        "hungry"
+      ],
+      "ending": "?",
+      "hint": "be동사(Are)가 맨 앞에 와요.",
+      "explanation": "Are you hungry? be동사가 맨 앞, 끝에 물음표!"
+    },
+    {
+      "id": "s1-be-q-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 고양이니?",
+      "words": [
+        "Is",
+        "it",
+        "a",
+        "cat"
+      ],
+      "ending": "?",
+      "hint": "Is → it → a cat 순서예요.",
+      "explanation": "Is it a cat? it의 짝꿍 is가 맨 앞에 와요."
+    },
+    {
+      "id": "s1-be-q-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Are they happy?",
+      "translation": "그들은 행복하니?",
+      "choices": [
+        "Are they happy?",
+        "Are we happy?",
+        "Is he happy?"
+      ],
+      "answer": 0,
+      "hint": "두 번째 단어를 잘 들어 보세요.",
+      "explanation": "Are they happy? 그들은 행복하니?"
+    },
+    {
+      "id": "s1-be-q-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "Is it a dog?",
+      "translation": "그것은 개니?",
+      "choices": [
+        "그것은 개예요.",
+        "그것은 개니?",
+        "그것은 고양이니?"
+      ],
+      "answer": 1,
+      "hint": "첫 단어가 Is였나요? 그러면 질문이에요.",
+      "explanation": "Is it a dog? be동사로 시작하니까 질문이에요. 그것은 개니?"
+    }
+  ]
+}

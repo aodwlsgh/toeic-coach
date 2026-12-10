@@ -1958,6 +1958,19 @@
   font-size: 1.25rem;
   color: var(--accent-ink);
 }
+/* 오른쪽 칸이 긴 표 (문장 바꾸기 표 등): 두 칸을 반씩, 글자는 줄바꿈 */
+.concept-table.is-long {
+  table-layout: fixed;
+}
+.concept-table.is-long th:last-child,
+.concept-table.is-long td:last-child {
+  width: 50%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.concept-table.is-long td:last-child {
+  font-size: 1.05rem;
+}
 
 .concept-examples {
   width: 100%;
@@ -2879,4 +2892,92 @@ button.hero-art {
 
 .shop-item-price.is-poor {
   color: var(--faint);
+}
+
+/* ── 수준 진단 테스트 · 단계 완료 ── */
+.placement-score {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--muted-strong);
+  text-align: center;
+}
+.placement-list li strong {
+  font-size: 0.95rem;
+  color: var(--muted-strong);
+}
+.placement-list li.is-passed strong {
+  color: var(--ok);
+}
+.placement-note {
+  margin: 12px 4px 0;
+  font-size: 0.9rem;
+  color: var(--muted-strong);
+  line-height: 1.5;
+  text-align: center;
+}
+.stage-clear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff1c9, #ffd9a8);
+  color: #6b3d0c;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(214, 140, 40, 0.25);
+  animation: card-in 0.5s ease-out;
+}
+.stage-clear-medal {
+  font-size: 2.4rem;
+}
+.stage-clear strong {
+  font-size: 1.2rem;
+}
+.stage-clear span:last-child {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.placement-card {
+  text-align: left;
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgba(120, 80, 30, 0.12);
+}
+.placement-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.placement-card-icon {
+  font-size: 2.2rem;
+}
+.placement-card-head strong {
+  display: block;
+  font-size: 1.1rem;
+}
+.placement-card-head span {
+  font-size: 0.9rem;
+  color: var(--muted-strong);
+  line-height: 1.45;
+}
+.map-node.is-open {
+  background: var(--surface);
+  color: var(--accent-ink);
+  border: 3px dashed var(--accent);
+}
+.map-node-skip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-clear {
+    animation: none;
+  }
 }

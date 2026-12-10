@@ -4,38 +4,112 @@
       "id": "stage1",
       "title": "1단계 왕초보 탈출",
       "units": [
-        { "id": "s1-u0", "title": "맛보기", "lessons": ["sample"] },
-        { "id": "s1-u1", "title": "알파벳 소리 규칙", "lessons": ["s1-abc"] },
-        { "id": "s1-u2", "title": "품사: 명사·동사·형용사", "lessons": ["s1-pos"] },
-        { "id": "s1-u3", "title": "be동사 (am, is, are)", "lessons": ["s1-be"] },
-        { "id": "s1-u4", "title": "일반동사", "lessons": ["s1-verb"] }
+        {
+          "id": "s1-u0",
+          "title": "맛보기",
+          "lessons": [
+            "sample"
+          ]
+        },
+        {
+          "id": "s1-u1",
+          "title": "알파벳 소리 규칙",
+          "lessons": [
+            "s1-abc",
+            "s1-vowel",
+            "s1-th"
+          ]
+        },
+        {
+          "id": "s1-u2",
+          "title": "품사: 명사·동사·형용사",
+          "lessons": [
+            "s1-pos",
+            "s1-noun",
+            "s1-adj"
+          ]
+        },
+        {
+          "id": "s1-u3",
+          "title": "be동사 (am, is, are)",
+          "lessons": [
+            "s1-be",
+            "s1-be-not",
+            "s1-be-q"
+          ]
+        },
+        {
+          "id": "s1-u4",
+          "title": "일반동사",
+          "lessons": [
+            "s1-verb",
+            "s1-verb-not",
+            "s1-verb-q"
+          ]
+        }
       ]
     },
     {
       "id": "stage2",
       "title": "2단계 기초 문장 만들기",
       "units": [
-        { "id": "s2-u1", "title": "시제: 현재·과거·미래", "lessons": [] },
-        { "id": "s2-u2", "title": "조동사", "lessons": [] },
-        { "id": "s2-u3", "title": "전치사", "lessons": [] },
-        { "id": "s2-u4", "title": "기초 문장 모양 5가지", "lessons": [] }
+        {
+          "id": "s2-u1",
+          "title": "시제: 현재·과거·미래",
+          "lessons": []
+        },
+        {
+          "id": "s2-u2",
+          "title": "조동사",
+          "lessons": []
+        },
+        {
+          "id": "s2-u3",
+          "title": "전치사",
+          "lessons": []
+        },
+        {
+          "id": "s2-u4",
+          "title": "기초 문장 모양 5가지",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "stage3",
       "title": "3단계 토익 맛보기",
       "units": [
-        { "id": "s3-u1", "title": "비즈니스 기초 어휘", "lessons": [] },
-        { "id": "s3-u2", "title": "짧은 듣기·응답 패턴 (Part 1·2)", "lessons": [] },
-        { "id": "s3-u3", "title": "기초 문법 문제 (Part 5)", "lessons": [] }
+        {
+          "id": "s3-u1",
+          "title": "비즈니스 기초 어휘",
+          "lessons": []
+        },
+        {
+          "id": "s3-u2",
+          "title": "짧은 듣기·응답 패턴 (Part 1·2)",
+          "lessons": []
+        },
+        {
+          "id": "s3-u3",
+          "title": "기초 문법 문제 (Part 5)",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "stage4",
       "title": "4단계 실전 입문",
       "units": [
-        { "id": "s4-u1", "title": "토익 빈출 문법", "lessons": [] },
-        { "id": "s4-u2", "title": "짧은 독해", "lessons": [] }
+        {
+          "id": "s4-u1",
+          "title": "토익 빈출 문법",
+          "lessons": []
+        },
+        {
+          "id": "s4-u2",
+          "title": "짧은 독해",
+          "lessons": []
+        }
       ]
     }
   ]

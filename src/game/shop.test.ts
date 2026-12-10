@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createEmptySave } from '../storage/save.ts'
-import { buyItem, currentLook, SHOP_ITEMS, shellBalance, shellsGained, toggleEquip } from './shop.ts'
+import { addBonusShells, buyItem, currentLook, SHOP_ITEMS, shellBalance, shellsGained, toggleEquip } from './shop.ts'
 import { ITEM_ART } from '../components/dalkong-items.ts'
 
 const NOW = new Date('2026-12-10T12:00:00Z')
@@ -59,5 +59,17 @@ describe('사기 / 입기', () => {
   it('모든 물건에 그림이 있고, id가 겹치지 않는다', () => {
     expect(new Set(SHOP_ITEMS.map((i) => i.id)).size).toBe(SHOP_ITEMS.length)
     for (const i of SHOP_ITEMS) expect(ITEM_ART[i.id], i.id).toBeTruthy()
+  })
+})
+
+describe('선물 조개', () => {
+  it('선물 조개는 남은 조개에 더해지고, 물건을 사도 사라지지 않음', () => {
+    let s = addBonusShells(rich(300), 50)
+    expect(shellBalance(s)).toBe(80)
+    const r = buyItem(s, 'hat-ribbon')
+    expect(r.ok).toBe(true)
+    if (r.ok) s = r.save
+    expect(s.shop?.bonus).toBe(50)
+    expect(shellBalance(s)).toBe(40)
   })
 })

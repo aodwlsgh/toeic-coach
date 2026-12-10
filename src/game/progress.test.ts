@@ -151,3 +151,64 @@ describe('복습 계열 (리뷰 테스트 · 오답 다시 풀기)', () => {
     expect(bookmarkKey('retry')).toBe('retry')
   })
 })
+
+describe('단계 완료 선물', () => {
+  const stages = [{ id: 'stage1', title: '1단계 왕초보 탈출', lessons: ['L1', 'L2'] }]
+  const ctx = { stages }
+
+  it('단계의 마지막 레슨을 끝내면 보호권 +1, 보너스 XP 200, 선물 조개 50 (한 번만)', () => {
+    let save = applyWholeSession(createEmptySave(now), 'lesson', 'L1', play(['a'], [true]), now, ctx).save
+    expect(save.stageRewards).toBeUndefined()
+    const freezesBefore = save.streak.freezes
+    const r = applyWholeSession(save, 'lesson', 'L2', play(['b'], [true]), now, ctx)
+    save = r.save
+    expect(r.reward.stagesCleared).toEqual([{ id: 'stage1', title: '1단계 왕초보 탈출', xp: 200, shells: 50, freeze: true }])
+    expect(r.reward.xp).toBe(10 + 20 + 10 + 200)
+    expect(save.streak.freezes).toBe(freezesBefore + 1)
+    expect(save.shop?.bonus).toBe(50)
+    expect(save.stageRewards).toEqual(['stage1'])
+    expect(r.reward.shells).toBe(Math.floor(save.xp / 10) - Math.floor((save.xp - r.reward.xp) / 10) + 50)
+    // 다시 끝내도 선물은 한 번만
+    const again = applyWholeSession(save, 'lesson', 'L2', play(['b'], [true]), now, ctx)
+    expect(again.reward.stagesCleared).toEqual([])
+    expect(again.save.shop?.bonus).toBe(50)
+  })
+
+  it('보호권이 이미 2개면 보호권은 그대로, XP와 조개만', () => {
+    let save = applyWholeSession(createEmptySave(now), 'lesson', 'L1', play(['a'], [true]), now, ctx).save
+    save = { ...save, streak: { ...save.streak, freezes: 2 } }
+    const r = applyWholeSession(save, 'lesson', 'L2', play(['b'], [true]), now, ctx)
+    expect(r.reward.stagesCleared[0].freeze).toBe(false)
+    expect(r.save.streak.freezes).toBe(2)
+  })
+})
+
+describe('수준 진단 테스트', () => {
+  const lesson = (id: string, qid: string) => ({ id, title: id, intro: '', questions: [q(qid)] })
+  const units = [
+    { id: 'u1', title: '유닛1', lessons: [lesson('A', 'a')] },
+    { id: 'u2', title: '유닛2', lessons: [lesson('B', 'b')] },
+  ]
+  const ctx = { placement: { units, warmup: ['sample'] } }
+
+  it('기록·XP·하트·연속일은 그대로, 맞힌 유닛 레슨만 열림 (다시 도전 없음)', () => {
+    const start = { ...createEmptySave(now), hearts: 0 }
+    let s = startSession([q('a'), q('b')], { noRetry: true })
+    s = goNext(submitAnswer(s, right, now))
+    s = goNext(submitAnswer(s, wrong, now))
+    expect(s.finished).toBe(true)
+    const { save, reward } = applyWholeSession(start, 'placement', undefined, s, now, ctx)
+    expect(save.history).toEqual([])
+    expect(save.xp).toBe(0)
+    expect(save.hearts).toBe(0)
+    expect(save.streak.count).toBe(0)
+    expect(save.placement?.lessons).toEqual(['sample', 'A'])
+    expect(reward.placement?.units.map((u) => u.passed)).toEqual([true, false])
+  })
+
+  it('다시 봐도 전에 열린 레슨은 닫히지 않음', () => {
+    const first = applyWholeSession(createEmptySave(now), 'placement', undefined, play(['a', 'b'], [true, false]), now, ctx).save
+    const second = applyWholeSession(first, 'placement', undefined, play(['a', 'b'], [false, true]), now, ctx).save
+    expect(second.placement?.lessons.sort()).toEqual(['A', 'B', 'sample'])
+  })
+})

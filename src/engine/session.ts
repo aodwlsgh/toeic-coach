@@ -31,10 +31,13 @@ export type SessionState = {
   lastCorrect: boolean
   records: AnswerRecord[]
   finished: boolean
+  /** true면 틀린 문제를 끝에 다시 내지 않는다 (수준 진단 테스트) */
+  noRetry?: boolean
 }
 
-export function startSession(questions: Question[]): SessionState {
+export function startSession(questions: Question[], options: { noRetry?: boolean } = {}): SessionState {
   return {
+    ...(options.noRetry ? { noRetry: true } : {}),
     queue: questions.map((question) => ({ question, retry: 0 })),
     answeredCount: 0,
     firstTryCorrect: 0,
@@ -55,7 +58,8 @@ export function progress(state: SessionState): number {
   if (state.finished) return 1
   const done = state.answeredCount
   const remaining = state.queue.length - (state.phase === 'feedback' ? 1 : 0)
-  const pendingRetry = state.phase === 'feedback' && !state.lastCorrect && state.queue[0].retry < MAX_RETRIES_PER_QUESTION ? 1 : 0
+  const pendingRetry =
+    !state.noRetry && state.phase === 'feedback' && !state.lastCorrect && state.queue[0].retry < MAX_RETRIES_PER_QUESTION ? 1 : 0
   return done / (done + remaining + pendingRetry)
 }
 
@@ -79,7 +83,7 @@ export function goNext(state: SessionState): SessionState {
   if (state.finished || state.phase !== 'feedback') return state
   const [item, ...rest] = state.queue
   const queue =
-    !state.lastCorrect && item.retry < MAX_RETRIES_PER_QUESTION
+    !state.noRetry && !state.lastCorrect && item.retry < MAX_RETRIES_PER_QUESTION
       ? [...rest, { question: item.question, retry: item.retry + 1 }]
       : rest
   return { ...state, queue, phase: 'answering', lastCorrect: false, finished: queue.length === 0 }
@@ -92,6 +96,8 @@ export type Bookmark = {
   answeredCount: number
   firstTryCorrect: number
   total: number
+  /** 틀린 문제를 다시 내지 않는 판 (수준 진단 테스트) */
+  noRetry?: boolean
 }
 
 /**
@@ -105,6 +111,7 @@ export function toBookmark(state: SessionState): Bookmark {
     answeredCount: s.answeredCount,
     firstTryCorrect: s.firstTryCorrect,
     total: s.total,
+    ...(s.noRetry ? { noRetry: true } : {}),
   }
 }
 
@@ -128,5 +135,6 @@ export function resumeSession(bookmark: Bookmark, findQuestion: (id: string) => 
     lastCorrect: false,
     records: [],
     finished: queue.length === 0,
+    ...(bookmark.noRetry ? { noRetry: true } : {}),
   }
 }

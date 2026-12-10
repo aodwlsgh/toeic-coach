@@ -1,5 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { coach, curriculum, lessonOfQuestion, lessons, lessonsInOrder, questionPool, unlockedLessonIds, wordDict } from './content'
+import {
+  coach,
+  curriculum,
+  finishContext,
+  lessonOfQuestion,
+  lessons,
+  lessonsInOrder,
+  placementUnits,
+  questionPool,
+  unlockedLessonIds,
+  wordDict,
+} from './content'
+import { buildPlacementTest } from './game/placement'
 import { isWordId, lookupWord, splitWords, wordQuestionById } from './content/words'
 import type { Lesson, Question } from './content/types'
 import { answerSpeech, pick } from './engine/grade'
@@ -9,8 +21,8 @@ import {
   bookmarkKey,
   createBookmark,
   finishBookmark,
-  isReviewKind,
   settleOnOpen,
+  usesHearts,
   type Reward,
   type SessionKind,
 } from './game/progress'
@@ -68,6 +80,23 @@ function findQuestion(id: string): Question | undefined {
   return questionById.get(id)
 }
 
+/** 판을 끝내거나 멈췄을 때 돌아갈 탭 */
+function returnTab(kind: SessionKind): Tab {
+  if (kind === 'words') return 'wrong'
+  if (kind === 'weak') return 'review'
+  if (kind === 'placement') return 'learn'
+  return 'home'
+}
+
+/** 수준 진단 테스트를 끝냈을 때 달콩이 한마디 */
+function placementMessage(reward: Reward): string {
+  const passed = reward.placement?.units.filter((u) => u.passed).length ?? 0
+  if (passed === 0) return '처음부터 차근차근 가면 돼요! 달콩이가 하나씩 알려 줄게요 🦦'
+  const total = reward.placement?.units.length ?? 0
+  if (passed === total) return '와! 1단계를 거의 다 알고 있네요. 모르는 것만 골라서 복습해 봐요 ✨'
+  return `${passed}개 유닛은 건너뛸 수 있어요! 나머지를 같이 공부해 봐요 💪`
+}
+
 /** 약점 인사말을 마지막으로 보여 준 날 (하루 한 번만 알려 주기) */
 const WEAK_HINT_KEY = 'toeic-coach:weak-hint-day'
 function weakHintShownToday(): boolean {
@@ -112,7 +141,7 @@ function readBeforeRestore(): SaveData | null {
 function loadInitial(): { save: SaveData; events: StreakEvent[]; saved: boolean } {
   const now = new Date()
   const loaded = loadSave(window.localStorage, now).data
-  const { save, events } = settleOnOpen(loaded, now)
+  const { save, events } = settleOnOpen(loaded, now, finishContext)
   return { save, events, saved: writeSave(window.localStorage, save) }
 }
 
@@ -151,7 +180,7 @@ export default function App() {
     const onVisible = () => {
       if (document.visibilityState !== 'visible') return
       setNow(new Date())
-      const { save: settled, events } = settleOnOpen(saveRef.current, new Date())
+      const { save: settled, events } = settleOnOpen(saveRef.current, new Date(), finishContext)
       if (settled === saveRef.current) return
       commit(settled)
       setCoachMessage(greeting(settled, events))
@@ -174,7 +203,7 @@ export default function App() {
     } catch {
       // 되돌리기용 보관에 실패해도 불러오기는 한다
     }
-    const { save: settled, events } = settleOnOpen(data, new Date())
+    const { save: settled, events } = settleOnOpen(data, new Date(), finishContext)
     commit(settled)
     setCoachMessage(greeting(settled, events))
   }
@@ -182,7 +211,7 @@ export default function App() {
     const before = readBeforeRestore()
     if (!before) return
     if (!window.confirm('백업을 불러오기 전 기록으로 되돌릴까요?')) return
-    const { save: settled, events } = settleOnOpen(before, new Date())
+    const { save: settled, events } = settleOnOpen(before, new Date(), finishContext)
     commit(settled)
     setCoachMessage(greeting(settled, events))
     try {
@@ -230,7 +259,9 @@ export default function App() {
   }, [screen])
 
   const completed = useMemo(() => new Set(Object.keys(save.lessons)), [save.lessons])
-  const unlocked = useMemo(() => unlockedLessonIds(completed), [completed])
+  // 수준 진단 테스트로 건너뛸 수 있게 열린 레슨
+  const placed = useMemo(() => new Set(save.placement?.lessons ?? []), [save.placement])
+  const unlocked = useMemo(() => unlockedLessonIds(completed, placed), [completed, placed])
   // 시작해 본 레슨: 끝냈거나, 문제를 풀어 봤거나, 책갈피가 있는 레슨 (퀘스트에는 이 레슨들 문제만 나온다)
   const started = useMemo(() => {
     const ids = new Set(completed)
@@ -241,7 +272,7 @@ export default function App() {
     for (const key of Object.keys(save.bookmarks)) if (key.startsWith('lesson:')) ids.add(key.slice('lesson:'.length))
     return ids
   }, [completed, save.history, save.bookmarks])
-  const pool = useMemo(() => questionPool(completed, started), [completed, started])
+  const pool = useMemo(() => questionPool(completed, started, placed), [completed, started, placed])
   const questSize = Math.min(pool.length, 15)
   const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
   const today = dayKey(now)
@@ -273,7 +304,11 @@ export default function App() {
     }),
     [qHistory],
   )
-  const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
+  // 다음 레슨: 건너뛴 레슨은 빼고, 아직 안 끝낸 열린 레슨 중 맨 앞
+  const nextLesson =
+    lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id) && !placed.has(l.id)) ??
+    lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ??
+    null
   const goHome = (tab: Tab = 'home') => {
     setNow(new Date())
     setScreen({ name: 'home', tab })
@@ -296,9 +331,9 @@ export default function App() {
    * 레슨/퀘스트 시작: 책갈피가 있으면 이어서, 없으면 새로.
    * build는 새로 시작할 때만 문제를 고른다.
    */
-  const play = (kind: SessionKind, build: () => Question[], lessonId?: string) => {
+  const play = (kind: SessionKind, build: () => Question[], lessonId?: string, options: { noRetry?: boolean } = {}) => {
     const current = saveRef.current
-    if (!isReviewKind(kind) && current.hearts === 0) {
+    if (usesHearts(kind) && current.hearts === 0) {
       setScreen({ name: 'hearts-out' })
       return
     }
@@ -311,7 +346,7 @@ export default function App() {
     }
     const questions = build()
     if (questions.length === 0) return
-    const session = startSession(questions)
+    const session = startSession(questions, options)
     commit(createBookmark(current, kind, lessonId, toBookmark(session), new Date()))
     setScreen({ name: 'play', kind, key, session, round: Date.now(), lessonId })
   }
@@ -329,6 +364,7 @@ export default function App() {
     commit(next)
   }
   const startLesson = (lesson: Lesson) => play('lesson', () => lesson.questions, lesson.id)
+  const startPlacement = () => play('placement', () => buildPlacementTest(placementUnits), undefined, { noRetry: true })
 
   /** 문제 하나 풀 때마다 바로 저장 */
   const answered = (key: string, record: AnswerRecord, session: SessionState) => {
@@ -336,7 +372,7 @@ export default function App() {
   }
 
   const finish = (kind: SessionKind, key: string, session: SessionState) => {
-    const result = finishBookmark(saveRef.current, key, new Date())
+    const result = finishBookmark(saveRef.current, key, new Date(), finishContext)
     if (!result) {
       goHome()
       return
@@ -348,7 +384,9 @@ export default function App() {
     const message =
       kind === 'recovery'
         ? '하트가 돌아왔어요! 다시 힘내서 가 봐요 💪'
-        : pick(good ? coach.finishGood : coach.finishOkay, Math.random)
+        : kind === 'placement'
+          ? placementMessage(reward)
+          : pick(good ? coach.finishGood : coach.finishOkay, Math.random)
     setCoachMessage(greeting(next, []))
     setScreen({ name: 'result', kind, reward, correct: session.firstTryCorrect, total: session.total, message })
   }
@@ -401,8 +439,11 @@ export default function App() {
                 curriculum={curriculum}
                 lessons={lessonsInOrder}
                 unlocked={unlocked}
+                placed={placed}
+                currentId={nextLesson?.id ?? null}
                 onStartLesson={startLesson}
                 onOpenCards={(lesson) => setScreen({ name: 'cards', lessonId: lesson.id })}
+                onStartPlacement={startPlacement}
               />
             )}
             {screen.tab === 'wrong' && (
@@ -475,7 +516,7 @@ export default function App() {
           autoSpeak={save.settings.autoSpeak ?? false}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
-          onQuit={() => pause({ name: 'home', tab: screen.kind === 'words' ? 'wrong' : screen.kind === 'weak' ? 'review' : 'home' })}
+          onQuit={() => pause({ name: 'home', tab: returnTab(screen.kind) })}
           onHeartsOut={() => pause({ name: 'hearts-out' })}
           lesson={screen.lessonId ? lessons.find((l) => l.id === screen.lessonId) : undefined}
           lessonOf={(id) => lessonOfQuestion.get(id)}
@@ -509,7 +550,7 @@ export default function App() {
           correct={screen.correct}
           total={screen.total}
           message={screen.message}
-          onHome={() => goHome(screen.kind === 'words' ? 'wrong' : screen.kind === 'weak' ? 'review' : 'home')}
+          onHome={() => goHome(returnTab(screen.kind))}
         />
       )}
       {screen.name === 'hearts-out' && (

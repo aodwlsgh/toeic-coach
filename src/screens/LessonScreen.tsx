@@ -6,7 +6,7 @@ import OrderAnswer from '../components/OrderAnswer'
 import SpeakButton from '../components/SpeakButton'
 import TappableText from '../components/WordTap'
 import type { CoachLines, Lesson, Question } from '../content/types'
-import { isReviewKind, type SessionKind } from '../game/progress'
+import { usesHearts as kindUsesHearts, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
 import { speak, speechSupported } from '../sound/speech'
 import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleWords, type UserAnswer } from '../engine/grade'
@@ -40,7 +40,7 @@ export default function LessonScreen(props: Props) {
   const [cards, setCards] = useState<{ lesson: Lesson; mode: 'start' | 'peek' } | null>(() =>
     kind === 'lesson' && lesson?.cards?.length && initialSession.answeredCount === 0 ? { lesson, mode: 'start' } : null,
   )
-  const usesHearts = !isReviewKind(kind)
+  const usesHearts = kindUsesHearts(kind)
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
   const question = currentQuestion(session)
@@ -48,7 +48,8 @@ export default function LessonScreen(props: Props) {
 
   if (!question) return null
   const cardsLesson = lessonOf(question.id)
-  const canPeek = Boolean(cardsLesson?.cards?.length)
+  // 수준 진단 테스트에서는 설명 카드를 열 수 없다 (실력을 재는 중이니까)
+  const canPeek = kind !== 'placement' && Boolean(cardsLesson?.cards?.length)
 
   if (cards?.mode === 'start') {
     return <ConceptCards lesson={cards.lesson} mode="start" onDone={() => setCards(null)} onQuit={onQuit} />
@@ -100,6 +101,10 @@ export default function LessonScreen(props: Props) {
         {usesHearts ? (
           <span key={hearts} className={`lesson-hearts ${hearts <= 1 ? 'is-low' : ''}`} aria-label={`하트 ${hearts}개`}>
             ❤️ {hearts}
+          </span>
+        ) : kind === 'placement' ? (
+          <span className="lesson-hearts recovery" aria-label="수준 진단 테스트: 하트가 줄지 않아요">
+            🧭 진단
           </span>
         ) : kind === 'recovery' ? (
           <span className="lesson-hearts recovery" aria-label="하트 충전 중">

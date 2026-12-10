@@ -1,0 +1,229 @@
+{
+  "id": "s1-verb-not",
+  "title": "일반동사 + not: 안 해요",
+  "intro": "일반동사 문장은 not 혼자 못 와요. 도우미 do를 불러야 해요!",
+  "cards": [
+    {
+      "title": "도우미 do not을 불러요",
+      "picture": "🤝",
+      "body": [
+        "be동사가 없는 문장(일반동사 문장)에서는 not이 혼자 못 와요.",
+        "동사 앞에 do not을 넣으면 '~하지 않아요'가 돼요."
+      ],
+      "examples": [
+        {
+          "en": "I do not like milk.",
+          "ko": "나는 우유를 좋아하지 않아요.",
+          "marks": [
+            {
+              "word": "like",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "They do not play soccer.",
+          "ko": "그들은 축구를 하지 않아요.",
+          "marks": [
+            {
+              "word": "play",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "He·She·It에는 does not",
+      "picture": "👕",
+      "body": [
+        "He, She, It 뒤에서는 do 대신 does를 써요.",
+        "이때 동사의 s는 does가 가져가요. 동사는 원래 모양으로 돌아가요!"
+      ],
+      "table": {
+        "head": [
+          "보통 문장",
+          "not 문장"
+        ],
+        "rows": [
+          [
+            "She likes milk.",
+            "She does not like milk."
+          ],
+          [
+            "He plays soccer.",
+            "He does not play soccer."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She does not likes milk.",
+          "ko": "(틀린 문장) s가 두 번 붙었어요.",
+          "wrong": true
+        }
+      ],
+      "tip": "don't처럼 줄여 쓰는 모양은 나중에 배워요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-verb-not-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ not like milk.",
+      "translation": "나는 우유를 좋아하지 않아요.",
+      "choices": [
+        "do",
+        "does",
+        "am"
+      ],
+      "answer": 0,
+      "hint": "I와 함께 쓰는 도우미예요.",
+      "explanation": "I do not like milk. I 뒤에는 do not을 써요."
+    },
+    {
+      "id": "s1-verb-not-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ not like milk.",
+      "translation": "그녀는 우유를 좋아하지 않아요.",
+      "choices": [
+        "do",
+        "does",
+        "is"
+      ],
+      "answer": 1,
+      "hint": "She, He, It에는 s가 붙은 도우미를 써요.",
+      "explanation": "She does not like milk. She 뒤에는 does not을 써요."
+    },
+    {
+      "id": "s1-verb-not-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They ___ not eat bread.",
+      "translation": "그들은 빵을 먹지 않아요.",
+      "choices": [
+        "do",
+        "does",
+        "are"
+      ],
+      "answer": 0,
+      "hint": "They는 I, You, We와 같은 도우미를 써요.",
+      "explanation": "They do not eat bread. They 뒤에는 do not을 써요."
+    },
+    {
+      "id": "s1-verb-not-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He does not ___ soccer.",
+      "translation": "그는 축구를 하지 않아요.",
+      "choices": [
+        "play",
+        "plays"
+      ],
+      "answer": 0,
+      "hint": "does가 이미 s를 가져갔어요.",
+      "explanation": "He does not play soccer. does 뒤의 동사는 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-not-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We do not ___ books.",
+      "translation": "우리는 책을 읽지 않아요.",
+      "choices": [
+        "read",
+        "reads"
+      ],
+      "answer": 0,
+      "hint": "We에는 s를 붙이지 않아요.",
+      "explanation": "We do not read books. do not 뒤의 동사는 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-not-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "맞는 문장을 골라 보세요.",
+      "question": "그는 우유를 마시지 않아요.",
+      "choices": [
+        "He does not drink milk.",
+        "He do not drink milk.",
+        "He does not drinks milk."
+      ],
+      "answer": 0,
+      "hint": "He에는 does, 그리고 동사는 원래 모양!",
+      "explanation": "He does not drink milk. does가 s를 가져가서 drink는 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-not-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "맞는 문장을 골라 보세요.",
+      "question": "나는 고양이를 좋아하지 않아요.",
+      "choices": [
+        "I not like cats.",
+        "I do not like cats.",
+        "I does not like cats."
+      ],
+      "answer": 1,
+      "hint": "not은 혼자 못 와요. I의 도우미는?",
+      "explanation": "I do not like cats. I 뒤에는 do not을 써요."
+    },
+    {
+      "id": "s1-verb-not-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 축구를 하지 않아요.",
+      "words": [
+        "I",
+        "do",
+        "not",
+        "play",
+        "soccer"
+      ],
+      "ending": ".",
+      "hint": "나는(I) → 안 해요(do not) → 축구를 하다(play soccer) 순서예요.",
+      "explanation": "I do not play soccer. 동사 앞에 do not을 넣어요."
+    },
+    {
+      "id": "s1-verb-not-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 빵을 먹지 않아요.",
+      "words": [
+        "She",
+        "does",
+        "not",
+        "eat",
+        "bread"
+      ],
+      "ending": ".",
+      "hint": "She → does not → eat → bread 순서예요.",
+      "explanation": "She does not eat bread. She에는 does not, eat은 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-not-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "He does not like cats.",
+      "translation": "그는 고양이를 좋아하지 않아요.",
+      "choices": [
+        "He likes cats.",
+        "He does not like cats.",
+        "We do not like cats."
+      ],
+      "answer": 1,
+      "hint": "\"더즈 낫\"이 들렸나요?",
+      "explanation": "He does not like cats. 그는 고양이를 좋아하지 않아요."
+    }
+  ]
+}

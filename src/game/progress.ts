@@ -4,19 +4,38 @@ import type { AnswerRecord, Bookmark, SessionState } from '../engine/session.ts'
 import { addAnswers, completeLesson, MAX_HEARTS, type SaveData, type SavedBookmark } from '../storage/save.ts'
 import { dayKey } from './day.ts'
 import { levelInfo, XP } from './level.ts'
-import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
-import { shellsGained } from './shop.ts'
+import { placementOutcome, type PlacementOutcome, type PlacementUnit } from './placement.ts'
+import { MAX_FREEZES, recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
+import { addBonusShells, shellsGained } from './shop.ts'
 
 /**
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
  * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기 / words: 단어장 뜻 맞히기
- * weak: 약점 리포트의 레슨별 약점 연습
+ * weak: 약점 리포트의 레슨별 약점 연습 / placement: 수준 진단 테스트
  */
-export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak'
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement'
 
 /** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
 export function isReviewKind(kind: SessionKind): boolean {
   return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words' || kind === 'weak'
+}
+
+/** 하트를 쓰는 판인지: 복습 계열과 수준 진단 테스트는 하트가 줄지 않는다 (0개여도 시작 가능) */
+export function usesHearts(kind: SessionKind): boolean {
+  return !isReviewKind(kind) && kind !== 'placement'
+}
+
+/** 단계를 처음 다 끝냈을 때 선물 */
+export const STAGE_CLEAR_XP = 200
+export const STAGE_CLEAR_SHELLS = 50
+
+export type StageInfo = { id: string; title: string; lessons: string[] }
+export type StageClear = { id: string; title: string; xp: number; shells: number; freeze: boolean }
+
+/** 끝낼 때 필요한 학습 지도 정보 (단계 완료 선물, 수준 진단 결과 계산용) */
+export type FinishContext = {
+  stages?: StageInfo[]
+  placement?: { units: PlacementUnit[]; warmup: string[] }
 }
 
 export type Reward = {
@@ -27,8 +46,35 @@ export type Reward = {
   streakEvents: StreakEvent[]
   /** 오늘의 퀘스트를 이번에 처음 완료했는지 */
   questCompletedNow: boolean
-  /** 이번 판에서 새로 모은 조개 (10 XP = 1개) */
+  /** 이번 판에서 새로 모은 조개 (10 XP = 1개, 단계 완료 선물 조개 포함) */
   shells: number
+  /** 이번에 처음 다 끝낸 단계 (선물 내용) */
+  stagesCleared: StageClear[]
+  /** 수준 진단 테스트 결과 */
+  placement?: PlacementOutcome
+}
+
+/**
+ * 레슨을 모두 끝낸 단계의 선물을 아직 안 받았으면 준다: 보호권 +1(최대 2개), 보너스 XP, 선물 조개.
+ * (준비 중이라 레슨이 없는 단계는 끝낼 수 없다)
+ */
+export function grantStageRewards(save: SaveData, stages: StageInfo[] = []): { save: SaveData; cleared: StageClear[] } {
+  const got = new Set(save.stageRewards ?? [])
+  let next = save
+  const cleared: StageClear[] = []
+  for (const st of stages) {
+    if (got.has(st.id) || st.lessons.length === 0 || !st.lessons.every((id) => next.lessons[id])) continue
+    const freeze = next.streak.freezes < MAX_FREEZES
+    next = {
+      ...next,
+      xp: next.xp + STAGE_CLEAR_XP,
+      streak: freeze ? { ...next.streak, freezes: next.streak.freezes + 1 } : next.streak,
+      stageRewards: [...(next.stageRewards ?? []), st.id],
+    }
+    next = addBonusShells(next, STAGE_CLEAR_SHELLS)
+    cleared.push({ id: st.id, title: st.title, xp: STAGE_CLEAR_XP, shells: STAGE_CLEAR_SHELLS, freeze })
+  }
+  return { save: next, cleared }
 }
 
 /** 책갈피 이름: 퀘스트·하트 충전·리뷰·오답 다시 풀기·단어 퀴즈 각 1칸, 레슨마다 1칸, 약점 연습은 레슨마다 1칸 */
@@ -50,6 +96,8 @@ export function applyAnswer(
   kind: SessionKind,
   now: Date,
 ): { save: SaveData; xp: number; heartsChange: number } {
+  // 수준 진단 테스트: 기록·XP·하트 모두 그대로 (결과는 책갈피에만 모은다)
+  if (kind === 'placement') return { save, xp: 0, heartsChange: 0 }
   const xp = !record.ok ? 0 : kind === 'recovery' ? XP.recoveryCorrect : record.retry ? XP.retryCorrect : XP.correct
   let hearts = save.hearts
   if (isReviewKind(kind) && record.ok) hearts = Math.min(MAX_HEARTS, hearts + 1)
@@ -66,13 +114,29 @@ export function applyAnswer(
  * 끝까지 했을 때: 완료 보너스, 레슨 완료 기록, 오늘의 퀘스트, 연속일.
  * 하트 충전은 보너스·연속일 없음. 리뷰·오답 다시 풀기는 "퀘스트"라서 완료 보너스와 연속일을 준다.
  */
+type Completion = {
+  save: SaveData
+  bonusXp: number
+  streakEvents: StreakEvent[]
+  questCompletedNow: boolean
+  stagesCleared: StageClear[]
+  placement?: PlacementOutcome
+}
+
 export function applyCompletion(
   save: SaveData,
-  params: { kind: SessionKind; lessonId?: string; firstTryCorrect: number; total: number },
+  params: { kind: SessionKind; lessonId?: string; firstTryCorrect: number; total: number; results?: Record<string, boolean> },
   now: Date,
-): { save: SaveData; bonusXp: number; streakEvents: StreakEvent[]; questCompletedNow: boolean } {
+  ctx: FinishContext = {},
+): Completion {
   const { kind, lessonId, firstTryCorrect, total } = params
-  if (kind === 'recovery') return { save, bonusXp: 0, streakEvents: [], questCompletedNow: false }
+  const none = { bonusXp: 0, streakEvents: [], questCompletedNow: false, stagesCleared: [] }
+  if (kind === 'recovery') return { save, ...none }
+  if (kind === 'placement') {
+    const outcome = placementOutcome(ctx.placement?.units ?? [], params.results ?? {}, ctx.placement?.warmup ?? [])
+    const lessons = [...new Set([...(save.placement?.lessons ?? []), ...outcome.lessons])]
+    return { save: { ...save, placement: { doneAt: now.toISOString(), lessons, units: outcome.units } }, ...none, placement: outcome }
+  }
 
   const today = dayKey(now)
   let next = save
@@ -80,15 +144,23 @@ export function applyCompletion(
   let bonusXp = XP.lessonComplete + (firstTryCorrect === total ? XP.perfectBonus : 0)
   let questCompletedNow = false
 
-  if (kind === 'lesson' && lessonId) next = completeLesson(next, lessonId, firstTryCorrect, total, now)
+  let stagesCleared: StageClear[] = []
+  if (kind === 'lesson' && lessonId) {
+    next = completeLesson(next, lessonId, firstTryCorrect, total, now)
+    const granted = grantStageRewards(next, ctx.stages)
+    next = granted.save
+    stagesCleared = granted.cleared
+  }
   if (kind === 'quest' && !daily.questDone) {
     bonusXp += XP.questComplete
     daily = { ...daily, questDone: true }
     questCompletedNow = true
   }
   const { streak, events } = recordStudyDay(next.streak, today)
-  next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp } }
-  return { save: next, bonusXp, streakEvents: events, questCompletedNow }
+  // 단계 선물 XP는 grantStageRewards가 이미 xp에 더했다. 오늘 기록과 결과 화면에는 함께 보여 준다
+  const stageXp = stagesCleared.reduce((sum, c) => sum + c.xp, 0)
+  next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp + stageXp } }
+  return { save: next, bonusXp: bonusXp + stageXp, streakEvents: events, questCompletedNow, stagesCleared }
 }
 
 /** 새로 시작할 때 책갈피 만들기 */
@@ -114,8 +186,10 @@ export function answerAndBookmark(
   const current = save.bookmarks[key]
   if (!current) return save
   const { save: next, xp, heartsChange } = applyAnswer(save, record, current.kind, now)
+  const results = current.kind === 'placement' && !record.retry ? { ...current.results, [record.q]: record.ok } : current.results
   const updated: SavedBookmark = {
     ...current,
+    ...(results ? { results } : {}),
     ...sessionBookmark,
     xpEarned: current.xpEarned + xp,
     heartsGained: current.heartsGained + Math.max(0, heartsChange),
@@ -124,10 +198,15 @@ export function answerAndBookmark(
 }
 
 /** 끝까지 풀었을 때: 완료 처리 + 책갈피 지우기 + 보상 정리 */
-export function finishBookmark(save: SaveData, key: string, now: Date): { save: SaveData; reward: Reward } | null {
+export function finishBookmark(save: SaveData, key: string, now: Date, ctx: FinishContext = {}): { save: SaveData; reward: Reward } | null {
   const bm = save.bookmarks[key]
   if (!bm) return null
-  const done = applyCompletion(save, { kind: bm.kind, lessonId: bm.lessonId, firstTryCorrect: bm.firstTryCorrect, total: bm.total }, now)
+  const done = applyCompletion(
+    save,
+    { kind: bm.kind, lessonId: bm.lessonId, firstTryCorrect: bm.firstTryCorrect, total: bm.total, results: bm.results },
+    now,
+    ctx,
+  )
   const bookmarks = { ...done.save.bookmarks }
   delete bookmarks[key]
   const next = { ...done.save, bookmarks }
@@ -140,7 +219,9 @@ export function finishBookmark(save: SaveData, key: string, now: Date): { save: 
       heartsGained: bm.heartsGained,
       streakEvents: done.streakEvents,
       questCompletedNow: done.questCompletedNow,
-      shells: shellsGained(bm.xpAtStart, next.xp),
+      shells: shellsGained(bm.xpAtStart, next.xp) + done.stagesCleared.reduce((sum, c) => sum + c.shells, 0),
+      stagesCleared: done.stagesCleared,
+      ...(done.placement ? { placement: done.placement } : {}),
     },
   }
 }
@@ -151,12 +232,12 @@ export function finishBookmark(save: SaveData, key: string, now: Date): { save: 
  * - 마지막 문제까지 풀고 '계속'을 못 누른 채 꺼진 책갈피는 완료 처리
  * - 어제 만든 오늘의 퀘스트 책갈피는 버림 (퀘스트는 매일 새로)
  */
-export function settleOnOpen(save: SaveData, now: Date): { save: SaveData; events: StreakEvent[] } {
+export function settleOnOpen(save: SaveData, now: Date, ctx: FinishContext = {}): { save: SaveData; events: StreakEvent[] } {
   const today = dayKey(now)
   let next = save
   for (const [key, bm] of Object.entries(save.bookmarks)) {
     if (bm.queue.length === 0) {
-      next = finishBookmark(next, key, now)?.save ?? next
+      next = finishBookmark(next, key, now, ctx)?.save ?? next
     } else if (bm.kind === 'quest' && bm.day !== today) {
       const bookmarks = { ...next.bookmarks }
       delete bookmarks[key]
@@ -176,11 +257,12 @@ export function applyWholeSession(
   lessonId: string | undefined,
   session: SessionState,
   now: Date,
+  ctx: FinishContext = {},
 ): { save: SaveData; reward: Reward } {
   const key = bookmarkKey(kind, lessonId)
   let next = createBookmark(save, kind, lessonId, { queue: [], answeredCount: 0, firstTryCorrect: 0, total: session.total }, now)
   for (const record of session.records) {
     next = answerAndBookmark(next, key, record, { queue: [], answeredCount: 0, firstTryCorrect: session.firstTryCorrect, total: session.total }, now)
   }
-  return finishBookmark(next, key, now)!
+  return finishBookmark(next, key, now, ctx)!
 }

@@ -1,0 +1,228 @@
+{
+  "id": "s1-verb-q",
+  "title": "일반동사로 물어보기: Do / Does",
+  "intro": "일반동사로 물어볼 때도 도우미 Do가 맨 앞에 나와요. 같이 해 봐요!",
+  "cards": [
+    {
+      "title": "Do를 맨 앞에",
+      "picture": "❓",
+      "body": [
+        "일반동사 문장으로 물어볼 때는 맨 앞에 Do를 붙여요.",
+        "끝에 물음표(?)를 붙이면 '~하니?' 질문 완성!"
+      ],
+      "examples": [
+        {
+          "en": "Do you like cats?",
+          "ko": "너는 고양이를 좋아하니?",
+          "marks": [
+            {
+              "word": "like",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Do they play soccer?",
+          "ko": "그들은 축구를 하니?",
+          "marks": [
+            {
+              "word": "play",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "He·She·It에는 Does",
+      "picture": "👕",
+      "body": [
+        "He, She, It으로 물어볼 때는 Does를 맨 앞에 써요.",
+        "이때도 동사는 s 없이 원래 모양이에요!"
+      ],
+      "table": {
+        "head": [
+          "보통 문장",
+          "질문"
+        ],
+        "rows": [
+          [
+            "She likes milk.",
+            "Does she like milk?"
+          ],
+          [
+            "He reads books.",
+            "Does he read books?"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Yes, I do.",
+          "ko": "응, 그래."
+        },
+        {
+          "en": "No, he does not.",
+          "ko": "아니, 그는 안 해."
+        }
+      ],
+      "tip": "be동사 문장(Are you happy?)과 헷갈리지 마세요. 움직임이 있으면 Do!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-verb-q-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "너는 우유를 좋아하니?",
+      "choices": [
+        "Do you like milk?",
+        "Does you like milk?",
+        "Are you like milk?"
+      ],
+      "answer": 0,
+      "hint": "you는 Do와 함께 물어요.",
+      "explanation": "Do you like milk? you로 물을 때는 Do를 맨 앞에 써요."
+    },
+    {
+      "id": "s1-verb-q-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "그녀는 축구를 하니?",
+      "choices": [
+        "Do she play soccer?",
+        "Does she play soccer?",
+        "Does she plays soccer?"
+      ],
+      "answer": 1,
+      "hint": "she에는 Does, 동사는 원래 모양!",
+      "explanation": "Does she play soccer? Does가 s를 가져가서 play는 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-q-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "그들은 빵을 먹니?",
+      "choices": [
+        "Do they eat bread?",
+        "Does they eat bread?",
+        "Are they eat bread?"
+      ],
+      "answer": 0,
+      "hint": "they는 you와 같은 도우미를 써요.",
+      "explanation": "Do they eat bread? they로 물을 때는 Do를 써요."
+    },
+    {
+      "id": "s1-verb-q-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "질문에 맞는 대답을 골라 보세요.",
+      "question": "Do you like cats?",
+      "choices": [
+        "Yes, I do.",
+        "Yes, I am.",
+        "Yes, he does."
+      ],
+      "answer": 0,
+      "hint": "Do로 물으면 do로 대답해요.",
+      "explanation": "Do you like cats? → Yes, I do. Do로 물었으니 do로, you로 물었으니 I로 대답해요."
+    },
+    {
+      "id": "s1-verb-q-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "질문에 맞는 대답을 골라 보세요.",
+      "question": "Does he read books?",
+      "choices": [
+        "No, he does not.",
+        "No, he is not.",
+        "No, I do not."
+      ],
+      "answer": 0,
+      "hint": "Does he로 물었어요.",
+      "explanation": "Does he read books? → No, he does not. Does로 물었으니 does로 대답해요."
+    },
+    {
+      "id": "s1-verb-q-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "맞는 질문을 골라 보세요.",
+      "question": "너는 행복하니?",
+      "choices": [
+        "Are you happy?",
+        "Do you happy?",
+        "Does you happy?"
+      ],
+      "answer": 0,
+      "hint": "happy는 움직임이 아니라 꾸미기예요.",
+      "explanation": "Are you happy? happy(행복한)는 동사가 아니라서 be동사로 물어요."
+    },
+    {
+      "id": "s1-verb-q-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "너는 축구를 하니?",
+      "words": [
+        "Do",
+        "you",
+        "play",
+        "soccer"
+      ],
+      "ending": "?",
+      "hint": "Do가 맨 앞에 와요.",
+      "explanation": "Do you play soccer? Do를 맨 앞에, 끝에 물음표!"
+    },
+    {
+      "id": "s1-verb-q-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 우유를 마시니?",
+      "words": [
+        "Does",
+        "he",
+        "drink",
+        "milk"
+      ],
+      "ending": "?",
+      "hint": "he에는 Does, 동사는 원래 모양이에요.",
+      "explanation": "Does he drink milk? Does가 맨 앞, drink는 원래 모양이에요."
+    },
+    {
+      "id": "s1-verb-q-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Do they like cats?",
+      "translation": "그들은 고양이를 좋아하니?",
+      "choices": [
+        "Do they like cats?",
+        "Do you like cats?",
+        "Does she like cats?"
+      ],
+      "answer": 0,
+      "hint": "두 번째 단어를 잘 들어 보세요.",
+      "explanation": "Do they like cats? 그들은 고양이를 좋아하니?"
+    },
+    {
+      "id": "s1-verb-q-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "Does she eat bread?",
+      "translation": "그녀는 빵을 먹니?",
+      "choices": [
+        "그녀는 빵을 먹어요.",
+        "그녀는 빵을 먹니?",
+        "그는 빵을 먹니?"
+      ],
+      "answer": 1,
+      "hint": "첫 단어가 Does였나요? 그러면 질문이에요.",
+      "explanation": "Does she eat bread? Does로 시작하니까 질문이에요. 그녀는 빵을 먹니?"
+    }
+  ]
+}

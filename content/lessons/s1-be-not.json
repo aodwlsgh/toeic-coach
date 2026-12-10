@@ -1,0 +1,244 @@
+{
+  "id": "s1-be-not",
+  "title": "be동사 + not: 아니에요",
+  "intro": "be동사 뒤에 not 하나만 붙이면 '아니에요'가 돼요. 아주 쉬워요!",
+  "cards": [
+    {
+      "title": "not을 붙이면 '아니에요'",
+      "picture": "🙅",
+      "body": [
+        "be동사(am, is, are) 바로 뒤에 not을 붙여요.",
+        "그러면 '~이 아니에요', '~하지 않아요'가 돼요."
+      ],
+      "examples": [
+        {
+          "en": "I am not hungry.",
+          "ko": "나는 배고프지 않아요.",
+          "marks": [
+            {
+              "word": "am",
+              "tag": "be"
+            }
+          ]
+        },
+        {
+          "en": "He is not a teacher.",
+          "ko": "그는 선생님이 아니에요.",
+          "marks": [
+            {
+              "word": "is",
+              "tag": "be"
+            }
+          ]
+        },
+        {
+          "en": "They are not students.",
+          "ko": "그들은 학생이 아니에요.",
+          "marks": [
+            {
+              "word": "are",
+              "tag": "be"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "not의 자리는 딱 한 곳",
+      "picture": "📍",
+      "body": [
+        "not은 항상 be동사 바로 뒤에 와요.",
+        "주인(I, He, They…)과 be동사 짝꿍은 그대로예요."
+      ],
+      "table": {
+        "head": [
+          "보통 문장",
+          "not 문장"
+        ],
+        "rows": [
+          [
+            "She is happy.",
+            "She is not happy."
+          ],
+          [
+            "You are tall.",
+            "You are not tall."
+          ],
+          [
+            "I am a student.",
+            "I am not a student."
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I not am hungry.",
+          "ko": "(틀린 문장) not이 be동사 앞에 있어요.",
+          "wrong": true
+        }
+      ],
+      "tip": "isn't처럼 줄여 쓰는 모양은 나중에 배워요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-be-not-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I am ___ happy.",
+      "translation": "나는 행복하지 않아요.",
+      "choices": [
+        "not",
+        "no",
+        "is"
+      ],
+      "answer": 0,
+      "hint": "'아니에요'를 만드는 말은 be동사 뒤에 와요.",
+      "explanation": "I am not happy. be동사(am) 바로 뒤에 not을 붙여요."
+    },
+    {
+      "id": "s1-be-not-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ not tall.",
+      "translation": "그녀는 키가 크지 않아요.",
+      "choices": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "hint": "She의 be동사 짝꿍은 그대로예요.",
+      "explanation": "She is not tall. not이 붙어도 She의 짝꿍은 is예요."
+    },
+    {
+      "id": "s1-be-not-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They ___ not hungry.",
+      "translation": "그들은 배고프지 않아요.",
+      "choices": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 2,
+      "hint": "They는 You, We와 같은 옷을 입어요.",
+      "explanation": "They are not hungry. They의 짝꿍은 are예요."
+    },
+    {
+      "id": "s1-be-not-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ not a teacher.",
+      "translation": "나는 선생님이 아니에요.",
+      "choices": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "hint": "I는 딱 하나와만 짝꿍이에요.",
+      "explanation": "I am not a teacher. I의 짝꿍은 am이에요."
+    },
+    {
+      "id": "s1-be-not-005",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 문장을 골라 보세요.",
+      "question": "그는 학생이 아니에요.",
+      "choices": [
+        "He is not a student.",
+        "He not is a student.",
+        "He is a not student."
+      ],
+      "answer": 0,
+      "hint": "not은 be동사 바로 뒤에 와요.",
+      "explanation": "He is not a student. is 바로 뒤에 not이 와요."
+    },
+    {
+      "id": "s1-be-not-006",
+      "type": "choice",
+      "level": 1,
+      "prompt": "맞는 문장을 골라 보세요.",
+      "question": "우리는 배고프지 않아요.",
+      "choices": [
+        "We not are hungry.",
+        "We are not hungry.",
+        "We are hungry not."
+      ],
+      "answer": 1,
+      "hint": "not의 자리는 be동사 바로 뒤예요.",
+      "explanation": "We are not hungry. are 바로 뒤에 not이 와요."
+    },
+    {
+      "id": "s1-be-not-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 키가 크지 않아요.",
+      "words": [
+        "I",
+        "am",
+        "not",
+        "tall"
+      ],
+      "ending": ".",
+      "hint": "나는(I) → 이에요(am) → 아니(not) → 키가 큰(tall) 순서예요.",
+      "explanation": "I am not tall. be동사 뒤에 not을 넣어요."
+    },
+    {
+      "id": "s1-be-not-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 개가 아니에요.",
+      "words": [
+        "It",
+        "is",
+        "not",
+        "a",
+        "dog"
+      ],
+      "ending": ".",
+      "hint": "It → is → not → a dog 순서예요.",
+      "explanation": "It is not a dog. is 뒤에 not, 그 뒤에 이름표가 와요."
+    },
+    {
+      "id": "s1-be-not-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "She is not happy.",
+      "translation": "그녀는 행복하지 않아요.",
+      "choices": [
+        "그녀는 행복해요.",
+        "그녀는 행복하지 않아요.",
+        "그는 행복하지 않아요."
+      ],
+      "answer": 1,
+      "hint": "not(낫) 소리가 들렸나요?",
+      "explanation": "She is not happy. 그녀는 행복하지 않아요."
+    },
+    {
+      "id": "s1-be-not-010",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You are not small.",
+      "translation": "너는 작지 않아요.",
+      "choices": [
+        "You are small.",
+        "You are not small.",
+        "We are not small."
+      ],
+      "answer": 1,
+      "hint": "첫 단어와 not을 잘 들어 보세요.",
+      "explanation": "You are not small. 너는 작지 않아요."
+    }
+  ]
+}
