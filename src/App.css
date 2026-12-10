@@ -2570,3 +2570,148 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* ── 약점 리포트 ── */
+.weak-card {
+  gap: 10px;
+}
+
+.weak-card h3 {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.weak-wait {
+  font-size: 0.85rem;
+}
+
+.weak-coach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weak-coach p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: calc(14px * var(--round));
+  background: var(--accent-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-warm);
+}
+
+.weak-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weak-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--bad-line);
+  border-radius: calc(16px * var(--round));
+  background: var(--bad-bg);
+}
+
+.weak-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.weak-item-head b {
+  font-size: 1.1rem;
+}
+
+.weak-rate {
+  font-weight: 800;
+  color: var(--bad-ink);
+}
+
+.weak-rate small {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.weak-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.weak-buttons .big-button {
+  flex: 1;
+  min-height: 50px;
+  font-size: 0.95rem;
+}
+
+.weak-strong {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ok);
+}
+
+.meter {
+  flex: 1;
+  height: 10px;
+  min-width: 60px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.meter-low {
+  background: var(--bad);
+}
+
+.meter-mid {
+  background: var(--xp);
+}
+
+.meter-high {
+  background: var(--ok);
+}
+
+.type-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.type-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.type-row.is-weak .type-name {
+  color: var(--bad-ink);
+}
+
+.type-name {
+  width: 8.5em;
+  flex-shrink: 0;
+}
+
+.type-pct {
+  width: 3em;
+  text-align: right;
+  flex-shrink: 0;
+}

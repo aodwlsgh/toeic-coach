@@ -22,8 +22,23 @@ export const POS_LABEL: Record<WordPos, string> = {
 /** 단어장 문제 id 앞에 붙는 이름표 (일반 문제와 구별) */
 export const WORD_ID_PREFIX = 'word:'
 
+/** 거꾸로 문제(뜻 → 영어) id 끝에 붙는 이름표: word:apple:r */
+export const REVERSE_SUFFIX = ':r'
+
 export function isWordId(id: string): boolean {
   return id.startsWith(WORD_ID_PREFIX)
+}
+
+/** 단어 문제 id → 기본형 단어 (word:apple, word:apple:r → apple) */
+export function wordOfId(id: string): string {
+  const rest = id.slice(WORD_ID_PREFIX.length)
+  return rest.endsWith(REVERSE_SUFFIX) ? rest.slice(0, -REVERSE_SUFFIX.length) : rest
+}
+
+/** 단어 문제 id로 문제 다시 만들기 (이어 풀기용) */
+export function wordQuestionById(dict: WordDict, id: string): ChoiceQuestion | null {
+  if (!isWordId(id)) return null
+  return makeWordQuestion(dict, wordOfId(id), id.endsWith(REVERSE_SUFFIX))
 }
 
 export function isHead(e: HeadEntry | FormEntry | undefined): e is HeadEntry {
@@ -83,11 +98,15 @@ function seeded(seed: string): () => number {
   }
 }
 
-/** 단어장 "뜻 맞히기" 문제 만들기: 영어 단어를 보고 한국어 뜻 4개 중 고르기 */
-export function makeWordQuestion(dict: WordDict, head: string): ChoiceQuestion | null {
+/**
+ * 단어장 "뜻 맞히기" 문제 만들기
+ *  - 기본: 영어 단어를 보고 한국어 뜻 4개 중 고르기
+ *  - reverse: 한국어 뜻을 보고 영어 단어 4개 중 고르기
+ */
+export function makeWordQuestion(dict: WordDict, head: string, reverse = false): ChoiceQuestion | null {
   const entry = dict[head]
   if (!isHead(entry)) return null
-  const random = seeded(head)
+  const random = seeded(head + (reverse ? REVERSE_SUFFIX : ''))
   const others = Object.entries(dict).filter(
     (e): e is [string, HeadEntry] => e[0] !== head && isHead(e[1]) && e[1].ko !== entry.ko,
   )
@@ -103,25 +122,32 @@ export function makeWordQuestion(dict: WordDict, head: string): ChoiceQuestion |
   const same = shuffle(others.filter(([, e]) => e.pos === entry.pos))
   const rest = shuffle(others.filter(([, e]) => e.pos !== entry.pos))
   const wrong: string[] = []
-  for (const [, e] of [...same, ...rest]) {
-    if (!wrong.includes(e.ko)) wrong.push(e.ko)
+  for (const [w, e] of [...same, ...rest]) {
+    const shown = reverse ? displayWord(w) : e.ko
+    if (!wrong.includes(shown)) wrong.push(shown)
     if (wrong.length === 3) break
   }
   if (wrong.length < 3) return null
+  const word = displayWord(head)
   const answer = Math.floor(random() * 4)
   const choices = [...wrong]
-  choices.splice(answer, 0, entry.ko)
-  const word = displayWord(head)
+  choices.splice(answer, 0, reverse ? word : entry.ko)
+  const base = { type: 'choice' as const, level: 1 as const, choices, answer, explanation: `${word} = ${entry.ko} (${POS_LABEL[entry.pos]})` }
+  if (reverse) {
+    return {
+      ...base,
+      id: WORD_ID_PREFIX + head + REVERSE_SUFFIX,
+      prompt: '이 뜻을 가진 영어 단어는 무엇일까요?',
+      question: entry.ko,
+      hint: `${POS_LABEL[entry.pos]} 단어예요. 보기를 하나씩 소리 내어 읽어 봐요.`,
+    }
+  }
   return {
+    ...base,
     id: WORD_ID_PREFIX + head,
-    type: 'choice',
-    level: 1,
     prompt: '이 단어의 뜻은 무엇일까요?',
     question: word,
-    choices,
-    answer,
     hint: `${POS_LABEL[entry.pos]} 단어예요. 🔊로 들어 보고 생각해 봐요.`,
-    explanation: `${word} = ${entry.ko} (${POS_LABEL[entry.pos]})`,
   }
 }
 

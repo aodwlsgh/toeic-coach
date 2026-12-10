@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { coach, curriculum, lessonOfQuestion, lessons, lessonsInOrder, questionPool, unlockedLessonIds, wordDict } from './content'
-import { isWordId, lookupWord, makeWordQuestion, splitWords, WORD_ID_PREFIX } from './content/words'
+import { isWordId, lookupWord, splitWords, wordQuestionById } from './content/words'
 import type { Lesson, Question } from './content/types'
 import { answerSpeech, pick } from './engine/grade'
 import { resumeSession, startSession, toBookmark, type AnswerRecord, type SessionState } from './engine/session'
@@ -18,6 +18,8 @@ import { dayKey } from './game/day'
 import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, dueQuestions } from './game/quest'
 import { reviewCards } from './game/review'
 import { addWord, buildWordQuiz, dueWordCount, questionHistory, removeWord, savedWords } from './game/words'
+import { buildWeakPractice, firstTries, lessonStats, typeStats } from './game/weakness'
+import WeakReport from './components/WeakReport'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
@@ -52,13 +54,13 @@ type Screen =
   | { name: 'play'; kind: SessionKind; key: string; session: SessionState; round: number; lessonId?: string }
   | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
   | { name: 'hearts-out' }
-  | { name: 'cards'; lessonId: string }
+  | { name: 'cards'; lessonId: string; from?: Tab }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
 /** 문제 찾기: 레슨 문제 + 단어장 퀴즈 문제(word:apple) */
 function findQuestion(id: string): Question | undefined {
-  if (isWordId(id)) return makeWordQuestion(wordDict, id.slice(WORD_ID_PREFIX.length)) ?? undefined
+  if (isWordId(id)) return wordQuestionById(wordDict, id) ?? undefined
   return questionById.get(id)
 }
 
@@ -228,6 +230,15 @@ export default function App() {
     return [...heads].sort()
   }, [pool, save.words])
   const wordDue = dueWordCount(save, today)
+  // 약점 리포트
+  const report = useMemo(
+    () => ({
+      total: firstTries(qHistory).length,
+      lessons: lessonStats(qHistory, (id) => lessonOfQuestion.get(id)),
+      types: typeStats(qHistory, (id) => questionById.get(id)?.type),
+    }),
+    [qHistory],
+  )
   const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
   const goHome = (tab: Tab = 'home') => {
     setNow(new Date())
@@ -276,6 +287,7 @@ export default function App() {
   const startRecovery = () => play('recovery', () => buildRecoveryQuest(pool, saveRef.current.history, todayKey()))
   const startReview = () => play('review', () => buildReviewQuest(pool, saveRef.current.history, todayKey()))
   const startRetry = () => play('retry', () => buildWrongRetryQuest(pool, saveRef.current.history))
+  const startWeak = (lesson: Lesson) => play('weak', () => buildWeakPractice(lesson.questions, saveRef.current.history), lesson.id)
   const startWords = () => play('words', () => buildWordQuiz(wordDict, saveRef.current, todayKey()))
   const addAllLearned = () => {
     let next = saveRef.current
@@ -381,7 +393,24 @@ export default function App() {
               </>
             )}
             {screen.tab === 'review' && (
-              <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
+              <ReviewScreen
+                save={save}
+                today={today}
+                dueCount={dueCount}
+                cards={cards}
+                onStartReview={startReview}
+                report={
+                  <WeakReport
+                    save={save}
+                    totalAnswers={report.total}
+                    lessonStats={report.lessons}
+                    typeStats={report.types}
+                    findLesson={(id) => lessons.find((l) => l.id === id)}
+                    onPractice={startWeak}
+                    onOpenCards={(lesson) => setScreen({ name: 'cards', lessonId: lesson.id, from: 'review' })}
+                  />
+                }
+              />
             )}
             {screen.tab === 'my' && <MyScreen
                 save={save}
@@ -408,7 +437,7 @@ export default function App() {
           autoSpeak={save.settings.autoSpeak ?? false}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
-          onQuit={() => pause({ name: 'home', tab: screen.kind === 'words' ? 'wrong' : 'home' })}
+          onQuit={() => pause({ name: 'home', tab: screen.kind === 'words' ? 'wrong' : screen.kind === 'weak' ? 'review' : 'home' })}
           onHeartsOut={() => pause({ name: 'hearts-out' })}
           lesson={screen.lessonId ? lessons.find((l) => l.id === screen.lessonId) : undefined}
           lessonOf={(id) => lessonOfQuestion.get(id)}
@@ -418,7 +447,7 @@ export default function App() {
         (() => {
           const lesson = lessons.find((l) => l.id === screen.lessonId)
           return lesson ? (
-            <ConceptCards lesson={lesson} mode="browse" onDone={() => goHome('learn')} onQuit={() => goHome('learn')} />
+            <ConceptCards lesson={lesson} mode="browse" onDone={() => goHome(screen.from ?? 'learn')} onQuit={() => goHome(screen.from ?? 'learn')} />
           ) : null
         })()}
       {screen.name === 'result' && (
@@ -428,7 +457,7 @@ export default function App() {
           correct={screen.correct}
           total={screen.total}
           message={screen.message}
-          onHome={() => goHome(screen.kind === 'words' ? 'wrong' : 'home')}
+          onHome={() => goHome(screen.kind === 'words' ? 'wrong' : screen.kind === 'weak' ? 'review' : 'home')}
         />
       )}
       {screen.name === 'hearts-out' && (

@@ -51,7 +51,7 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
 }
 
 export type SavedBookmark = Bookmark & {
-  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words'
+  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak'
   lessonId?: string
   /** 시작한 날 */
   day: string

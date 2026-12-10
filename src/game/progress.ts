@@ -9,12 +9,13 @@ import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
 /**
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
  * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기 / words: 단어장 뜻 맞히기
+ * weak: 약점 리포트의 레슨별 약점 연습
  */
-export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words'
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak'
 
 /** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
 export function isReviewKind(kind: SessionKind): boolean {
-  return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words'
+  return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words' || kind === 'weak'
 }
 
 export type Reward = {
@@ -27,9 +28,11 @@ export type Reward = {
   questCompletedNow: boolean
 }
 
-/** 책갈피 이름: 퀘스트·하트 충전·리뷰·오답 다시 풀기 각 1칸, 레슨마다 1칸 */
+/** 책갈피 이름: 퀘스트·하트 충전·리뷰·오답 다시 풀기·단어 퀴즈 각 1칸, 레슨마다 1칸, 약점 연습은 레슨마다 1칸 */
 export function bookmarkKey(kind: SessionKind, lessonId?: string): string {
-  return kind === 'lesson' ? `lesson:${lessonId}` : kind
+  if (kind === 'lesson') return `lesson:${lessonId}`
+  if (kind === 'weak') return `weak:${lessonId}`
+  return kind
 }
 
 /** 오늘 날짜가 아니면 오늘 기록을 새로 시작 */

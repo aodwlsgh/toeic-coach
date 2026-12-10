@@ -2,6 +2,7 @@ import Dalkong from '../components/Dalkong'
 import { addDays } from '../game/stats'
 import { boxCounts, MASTERED_BOX, type ReviewCard } from '../game/review'
 import type { SaveData } from '../storage/save'
+import type { ReactNode } from 'react'
 
 type Props = {
   save: SaveData
@@ -9,12 +10,14 @@ type Props = {
   dueCount: number
   cards: Map<string, ReviewCard>
   onStartReview: () => void
+  /** 약점 리포트 (기억 상자 위에 보여 줌) */
+  report?: ReactNode
 }
 
 const BOX_LABELS = ['1일', '3일', '7일', '14일', '30일']
 
 /** 리뷰 테스트: 복습 날이 된 문제 풀기 + 기억 상자 */
-export default function ReviewScreen({ save, today, dueCount, cards, onStartReview }: Props) {
+export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, report }: Props) {
   const bm = save.bookmarks.review
   const counts = boxCounts(cards)
   const upcoming = [...cards.values()].filter((c) => c.due !== null && c.due > today).map((c) => c.due!)
@@ -50,6 +53,8 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
           </p>
         </div>
       )}
+
+      {report}
 
       <section className="setting-card">
         <h2>📦 기억 상자</h2>
