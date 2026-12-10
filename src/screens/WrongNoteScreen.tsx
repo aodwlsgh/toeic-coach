@@ -1,4 +1,6 @@
 import Dalkong from '../components/Dalkong'
+import TappableText from '../components/WordTap'
+import { answerSpeech } from '../engine/grade'
 import type { Question } from '../content/types'
 import { scheduleText, type ReviewCard } from '../game/review'
 import { wrongNotes } from '../game/stats'
@@ -45,6 +47,11 @@ export default function WrongNoteScreen({ save, today, cards, findQuestion, onRe
                 <span className="tag tag-plan">{scheduleText(cards.get(n.q), today)}</span>
               </div>
               <NoteBody q={q} />
+              {answerSpeech(q) && (
+                <p className="note-tap">
+                  🔤 <TappableText text={answerSpeech(q)!} />
+                </p>
+              )}
               <p className="note-explain">💡 {q.explanation}</p>
             </li>
           )

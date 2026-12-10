@@ -3,6 +3,7 @@ import type { CardExample, ConceptCard, Lesson, PartTag } from '../content/types
 import { speak, speechSupported } from '../sound/speech'
 import CoachBubble from './CoachBubble'
 import SpeakButton from './SpeakButton'
+import { WordTap } from './WordTap'
 
 /** 품사 색깔 이름표 */
 const PART_LABEL: Record<PartTag, { icon: string; name: string }> = {
@@ -173,6 +174,11 @@ function MarkedSentence({ example }: { example: CardExample }) {
     <>
       {parts.map((part, i) => {
         const tag = marks.get(part)
+        const isWord = i % 2 === 1
+        // 틀린 문장 예시(❌)는 누를 수 없게 (틀린 모양을 외우지 않게)
+        if (isWord && !example.wrong) {
+          return <WordTap key={i} word={part} className={tag ? `pos-word pos-${tag}` : ''} />
+        }
         return tag ? (
           <span key={i} className={`pos-word pos-${tag}`} title={PART_LABEL[tag].name}>
             {part}

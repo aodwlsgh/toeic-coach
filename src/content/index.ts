@@ -2,8 +2,10 @@
 // 새 레슨 파일을 content/lessons/ 에 넣으면 자동으로 포함된다.
 import coachJson from '../../content/coach.json'
 import curriculumJson from '../../content/curriculum.json'
+import wordsJson from '../../content/words.json'
 import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
 import { openLessons, questLessons } from './unlock.ts'
+import type { WordDict } from './words.ts'
 
 const lessonFiles = import.meta.glob<Lesson>('../../content/lessons/*.json', { eager: true, import: 'default' })
 
@@ -35,3 +37,6 @@ export function questionPool(completed: Set<string>, started: Set<string>): Ques
 export function findLesson(id: string): Lesson | undefined {
   return lessons.find((l) => l.id === id)
 }
+
+/** 단어 사전 (단어를 누르면 뜻 보여 주기, 단어장 퀴즈) */
+export const wordDict: WordDict = wordsJson as WordDict

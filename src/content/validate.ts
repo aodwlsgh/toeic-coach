@@ -1,5 +1,7 @@
 // 콘텐츠 자동 검사기: 사람이 실수하기 쉬운 것들을 기계가 대신 찾아낸다.
 // 브라우저 기능을 쓰지 않으므로 node 스크립트와 테스트 양쪽에서 쓸 수 있다.
+import { answerSpeech } from '../engine/grade.ts'
+import { checkDict, missingWords, type WordDict } from './words.ts'
 import type { CoachLines, ConceptCard, Curriculum, Lesson, Question } from './types.ts'
 
 export type Problem = { where: string; message: string }
@@ -223,6 +225,25 @@ export function validateCurriculum(curriculum: Curriculum, lessons: Lesson[]): P
   }
   for (const id of lessonIds) {
     if (!placed.has(id)) problems.push({ where: `레슨 ${id}`, message: '학습 지도(curriculum.json)에 없음' })
+  }
+  return problems
+}
+
+/** 단어 사전 검사: 사전 모양 + 정답 문장·설명 카드 예문에 나오는 단어가 모두 사전에 있는지 */
+export function validateWordDict(dict: WordDict, lessons: Lesson[]): Problem[] {
+  const problems: Problem[] = checkDict(dict).map((message) => ({ where: 'words.json', message }))
+  for (const lesson of lessons) {
+    const texts: string[] = []
+    for (const q of lesson.questions) {
+      const t = answerSpeech(q)
+      if (t) texts.push(t)
+    }
+    for (const c of lesson.cards ?? []) {
+      for (const e of c.examples ?? []) if (!e.wrong) texts.push(e.en)
+    }
+    for (const w of missingWords(dict, texts)) {
+      problems.push({ where: lesson.id, message: `단어 "${w}" 의 뜻이 content/words.json 에 없어요 (단어를 눌렀을 때 뜻을 보여 줄 수 없어요)` })
+    }
   }
   return problems
 }

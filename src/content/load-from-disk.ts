@@ -2,11 +2,13 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { CoachLines, Curriculum, Lesson } from './types.ts'
+import type { WordDict } from './words.ts'
 
 export function loadContentFromDisk(root: string): {
   lessons: Lesson[]
   coach: CoachLines
   curriculum: Curriculum
+  words: WordDict
   files: string[]
 } {
   const dir = join(root, 'content', 'lessons')
@@ -14,7 +16,8 @@ export function loadContentFromDisk(root: string): {
   const lessons = files.map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as Lesson)
   const coach = JSON.parse(readFileSync(join(root, 'content', 'coach.json'), 'utf8')) as CoachLines
   const curriculum = JSON.parse(readFileSync(join(root, 'content', 'curriculum.json'), 'utf8')) as Curriculum
-  return { lessons, coach, curriculum, files }
+  const words = JSON.parse(readFileSync(join(root, 'content', 'words.json'), 'utf8')) as WordDict
+  return { lessons, coach, curriculum, words, files }
 }
 
 export function loadDictionary(root: string): Set<string> {

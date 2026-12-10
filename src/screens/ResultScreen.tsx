@@ -17,6 +17,7 @@ const TITLES: Record<SessionKind, string> = {
   recovery: '하트 충전 완료! ❤️',
   review: '복습 완료! 🧠',
   retry: '오답 다시 풀기 완료! 📒',
+  words: '단어 퀴즈 완료! ⭐',
 }
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {

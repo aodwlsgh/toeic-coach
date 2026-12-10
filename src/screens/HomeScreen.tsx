@@ -25,6 +25,9 @@ type Props = {
   onStartRecovery: () => void
   onStartLesson: (lesson: Lesson) => void
   onGo: (tab: Tab) => void
+  wordCount: number
+  wordDue: number
+  onOpenWords: () => void
 }
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
@@ -69,7 +72,13 @@ export default function HomeScreen(props: Props) {
           sub={props.dueCount > 0 ? `오늘 ${props.dueCount}개` : '오늘 끝!'}
           onClick={() => props.onGo('review')}
         />
-        <Tile color="purple" icon="🏅" title="내 기록" sub="레벨·연속일" onClick={() => props.onGo('my')} />
+        <Tile
+          color="purple"
+          icon="⭐"
+          title="단어장"
+          sub={props.wordCount === 0 ? '단어 모으기' : props.wordDue > 0 ? `복습 ${props.wordDue}개` : `${props.wordCount}개`}
+          onClick={props.onOpenWords}
+        />
       </div>
 
       {!props.installed && <p className="status">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}

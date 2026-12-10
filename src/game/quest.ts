@@ -79,7 +79,8 @@ export type Difficulty = 'easier' | 'normal' | 'harder'
  * 85% 이상이면 어려운 문제 먼저, 60% 미만이면 쉬운 문제 먼저. 5문제 미만이면 보통.
  */
 export function difficultyFor(history: AnswerRecord[]): { level: Difficulty; rate: number | null } {
-  const recent = history.filter((r) => !r.retry).slice(-RECENT_FOR_LEVEL)
+  // 단어장 퀴즈(word:…)는 빼고 일반 문제만으로 잰다
+  const recent = history.filter((r) => !r.retry && !r.q.startsWith('word:')).slice(-RECENT_FOR_LEVEL)
   if (recent.length < 5) return { level: 'normal', rate: null }
   const rate = recent.filter((r) => r.ok).length / recent.length
   return { level: rate >= 0.85 ? 'harder' : rate < 0.6 ? 'easier' : 'normal', rate }

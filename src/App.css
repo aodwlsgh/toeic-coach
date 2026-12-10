@@ -2311,3 +2311,262 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* ── 단어 누르기 & 단어장 ── */
+.tappable {
+  flex: 1;
+  min-width: 0;
+}
+
+.word-tap {
+  display: inline;
+  margin: 0;
+  padding: 2px 1px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted 2px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word-tap:active {
+  background: var(--accent-softer);
+  border-radius: 6px;
+}
+
+.word-tap.is-saved {
+  text-decoration-style: solid;
+  text-decoration-color: var(--gold-dark);
+}
+
+.word-tap.pos-word {
+  padding: 0 4px;
+  text-decoration: none;
+  border-bottom: 3px solid var(--pos);
+}
+
+.feedback-tip,
+.note-tap {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.note-tap {
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(30, 20, 10, 0.35);
+}
+
+.word-sheet {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px);
+  border-radius: calc(26px * var(--round)) calc(26px * var(--round)) 0 0;
+  background: var(--surface);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
+  animation: sheet-up 0.18s ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-sheet {
+    animation: none;
+  }
+}
+
+.word-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.word-sheet-word {
+  font-size: 2rem;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.sheet-close {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.word-sheet-ko {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.word-sheet-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.word-pos {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--line-soft);
+  color: var(--ink-soft);
+}
+
+.word-pos-noun {
+  background: var(--pos-noun-bg);
+  color: var(--pos-noun);
+}
+
+.word-pos-verb {
+  background: var(--pos-verb-bg);
+  color: var(--pos-verb);
+}
+
+.word-pos-adj {
+  background: var(--pos-adj-bg);
+  color: var(--pos-adj);
+}
+
+.word-pos-be {
+  background: var(--pos-be-bg);
+  color: var(--pos-be);
+}
+
+.segment {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: calc(18px * var(--round));
+  background: var(--track);
+}
+
+.segment button {
+  min-height: 46px;
+  border: none;
+  border-radius: calc(14px * var(--round));
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.segment button.is-on {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 8px rgba(120, 70, 20, 0.12);
+}
+
+.segment-count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  line-height: 22px;
+}
+
+.words-sub {
+  align-self: flex-start;
+  font-size: 0.85rem;
+}
+
+.word-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.word-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: calc(18px * var(--round));
+  background: var(--surface);
+}
+
+.word-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.word-row-main b {
+  font-size: 1.3rem;
+}
+
+.word-row-main .speak-button {
+  width: 36px;
+  height: 36px;
+}
+
+.word-row-ko {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.word-row-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.word-remove {
+  margin-left: auto;
+  min-height: 36px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

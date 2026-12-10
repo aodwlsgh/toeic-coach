@@ -8,13 +8,13 @@ import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
 
 /**
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
- * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기
+ * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기 / words: 단어장 뜻 맞히기
  */
-export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry'
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words'
 
 /** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
 export function isReviewKind(kind: SessionKind): boolean {
-  return kind === 'recovery' || kind === 'review' || kind === 'retry'
+  return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words'
 }
 
 export type Reward = {

@@ -4,6 +4,7 @@ import CoachBubble from '../components/CoachBubble'
 import ConceptCards from '../components/ConceptCards'
 import OrderAnswer from '../components/OrderAnswer'
 import SpeakButton from '../components/SpeakButton'
+import TappableText from '../components/WordTap'
 import type { CoachLines, Lesson, Question } from '../content/types'
 import { isReviewKind, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
@@ -227,9 +228,10 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
               <p className="feedback-listen">
                 <SpeakButton text={answerSpeech(question)!} />
                 <SpeakButton text={answerSpeech(question)!} slow />
-                <span lang="en">{answerSpeech(question)}</span>
+                <TappableText text={answerSpeech(question)!} />
               </p>
             )}
+            {answerSpeech(question) && !question.id.startsWith('word:') && <p className="feedback-tip">👆 단어를 누르면 뜻을 보고 단어장에 담을 수 있어요</p>}
             <p className="feedback-explain">{question.explanation}</p>
           </div>
         )}

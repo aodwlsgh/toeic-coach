@@ -46,10 +46,12 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   bookmarks: Record<string, SavedBookmark>
   /** 백업 기록 (없으면 아직 백업 안 함) */
   backup?: { lastAt: string }
+  /** 나만의 단어장 (기본형 단어 → 담은 때). 없으면 빈 단어장 */
+  words?: Record<string, { addedAt: string }>
 }
 
 export type SavedBookmark = Bookmark & {
-  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry'
+  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words'
   lessonId?: string
   /** 시작한 날 */
   day: string

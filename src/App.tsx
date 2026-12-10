@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { coach, curriculum, lessonOfQuestion, lessons, lessonsInOrder, questionPool, unlockedLessonIds } from './content'
+import { coach, curriculum, lessonOfQuestion, lessons, lessonsInOrder, questionPool, unlockedLessonIds, wordDict } from './content'
+import { isWordId, lookupWord, makeWordQuestion, splitWords, WORD_ID_PREFIX } from './content/words'
 import type { Lesson, Question } from './content/types'
-import { pick } from './engine/grade'
+import { answerSpeech, pick } from './engine/grade'
 import { resumeSession, startSession, toBookmark, type AnswerRecord, type SessionState } from './engine/session'
 import {
   answerAndBookmark,
@@ -16,6 +17,7 @@ import {
 import { dayKey } from './game/day'
 import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, dueQuestions } from './game/quest'
 import { reviewCards } from './game/review'
+import { addWord, buildWordQuiz, dueWordCount, questionHistory, removeWord, savedWords } from './game/words'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
@@ -28,6 +30,9 @@ import LearnScreen from './screens/LearnScreen'
 import MyScreen from './screens/MyScreen'
 import ReviewScreen from './screens/ReviewScreen'
 import WrongNoteScreen from './screens/WrongNoteScreen'
+import WordsScreen from './screens/WordsScreen'
+import WordSheet from './components/WordSheet'
+import { WordBankContext, type WordBank } from './components/word-bank'
 import LessonScreen from './screens/LessonScreen'
 import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
@@ -51,6 +56,11 @@ type Screen =
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
+/** 문제 찾기: 레슨 문제 + 단어장 퀴즈 문제(word:apple) */
+function findQuestion(id: string): Question | undefined {
+  if (isWordId(id)) return makeWordQuestion(wordDict, id.slice(WORD_ID_PREFIX.length)) ?? undefined
+  return questionById.get(id)
+}
 
 /** 앱을 열 때 달콩이가 할 말 (작은 줄 + 큰 줄) */
 function greeting(save: SaveData, events: StreakEvent[]): Greeting {
@@ -159,6 +169,25 @@ export default function App() {
     setCanUndoRestore(false)
   }
 
+  // ── 단어장 ──
+  const [noteView, setNoteView] = useState<'wrong' | 'words'>('wrong')
+  const [sheetWord, setSheetWord] = useState<string | null>(null)
+  const wordBank = useMemo<WordBank>(
+    () => ({
+      open: (surface) => setSheetWord(surface),
+      has: (head) => !!save.words?.[head],
+      toggle: (head) => {
+        const cur = saveRef.current
+        commit(cur.words?.[head] ? removeWord(cur, head) : addWord(cur, head, new Date()))
+      },
+    }),
+    [save.words, commit],
+  )
+  const openWords = () => {
+    setNoteView('words')
+    goHome('wrong')
+  }
+
   // 화면이 바뀌면 맨 위부터 보여 준다
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -180,9 +209,25 @@ export default function App() {
   const questSize = Math.min(pool.length, 15)
   const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
   const today = dayKey(now)
-  const cards = useMemo(() => reviewCards(save.history), [save.history])
-  const dueCount = useMemo(() => dueQuestions(pool, save.history, today).length, [pool, save.history, today])
+  // 일반 문제 기록 (단어장 퀴즈 기록 빼고)
+  const qHistory = useMemo(() => questionHistory(save.history), [save.history])
+  const cards = useMemo(() => reviewCards(qHistory), [qHistory])
+  const dueCount = useMemo(() => dueQuestions(pool, qHistory, today).length, [pool, qHistory, today])
   const difficulty = useMemo(() => difficultyFor(save.history), [save.history])
+  // 지금까지 배운 단어(시작한 레슨의 정답 문장 속 단어) 중 아직 안 담은 것
+  const unsavedLearned = useMemo(() => {
+    const heads = new Set<string>()
+    for (const q of pool) {
+      const t = answerSpeech(q)
+      if (!t) continue
+      for (const seg of splitWords(t)) {
+        const f = seg.word ? lookupWord(wordDict, seg.text) : null
+        if (f && !save.words?.[f.head]) heads.add(f.head)
+      }
+    }
+    return [...heads].sort()
+  }, [pool, save.words])
+  const wordDue = dueWordCount(save, today)
   const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
   const goHome = (tab: Tab = 'home') => {
     setNow(new Date())
@@ -214,7 +259,7 @@ export default function App() {
     }
     const key = bookmarkKey(kind, lessonId)
     const saved = current.bookmarks[key]
-    const resumed = saved ? resumeSession(saved, (id) => questionById.get(id)) : null
+    const resumed = saved ? resumeSession(saved, findQuestion) : null
     if (resumed && !resumed.finished) {
       setScreen({ name: 'play', kind, key, session: resumed, round: Date.now(), lessonId })
       return
@@ -231,6 +276,12 @@ export default function App() {
   const startRecovery = () => play('recovery', () => buildRecoveryQuest(pool, saveRef.current.history, todayKey()))
   const startReview = () => play('review', () => buildReviewQuest(pool, saveRef.current.history, todayKey()))
   const startRetry = () => play('retry', () => buildWrongRetryQuest(pool, saveRef.current.history))
+  const startWords = () => play('words', () => buildWordQuiz(wordDict, saveRef.current, todayKey()))
+  const addAllLearned = () => {
+    let next = saveRef.current
+    for (const w of unsavedLearned) next = addWord(next, w, new Date())
+    commit(next)
+  }
   const startLesson = (lesson: Lesson) => play('lesson', () => lesson.questions, lesson.id)
 
   /** 문제 하나 풀 때마다 바로 저장 */
@@ -263,7 +314,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <WordBankContext.Provider value={wordBank}>
       {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {screen.name === 'home' && (
         <>
@@ -290,6 +341,9 @@ export default function App() {
                 onStartRecovery={startRecovery}
                 onStartLesson={startLesson}
                 onGo={goHome}
+                wordCount={savedWords(save).length}
+                wordDue={wordDue}
+                onOpenWords={openWords}
               />
             )}
             {screen.tab === 'learn' && (
@@ -303,13 +357,28 @@ export default function App() {
               />
             )}
             {screen.tab === 'wrong' && (
-              <WrongNoteScreen
-                save={save}
-                today={today}
-                cards={cards}
-                findQuestion={(id) => questionById.get(id)}
-                onRetry={startRetry}
-              />
+              <>
+                <div className="segment" role="tablist" aria-label="노트 고르기">
+                  <button role="tab" aria-selected={noteView === 'wrong'} className={noteView === 'wrong' ? 'is-on' : ''} onClick={() => setNoteView('wrong')}>
+                    📒 오답노트
+                  </button>
+                  <button role="tab" aria-selected={noteView === 'words'} className={noteView === 'words' ? 'is-on' : ''} onClick={() => setNoteView('words')}>
+                    ⭐ 단어장 {savedWords(save).length > 0 && <span className="segment-count">{savedWords(save).length}</span>}
+                  </button>
+                </div>
+                {noteView === 'wrong' ? (
+                  <WrongNoteScreen save={save} today={today} cards={cards} findQuestion={(id) => questionById.get(id)} onRetry={startRetry} />
+                ) : (
+                  <WordsScreen
+                    save={save}
+                    today={today}
+                    unsavedLearned={unsavedLearned}
+                    onAddAll={addAllLearned}
+                    onRemove={(w) => commit(removeWord(saveRef.current, w))}
+                    onStartQuiz={startWords}
+                  />
+                )}
+              </>
             )}
             {screen.tab === 'review' && (
               <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
@@ -339,7 +408,7 @@ export default function App() {
           autoSpeak={save.settings.autoSpeak ?? false}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
-          onQuit={() => pause({ name: 'home', tab: 'home' })}
+          onQuit={() => pause({ name: 'home', tab: screen.kind === 'words' ? 'wrong' : 'home' })}
           onHeartsOut={() => pause({ name: 'hearts-out' })}
           lesson={screen.lessonId ? lessons.find((l) => l.id === screen.lessonId) : undefined}
           lessonOf={(id) => lessonOfQuestion.get(id)}
@@ -359,7 +428,7 @@ export default function App() {
           correct={screen.correct}
           total={screen.total}
           message={screen.message}
-          onHome={() => goHome()}
+          onHome={() => goHome(screen.kind === 'words' ? 'wrong' : 'home')}
         />
       )}
       {screen.name === 'hearts-out' && (
@@ -369,6 +438,7 @@ export default function App() {
           onHome={() => goHome()}
         />
       )}
-    </>
+      {sheetWord && <WordSheet surface={sheetWord} onClose={() => setSheetWord(null)} />}
+    </WordBankContext.Provider>
   )
 }
