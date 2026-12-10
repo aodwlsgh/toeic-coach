@@ -96,3 +96,14 @@ content/
 - `stageRewards`: 완료 선물을 받은 단계 id 목록 (예: ["stage1"])
 - `shop.bonus`: 단계 완료 선물로 받은 조개 (남은 조개 = floor(xp/10) + bonus − spent)
 - 책갈피 `placement`: 진단 테스트 이어 풀기. `results`(문제 id → 처음에 맞혔는지), `noRetry: true`
+
+
+## 짧은 이야기 (v0.13.0)
+
+레슨 JSON에 `story` 칸이 있으면 카드 대신 이야기 화면을 먼저 보여 줘요.
+
+```json
+"story": { "title": "나의 가방", "picture": "🎒", "lines": [ { "en": "I have a bag.", "ko": "나는 가방이 하나 있어요." } ] }
+```
+
+저장 데이터(일기장) 모양은 바뀌지 않아요. 이야기도 보통 레슨처럼 `lessons`에 완료 기록이 남아요.
