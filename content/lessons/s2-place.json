@@ -1,0 +1,325 @@
+{
+  "id": "s2-place",
+  "title": "장소: in, on, under",
+  "intro": "물건이 어디에 있는지 말할 때는 in, on, under를 써요. 고양이로 연습해 볼까요?",
+  "cards": [
+    {
+      "title": "어디에 있어요? 위치를 알려 주는 말",
+      "picture": "📦",
+      "body": [
+        "명사 앞에 놓여서 위치를 알려 주는 말을 전치사라고 해요. (전치사 = 명사 앞에 놓는 말)",
+        "in = ~안에, on = ~위에, under = ~아래에"
+      ],
+      "table": {
+        "head": [
+          "말",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "in",
+            "~안에 (in the box)"
+          ],
+          [
+            "on",
+            "~위에 (on the desk)"
+          ],
+          [
+            "under",
+            "~아래에 (under the bed)"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "box",
+          "ko": "상자"
+        },
+        {
+          "en": "desk",
+          "ko": "책상"
+        },
+        {
+          "en": "bed",
+          "ko": "침대"
+        }
+      ]
+    },
+    {
+      "title": "the는 \"그\"",
+      "picture": "👉",
+      "body": [
+        "the는 \"그 ~\"라는 뜻이에요. 서로 알고 있는 물건 앞에 붙여요.",
+        "\"그 상자 안에\" = in the box"
+      ],
+      "examples": [
+        {
+          "en": "The cat is in the box.",
+          "ko": "고양이가 상자 안에 있어요.",
+          "marks": [
+            {
+              "word": "cat",
+              "tag": "noun"
+            },
+            {
+              "word": "box",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "The book is on the desk.",
+          "ko": "책이 책상 위에 있어요.",
+          "marks": [
+            {
+              "word": "book",
+              "tag": "noun"
+            },
+            {
+              "word": "desk",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "The dog is under the bed.",
+          "ko": "강아지가 침대 아래에 있어요.",
+          "marks": [
+            {
+              "word": "dog",
+              "tag": "noun"
+            },
+            {
+              "word": "bed",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "어디에 있나요? Where is ~?",
+      "picture": "🔍",
+      "body": [
+        "where는 \"어디에\"라는 뜻이에요.",
+        "Where is the cat? = 고양이는 어디에 있나요?"
+      ],
+      "examples": [
+        {
+          "en": "Where is the cat?",
+          "ko": "고양이는 어디에 있나요?",
+          "marks": [
+            {
+              "word": "cat",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "It is under the chair.",
+          "ko": "의자 아래에 있어요.",
+          "marks": [
+            {
+              "word": "chair",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "on은 물건 위에 딱 붙어 있을 때 써요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-place-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~안에'라는 뜻의 말은?",
+      "question": "~안에",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 0,
+      "hint": "in the box = 상자 안에",
+      "explanation": "in은 \"~안에\"예요."
+    },
+    {
+      "id": "s2-place-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~아래에'라는 뜻의 말은?",
+      "question": "~아래에",
+      "choices": [
+        "on",
+        "under",
+        "in"
+      ],
+      "answer": 1,
+      "hint": "under the bed = 침대 아래에",
+      "explanation": "under는 \"~아래에\"예요."
+    },
+    {
+      "id": "s2-place-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The cat is ___ the box.",
+      "translation": "고양이가 상자 안에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 0,
+      "hint": "'안에'는 어떤 말일까요?",
+      "explanation": "The cat is in the box. in = ~안에"
+    },
+    {
+      "id": "s2-place-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The book is ___ the desk.",
+      "translation": "책이 책상 위에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 1,
+      "hint": "'위에'는 어떤 말일까요?",
+      "explanation": "The book is on the desk. on = ~위에"
+    },
+    {
+      "id": "s2-place-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "under",
+      "translation": "~아래에",
+      "choices": [
+        "under",
+        "on"
+      ],
+      "answer": 0,
+      "hint": "\"언더\"였나요, \"온\"이었나요?",
+      "explanation": "under(~아래에)예요."
+    },
+    {
+      "id": "s2-place-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The dog is ___ the bed.",
+      "translation": "강아지가 침대 아래에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 2,
+      "hint": "'아래에'는 어떤 말일까요?",
+      "explanation": "The dog is under the bed. under = ~아래에"
+    },
+    {
+      "id": "s2-place-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'on the chair'의 뜻은?",
+      "question": "on the chair",
+      "choices": [
+        "의자 위에",
+        "의자 아래에",
+        "의자 안에"
+      ],
+      "answer": 0,
+      "hint": "on은 \"~위에\"예요.",
+      "explanation": "on the chair = 의자 위에"
+    },
+    {
+      "id": "s2-place-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My pen is ___ my bag.",
+      "translation": "내 펜은 가방 안에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 0,
+      "hint": "가방 \"안에\" 있어요.",
+      "explanation": "My pen is in my bag. in = ~안에"
+    },
+    {
+      "id": "s2-place-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The cat is on the desk.",
+      "translation": "고양이가 책상 위에 있어요.",
+      "choices": [
+        "The cat is on the desk.",
+        "The cat is under the desk."
+      ],
+      "answer": 0,
+      "hint": "\"온\"이었나요, \"언더\"였나요?",
+      "explanation": "The cat is on the desk. 고양이가 책상 위에 있어요."
+    },
+    {
+      "id": "s2-place-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "고양이가 상자 안에 있어요.",
+      "words": [
+        "The",
+        "cat",
+        "is",
+        "in",
+        "the",
+        "box"
+      ],
+      "ending": ".",
+      "hint": "누가 → is → 어디에(in the box)",
+      "explanation": "The cat is in the box. 위치 말(in)은 명사(the box) 앞에 와요."
+    },
+    {
+      "id": "s2-place-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "책이 침대 위에 있어요.",
+      "words": [
+        "The",
+        "book",
+        "is",
+        "on",
+        "the",
+        "bed"
+      ],
+      "ending": ".",
+      "hint": "누가 → is → 어디에(on the bed)",
+      "explanation": "The book is on the bed."
+    },
+    {
+      "id": "s2-place-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Where is the ball? It is ___ the chair.",
+      "translation": "공은 어디에 있나요? 의자 아래에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 2,
+      "hint": "'아래에'를 찾아보세요.",
+      "explanation": "It is under the chair. under = ~아래에"
+    }
+  ]
+}

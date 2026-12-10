@@ -1,0 +1,152 @@
+{
+  "id": "s2-story-pool",
+  "title": "📖 이야기: 수영장에서",
+  "intro": "수영장에서 생긴 일이에요. can, cannot, must, should를 찾아보세요!",
+  "story": {
+    "title": "수영장에서",
+    "picture": "🏊",
+    "lines": [
+      {
+        "en": "I can swim.",
+        "ko": "나는 수영할 수 있어요."
+      },
+      {
+        "en": "My brother cannot swim.",
+        "ko": "내 남동생은 수영할 수 없어요."
+      },
+      {
+        "en": "He should learn.",
+        "ko": "그는 배우는 게 좋아요."
+      },
+      {
+        "en": "We must not run here.",
+        "ko": "우리는 여기서 뛰면 안 돼요."
+      },
+      {
+        "en": "I will help my brother.",
+        "ko": "나는 남동생을 도와줄 거예요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s2-story-pool-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "수영할 수 있는 사람은 누구인가요?",
+      "choices": [
+        "나",
+        "남동생",
+        "아무도 없어요"
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 떠올려 보세요.",
+      "explanation": "I can swim. 수영할 수 있는 사람은 \"나\"예요."
+    },
+    {
+      "id": "s2-story-pool-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "남동생은 수영할 수 있나요?",
+      "choices": [
+        "네, 할 수 있어요.",
+        "아니요, 할 수 없어요."
+      ],
+      "answer": 1,
+      "hint": "두 번째 줄에 cannot이 있어요.",
+      "explanation": "My brother cannot swim. cannot = ~할 수 없어요."
+    },
+    {
+      "id": "s2-story-pool-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "여기서 하면 안 되는 것은 무엇인가요?",
+      "choices": [
+        "뛰기",
+        "수영하기",
+        "노래하기"
+      ],
+      "answer": 0,
+      "hint": "must not이 있는 줄을 찾아보세요.",
+      "explanation": "We must not run here. run은 \"달리다, 뛰다\"예요."
+    },
+    {
+      "id": "s2-story-pool-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 무엇을 할 건가요?",
+      "choices": [
+        "남동생을 도와줄 거예요.",
+        "집에 갈 거예요.",
+        "요리할 거예요."
+      ],
+      "answer": 0,
+      "hint": "will이 있는 줄을 찾아보세요.",
+      "explanation": "I will help my brother. 나는 남동생을 도와줄 거예요."
+    },
+    {
+      "id": "s2-story-pool-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My brother ___ swim.",
+      "translation": "내 남동생은 수영할 수 없어요.",
+      "choices": [
+        "can",
+        "cannot"
+      ],
+      "answer": 1,
+      "hint": "'없어요'예요.",
+      "explanation": "My brother cannot swim. cannot = ~할 수 없어요."
+    },
+    {
+      "id": "s2-story-pool-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We must ___ run here.",
+      "translation": "우리는 여기서 뛰면 안 돼요.",
+      "choices": [
+        "not",
+        "no"
+      ],
+      "answer": 0,
+      "hint": "must 뒤에 붙는 \"안 돼요\"는?",
+      "explanation": "We must not run here. must not = ~하면 안 돼요."
+    },
+    {
+      "id": "s2-story-pool-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 배우는 게 좋아요.",
+      "words": [
+        "He",
+        "should",
+        "learn"
+      ],
+      "ending": ".",
+      "hint": "누가 → should → 동사",
+      "explanation": "He should learn. should = ~하는 게 좋아요."
+    },
+    {
+      "id": "s2-story-pool-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I will help my brother.",
+      "translation": "나는 남동생을 도와줄 거예요.",
+      "choices": [
+        "I will help my brother.",
+        "I can help my brother."
+      ],
+      "answer": 0,
+      "hint": "\"윌\"이었나요, \"캔\"이었나요?",
+      "explanation": "I will help my brother. will = ~할 거예요."
+    }
+  ]
+}

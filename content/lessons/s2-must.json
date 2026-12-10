@@ -1,0 +1,290 @@
+{
+  "id": "s2-must",
+  "title": "must와 should",
+  "intro": "'꼭 해야 해요'는 must, '하는 게 좋아요'는 should! 둘 다 동사 도우미예요.",
+  "cards": [
+    {
+      "title": "must: 꼭 해야 해요",
+      "picture": "❗",
+      "body": [
+        "must는 '꼭 ~해야 해요'라는 뜻이에요. 아주 강한 말이에요.",
+        "must 뒤에도 동사의 원래 모양이 와요."
+      ],
+      "examples": [
+        {
+          "en": "You must stop.",
+          "ko": "당신은 꼭 멈춰야 해요.",
+          "marks": [
+            {
+              "word": "stop",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He must study.",
+          "ko": "그는 꼭 공부해야 해요.",
+          "marks": [
+            {
+              "word": "study",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "should: ~하는 게 좋아요",
+      "picture": "💡",
+      "body": [
+        "should는 '~하는 게 좋아요'라는 뜻이에요. 부드럽게 권할 때 써요.",
+        "should 뒤에도 동사의 원래 모양!"
+      ],
+      "examples": [
+        {
+          "en": "You should sleep.",
+          "ko": "당신은 자는 게 좋아요.",
+          "marks": [
+            {
+              "word": "sleep",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "You should drink water.",
+          "ko": "당신은 물을 마시는 게 좋아요.",
+          "marks": [
+            {
+              "word": "drink",
+              "tag": "verb"
+            },
+            {
+              "word": "water",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "하면 안 돼요",
+      "picture": "🚫",
+      "body": [
+        "must not = 절대 ~하면 안 돼요",
+        "should not = ~하지 않는 게 좋아요"
+      ],
+      "table": {
+        "head": [
+          "말",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "must",
+            "꼭 ~해야 해요"
+          ],
+          [
+            "must not",
+            "~하면 안 돼요"
+          ],
+          [
+            "should",
+            "~하는 게 좋아요"
+          ],
+          [
+            "should not",
+            "~하지 않는 게 좋아요"
+          ]
+        ]
+      },
+      "tip": "can, will, must, should 뒤에는 항상 동사의 원래 모양!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-must-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'꼭 ~해야 해요'라는 뜻의 말은?",
+      "question": "꼭 ~해야 해요",
+      "choices": [
+        "must",
+        "can",
+        "will"
+      ],
+      "answer": 0,
+      "hint": "아주 강하게 말할 때 써요.",
+      "explanation": "must는 \"꼭 ~해야 해요\"예요."
+    },
+    {
+      "id": "s2-must-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~하는 게 좋아요'라는 뜻의 말은?",
+      "question": "~하는 게 좋아요",
+      "choices": [
+        "should",
+        "was",
+        "cannot"
+      ],
+      "answer": 0,
+      "hint": "부드럽게 권할 때 써요.",
+      "explanation": "should는 \"~하는 게 좋아요\"예요."
+    },
+    {
+      "id": "s2-must-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You ___ stop.",
+      "translation": "당신은 꼭 멈춰야 해요.",
+      "choices": [
+        "must",
+        "can"
+      ],
+      "answer": 0,
+      "hint": "꼭 해야 하는 일이에요.",
+      "explanation": "You must stop. must = 꼭 ~해야 해요."
+    },
+    {
+      "id": "s2-must-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You should ___ water.",
+      "translation": "물을 마시는 게 좋아요.",
+      "choices": [
+        "drink",
+        "drinks"
+      ],
+      "answer": 0,
+      "hint": "should 뒤에는 원래 모양!",
+      "explanation": "You should drink water. should 뒤에는 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-must-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You should sleep.",
+      "translation": "자는 게 좋아요.",
+      "choices": [
+        "You should sleep.",
+        "You should eat."
+      ],
+      "answer": 0,
+      "hint": "\"슬립\"이었나요, \"잇\"이었나요?",
+      "explanation": "You should sleep. sleep은 \"자다\"예요."
+    },
+    {
+      "id": "s2-must-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You ___ not run here.",
+      "translation": "여기서 뛰면 안 돼요.",
+      "choices": [
+        "must",
+        "do"
+      ],
+      "answer": 0,
+      "hint": "'~하면 안 돼요'는 무엇 + not?",
+      "explanation": "You must not run here. must not = ~하면 안 돼요."
+    },
+    {
+      "id": "s2-must-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'You should sleep.'의 뜻은?",
+      "question": "You should sleep.",
+      "choices": [
+        "자는 게 좋아요.",
+        "잘 수 있어요.",
+        "잤어요."
+      ],
+      "answer": 0,
+      "hint": "should의 뜻을 떠올려 보세요.",
+      "explanation": "You should sleep. = 자는 게 좋아요. 잘 수 있어요는 You can sleep.이에요."
+    },
+    {
+      "id": "s2-must-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He must ___ hard.",
+      "translation": "그는 열심히 공부해야 해요.",
+      "choices": [
+        "study",
+        "studies"
+      ],
+      "answer": 0,
+      "hint": "must 뒤에는 원래 모양!",
+      "explanation": "He must study hard. He여도 must 뒤에는 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-must-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You must stop.",
+      "translation": "꼭 멈춰야 해요.",
+      "choices": [
+        "You must stop.",
+        "You must go."
+      ],
+      "answer": 0,
+      "hint": "\"스탑\"이었나요, \"고\"였나요?",
+      "explanation": "You must stop. stop은 \"멈추다\"예요."
+    },
+    {
+      "id": "s2-must-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "당신은 물을 마시는 게 좋아요.",
+      "words": [
+        "You",
+        "should",
+        "drink",
+        "water"
+      ],
+      "ending": ".",
+      "hint": "누가 → should → 마시다 → 무엇을",
+      "explanation": "You should drink water. should는 동사 바로 앞!"
+    },
+    {
+      "id": "s2-must-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리는 여기서 뛰면 안 돼요.",
+      "words": [
+        "We",
+        "must",
+        "not",
+        "run",
+        "here"
+      ],
+      "ending": ".",
+      "hint": "must 바로 뒤에 not!",
+      "explanation": "We must not run here. must not → 동사 순서예요."
+    },
+    {
+      "id": "s2-must-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You ___ not eat cake every day.",
+      "translation": "매일 케이크를 먹지 않는 게 좋아요.",
+      "choices": [
+        "should",
+        "can",
+        "will"
+      ],
+      "answer": 0,
+      "hint": "'~하지 않는 게 좋아요'예요.",
+      "explanation": "You should not eat cake every day. should not = ~하지 않는 게 좋아요."
+    }
+  ]
+}

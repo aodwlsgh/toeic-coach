@@ -1,0 +1,285 @@
+{
+  "id": "s2-dir",
+  "title": "방향과 함께: to, from, with",
+  "intro": "어디로 가는지, 어디서 왔는지, 누구와 함께인지! to, from, with를 배워요.",
+  "cards": [
+    {
+      "title": "길 안내 말 3형제",
+      "picture": "🧭",
+      "body": [
+        "to는 가는 곳, from은 출발한 곳, with는 같이 있는 사람이에요."
+      ],
+      "table": {
+        "head": [
+          "말",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "to",
+            "~로, ~에 (가는 곳)"
+          ],
+          [
+            "from",
+            "~에서, ~출신 (온 곳)"
+          ],
+          [
+            "with",
+            "~와 함께"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "Korea",
+          "ko": "한국"
+        },
+        {
+          "en": "park",
+          "ko": "공원"
+        },
+        {
+          "en": "school",
+          "ko": "학교"
+        },
+        {
+          "en": "friend",
+          "ko": "친구"
+        }
+      ]
+    },
+    {
+      "title": "예문으로 보기",
+      "picture": "🚶",
+      "body": [
+        "go to school은 \"학교에 가다\"예요. 이때는 the를 붙이지 않아요. 통째로 외워 두세요!"
+      ],
+      "examples": [
+        {
+          "en": "I go to school.",
+          "ko": "나는 학교에 가요.",
+          "marks": [
+            {
+              "word": "go",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "I am from Korea.",
+          "ko": "나는 한국 출신이에요.",
+          "marks": [
+            {
+              "word": "Korea",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "I play with my friend.",
+          "ko": "나는 친구와 함께 놀아요.",
+          "marks": [
+            {
+              "word": "play",
+              "tag": "verb"
+            },
+            {
+              "word": "friend",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-dir-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~와 함께'라는 뜻의 말은?",
+      "question": "~와 함께",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 2,
+      "hint": "with my friend = 친구와 함께",
+      "explanation": "with는 \"~와 함께\"예요."
+    },
+    {
+      "id": "s2-dir-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~로, ~에 (가는 곳)'라는 뜻의 말은?",
+      "question": "~로 (가는 곳)",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "hint": "go to school = 학교에 가다",
+      "explanation": "to는 가는 곳을 알려 줘요."
+    },
+    {
+      "id": "s2-dir-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I go ___ school.",
+      "translation": "나는 학교에 가요.",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "hint": "가는 곳 앞에 붙는 말이에요.",
+      "explanation": "I go to school. 가는 곳 앞에는 to!"
+    },
+    {
+      "id": "s2-dir-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I am ___ Korea.",
+      "translation": "나는 한국 출신이에요.",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 1,
+      "hint": "'~출신'은 어디에서 왔다는 뜻이에요.",
+      "explanation": "I am from Korea. from = ~에서, ~출신"
+    },
+    {
+      "id": "s2-dir-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "with",
+      "translation": "~와 함께",
+      "choices": [
+        "with",
+        "from"
+      ],
+      "answer": 0,
+      "hint": "\"위드\"였나요, \"프롬\"이었나요?",
+      "explanation": "with(~와 함께)예요."
+    },
+    {
+      "id": "s2-dir-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I play soccer ___ my friend.",
+      "translation": "나는 친구와 함께 축구를 해요.",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 2,
+      "hint": "'~와 함께'예요.",
+      "explanation": "I play soccer with my friend. with = ~와 함께"
+    },
+    {
+      "id": "s2-dir-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She walks ___ the park.",
+      "translation": "그녀는 공원으로 걸어가요.",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "hint": "가는 곳 앞에 붙는 말이에요.",
+      "explanation": "She walks to the park. 가는 곳 앞에는 to!"
+    },
+    {
+      "id": "s2-dir-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'I am from Korea.'의 뜻은?",
+      "question": "I am from Korea.",
+      "choices": [
+        "나는 한국 출신이에요.",
+        "나는 한국에 가요.",
+        "나는 한국과 함께예요."
+      ],
+      "answer": 0,
+      "hint": "from은 온 곳이에요.",
+      "explanation": "I am from Korea. = 나는 한국 출신이에요. 한국에 가요는 I go to Korea.예요."
+    },
+    {
+      "id": "s2-dir-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I go to the park.",
+      "translation": "나는 공원에 가요.",
+      "choices": [
+        "I go to the park.",
+        "I go to school."
+      ],
+      "answer": 0,
+      "hint": "마지막 단어를 잘 들어 보세요.",
+      "explanation": "I go to the park. park는 공원이에요."
+    },
+    {
+      "id": "s2-dir-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 친구와 함께 놀아요.",
+      "words": [
+        "I",
+        "play",
+        "with",
+        "my",
+        "friend"
+      ],
+      "ending": ".",
+      "hint": "누가 → 논다 → 누구와 함께",
+      "explanation": "I play with my friend. with는 사람 앞에 와요."
+    },
+    {
+      "id": "s2-dir-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 학교에 걸어가요.",
+      "words": [
+        "He",
+        "walks",
+        "to",
+        "school"
+      ],
+      "ending": ".",
+      "hint": "누가 → 걸어가요 → 어디로",
+      "explanation": "He walks to school. 가는 곳 앞에는 to!"
+    },
+    {
+      "id": "s2-dir-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I walked ___ the park with my dad.",
+      "translation": "나는 아빠와 함께 공원에 걸어갔어요.",
+      "choices": [
+        "to",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "hint": "공원은 가는 곳이에요.",
+      "explanation": "I walked to the park with my dad. 가는 곳은 to, 함께하는 사람은 with!"
+    }
+  ]
+}

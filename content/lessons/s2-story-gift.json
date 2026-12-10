@@ -1,0 +1,154 @@
+{
+  "id": "s2-story-gift",
+  "title": "📖 이야기: 생일 선물",
+  "intro": "생일날 이야기예요. 문장 모양 4와 5를 찾아보세요!",
+  "story": {
+    "title": "생일 선물",
+    "picture": "🎁",
+    "lines": [
+      {
+        "en": "My friends call me Kong.",
+        "ko": "내 친구들은 나를 콩이라고 불러요."
+      },
+      {
+        "en": "Today is my birthday.",
+        "ko": "오늘은 내 생일이에요."
+      },
+      {
+        "en": "Mina gives me a cake.",
+        "ko": "미나가 나에게 케이크를 줘요."
+      },
+      {
+        "en": "The cake looks good.",
+        "ko": "케이크가 맛있어 보여요."
+      },
+      {
+        "en": "It makes me happy!",
+        "ko": "그것은 나를 행복하게 해요!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s2-story-gift-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "친구들은 \"나\"를 뭐라고 부르나요?",
+      "choices": [
+        "콩",
+        "미나",
+        "맥스"
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 떠올려 보세요.",
+      "explanation": "My friends call me Kong. 친구들은 나를 콩이라고 불러요."
+    },
+    {
+      "id": "s2-story-gift-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "오늘은 무슨 날인가요?",
+      "choices": [
+        "내 생일",
+        "미나의 생일",
+        "일요일"
+      ],
+      "answer": 0,
+      "hint": "Today is my birthday. 를 떠올려 보세요.",
+      "explanation": "Today is my birthday. 오늘은 내 생일이에요."
+    },
+    {
+      "id": "s2-story-gift-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "미나는 \"나\"에게 무엇을 주나요?",
+      "choices": [
+        "케이크",
+        "책",
+        "펜"
+      ],
+      "answer": 0,
+      "hint": "세 번째 줄을 떠올려 보세요.",
+      "explanation": "Mina gives me a cake. 미나가 나에게 케이크를 줘요."
+    },
+    {
+      "id": "s2-story-gift-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 기분이 어떤가요?",
+      "choices": [
+        "행복해요",
+        "슬퍼요",
+        "피곤해요"
+      ],
+      "answer": 0,
+      "hint": "마지막 줄의 happy를 떠올려 보세요.",
+      "explanation": "It makes me happy! 그것은 나를 행복하게 해요!"
+    },
+    {
+      "id": "s2-story-gift-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mina gives ___ a cake.",
+      "translation": "미나가 나에게 케이크를 줘요.",
+      "choices": [
+        "I",
+        "me"
+      ],
+      "answer": 1,
+      "hint": "동사 뒤의 \"나에게\"는?",
+      "explanation": "Mina gives me a cake. 동사 뒤에서는 me!"
+    },
+    {
+      "id": "s2-story-gift-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The cake ___ good.",
+      "translation": "케이크가 맛있어 보여요.",
+      "choices": [
+        "looks",
+        "look"
+      ],
+      "answer": 0,
+      "hint": "The cake(그것) 뒤에서는 끝에 s!",
+      "explanation": "The cake looks good. 케이크 하나(It)라서 looks예요."
+    },
+    {
+      "id": "s2-story-gift-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 나를 행복하게 해요!",
+      "words": [
+        "It",
+        "makes",
+        "me",
+        "happy"
+      ],
+      "ending": "!",
+      "hint": "무엇이 → 만든다 → 누구를 → 어떻게",
+      "explanation": "It makes me happy! 모양 5예요."
+    },
+    {
+      "id": "s2-story-gift-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "My friends call me Kong.",
+      "translation": "내 친구들은 나를 콩이라고 불러요.",
+      "choices": [
+        "My friends call me Kong.",
+        "My friends call me Mina."
+      ],
+      "answer": 0,
+      "hint": "마지막 이름을 잘 들어 보세요.",
+      "explanation": "My friends call me Kong."
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "s2-time",
+  "title": "시간: at, on, in",
+  "intro": "언제인지 말할 때도 at, on, in을 써요. 짧은 시간은 at, 긴 시간은 in!",
+  "cards": [
+    {
+      "title": "시간 말 3형제",
+      "picture": "⏰",
+      "body": [
+        "at = 몇 시 (콕 찍은 시각)",
+        "on = 무슨 요일",
+        "in = 몇 월 (긴 시간)"
+      ],
+      "table": {
+        "head": [
+          "말",
+          "언제"
+        ],
+        "rows": [
+          [
+            "at",
+            "시각: at seven (7시에)"
+          ],
+          [
+            "on",
+            "요일: on Monday (월요일에)"
+          ],
+          [
+            "in",
+            "달: in May (5월에)"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "seven",
+          "ko": "7, 일곱"
+        },
+        {
+          "en": "Monday",
+          "ko": "월요일"
+        },
+        {
+          "en": "Sunday",
+          "ko": "일요일"
+        },
+        {
+          "en": "May",
+          "ko": "5월"
+        }
+      ]
+    },
+    {
+      "title": "짧은 시간부터 긴 시간까지",
+      "picture": "🪆",
+      "body": [
+        "시각처럼 짧은 시간은 at, 하루(요일)는 on, 한 달처럼 긴 시간은 in이에요.",
+        "요일과 달 이름은 항상 대문자로 시작해요."
+      ],
+      "examples": [
+        {
+          "en": "School starts at nine.",
+          "ko": "학교는 9시에 시작해요.",
+          "marks": [
+            {
+              "word": "starts",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "I play soccer on Sunday.",
+          "ko": "나는 일요일에 축구를 해요.",
+          "marks": [
+            {
+              "word": "play",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "My birthday is in May.",
+          "ko": "내 생일은 5월이에요.",
+          "marks": [
+            {
+              "word": "birthday",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "예외도 조금 있지만, 그건 나중에 배워요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-time-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "몇 시(시각) 앞에 쓰는 말은?",
+      "question": "⏰ 7시에 = ___ seven",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "hint": "콕 찍은 짧은 시간이에요.",
+      "explanation": "at seven = 7시에. 시각 앞에는 at!"
+    },
+    {
+      "id": "s2-time-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "요일 앞에 쓰는 말은?",
+      "question": "📅 월요일에 = ___ Monday",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "hint": "하루(요일)에 쓰는 말이에요.",
+      "explanation": "on Monday = 월요일에. 요일 앞에는 on!"
+    },
+    {
+      "id": "s2-time-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "달 이름 앞에 쓰는 말은?",
+      "question": "🗓️ 5월에 = ___ May",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 2,
+      "hint": "한 달은 긴 시간이에요.",
+      "explanation": "in May = 5월에. 달 앞에는 in!"
+    },
+    {
+      "id": "s2-time-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I play soccer ___ Sunday.",
+      "translation": "나는 일요일에 축구를 해요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "hint": "Sunday(일요일)는 요일이에요.",
+      "explanation": "I play soccer on Sunday. 요일 앞에는 on!"
+    },
+    {
+      "id": "s2-time-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "Monday",
+      "translation": "월요일",
+      "choices": [
+        "Monday",
+        "Sunday"
+      ],
+      "answer": 0,
+      "hint": "\"먼\"으로 시작했나요, \"선\"으로 시작했나요?",
+      "explanation": "Monday(월요일)예요. Sunday는 일요일이에요."
+    },
+    {
+      "id": "s2-time-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "School starts ___ nine.",
+      "translation": "학교는 9시에 시작해요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "hint": "nine(9시)은 시각이에요.",
+      "explanation": "School starts at nine. 시각 앞에는 at!"
+    },
+    {
+      "id": "s2-time-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My birthday is ___ May.",
+      "translation": "내 생일은 5월이에요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 2,
+      "hint": "May(5월)는 달이에요.",
+      "explanation": "My birthday is in May. 달 앞에는 in!"
+    },
+    {
+      "id": "s2-time-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I eat at seven.",
+      "translation": "나는 7시에 먹어요.",
+      "choices": [
+        "I eat at seven.",
+        "I eat at eleven."
+      ],
+      "answer": 0,
+      "hint": "숫자를 잘 들어 보세요.",
+      "explanation": "I eat at seven. seven은 7이에요."
+    },
+    {
+      "id": "s2-time-009",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'on Monday'의 뜻은?",
+      "question": "on Monday",
+      "choices": [
+        "월요일에",
+        "5월에",
+        "7시에"
+      ],
+      "answer": 0,
+      "hint": "Monday는 요일이에요.",
+      "explanation": "on Monday = 월요일에"
+    },
+    {
+      "id": "s2-time-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 일요일에 축구를 해요.",
+      "words": [
+        "I",
+        "play",
+        "soccer",
+        "on",
+        "Sunday"
+      ],
+      "ending": ".",
+      "hint": "누가 → 한다 → 무엇을 → 언제(on Sunday)",
+      "explanation": "I play soccer on Sunday. 언제는 문장 끝에 와요."
+    },
+    {
+      "id": "s2-time-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "학교는 9시에 시작해요.",
+      "words": [
+        "School",
+        "starts",
+        "at",
+        "nine"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → 시작해요 → 언제(at nine)",
+      "explanation": "School starts at nine."
+    },
+    {
+      "id": "s2-time-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We will play soccer ___ Saturday.",
+      "translation": "우리는 토요일에 축구를 할 거예요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "hint": "Saturday(토요일)는 요일이에요.",
+      "explanation": "We will play soccer on Saturday. 요일 앞에는 on!"
+    }
+  ]
+}

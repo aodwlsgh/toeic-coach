@@ -1,0 +1,289 @@
+{
+  "id": "s2-modal",
+  "title": "도우미 4형제 정리",
+  "intro": "지금까지 배운 동사 도우미 will, can, must, should를 한 번에 정리해요!",
+  "cards": [
+    {
+      "title": "도우미 4형제",
+      "picture": "🧑‍🤝‍🧑",
+      "body": [
+        "네 친구 모두 동사 앞에 붙어서 뜻을 더해 줘요."
+      ],
+      "table": {
+        "head": [
+          "도우미",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "will",
+            "~할 거예요"
+          ],
+          [
+            "can",
+            "~할 수 있어요"
+          ],
+          [
+            "must",
+            "꼭 ~해야 해요"
+          ],
+          [
+            "should",
+            "~하는 게 좋아요"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "규칙은 딱 하나!",
+      "picture": "☝️",
+      "body": [
+        "도우미 뒤에는 항상 동사의 원래 모양을 써요.",
+        "He·She·It이어도 s를 붙이지 않아요. 도우미에도 s를 붙이지 않아요."
+      ],
+      "examples": [
+        {
+          "en": "He can swim.",
+          "ko": "그는 수영할 수 있어요.",
+          "marks": [
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She will come.",
+          "ko": "그녀는 올 거예요.",
+          "marks": [
+            {
+              "word": "come",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He can swims.",
+          "ko": "(틀린 문장) 도우미 뒤에 s를 붙였어요.",
+          "wrong": true
+        }
+      ]
+    },
+    {
+      "title": "not과 질문 모양도 같아요",
+      "picture": "🔁",
+      "body": [
+        "not은 도우미 바로 뒤에: will not, cannot, must not, should not",
+        "질문은 도우미를 맨 앞으로: Will you ~? Can you ~?"
+      ],
+      "examples": [
+        {
+          "en": "Can he swim?",
+          "ko": "그는 수영할 수 있나요?",
+          "marks": [
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "I will not cook.",
+          "ko": "나는 요리하지 않을 거예요.",
+          "marks": [
+            {
+              "word": "cook",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-modal-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'can'의 뜻은?",
+      "question": "can",
+      "choices": [
+        "~할 수 있어요",
+        "꼭 ~해야 해요",
+        "~할 거예요"
+      ],
+      "answer": 0,
+      "hint": "수영할 수 있어요 = I can swim.",
+      "explanation": "can은 \"~할 수 있어요\"예요."
+    },
+    {
+      "id": "s2-modal-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'will'의 뜻은?",
+      "question": "will",
+      "choices": [
+        "~할 거예요",
+        "~하는 게 좋아요",
+        "~할 수 있어요"
+      ],
+      "answer": 0,
+      "hint": "앞으로 할 일을 말할 때 써요.",
+      "explanation": "will은 \"~할 거예요\"예요."
+    },
+    {
+      "id": "s2-modal-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He can ___.",
+      "translation": "그는 수영할 수 있어요.",
+      "choices": [
+        "swim",
+        "swims"
+      ],
+      "answer": 0,
+      "hint": "도우미 뒤에는 원래 모양!",
+      "explanation": "He can swim. He여도 can 뒤에는 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-modal-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She will ___ tomorrow.",
+      "translation": "그녀는 내일 올 거예요.",
+      "choices": [
+        "come",
+        "comes"
+      ],
+      "answer": 0,
+      "hint": "도우미 뒤에는 원래 모양!",
+      "explanation": "She will come tomorrow. will 뒤에는 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-modal-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I will go.",
+      "translation": "나는 갈 거예요.",
+      "choices": [
+        "I will go.",
+        "I can go."
+      ],
+      "answer": 0,
+      "hint": "\"윌\"이었나요, \"캔\"이었나요?",
+      "explanation": "I will go. will = ~할 거예요."
+    },
+    {
+      "id": "s2-modal-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You ___ wash your hands.",
+      "translation": "당신은 손을 꼭 씻어야 해요.",
+      "choices": [
+        "must",
+        "can",
+        "will"
+      ],
+      "answer": 0,
+      "hint": "'꼭 ~해야 해요'예요.",
+      "explanation": "You must wash your hands. must = 꼭 ~해야 해요."
+    },
+    {
+      "id": "s2-modal-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ swim here.",
+      "translation": "우리는 여기서 수영할 수 없어요.",
+      "choices": [
+        "will",
+        "cannot",
+        "should"
+      ],
+      "answer": 1,
+      "hint": "'~할 수 없어요'예요.",
+      "explanation": "We cannot swim here. cannot = ~할 수 없어요."
+    },
+    {
+      "id": "s2-modal-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "바른 문장을 골라 보세요.",
+      "question": "☝️ 그는 축구를 할 거예요",
+      "choices": [
+        "He will plays soccer.",
+        "He will play soccer.",
+        "He wills play soccer."
+      ],
+      "answer": 1,
+      "hint": "도우미도, 뒤의 동사도 그대로!",
+      "explanation": "He will play soccer. will에도, play에도 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-modal-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You should go.",
+      "translation": "가는 게 좋아요.",
+      "choices": [
+        "You should go.",
+        "You must go."
+      ],
+      "answer": 0,
+      "hint": "\"슈드\"였나요, \"머스트\"였나요?",
+      "explanation": "You should go. should = ~하는 게 좋아요."
+    },
+    {
+      "id": "s2-modal-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 수영할 수 있나요?",
+      "words": [
+        "Can",
+        "he",
+        "swim"
+      ],
+      "ending": "?",
+      "hint": "질문은 도우미를 맨 앞으로!",
+      "explanation": "Can he swim? Can → 누가 → 동사 순서예요."
+    },
+    {
+      "id": "s2-modal-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 내일 요리할 거예요.",
+      "words": [
+        "She",
+        "will",
+        "cook",
+        "tomorrow"
+      ],
+      "ending": ".",
+      "hint": "누가 → will → 동사 → 언제",
+      "explanation": "She will cook tomorrow."
+    },
+    {
+      "id": "s2-modal-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "You ___ drink milk every day.",
+      "translation": "매일 우유를 마시는 게 좋아요.",
+      "choices": [
+        "should",
+        "cannot",
+        "will not"
+      ],
+      "answer": 0,
+      "hint": "'~하는 게 좋아요'예요.",
+      "explanation": "You should drink milk every day. should = ~하는 게 좋아요."
+    }
+  ]
+}

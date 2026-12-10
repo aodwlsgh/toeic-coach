@@ -59,22 +59,42 @@
         {
           "id": "s2-u1",
           "title": "시제: 현재·과거·미래",
-          "lessons": []
+          "lessons": [
+            "s2-was",
+            "s2-ed",
+            "s2-will",
+            "s2-story-days"
+          ]
         },
         {
           "id": "s2-u2",
           "title": "조동사",
-          "lessons": []
+          "lessons": [
+            "s2-can",
+            "s2-must",
+            "s2-modal",
+            "s2-story-pool"
+          ]
         },
         {
           "id": "s2-u3",
           "title": "전치사",
-          "lessons": []
+          "lessons": [
+            "s2-place",
+            "s2-time",
+            "s2-dir",
+            "s2-story-room"
+          ]
         },
         {
           "id": "s2-u4",
           "title": "기초 문장 모양 5가지",
-          "lessons": []
+          "lessons": [
+            "s2-form12",
+            "s2-form34",
+            "s2-form5",
+            "s2-story-gift"
+          ]
         }
       ]
     },

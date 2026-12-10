@@ -1,0 +1,323 @@
+{
+  "id": "s2-was",
+  "title": "be동사 과거: was, were",
+  "intro": "어제 일을 말할 때는 be동사도 옷을 갈아입어요. am·is는 was, are는 were!",
+  "cards": [
+    {
+      "title": "어제의 be동사: was, were",
+      "picture": "⏪",
+      "body": [
+        "지금 일은 am·is·are, 지난 일은 was·were를 써요.",
+        "am과 is는 was로, are는 were로 바뀌어요.",
+        "was·were는 '~이었어요, ~했어요'라는 뜻이에요."
+      ],
+      "table": {
+        "head": [
+          "지금",
+          "지난 일 (과거)"
+        ],
+        "rows": [
+          [
+            "I am",
+            "I was"
+          ],
+          [
+            "He·She·It is",
+            "He·She·It was"
+          ],
+          [
+            "You·We·They are",
+            "You·We·They were"
+          ]
+        ]
+      },
+      "tip": "I와 He·She·It은 was, You·We·They는 were!"
+    },
+    {
+      "title": "지난 일을 알려 주는 말",
+      "picture": "📅",
+      "body": [
+        "yesterday(어제), last night(어젯밤) 같은 말이 있으면 지난 일이에요.",
+        "이런 말이 보이면 was·were를 떠올려요!"
+      ],
+      "chips": [
+        {
+          "en": "yesterday",
+          "ko": "어제"
+        },
+        {
+          "en": "last night",
+          "ko": "어젯밤"
+        }
+      ],
+      "examples": [
+        {
+          "en": "I was tired yesterday.",
+          "ko": "나는 어제 피곤했어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "tired",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "They were happy yesterday.",
+          "ko": "그들은 어제 행복했어요.",
+          "marks": [
+            {
+              "word": "were",
+              "tag": "be"
+            },
+            {
+              "word": "happy",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "It was hot last night.",
+          "ko": "어젯밤은 더웠어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "hot",
+              "tag": "adj"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "not과 질문도 똑같아요",
+      "picture": "❓",
+      "body": [
+        "was·were 뒤에 not을 붙이면 \"~이 아니었어요\"예요.",
+        "질문은 was·were를 맨 앞으로! 1단계 be동사 질문과 같아요."
+      ],
+      "examples": [
+        {
+          "en": "I was not hungry.",
+          "ko": "나는 배고프지 않았어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "hungry",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "Were you happy?",
+          "ko": "당신은 행복했나요?",
+          "marks": [
+            {
+              "word": "Were",
+              "tag": "be"
+            },
+            {
+              "word": "happy",
+              "tag": "adj"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-was-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'am'의 지난 일(과거) 모양은 무엇일까요?",
+      "question": "am",
+      "choices": [
+        "was",
+        "were",
+        "is"
+      ],
+      "answer": 0,
+      "hint": "am과 is는 같은 친구로 바뀌어요.",
+      "explanation": "am → was예요. I am happy. → I was happy."
+    },
+    {
+      "id": "s2-was-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'are'의 지난 일(과거) 모양은 무엇일까요?",
+      "question": "are",
+      "choices": [
+        "was",
+        "were",
+        "am"
+      ],
+      "answer": 1,
+      "hint": "are만 다른 친구로 바뀌어요.",
+      "explanation": "are → were예요. They are happy. → They were happy."
+    },
+    {
+      "id": "s2-was-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ happy yesterday.",
+      "translation": "나는 어제 행복했어요.",
+      "choices": [
+        "was",
+        "were"
+      ],
+      "answer": 0,
+      "hint": "I와 짝꿍인 과거 be동사는?",
+      "explanation": "I was happy yesterday. I는 was와 짝꿍이에요."
+    },
+    {
+      "id": "s2-was-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They ___ tired yesterday.",
+      "translation": "그들은 어제 피곤했어요.",
+      "choices": [
+        "was",
+        "were"
+      ],
+      "answer": 1,
+      "hint": "They는 are의 친구를 써요.",
+      "explanation": "They were tired yesterday. They는 were와 짝꿍이에요."
+    },
+    {
+      "id": "s2-was-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "It was hot.",
+      "translation": "더웠어요.",
+      "choices": [
+        "It is hot.",
+        "It was hot."
+      ],
+      "answer": 1,
+      "hint": "\"이즈\"였나요, \"워즈\"였나요?",
+      "explanation": "It was hot. was는 지난 일이에요. 지금 더우면 It is hot.이에요."
+    },
+    {
+      "id": "s2-was-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ sad last night.",
+      "translation": "그녀는 어젯밤에 슬펐어요.",
+      "choices": [
+        "is",
+        "was",
+        "were"
+      ],
+      "answer": 1,
+      "hint": "last night(어젯밤)은 지난 일이에요.",
+      "explanation": "She was sad last night. 지난 일이고 She라서 was예요."
+    },
+    {
+      "id": "s2-was-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ hungry yesterday.",
+      "translation": "우리는 어제 배고팠어요.",
+      "choices": [
+        "are",
+        "was",
+        "were"
+      ],
+      "answer": 2,
+      "hint": "yesterday와 We를 함께 보세요.",
+      "explanation": "We were hungry yesterday. 지난 일이고 We라서 were예요."
+    },
+    {
+      "id": "s2-was-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "지난 일을 말하는 바른 문장을 골라 보세요.",
+      "question": "⏪ 더웠어요",
+      "choices": [
+        "It is hot.",
+        "It was hot.",
+        "It were hot."
+      ],
+      "answer": 1,
+      "hint": "It과 짝꿍인 과거 be동사는?",
+      "explanation": "It was hot. It은 was와 짝꿍이에요. It is hot.은 지금 일이에요."
+    },
+    {
+      "id": "s2-was-009",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I was ___ hungry.",
+      "translation": "나는 배고프지 않았어요.",
+      "choices": [
+        "no",
+        "not"
+      ],
+      "answer": 1,
+      "hint": "'아니었어요'를 만드는 말이에요.",
+      "explanation": "I was not hungry. was 뒤에 not을 붙여요."
+    },
+    {
+      "id": "s2-was-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그들은 어제 행복했어요.",
+      "words": [
+        "They",
+        "were",
+        "happy",
+        "yesterday"
+      ],
+      "ending": ".",
+      "hint": "누가 → were → 어때 → 언제 순서예요.",
+      "explanation": "They were happy yesterday. yesterday는 보통 문장 맨 끝에 와요."
+    },
+    {
+      "id": "s2-was-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "당신은 어제 피곤했나요?",
+      "words": [
+        "Were",
+        "you",
+        "tired",
+        "yesterday"
+      ],
+      "ending": "?",
+      "hint": "질문은 were를 맨 앞으로!",
+      "explanation": "Were you tired yesterday? 질문은 were가 맨 앞에 와요."
+    },
+    {
+      "id": "s2-was-012",
+      "type": "listen",
+      "level": 3,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "We were happy.",
+      "translation": "우리는 행복했어요.",
+      "choices": [
+        "We are happy.",
+        "We were happy."
+      ],
+      "answer": 1,
+      "hint": "\"아\"였나요, \"워\"였나요?",
+      "explanation": "We were happy. were는 지난 일이에요."
+    }
+  ]
+}

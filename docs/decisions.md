@@ -210,3 +210,14 @@
 - 이야기도 보통 레슨처럼 지도 순서·잠금·완료·단계 완료 선물에 들어감 (유닛 마지막 레슨)
 - 진단 테스트에는 이야기 문제를 넣지 않음 (배운 문법만 확인)
 - 끝낸 이야기는 학습 지도의 "📖 다시 읽기"로 문제 없이 다시 읽을 수 있음
+
+## 2단계 기초 문장 만들기 (2026-12-10, v0.14.0)
+
+- 이야기는 1단계처럼 유닛마다 하나씩, 유닛 맨 끝에 (사용자 선택 A)
+- 유닛 4개 × (레슨 3개 12문제 + 이야기 8문제) = 레슨 16개, 문제 176개
+  - 시제: was·were → 일반동사 과거(끝에 ed, e로 끝나면 d) → will / 이야기 "어제와 내일"
+  - 조동사: can·cannot → must·should → 도우미 4형제 정리 / 이야기 "수영장에서"
+  - 전치사: in·on·under(+the, where) → at·on·in(시각·요일·달) → to·from·with / 이야기 "나의 방"
+  - 문장 모양 5가지: 1·2(look, feel) → 3·4(me, him, her, us, them) → 5(make, call) / 이야기 "생일 선물"
+- 일부러 뺀 것 (나중 단계): 모양이 바뀌는 과거형(went, ate…), 철자가 바뀌는 과거형(studied, stopped…), 줄임말(can't, won't), at night 같은 시간 예외
+- 이름·요일(Korea, Kong, Mina, Monday, Saturday, Sunday)은 content/extra-words.txt 에 추가

@@ -1,0 +1,303 @@
+{
+  "id": "s2-form5",
+  "title": "문장 모양 5",
+  "intro": "마지막 모양 5! \"누구를 어떻게 만들어요\", \"누구를 뭐라고 불러요\"를 말해요.",
+  "cards": [
+    {
+      "title": "모양 5: ~를 …하게 해요",
+      "picture": "🪄",
+      "body": [
+        "make(만들다) 뒤에 \"누구를 + 어떻게\"가 오는 모양이에요.",
+        "It makes me happy. = 그것은 나를 행복하게 해요."
+      ],
+      "examples": [
+        {
+          "en": "Music makes me happy.",
+          "ko": "음악은 나를 행복하게 해요.",
+          "marks": [
+            {
+              "word": "Music",
+              "tag": "noun"
+            },
+            {
+              "word": "makes",
+              "tag": "verb"
+            },
+            {
+              "word": "happy",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "You make me happy.",
+          "ko": "당신은 나를 행복하게 해요.",
+          "marks": [
+            {
+              "word": "make",
+              "tag": "verb"
+            },
+            {
+              "word": "happy",
+              "tag": "adj"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "~를 …라고 불러요",
+      "picture": "📛",
+      "body": [
+        "call(부르다) 뒤에 \"누구를 + 이름\"이 오면 \"~를 …라고 불러요\"예요."
+      ],
+      "examples": [
+        {
+          "en": "My friends call me Kong.",
+          "ko": "내 친구들은 나를 콩이라고 불러요.",
+          "marks": [
+            {
+              "word": "call",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "We call the dog Max.",
+          "ko": "우리는 그 강아지를 맥스라고 불러요.",
+          "marks": [
+            {
+              "word": "call",
+              "tag": "verb"
+            },
+            {
+              "word": "dog",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모양 5가지 한눈에",
+      "picture": "🧩",
+      "body": [
+        "지금까지 배운 다섯 모양을 모아 봐요."
+      ],
+      "table": {
+        "head": [
+          "모양",
+          "예문"
+        ],
+        "rows": [
+          [
+            "1. 누가 + 한다",
+            "I run."
+          ],
+          [
+            "2. 누가 + 이다/어때",
+            "She is happy."
+          ],
+          [
+            "3. + 무엇을",
+            "I like cats."
+          ],
+          [
+            "4. + 누구에게 + 무엇을",
+            "I give him a book."
+          ],
+          [
+            "5. + 누구를 + 어떻게",
+            "It makes me happy."
+          ]
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-form5-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'It makes me happy.'의 뜻은?",
+      "question": "It makes me happy.",
+      "choices": [
+        "그것은 나를 행복하게 해요.",
+        "나는 그것을 만들어요.",
+        "나는 그것을 좋아해요."
+      ],
+      "answer": 0,
+      "hint": "make + 누구를 + 어떻게",
+      "explanation": "It makes me happy. = 그것은 나를 행복하게 해요."
+    },
+    {
+      "id": "s2-form5-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'They call me Kong.'의 뜻은?",
+      "question": "They call me Kong.",
+      "choices": [
+        "그들은 나를 콩이라고 불러요.",
+        "나는 그들을 콩이라고 불러요.",
+        "그들은 콩을 좋아해요."
+      ],
+      "answer": 0,
+      "hint": "call + 누구를 + 이름",
+      "explanation": "They call me Kong. = 그들은 나를 콩이라고 불러요."
+    },
+    {
+      "id": "s2-form5-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "It makes ___ happy.",
+      "translation": "그것은 나를 행복하게 해요.",
+      "choices": [
+        "I",
+        "me"
+      ],
+      "answer": 1,
+      "hint": "동사 뒤의 \"나를\"은?",
+      "explanation": "It makes me happy. 동사 뒤에서는 me!"
+    },
+    {
+      "id": "s2-form5-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ the dog Max.",
+      "translation": "우리는 그 강아지를 맥스라고 불러요.",
+      "choices": [
+        "call",
+        "give"
+      ],
+      "answer": 0,
+      "hint": "'부르다'는 어떤 말일까요?",
+      "explanation": "We call the dog Max. call = 부르다"
+    },
+    {
+      "id": "s2-form5-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You make me happy.",
+      "translation": "당신은 나를 행복하게 해요.",
+      "choices": [
+        "You make me happy.",
+        "You make me sad."
+      ],
+      "answer": 0,
+      "hint": "마지막 단어를 잘 들어 보세요.",
+      "explanation": "You make me happy. 당신은 나를 행복하게 해요."
+    },
+    {
+      "id": "s2-form5-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Music makes him ___.",
+      "translation": "음악은 그를 행복하게 해요.",
+      "choices": [
+        "happy",
+        "is"
+      ],
+      "answer": 0,
+      "hint": "'행복하게'는 꾸미기(형용사)예요.",
+      "explanation": "Music makes him happy. 모양 5: make + 누구를 + 어떻게"
+    },
+    {
+      "id": "s2-form5-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "모양 5 문장을 골라 보세요.",
+      "question": "🪄 누구를 + 어떻게",
+      "choices": [
+        "I run.",
+        "I like music.",
+        "It makes me happy."
+      ],
+      "answer": 2,
+      "hint": "make + 누구를 + 어떻게",
+      "explanation": "It makes me happy. 나머지는 모양 1, 모양 3이에요."
+    },
+    {
+      "id": "s2-form5-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My friends call ___ Kong.",
+      "translation": "내 친구들은 나를 콩이라고 불러요.",
+      "choices": [
+        "I",
+        "me",
+        "my"
+      ],
+      "answer": 1,
+      "hint": "동사 뒤의 \"나를\"은?",
+      "explanation": "My friends call me Kong. 동사 뒤에서는 me!"
+    },
+    {
+      "id": "s2-form5-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "They call him Max.",
+      "translation": "그들은 그를 맥스라고 불러요.",
+      "choices": [
+        "They call him Max.",
+        "They call her Max."
+      ],
+      "answer": 0,
+      "hint": "\"힘\"이었나요, \"허\"였나요?",
+      "explanation": "They call him Max. him = 그를"
+    },
+    {
+      "id": "s2-form5-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 나를 행복하게 해요.",
+      "words": [
+        "It",
+        "makes",
+        "me",
+        "happy"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → 만든다 → 누구를 → 어떻게",
+      "explanation": "It makes me happy."
+    },
+    {
+      "id": "s2-form5-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리는 그 고양이를 콩이라고 불러요.",
+      "words": [
+        "We",
+        "call",
+        "the",
+        "cat",
+        "Kong"
+      ],
+      "ending": ".",
+      "hint": "누가 → 부른다 → 누구를 → 이름",
+      "explanation": "We call the cat Kong."
+    },
+    {
+      "id": "s2-form5-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "'I give him a book.'은 몇 번 모양일까요?",
+      "question": "I give him a book.",
+      "choices": [
+        "모양 3",
+        "모양 4",
+        "모양 5"
+      ],
+      "answer": 1,
+      "hint": "누구에게 + 무엇을, 두 개가 있어요.",
+      "explanation": "I give him a book. \"누구에게(him) + 무엇을(a book)\" 모양 4예요."
+    }
+  ]
+}

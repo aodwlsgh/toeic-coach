@@ -1,0 +1,156 @@
+{
+  "id": "s2-story-room",
+  "title": "📖 이야기: 나의 방",
+  "intro": "내 방을 소개하는 이야기예요. in, on, under, at, with를 찾아보세요!",
+  "story": {
+    "title": "나의 방",
+    "picture": "🛏️",
+    "lines": [
+      {
+        "en": "I have a small room.",
+        "ko": "나는 작은 방이 있어요."
+      },
+      {
+        "en": "A cat is on my bed.",
+        "ko": "고양이 한 마리가 내 침대 위에 있어요."
+      },
+      {
+        "en": "My books are under the bed.",
+        "ko": "내 책들은 침대 아래에 있어요."
+      },
+      {
+        "en": "I sleep at ten.",
+        "ko": "나는 10시에 자요."
+      },
+      {
+        "en": "On Sunday, I play with my cat.",
+        "ko": "일요일에 나는 고양이와 함께 놀아요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s2-story-room-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"의 방은 어떤가요?",
+      "choices": [
+        "작아요",
+        "커요"
+      ],
+      "answer": 0,
+      "hint": "첫 줄의 small을 떠올려 보세요.",
+      "explanation": "I have a small room. small은 \"작은\"이에요."
+    },
+    {
+      "id": "s2-story-room-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "고양이는 어디에 있나요?",
+      "choices": [
+        "침대 위에",
+        "침대 아래에",
+        "상자 안에"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 on을 떠올려 보세요.",
+      "explanation": "A cat is on my bed. on = ~위에"
+    },
+    {
+      "id": "s2-story-room-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "책은 어디에 있나요?",
+      "choices": [
+        "침대 위에",
+        "침대 아래에",
+        "책상 위에"
+      ],
+      "answer": 1,
+      "hint": "세 번째 줄의 under를 떠올려 보세요.",
+      "explanation": "My books are under the bed. under = ~아래에"
+    },
+    {
+      "id": "s2-story-room-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 몇 시에 자나요?",
+      "choices": [
+        "7시",
+        "9시",
+        "10시"
+      ],
+      "answer": 2,
+      "hint": "I sleep at ten. ten은 몇일까요?",
+      "explanation": "I sleep at ten. ten은 10이에요."
+    },
+    {
+      "id": "s2-story-room-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "A cat is ___ my bed.",
+      "translation": "고양이 한 마리가 내 침대 위에 있어요.",
+      "choices": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 1,
+      "hint": "'위에'예요.",
+      "explanation": "A cat is on my bed. on = ~위에"
+    },
+    {
+      "id": "s2-story-room-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I sleep ___ ten.",
+      "translation": "나는 10시에 자요.",
+      "choices": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "hint": "ten(10시)은 시각이에요.",
+      "explanation": "I sleep at ten. 시각 앞에는 at!"
+    },
+    {
+      "id": "s2-story-room-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 고양이와 함께 놀아요.",
+      "words": [
+        "I",
+        "play",
+        "with",
+        "my",
+        "cat"
+      ],
+      "ending": ".",
+      "hint": "누가 → 논다 → 누구와 함께",
+      "explanation": "I play with my cat. with = ~와 함께"
+    },
+    {
+      "id": "s2-story-room-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "My books are under the bed.",
+      "translation": "내 책들은 침대 아래에 있어요.",
+      "choices": [
+        "My books are under the bed.",
+        "My books are on the bed."
+      ],
+      "answer": 0,
+      "hint": "\"언더\"였나요, \"온\"이었나요?",
+      "explanation": "My books are under the bed. under = ~아래에"
+    }
+  ]
+}

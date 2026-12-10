@@ -1,0 +1,281 @@
+{
+  "id": "s2-can",
+  "title": "can: ~할 수 있어요",
+  "intro": "\"~할 수 있어요\"는 can으로 말해요. 동사 앞에 붙는 도우미예요!",
+  "cards": [
+    {
+      "title": "조동사 = 동사 도우미",
+      "picture": "🦸",
+      "body": [
+        "동사 앞에 붙어서 뜻을 더해 주는 말을 조동사라고 해요. (조동사 = 동사를 도와주는 말)",
+        "can은 '~할 수 있어요'라는 뜻이에요.",
+        "will처럼 can 뒤에도 동사의 원래 모양이 와요."
+      ],
+      "examples": [
+        {
+          "en": "I can swim.",
+          "ko": "나는 수영할 수 있어요.",
+          "marks": [
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She can sing.",
+          "ko": "그녀는 노래할 수 있어요.",
+          "marks": [
+            {
+              "word": "sing",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She can sings.",
+          "ko": "(틀린 문장) can 뒤에 s를 붙였어요.",
+          "wrong": true
+        }
+      ]
+    },
+    {
+      "title": "못 해요: cannot",
+      "picture": "🙅",
+      "body": [
+        "'~할 수 없어요'는 cannot이에요. can과 not을 붙여서 한 단어로 써요."
+      ],
+      "examples": [
+        {
+          "en": "I cannot swim.",
+          "ko": "나는 수영할 수 없어요.",
+          "marks": [
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He cannot run fast.",
+          "ko": "그는 빨리 달릴 수 없어요.",
+          "marks": [
+            {
+              "word": "run",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "할 수 있나요? Can you ~?",
+      "picture": "❓",
+      "body": [
+        "질문은 can을 맨 앞으로!",
+        "대답은 Yes, I can. 또는 No, I cannot. 이에요."
+      ],
+      "examples": [
+        {
+          "en": "Can you swim?",
+          "ko": "당신은 수영할 수 있나요?",
+          "marks": [
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Yes, I can.",
+          "ko": "네, 할 수 있어요."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-can-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'~할 수 있어요'라는 뜻의 말은?",
+      "question": "~할 수 있어요",
+      "choices": [
+        "can",
+        "will",
+        "not"
+      ],
+      "answer": 0,
+      "hint": "수영할 수 있어요 = I ___ swim.",
+      "explanation": "can은 \"~할 수 있어요\"라는 뜻이에요."
+    },
+    {
+      "id": "s2-can-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ swim.",
+      "translation": "나는 수영할 수 있어요.",
+      "choices": [
+        "can",
+        "am"
+      ],
+      "answer": 0,
+      "hint": "'~할 수 있어요'를 만드는 말은?",
+      "explanation": "I can swim. can은 동사(swim) 앞에 와요."
+    },
+    {
+      "id": "s2-can-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She can ___.",
+      "translation": "그녀는 노래할 수 있어요.",
+      "choices": [
+        "sing",
+        "sings"
+      ],
+      "answer": 0,
+      "hint": "can 뒤에는 원래 모양!",
+      "explanation": "She can sing. can 뒤에는 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-can-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I can swim.",
+      "translation": "나는 수영할 수 있어요.",
+      "choices": [
+        "I can swim.",
+        "I can sing."
+      ],
+      "answer": 0,
+      "hint": "\"스윔\"이었나요, \"씽\"이었나요?",
+      "explanation": "I can swim. swim은 \"수영하다\"예요."
+    },
+    {
+      "id": "s2-can-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ run fast.",
+      "translation": "그는 빨리 달릴 수 없어요.",
+      "choices": [
+        "can",
+        "cannot"
+      ],
+      "answer": 1,
+      "hint": "'없어요'를 만드는 말은?",
+      "explanation": "He cannot run fast. cannot = ~할 수 없어요."
+    },
+    {
+      "id": "s2-can-006",
+      "type": "choice",
+      "level": 2,
+      "prompt": "'cannot'의 뜻은 무엇일까요?",
+      "question": "cannot",
+      "choices": [
+        "~할 수 있어요",
+        "~할 수 없어요",
+        "~할 거예요"
+      ],
+      "answer": 1,
+      "hint": "can + not 이에요.",
+      "explanation": "cannot은 \"~할 수 없어요\"예요."
+    },
+    {
+      "id": "s2-can-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ you swim?",
+      "translation": "당신은 수영할 수 있나요?",
+      "choices": [
+        "Can",
+        "Do",
+        "Are"
+      ],
+      "answer": 0,
+      "hint": "'~할 수 있나요?'는 can을 맨 앞으로!",
+      "explanation": "Can you swim? 할 수 있는지 물을 때는 Can이 맨 앞에 와요."
+    },
+    {
+      "id": "s2-can-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I cannot swim.",
+      "translation": "나는 수영할 수 없어요.",
+      "choices": [
+        "I can swim.",
+        "I cannot swim."
+      ],
+      "answer": 1,
+      "hint": "\"캔\"이었나요, \"캔낫\"이었나요?",
+      "explanation": "I cannot swim. 끝의 \"낫\" 소리가 \"없어요\"를 만들어요."
+    },
+    {
+      "id": "s2-can-009",
+      "type": "choice",
+      "level": 2,
+      "prompt": "바른 문장을 골라 보세요.",
+      "question": "🦸 그녀는 노래할 수 있어요",
+      "choices": [
+        "She can sings.",
+        "She can sing.",
+        "She cans sing."
+      ],
+      "answer": 1,
+      "hint": "can도, 그 뒤 동사도 그대로!",
+      "explanation": "She can sing. can에도, sing에도 s를 붙이지 않아요."
+    },
+    {
+      "id": "s2-can-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 빨리 달릴 수 있어요.",
+      "words": [
+        "I",
+        "can",
+        "run",
+        "fast"
+      ],
+      "ending": ".",
+      "hint": "누가 → can → 달리다 → 빨리",
+      "explanation": "I can run fast. can은 동사 바로 앞!"
+    },
+    {
+      "id": "s2-can-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "당신은 노래할 수 있나요?",
+      "words": [
+        "Can",
+        "you",
+        "sing"
+      ],
+      "ending": "?",
+      "hint": "질문은 can을 맨 앞으로!",
+      "explanation": "Can you sing? Can → 누가 → 동사 순서예요."
+    },
+    {
+      "id": "s2-can-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Can you swim? Yes, I ___.",
+      "translation": "수영할 수 있나요? 네, 할 수 있어요.",
+      "choices": [
+        "can",
+        "do",
+        "am"
+      ],
+      "answer": 0,
+      "hint": "can으로 물으면 can으로 대답해요.",
+      "explanation": "Yes, I can. Can you ~? 질문에는 can으로 대답해요."
+    }
+  ]
+}

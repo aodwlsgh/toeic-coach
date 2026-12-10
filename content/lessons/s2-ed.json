@@ -1,0 +1,296 @@
+{
+  "id": "s2-ed",
+  "title": "일반동사 과거: 끝에 ed",
+  "intro": "어제 한 일을 말할 때는 동사 끝에 ed를 붙여요. 아주 간단해요!",
+  "cards": [
+    {
+      "title": "지난 일은 동사 끝에 ed",
+      "picture": "⏪",
+      "body": [
+        "일반동사(움직임 버튼)로 지난 일을 말할 때는 끝에 ed를 붙여요.",
+        "play(놀다) → played(놀았다), cook(요리하다) → cooked(요리했다)",
+        "ed는 \"드\"나 \"트\"처럼 짧게 소리 나요."
+      ],
+      "table": {
+        "head": [
+          "지금",
+          "지난 일 (과거)"
+        ],
+        "rows": [
+          [
+            "play",
+            "played"
+          ],
+          [
+            "cook",
+            "cooked"
+          ],
+          [
+            "walk",
+            "walked"
+          ],
+          [
+            "clean",
+            "cleaned"
+          ]
+        ]
+      },
+      "chips": [
+        {
+          "en": "played",
+          "ko": "놀았다"
+        },
+        {
+          "en": "cooked",
+          "ko": "요리했다"
+        },
+        {
+          "en": "walked",
+          "ko": "걸었다"
+        },
+        {
+          "en": "cleaned",
+          "ko": "청소했다"
+        }
+      ]
+    },
+    {
+      "title": "누가 하든 똑같이 ed",
+      "picture": "👍",
+      "body": [
+        "지금 일에서는 He·She·It 뒤에 s를 붙였지요?",
+        "지난 일은 누가 하든 똑같이 ed만 붙이면 돼요. s는 붙이지 않아요!"
+      ],
+      "examples": [
+        {
+          "en": "I played soccer yesterday.",
+          "ko": "나는 어제 축구를 했어요.",
+          "marks": [
+            {
+              "word": "played",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She cooked last night.",
+          "ko": "그녀는 어젯밤에 요리했어요.",
+          "marks": [
+            {
+              "word": "cooked",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He plays soccer yesterday.",
+          "ko": "(틀린 문장) 지난 일인데 s를 붙였어요.",
+          "wrong": true
+        }
+      ]
+    },
+    {
+      "title": "e로 끝나면 d만",
+      "picture": "✏️",
+      "body": [
+        "like, dance처럼 e로 끝나는 동사는 d만 붙여요.",
+        "like → liked(좋아했다), dance → danced(춤췄다)"
+      ],
+      "chips": [
+        {
+          "en": "liked",
+          "ko": "좋아했다"
+        },
+        {
+          "en": "danced",
+          "ko": "춤췄다"
+        }
+      ],
+      "tip": "모양이 확 바뀌는 동사도 있는데, 그건 나중에 배워요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s2-ed-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'play(놀다)'의 지난 일 모양은 무엇일까요?",
+      "question": "play",
+      "choices": [
+        "plays",
+        "played"
+      ],
+      "answer": 1,
+      "hint": "끝에 ed를 붙여요.",
+      "explanation": "play → played(놀았다). 지난 일은 끝에 ed!"
+    },
+    {
+      "id": "s2-ed-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "'cook(요리하다)'의 지난 일 모양은 무엇일까요?",
+      "question": "cook",
+      "choices": [
+        "cooked",
+        "cooks"
+      ],
+      "answer": 0,
+      "hint": "끝에 ed를 붙여요.",
+      "explanation": "cook → cooked(요리했다)예요."
+    },
+    {
+      "id": "s2-ed-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ soccer yesterday.",
+      "translation": "나는 어제 축구를 했어요.",
+      "choices": [
+        "play",
+        "played"
+      ],
+      "answer": 1,
+      "hint": "yesterday(어제)가 있어요.",
+      "explanation": "I played soccer yesterday. 지난 일이라 ed를 붙여요."
+    },
+    {
+      "id": "s2-ed-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ last night.",
+      "translation": "우리는 어젯밤에 춤췄어요.",
+      "choices": [
+        "dance",
+        "danced"
+      ],
+      "answer": 1,
+      "hint": "last night(어젯밤)은 지난 일!",
+      "explanation": "We danced last night. e로 끝나서 d만 붙여요."
+    },
+    {
+      "id": "s2-ed-005",
+      "type": "listen",
+      "level": 1,
+      "prompt": "잘 듣고, 들린 단어를 골라 보세요.",
+      "audio": "walked",
+      "translation": "걸었다",
+      "choices": [
+        "walk",
+        "walked"
+      ],
+      "answer": 1,
+      "hint": "끝에 짧은 \"트\" 소리가 들렸나요?",
+      "explanation": "walked(걸었다)예요. 끝의 ed가 짧은 \"트\"처럼 들려요."
+    },
+    {
+      "id": "s2-ed-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ last night.",
+      "translation": "그녀는 어젯밤에 요리했어요.",
+      "choices": [
+        "cooks",
+        "cooked",
+        "cook"
+      ],
+      "answer": 1,
+      "hint": "지난 일은 누가 하든 ed!",
+      "explanation": "She cooked last night. 지난 일이라 s 대신 ed를 붙여요."
+    },
+    {
+      "id": "s2-ed-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ his mom yesterday.",
+      "translation": "그는 어제 엄마를 도와드렸어요.",
+      "choices": [
+        "helps",
+        "helped",
+        "help"
+      ],
+      "answer": 1,
+      "hint": "yesterday(어제)를 보세요.",
+      "explanation": "He helped his mom yesterday. 지난 일이라 helped예요."
+    },
+    {
+      "id": "s2-ed-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "지난 일을 말하는 바른 문장을 골라 보세요.",
+      "question": "⏪ 어제 한 일",
+      "choices": [
+        "He plays soccer yesterday.",
+        "He played soccer yesterday."
+      ],
+      "answer": 1,
+      "hint": "yesterday와 어울리는 모양은?",
+      "explanation": "He played soccer yesterday. 지난 일에는 s가 아니라 ed를 붙여요."
+    },
+    {
+      "id": "s2-ed-009",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I cleaned my room.",
+      "translation": "나는 내 방을 청소했어요.",
+      "choices": [
+        "I clean my room.",
+        "I cleaned my room."
+      ],
+      "answer": 1,
+      "hint": "clean 끝에 \"드\" 소리가 붙었나요?",
+      "explanation": "I cleaned my room. 끝의 ed 소리로 지난 일인 걸 알 수 있어요."
+    },
+    {
+      "id": "s2-ed-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 어제 축구를 했어요.",
+      "words": [
+        "I",
+        "played",
+        "soccer",
+        "yesterday"
+      ],
+      "ending": ".",
+      "hint": "누가 → 했다 → 무엇을 → 언제 순서예요.",
+      "explanation": "I played soccer yesterday. 언제(yesterday)는 맨 끝!"
+    },
+    {
+      "id": "s2-ed-011",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 영화를 봤어요.",
+      "words": [
+        "She",
+        "watched",
+        "a",
+        "movie"
+      ],
+      "ending": ".",
+      "hint": "누가 → 봤다 → 무엇을 순서예요.",
+      "explanation": "She watched a movie. watch(보다) → watched(봤다)"
+    },
+    {
+      "id": "s2-ed-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They ___ the park yesterday.",
+      "translation": "그들은 어제 공원을 방문했어요.",
+      "choices": [
+        "visit",
+        "visits",
+        "visited"
+      ],
+      "answer": 2,
+      "hint": "지난 일이에요.",
+      "explanation": "They visited the park yesterday. visit → visited(방문했다)"
+    }
+  ]
+}
