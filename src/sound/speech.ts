@@ -81,11 +81,11 @@ let chosen: SpeechSynthesisVoice | null = null
 const listeners = new Set<() => void>()
 let prefs: { slow: boolean; voice?: string } = { slow: false }
 
-function refreshVoice() {
+function refreshVoice(notify = true) {
   const s = synth()
   if (!s) return
   chosen = pickVoice(s.getVoices(), prefs.voice)
-  listeners.forEach((fn) => fn())
+  if (notify) listeners.forEach((fn) => fn())
 }
 
 /** 폰이 앱에 알려 준 목소리 전체 */
@@ -95,12 +95,14 @@ export function allVoices(): SpeechSynthesisVoice[] {
 
 if (speechSupported()) {
   refreshVoice()
-  synth()!.addEventListener?.('voiceschanged', refreshVoice)
+  synth()!.addEventListener?.('voiceschanged', () => refreshVoice())
 }
 
 /** 지금 고른 영어 목소리 (없으면 null) */
 export function currentVoice(): SpeechSynthesisVoice | null {
-  if (!chosen) refreshVoice()
+  // 화면을 그리는 도중에 불리므로, 다시 찾기만 하고 화면에 "바뀌었어요" 알림은 보내지 않는다
+  // (알림을 보내면 화면이 또 그려지고 → 또 알림 → 끝없이 반복되어 앱이 멈춘다)
+  if (!chosen) refreshVoice(false)
   return chosen
 }
 

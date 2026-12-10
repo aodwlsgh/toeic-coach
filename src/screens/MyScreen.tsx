@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
@@ -13,10 +14,14 @@ type Props = {
   onToggle: (key: SettingKey) => void
   /** 영어 목소리 직접 고르기 (undefined = 자동) */
   onChooseVoice: (voice: string | undefined) => void
+  onBackedUp: (next: SaveData) => void
+  onRestore: (data: SaveData) => void
+  canUndoRestore: boolean
+  onUndoRestore: () => void
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -61,8 +66,9 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice }: P
         <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
         <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
         <VoiceCheck chosen={save.settings.voice} onChoose={onChooseVoice} />
-        <p className="small-note">백업(기록 옮기기) 기능은 나중 단계에서 여기에 생겨요.</p>
       </section>
+
+      <BackupPanel save={save} onBackedUp={onBackedUp} onRestore={onRestore} canUndo={canUndoRestore} onUndo={onUndoRestore} />
 
       <section className="setting-card">
         <h2>앱 정보</h2>

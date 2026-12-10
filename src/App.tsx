@@ -32,7 +32,8 @@ import LessonScreen from './screens/LessonScreen'
 import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
 import { setSpeechPrefs, unlockSpeech } from './sound/speech'
-import { loadSave, writeSave, type SaveData } from './storage/save'
+import { needsBackup } from './storage/backup'
+import { BEFORE_RESTORE_KEY, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
 /** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
@@ -61,6 +62,16 @@ function greeting(save: SaveData, events: StreakEvent[]): Greeting {
   if (save.daily.questDone) return { small: '오늘 목표 달성! 🎉', big: '정말 대단해요. 내일도 만나요' }
   if (save.streak.count > 0) return { small: `연속 ${save.streak.count}일째 🔥`, big: '오늘도 목표 달성 도전해 볼까요?' }
   return { small: '안녕하세요!', big: '오늘도 목표 달성 도전해 볼까요?' }
+}
+
+/** 백업을 불러오기 직전에 보관해 둔 기록 (없으면 null) */
+function readBeforeRestore(): SaveData | null {
+  try {
+    const text = window.localStorage.getItem(BEFORE_RESTORE_KEY)
+    return text ? migrate(JSON.parse(text)) : null
+  } catch {
+    return null
+  }
 }
 
 /** 앱을 열 때: 불러오기 → 이사(버전 업) → 빼먹은 날 처리 → 바로 저장 */
@@ -114,6 +125,39 @@ export default function App() {
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
   }, [commit])
+
+  // 폰에게 "이 앱 기록은 함부로 지우지 말아 주세요" 하고 부탁한다 (지원하는 폰만)
+  useEffect(() => {
+    void navigator.storage?.persist?.().catch(() => false)
+  }, [])
+
+  // ── 백업 ──
+  const [canUndoRestore, setCanUndoRestore] = useState(() => readBeforeRestore() !== null)
+  const restoreBackup = (data: SaveData) => {
+    try {
+      window.localStorage.setItem(BEFORE_RESTORE_KEY, JSON.stringify(saveRef.current))
+      setCanUndoRestore(true)
+    } catch {
+      // 되돌리기용 보관에 실패해도 불러오기는 한다
+    }
+    const { save: settled, events } = settleOnOpen(data, new Date())
+    commit(settled)
+    setCoachMessage(greeting(settled, events))
+  }
+  const undoRestore = () => {
+    const before = readBeforeRestore()
+    if (!before) return
+    if (!window.confirm('백업을 불러오기 전 기록으로 되돌릴까요?')) return
+    const { save: settled, events } = settleOnOpen(before, new Date())
+    commit(settled)
+    setCoachMessage(greeting(settled, events))
+    try {
+      window.localStorage.removeItem(BEFORE_RESTORE_KEY)
+    } catch {
+      // 무시
+    }
+    setCanUndoRestore(false)
+  }
 
   // 화면이 바뀌면 맨 위부터 보여 준다
   useEffect(() => {
@@ -270,9 +314,18 @@ export default function App() {
             {screen.tab === 'review' && (
               <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
             )}
-            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggle={toggleSetting} onChooseVoice={chooseVoice} />}
+            {screen.tab === 'my' && <MyScreen
+                save={save}
+                installed={isInstalled()}
+                onToggle={toggleSetting}
+                onChooseVoice={chooseVoice}
+                onBackedUp={commit}
+                onRestore={restoreBackup}
+                canUndoRestore={canUndoRestore}
+                onUndoRestore={undoRestore}
+              />}
           </main>
-          <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount }} />
+          <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />
         </>
       )}
       {screen.name === 'play' && (

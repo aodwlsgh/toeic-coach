@@ -2205,3 +2205,109 @@
   border-color: var(--select);
   background: var(--select-bg);
 }
+
+/* ── 기록 백업 ── */
+.backup-card.is-remind {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.backup-remind {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: calc(14px * var(--round));
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.backup-made,
+.backup-restore,
+.backup-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.backup-text {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: calc(14px * var(--round));
+  background: var(--bg);
+  color: var(--ink);
+  font: 0.8rem/1.4 ui-monospace, Menlo, monospace;
+  word-break: break-all;
+  resize: vertical;
+}
+
+.backup-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.backup-buttons > .big-button {
+  flex: 1;
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+.backup-note,
+.backup-error,
+.backup-warn {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.backup-note {
+  color: var(--ok);
+}
+
+.backup-error,
+.backup-warn {
+  color: var(--bad-ink);
+}
+
+.backup-restore summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.backup-preview {
+  padding: 12px;
+  border: 2px solid var(--accent-line);
+  border-radius: calc(16px * var(--round));
+  background: var(--accent-soft);
+}
+
+.backup-preview p,
+.backup-preview ul {
+  margin: 0;
+}
+
+.backup-preview ul {
+  padding-left: 1.1em;
+  line-height: 1.6;
+}
+
+.link-button {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

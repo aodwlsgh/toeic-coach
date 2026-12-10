@@ -6,6 +6,8 @@ import { newStreak, type Streak } from '../game/streak.ts'
 import { XP } from '../game/level.ts'
 
 export const STORAGE_KEY = 'toeic-coach:save'
+/** 백업을 불러오기 직전의 일기장 (되돌리기용, 1개만 보관) */
+export const BEFORE_RESTORE_KEY = 'toeic-coach:before-restore'
 export const CORRUPT_PREFIX = 'toeic-coach:corrupt:'
 export const CURRENT_VERSION = 2
 export const MAX_HEARTS = 5
@@ -42,6 +44,8 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   settings: { sound: boolean; autoSpeak?: boolean; slowSpeak?: boolean; voice?: string }
   /** 책갈피: 중간에 멈춘 레슨/퀘스트를 이어 풀기 위한 정보 (이름표 → 책갈피) */
   bookmarks: Record<string, SavedBookmark>
+  /** 백업 기록 (없으면 아직 백업 안 함) */
+  backup?: { lastAt: string }
 }
 
 export type SavedBookmark = Bookmark & {
