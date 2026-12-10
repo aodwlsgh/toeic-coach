@@ -6,9 +6,9 @@
       "units": [
         { "id": "s1-u0", "title": "맛보기", "lessons": ["sample"] },
         { "id": "s1-u1", "title": "알파벳 소리 규칙", "lessons": [] },
-        { "id": "s1-u2", "title": "품사: 명사·동사·형용사", "lessons": [] },
-        { "id": "s1-u3", "title": "be동사 (am, is, are)", "lessons": [] },
-        { "id": "s1-u4", "title": "일반동사", "lessons": [] }
+        { "id": "s1-u2", "title": "품사: 명사·동사·형용사", "lessons": ["s1-pos"] },
+        { "id": "s1-u3", "title": "be동사 (am, is, are)", "lessons": ["s1-be"] },
+        { "id": "s1-u4", "title": "일반동사", "lessons": ["s1-verb"] }
       ]
     },
     {

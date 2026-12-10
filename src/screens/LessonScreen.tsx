@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
+import ConceptCards from '../components/ConceptCards'
 import OrderAnswer from '../components/OrderAnswer'
-import type { CoachLines, Question } from '../content/types'
+import type { CoachLines, Lesson, Question } from '../content/types'
 import { isReviewKind, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
 import { correctAnswerText, pick, shuffleWords, type UserAnswer } from '../engine/grade'
@@ -21,11 +22,19 @@ type Props = {
   onQuit: () => void
   /** 하트가 0이 됐을 때 */
   onHeartsOut: () => void
+  /** 레슨일 때 그 레슨 (처음 시작하면 설명 카드부터 보여 줌) */
+  lesson?: Lesson
+  /** 문제가 들어 있는 레슨 찾기 (📖 설명 다시 보기용) */
+  lessonOf: (questionId: string) => Lesson | undefined
 }
 
 export default function LessonScreen(props: Props) {
-  const { kind, initialSession, coach, hearts, sound, onAnswered, onFinish, onQuit, onHeartsOut } = props
+  const { kind, initialSession, coach, hearts, sound, onAnswered, onFinish, onQuit, onHeartsOut, lesson, lessonOf } = props
   const [session, setSession] = useState(initialSession)
+  // 설명 카드: 레슨을 처음 시작할 때(아직 한 문제도 안 풀었을 때) 자동으로 보여 준다
+  const [cards, setCards] = useState<{ lesson: Lesson; mode: 'start' | 'peek' } | null>(() =>
+    kind === 'lesson' && lesson?.cards?.length && initialSession.answeredCount === 0 ? { lesson, mode: 'start' } : null,
+  )
   const usesHearts = !isReviewKind(kind)
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
@@ -33,6 +42,12 @@ export default function LessonScreen(props: Props) {
   const [coachLine, setCoachLine] = useState('')
 
   if (!question) return null
+  const cardsLesson = lessonOf(question.id)
+  const canPeek = Boolean(cardsLesson?.cards?.length)
+
+  if (cards?.mode === 'start') {
+    return <ConceptCards lesson={cards.lesson} mode="start" onDone={() => setCards(null)} onQuit={onQuit} />
+  }
 
   const check = (answer: UserAnswer) => {
     const next = submitAnswer(session, answer, new Date())
@@ -65,6 +80,15 @@ export default function LessonScreen(props: Props) {
         <div className="progress" role="progressbar" aria-valuenow={Math.round(progress(session) * 100)}>
           <div className="progress-fill" style={{ width: `${progress(session) * 100}%` }} />
         </div>
+        {canPeek && (
+          <button
+            className="icon-button peek-button"
+            onClick={() => cardsLesson && setCards({ lesson: cardsLesson, mode: 'peek' })}
+            aria-label="설명 카드 다시 보기"
+          >
+            📖
+          </button>
+        )}
         {usesHearts ? (
           <span key={hearts} className={`lesson-hearts ${hearts <= 1 ? 'is-low' : ''}`} aria-label={`하트 ${hearts}개`}>
             ❤️ {hearts}
@@ -89,6 +113,12 @@ export default function LessonScreen(props: Props) {
         onCheck={check}
         onNext={next}
       />
+
+      {cards?.mode === 'peek' && (
+        <div className="cards-overlay" role="dialog" aria-label="설명 카드">
+          <ConceptCards lesson={cards.lesson} mode="peek" onDone={() => setCards(null)} onQuit={() => setCards(null)} />
+        </div>
+      )}
     </main>
   )
 }

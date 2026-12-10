@@ -1,0 +1,168 @@
+{
+  "id": "s1-be",
+  "title": "be동사: am, is, are",
+  "intro": "be동사는 '~이에요, ~해요'를 만드는 마법 다리예요. 같이 건너 볼까요?",
+  "cards": [
+    {
+      "title": "be동사는 '=' 다리예요",
+      "picture": "🌉",
+      "body": [
+        "be동사는 앞말과 뒷말을 '=' 처럼 이어 주는 다리예요.",
+        "한국어로는 '~이에요', '~해요'가 돼요.",
+        "모양이 세 가지예요: am, is, are"
+      ],
+      "examples": [
+        { "en": "I am a student.", "ko": "나는 학생이에요. (나 = 학생)", "marks": [{ "word": "am", "tag": "be" }] },
+        { "en": "She is happy.", "ko": "그녀는 행복해요. (그녀 = 행복한)", "marks": [{ "word": "is", "tag": "be" }] }
+      ]
+    },
+    {
+      "title": "주인에 따라 옷을 갈아입어요",
+      "picture": "👕 👚 🧥",
+      "body": [
+        "be동사는 앞에 누가 오느냐(주인)에 따라 옷을 바꿔 입어요.",
+        "아래 짝꿍만 외우면 끝!"
+      ],
+      "table": {
+        "head": ["누가 (주인)", "be동사"],
+        "rows": [
+          ["I (나)", "am"],
+          ["He (그) · She (그녀) · It (그것)", "is"],
+          ["You (너) · We (우리) · They (그들)", "are"]
+        ]
+      },
+      "tip": "I는 am하고만 짝꿍이에요. 'I is'나 'I are'는 없어요!"
+    },
+    {
+      "title": "다리 건너편에는 무엇이 올까요?",
+      "picture": "🏷️ 🎨",
+      "body": [
+        "be동사 뒤에는 이름표(명사)나 꾸미기 스티커(형용사)가 와요.",
+        "이름표가 오면 '~이에요', 꾸미기가 오면 '~해요'예요."
+      ],
+      "examples": [
+        { "en": "He is a teacher.", "ko": "그는 선생님이에요.", "marks": [{ "word": "is", "tag": "be" }, { "word": "teacher", "tag": "noun" }] },
+        { "en": "You are tall.", "ko": "너는 키가 커요.", "marks": [{ "word": "are", "tag": "be" }, { "word": "tall", "tag": "adj" }] },
+        { "en": "They are hungry.", "ko": "그들은 배고파요.", "marks": [{ "word": "are", "tag": "be" }, { "word": "hungry", "tag": "adj" }] }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-be-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이 주인과 짝꿍인 be동사를 골라 보세요.",
+      "question": "I",
+      "choices": ["am", "is", "are"],
+      "answer": 0,
+      "hint": "I(나)는 딱 하나와만 짝꿍이에요.",
+      "explanation": "I(나) 뒤에는 항상 am을 써요. I am = 나는 ~이에요."
+    },
+    {
+      "id": "s1-be-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이 주인과 짝꿍인 be동사를 골라 보세요.",
+      "question": "you",
+      "choices": ["am", "is", "are"],
+      "answer": 2,
+      "hint": "You, We, They는 같은 옷을 입어요.",
+      "explanation": "you(너) 뒤에는 are를 써요. You are = 너는 ~이에요."
+    },
+    {
+      "id": "s1-be-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "She ___ happy.",
+      "translation": "그녀는 행복해요.",
+      "choices": ["am", "is", "are"],
+      "answer": 1,
+      "hint": "He, She, It은 같은 옷을 입어요.",
+      "explanation": "She(그녀) 뒤에는 is를 써요. She is happy."
+    },
+    {
+      "id": "s1-be-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "He ___ a teacher.",
+      "translation": "그는 선생님이에요.",
+      "choices": ["am", "is", "are"],
+      "answer": 1,
+      "hint": "He(그)는 She, It과 같은 옷을 입어요.",
+      "explanation": "He(그) 뒤에는 is를 써요. He is a teacher."
+    },
+    {
+      "id": "s1-be-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "You ___ tall.",
+      "translation": "너는 키가 커요.",
+      "choices": ["am", "is", "are"],
+      "answer": 2,
+      "hint": "You(너)의 짝꿍을 떠올려 보세요.",
+      "explanation": "You(너) 뒤에는 are를 써요. You are tall."
+    },
+    {
+      "id": "s1-be-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "It ___ a dog.",
+      "translation": "그것은 개예요.",
+      "choices": ["am", "is", "are"],
+      "answer": 1,
+      "hint": "It(그것)은 He, She와 같은 옷을 입어요.",
+      "explanation": "It(그것) 뒤에는 is를 써요. It is a dog."
+    },
+    {
+      "id": "s1-be-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "We ___ hungry.",
+      "translation": "우리는 배고파요.",
+      "choices": ["am", "is", "are"],
+      "answer": 2,
+      "hint": "We(우리)는 You, They와 같은 옷을 입어요.",
+      "explanation": "We(우리) 뒤에는 are를 써요. We are hungry."
+    },
+    {
+      "id": "s1-be-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 be동사를 골라 보세요.",
+      "sentence": "They ___ students.",
+      "translation": "그들은 학생이에요.",
+      "choices": ["am", "is", "are"],
+      "answer": 2,
+      "hint": "They(그들)는 You, We와 같은 옷을 입어요.",
+      "explanation": "They(그들) 뒤에는 are를 써요. They are students."
+    },
+    {
+      "id": "s1-be-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 행복해요.",
+      "words": ["I", "am", "happy"],
+      "ending": ".",
+      "hint": "나는(I) → 이에요(am) → 행복한(happy) 순서예요.",
+      "explanation": "I am happy. 영어는 '누가 + be동사 + 어떤지' 순서로 말해요."
+    },
+    {
+      "id": "s1-be-010",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 선생님이에요.",
+      "words": ["She", "is", "a", "teacher"],
+      "ending": ".",
+      "hint": "그녀는(She) → 이에요(is) → 한 명의 선생님(a teacher) 순서예요.",
+      "explanation": "She is a teacher. She 뒤에는 is를 쓰고, 그 뒤에 이름표 teacher가 와요."
+    }
+  ]
+}

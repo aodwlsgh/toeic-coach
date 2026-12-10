@@ -52,4 +52,22 @@ describe('검사기가 실수를 진짜로 잡아내는지', () => {
       translation: 't', words: ['I', 'am', 'hungry.'], ending: '.' }
     expect(run(order).join()).toContain('문장 부호')
   })
+
+  describe('설명 카드', () => {
+    const card = {
+      title: '명사', picture: '🏷️', body: ['이름이에요'],
+      examples: [{ en: 'I like cats.', ko: '나는 고양이를 좋아해요.', marks: [{ word: 'cats', tag: 'noun' }] }],
+    }
+    const runCard = (c: object) =>
+      validateLessons([{ id: 'l', title: 't', intro: 'i', cards: [c], questions: [ok] } as unknown as Lesson], dictionary)
+        .map((p) => p.message)
+    it('정상 카드는 통과', () => expect(runCard(card)).toEqual([]))
+    it('색칠할 단어가 예문에 없음', () =>
+      expect(runCard({ ...card, examples: [{ ...card.examples[0], marks: [{ word: 'dogs', tag: 'noun' }] }] }).join()).toContain('"dogs"'))
+    it('예문 오타', () =>
+      expect(runCard({ ...card, examples: [{ en: 'I lkie cats.', ko: 'k' }] }).join()).toContain('lkie'))
+    it('설명 없음', () => expect(runCard({ ...card, body: [] }).join()).toContain('body'))
+    it('표 칸 수 오류', () =>
+      expect(runCard({ ...card, table: { head: ['a', 'b'], rows: [['I']] } }).join()).toContain('칸이 2개'))
+  })
 })

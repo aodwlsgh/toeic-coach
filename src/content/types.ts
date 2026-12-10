@@ -49,11 +49,43 @@ export type OrderQuestion = QuestionBase & {
 
 export type Question = ChoiceQuestion | BlankQuestion | OrderQuestion
 
+/** 품사 색깔 표시: 명사(이름표) / 동사(움직임) / 형용사(꾸미기) / be동사 */
+export type PartTag = 'noun' | 'verb' | 'adj' | 'be'
+
+/** 설명 카드 속 영어 예문 */
+export type CardExample = {
+  /** 영어 문장 (대문자로 시작, . ? ! 로 끝) */
+  en: string
+  ko: string
+  /** 색깔로 표시할 단어 (예문 안에 그대로 들어 있어야 함) */
+  marks?: { word: string; tag: PartTag }[]
+  /** true면 "틀린 문장" 예시 (❌ 표시) */
+  wrong?: boolean
+}
+
+/** 코치 설명 카드 한 장 */
+export type ConceptCard = {
+  title: string
+  /** 카드 위에 크게 보여 줄 그림 (이모지) */
+  picture: string
+  /** 쉬운 설명 (한 줄씩) */
+  body: string[]
+  /** 단어 칩: 영어 단어 + 뜻 (+ 품사 색깔) */
+  chips?: { en: string; ko: string; tag?: PartTag }[]
+  /** 짝 맞춤 표 (예: I → am) */
+  table?: { head: [string, string]; rows: [string, string][] }
+  examples?: CardExample[]
+  /** 💡 꿀팁 한 줄 */
+  tip?: string
+}
+
 export type Lesson = {
   id: string
   title: string
   /** 레슨 시작 전에 코치가 하는 한마디 */
   intro: string
+  /** 문제 풀기 전에 보는 설명 카드 (없어도 됨) */
+  cards?: ConceptCard[]
   questions: Question[]
 }
 

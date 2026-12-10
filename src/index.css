@@ -38,6 +38,16 @@
   --select: #6fb4ff;
   --select-bg: #eef6ff;
 
+  /* 품사 색깔 (설명 카드) */
+  --pos-noun: #2459b8;
+  --pos-noun-bg: #e8f0ff;
+  --pos-verb: #b8235a;
+  --pos-verb-bg: #ffe8f0;
+  --pos-adj: #23702f;
+  --pos-adj-bg: #e4f5e8;
+  --pos-be: #6338d4;
+  --pos-be-bg: #efe9ff;
+
   --gold: #ffd84d;
   --gold-dark: #e0ad00;
   --xp: #ff8a1f;

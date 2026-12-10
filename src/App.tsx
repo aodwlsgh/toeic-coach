@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { coach, curriculum, lessons, lessonsInOrder, questionPool, unlockedLessonIds } from './content'
+import { coach, curriculum, lessonOfQuestion, lessons, lessonsInOrder, questionPool, unlockedLessonIds } from './content'
 import type { Lesson, Question } from './content/types'
 import { pick } from './engine/grade'
 import { resumeSession, startSession, toBookmark, type AnswerRecord, type SessionState } from './engine/session'
@@ -41,7 +41,7 @@ function isInstalled(): boolean {
 
 type Screen =
   | { name: 'home'; tab: Tab }
-  | { name: 'play'; kind: SessionKind; key: string; session: SessionState; round: number }
+  | { name: 'play'; kind: SessionKind; key: string; session: SessionState; round: number; lessonId?: string }
   | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
   | { name: 'hearts-out' }
 
@@ -138,14 +138,14 @@ export default function App() {
     const saved = current.bookmarks[key]
     const resumed = saved ? resumeSession(saved, (id) => questionById.get(id)) : null
     if (resumed && !resumed.finished) {
-      setScreen({ name: 'play', kind, key, session: resumed, round: Date.now() })
+      setScreen({ name: 'play', kind, key, session: resumed, round: Date.now(), lessonId })
       return
     }
     const questions = build()
     if (questions.length === 0) return
     const session = startSession(questions)
     commit(createBookmark(current, kind, lessonId, toBookmark(session), new Date()))
-    setScreen({ name: 'play', kind, key, session, round: Date.now() })
+    setScreen({ name: 'play', kind, key, session, round: Date.now(), lessonId })
   }
 
   const todayKey = () => dayKey(new Date())
@@ -252,6 +252,8 @@ export default function App() {
           onFinish={(s) => finish(screen.kind, screen.key, s)}
           onQuit={() => pause({ name: 'home', tab: 'home' })}
           onHeartsOut={() => pause({ name: 'hearts-out' })}
+          lesson={screen.lessonId ? lessons.find((l) => l.id === screen.lessonId) : undefined}
+          lessonOf={(id) => lessonOfQuestion.get(id)}
         />
       )}
       {screen.name === 'result' && (

@@ -1,6 +1,6 @@
 // 콘텐츠 자동 검사기: 사람이 실수하기 쉬운 것들을 기계가 대신 찾아낸다.
 // 브라우저 기능을 쓰지 않으므로 node 스크립트와 테스트 양쪽에서 쓸 수 있다.
-import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
+import type { CoachLines, ConceptCard, Curriculum, Lesson, Question } from './types.ts'
 
 export type Problem = { where: string; message: string }
 
@@ -106,6 +106,46 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
   }
 }
 
+const PART_TAGS = ['noun', 'verb', 'adj', 'be']
+
+/** 설명 카드 검사: 빈 칸, 영어 오타, 예문 모양, 색깔 표시할 단어가 예문에 진짜 있는지 */
+function checkCard(where: string, card: ConceptCard, dictionary: Set<string>, problems: Problem[]) {
+  checkText(where, 'title', card.title, problems)
+  checkText(where, 'picture', card.picture, problems)
+  if (!Array.isArray(card.body) || card.body.length === 0) problems.push({ where, message: 'body: 설명이 한 줄도 없음' })
+  else card.body.forEach((line, i) => checkText(where, `body ${i + 1}`, line, problems))
+  if (card.tip !== undefined) checkText(where, 'tip', card.tip, problems)
+  for (const [i, chip] of (card.chips ?? []).entries()) {
+    checkText(where, `칩 ${i + 1} en`, chip.en, problems)
+    checkText(where, `칩 ${i + 1} ko`, chip.ko, problems)
+    if (typeof chip.en === 'string') checkEnglish(where, `칩 ${i + 1}`, chip.en, dictionary, problems)
+    if (chip.tag !== undefined && !PART_TAGS.includes(chip.tag)) problems.push({ where, message: `칩 ${i + 1}: 알 수 없는 품사 "${chip.tag}"` })
+  }
+  if (card.table) {
+    const { head, rows } = card.table
+    if (!Array.isArray(head) || head.length !== 2) problems.push({ where, message: '표: 제목 칸은 2개여야 함' })
+    if (!Array.isArray(rows) || rows.length === 0) problems.push({ where, message: '표: 줄이 하나도 없음' })
+    else rows.forEach((row, i) => {
+      if (!Array.isArray(row) || row.length !== 2) problems.push({ where, message: `표 ${i + 1}번째 줄: 칸이 2개여야 함` })
+      else row.forEach((cell, j) => checkText(where, `표 ${i + 1}-${j + 1}`, cell, problems))
+    })
+  }
+  for (const [i, ex] of (card.examples ?? []).entries()) {
+    const at = `예문 ${i + 1}`
+    checkText(where, `${at} en`, ex.en, problems)
+    checkText(where, `${at} ko`, ex.ko, problems)
+    if (typeof ex.en !== 'string') continue
+    if (!/^[A-Z]/.test(ex.en)) problems.push({ where, message: `${at}: 대문자로 시작하지 않음` })
+    if (!/[.?!]$/.test(ex.en)) problems.push({ where, message: `${at}: 문장 끝에 . ? ! 가 없음` })
+    checkEnglish(where, at, ex.en, dictionary, problems)
+    const tokens: string[] = ex.en.match(ENGLISH_WORD) ?? []
+    for (const m of ex.marks ?? []) {
+      if (!tokens.includes(m.word)) problems.push({ where, message: `${at}: 색칠할 단어 "${m.word}"가 예문에 없음` })
+      if (!PART_TAGS.includes(m.tag)) problems.push({ where, message: `${at}: 알 수 없는 품사 "${m.tag}"` })
+    }
+  }
+}
+
 export function validateLessons(lessons: Lesson[], dictionary: Set<string>): Problem[] {
   const problems: Problem[] = []
   const lessonIds = new Set<string>()
@@ -116,6 +156,10 @@ export function validateLessons(lessons: Lesson[], dictionary: Set<string>): Pro
     lessonIds.add(lesson.id)
     checkText(where, 'title', lesson.title, problems)
     checkText(where, 'intro', lesson.intro, problems)
+    if (lesson.cards !== undefined) {
+      if (!Array.isArray(lesson.cards) || lesson.cards.length === 0) problems.push({ where, message: 'cards: 카드가 비어 있음' })
+      else lesson.cards.forEach((card, i) => checkCard(`${where} 카드 ${i + 1}`, card, dictionary, problems))
+    }
     if (!Array.isArray(lesson.questions) || lesson.questions.length === 0) {
       problems.push({ where, message: '문제가 하나도 없음' })
       continue

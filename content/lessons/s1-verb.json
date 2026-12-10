@@ -1,0 +1,183 @@
+{
+  "id": "s1-verb",
+  "title": "일반동사: 하는 일 말하기",
+  "intro": "이번에는 '먹어요, 좋아해요'처럼 하는 일을 말해 볼 거예요!",
+  "cards": [
+    {
+      "title": "일반동사 = be동사가 아닌 동사",
+      "picture": "🍽️ 📖 ⚽",
+      "body": [
+        "am, is, are를 뺀 나머지 동사를 '일반동사'라고 해요.",
+        "eat(먹다), like(좋아하다), play(놀다, 운동하다)처럼 하는 일을 말해요."
+      ],
+      "chips": [
+        { "en": "eat", "ko": "먹다", "tag": "verb" },
+        { "en": "drink", "ko": "마시다", "tag": "verb" },
+        { "en": "read", "ko": "읽다", "tag": "verb" },
+        { "en": "play", "ko": "놀다, 운동하다", "tag": "verb" }
+      ]
+    },
+    {
+      "title": "영어는 '한다'가 먼저 나와요",
+      "picture": "🚂",
+      "body": [
+        "한국어: 나는 → 빵을 → 먹어요",
+        "영어: 나는(I) → 먹어요(eat) → 빵을(bread)",
+        "영어는 '누가' 다음에 바로 '한다'가 와요. 기차 칸 순서가 달라요!"
+      ],
+      "examples": [
+        { "en": "I eat bread.", "ko": "나는 빵을 먹어요.", "marks": [{ "word": "eat", "tag": "verb" }, { "word": "bread", "tag": "noun" }] },
+        { "en": "You play soccer.", "ko": "너는 축구를 해요.", "marks": [{ "word": "play", "tag": "verb" }, { "word": "soccer", "tag": "noun" }] }
+      ]
+    },
+    {
+      "title": "be동사와 일반동사는 같이 안 써요",
+      "picture": "🙅",
+      "body": [
+        "한 문장에 동사 다리는 하나만 놓아요.",
+        "'먹어요'라고 할 때는 am 없이 eat만 쓰면 돼요."
+      ],
+      "examples": [
+        { "en": "I am eat bread.", "ko": "틀린 문장이에요.", "wrong": true, "marks": [{ "word": "am", "tag": "be" }, { "word": "eat", "tag": "verb" }] },
+        { "en": "I eat bread.", "ko": "나는 빵을 먹어요.", "marks": [{ "word": "eat", "tag": "verb" }] }
+      ]
+    },
+    {
+      "title": "He, She, It에는 s를 붙여요",
+      "picture": "➕ s",
+      "body": [
+        "주인이 He(그), She(그녀), It(그것)이면 동사 끝에 s를 붙여요.",
+        "I, You, We, They는 동사를 그대로 써요."
+      ],
+      "table": {
+        "head": ["누가 (주인)", "동사 모양"],
+        "rows": [
+          ["I · You · We · They", "like"],
+          ["He · She · It", "likes"]
+        ]
+      },
+      "examples": [
+        { "en": "She likes cats.", "ko": "그녀는 고양이를 좋아해요.", "marks": [{ "word": "likes", "tag": "verb" }] },
+        { "en": "He reads books.", "ko": "그는 책을 읽어요.", "marks": [{ "word": "reads", "tag": "verb" }] }
+      ],
+      "tip": "지금은 s만 붙이는 쉬운 동사만 배워요. 모양이 조금 다른 동사는 나중에 만나요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1-verb-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이 단어는 be동사일까요, 일반동사일까요?",
+      "question": "eat",
+      "choices": ["be동사", "일반동사"],
+      "answer": 1,
+      "hint": "be동사는 am, is, are 세 가지뿐이에요.",
+      "explanation": "eat(먹다)은 하는 일을 말하는 일반동사예요."
+    },
+    {
+      "id": "s1-verb-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 알맞은 말을 골라 보세요.",
+      "sentence": "I ___ cats.",
+      "translation": "나는 고양이를 좋아해요.",
+      "choices": ["like", "am", "is"],
+      "answer": 0,
+      "hint": "'좋아하다'는 하는 일이에요. 일반동사를 찾아보세요. 🐱",
+      "explanation": "like(좋아하다)가 들어가요. I like cats."
+    },
+    {
+      "id": "s1-verb-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 알맞은 말을 골라 보세요.",
+      "sentence": "We ___ bread.",
+      "translation": "우리는 빵을 먹어요.",
+      "choices": ["eat", "eats", "is"],
+      "answer": 0,
+      "hint": "We(우리)는 동사를 그대로 써요.",
+      "explanation": "We 뒤에는 동사를 그대로 써서 eat이에요. s는 He, She, It일 때만 붙여요."
+    },
+    {
+      "id": "s1-verb-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 알맞은 말을 골라 보세요.",
+      "sentence": "They ___ soccer.",
+      "translation": "그들은 축구를 해요.",
+      "choices": ["play", "plays", "are"],
+      "answer": 0,
+      "hint": "They(그들)는 동사를 그대로 써요. ⚽",
+      "explanation": "They 뒤에는 동사를 그대로 써서 play예요. They play soccer."
+    },
+    {
+      "id": "s1-verb-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 알맞은 말을 골라 보세요.",
+      "sentence": "She ___ milk.",
+      "translation": "그녀는 우유를 마셔요.",
+      "choices": ["drink", "drinks", "is"],
+      "answer": 1,
+      "hint": "주인이 She(그녀)예요. 동사 끝에 무언가 붙어요. 🥛",
+      "explanation": "She 뒤에는 동사 끝에 s를 붙여요. drink → drinks."
+    },
+    {
+      "id": "s1-verb-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 알맞은 말을 골라 보세요.",
+      "sentence": "He ___ books.",
+      "translation": "그는 책을 읽어요.",
+      "choices": ["read", "reads", "am"],
+      "answer": 1,
+      "hint": "주인이 He(그)예요. 동사 끝에 s가 붙어요. 📖",
+      "explanation": "He 뒤에는 동사 끝에 s를 붙여요. read → reads."
+    },
+    {
+      "id": "s1-verb-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "뜻에 맞는 올바른 문장을 골라 보세요.",
+      "question": "나는 사과를 먹어요.",
+      "choices": ["I eat apples.", "I am eat apples.", "I apples eat."],
+      "answer": 0,
+      "hint": "be동사와 일반동사는 같이 쓰지 않아요. 그리고 '먹어요'가 '누가' 바로 뒤에 와요.",
+      "explanation": "I eat apples. am과 eat을 같이 쓰면 틀려요. 영어는 '누가 → 한다 → 무엇을' 순서예요."
+    },
+    {
+      "id": "s1-verb-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "뜻에 맞는 올바른 문장을 골라 보세요.",
+      "question": "그는 노래해요.",
+      "choices": ["He sing.", "He sings.", "He is sing."],
+      "answer": 1,
+      "hint": "He(그)일 때 동사 끝에 붙는 글자를 떠올려 보세요. 🎤",
+      "explanation": "He sings. He 뒤에는 동사에 s를 붙이고, is와 sing을 같이 쓰지 않아요."
+    },
+    {
+      "id": "s1-verb-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 축구를 해요.",
+      "words": ["I", "play", "soccer"],
+      "ending": ".",
+      "hint": "나는(I) → 해요(play) → 축구를(soccer) 순서예요.",
+      "explanation": "I play soccer. 영어는 '누가' 바로 뒤에 '한다'가 와요."
+    },
+    {
+      "id": "s1-verb-010",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 고양이를 좋아해요.",
+      "words": ["She", "likes", "cats"],
+      "ending": ".",
+      "hint": "그녀는(She) → 좋아해요(likes) → 고양이를(cats) 순서예요.",
+      "explanation": "She likes cats. She 뒤라서 like에 s가 붙었어요."
+    }
+  ]
+}
