@@ -43,10 +43,16 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
         </li>
         {kind !== 'recovery' && (
           <li>
-            <span>🐚 한 번에 맞힘</span>
+            <span>🎯 한 번에 맞힘</span>
             <strong>
               {correct} / {total}
             </strong>
+          </li>
+        )}
+        {reward.shells > 0 && (
+          <li>
+            <span>🐚 모은 조개</span>
+            <strong>+{reward.shells}</strong>
           </li>
         )}
         {reward.heartsGained > 0 && (

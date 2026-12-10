@@ -5,6 +5,7 @@ import { addAnswers, completeLesson, MAX_HEARTS, type SaveData, type SavedBookma
 import { dayKey } from './day.ts'
 import { levelInfo, XP } from './level.ts'
 import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
+import { shellsGained } from './shop.ts'
 
 /**
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
@@ -26,6 +27,8 @@ export type Reward = {
   streakEvents: StreakEvent[]
   /** 오늘의 퀘스트를 이번에 처음 완료했는지 */
   questCompletedNow: boolean
+  /** 이번 판에서 새로 모은 조개 (10 XP = 1개) */
+  shells: number
 }
 
 /** 책갈피 이름: 퀘스트·하트 충전·리뷰·오답 다시 풀기·단어 퀴즈 각 1칸, 레슨마다 1칸, 약점 연습은 레슨마다 1칸 */
@@ -137,6 +140,7 @@ export function finishBookmark(save: SaveData, key: string, now: Date): { save: 
       heartsGained: bm.heartsGained,
       streakEvents: done.streakEvents,
       questCompletedNow: done.questCompletedNow,
+      shells: shellsGained(bm.xpAtStart, next.xp),
     },
   }
 }

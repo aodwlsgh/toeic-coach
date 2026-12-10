@@ -3,6 +3,7 @@ import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
+import { shellBalance } from '../game/shop'
 import { studyDays } from '../game/stats'
 import { allVoices, currentVoice, englishVoiceList, onVoicesChanged, speak, speechSupported, voiceKey } from '../sound/speech'
 import type { SaveData } from '../storage/save'
@@ -18,10 +19,11 @@ type Props = {
   onRestore: (data: SaveData) => void
   canUndoRestore: boolean
   onUndoRestore: () => void
+  onOpenShop: () => void
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -36,7 +38,7 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
   return (
     <>
       <section className="profile-card">
-        <Dalkong size={84} mood="happy" />
+        <Dalkong size={84} mood="happy" withBg />
         <div>
           <p className="profile-level">Lv.{lv.level}</p>
           <p className="small-note">
@@ -47,6 +49,10 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
           </div>
         </div>
       </section>
+
+      <button className="big-button shop-open" onClick={onOpenShop}>
+        🐚 조개 상점 · 달콩이 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
+      </button>
 
       <section className="stat-grid" aria-label="내 기록">
         {stats.map((s) => (

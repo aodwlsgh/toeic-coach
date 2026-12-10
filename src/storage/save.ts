@@ -48,6 +48,8 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   backup?: { lastAt: string }
   /** 나만의 단어장 (기본형 단어 → 담은 때). 없으면 빈 단어장 */
   words?: Record<string, { addedAt: string }>
+  /** 조개 상점: 쓴 조개 수, 산 물건, 입은 물건 (없으면 아무것도 안 삼) */
+  shop?: { spent: number; owned: string[]; equipped: { hat?: string; glasses?: string; bg?: string } }
 }
 
 export type SavedBookmark = Bookmark & {

@@ -18,8 +18,11 @@ import { dayKey } from './game/day'
 import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, dueQuestions } from './game/quest'
 import { reviewCards } from './game/review'
 import { addWord, buildWordQuiz, dueWordCount, questionHistory, removeWord, savedWords } from './game/words'
-import { buildWeakPractice, firstTries, lessonStats, typeStats } from './game/weakness'
+import { buildWeakPractice, firstTries, lessonStats, REPORT_MIN_TOTAL, typeStats, weakAreas } from './game/weakness'
 import WeakReport from './components/WeakReport'
+import ShopScreen from './screens/ShopScreen'
+import { buyItem, currentLook, shellBalance, toggleEquip } from './game/shop'
+import { DalkongLookContext } from './components/dalkong-look'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
@@ -55,6 +58,7 @@ type Screen =
   | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
   | { name: 'hearts-out' }
   | { name: 'cards'; lessonId: string; from?: Tab }
+  | { name: 'shop'; from: Tab }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
@@ -64,6 +68,22 @@ function findQuestion(id: string): Question | undefined {
   return questionById.get(id)
 }
 
+/** 약점 인사말을 마지막으로 보여 준 날 (하루 한 번만 알려 주기) */
+const WEAK_HINT_KEY = 'toeic-coach:weak-hint-day'
+function weakHintShownToday(): boolean {
+  try {
+    return window.localStorage.getItem(WEAK_HINT_KEY) === dayKey(new Date())
+  } catch {
+    return true
+  }
+}
+/** 지금 가장 약한 레슨 (없으면 null) */
+function topWeakLesson(save: SaveData): string | null {
+  const h = questionHistory(save.history)
+  if (firstTries(h).length < REPORT_MIN_TOTAL) return null
+  return weakAreas(lessonStats(h, (id) => lessonOfQuestion.get(id)))[0]?.title ?? null
+}
+
 /** 앱을 열 때 달콩이가 할 말 (작은 줄 + 큰 줄) */
 function greeting(save: SaveData, events: StreakEvent[]): Greeting {
   const used = events.find((e) => e.kind === 'freeze-used')
@@ -71,6 +91,8 @@ function greeting(save: SaveData, events: StreakEvent[]): Greeting {
   const broken = events.find((e) => e.kind === 'broken')
   if (broken && broken.kind === 'broken') return { small: '괜찮아요!', big: '오늘부터 다시 연속 기록을 쌓아 봐요 🔥' }
   if (save.hearts === 0) return { small: '하트 충전이 필요해요', big: '틀렸던 문제를 다시 풀면 하트가 돌아와요' }
+  const weak = weakHintShownToday() ? null : topWeakLesson(save)
+  if (weak) return { small: '🩺 약점을 찾았어요', big: `'${weak}' 다시 연습해 볼까요?`, action: 'weak' }
   if (save.daily.questDone) return { small: '오늘 목표 달성! 🎉', big: '정말 대단해요. 내일도 만나요' }
   if (save.streak.count > 0) return { small: `연속 ${save.streak.count}일째 🔥`, big: '오늘도 목표 달성 도전해 볼까요?' }
   return { small: '안녕하세요!', big: '오늘도 목표 달성 도전해 볼까요?' }
@@ -171,6 +193,16 @@ export default function App() {
     setCanUndoRestore(false)
   }
 
+  // 약점 인사말은 하루에 한 번만: 보여 줬으면 오늘 날짜를 적어 둔다
+  useEffect(() => {
+    if (coachMessage.action !== 'weak') return
+    try {
+      window.localStorage.setItem(WEAK_HINT_KEY, dayKey(new Date()))
+    } catch {
+      // 무시
+    }
+  }, [coachMessage])
+
   // ── 단어장 ──
   const [noteView, setNoteView] = useState<'wrong' | 'words'>('wrong')
   const [sheetWord, setSheetWord] = useState<string | null>(null)
@@ -185,6 +217,8 @@ export default function App() {
     }),
     [save.words, commit],
   )
+  const look = useMemo(() => currentLook(save), [save])
+  const openShop = (from: Tab) => setScreen({ name: 'shop', from })
   const openWords = () => {
     setNoteView('words')
     goHome('wrong')
@@ -326,6 +360,7 @@ export default function App() {
   }
 
   return (
+    <DalkongLookContext.Provider value={look}>
     <WordBankContext.Provider value={wordBank}>
       {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {screen.name === 'home' && (
@@ -353,6 +388,8 @@ export default function App() {
                 onStartRecovery={startRecovery}
                 onStartLesson={startLesson}
                 onGo={goHome}
+                shells={shellBalance(save)}
+                onOpenShop={() => openShop('home')}
                 wordCount={savedWords(save).length}
                 wordDue={wordDue}
                 onOpenWords={openWords}
@@ -421,6 +458,7 @@ export default function App() {
                 onRestore={restoreBackup}
                 canUndoRestore={canUndoRestore}
                 onUndoRestore={undoRestore}
+                onOpenShop={() => openShop('my')}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />
@@ -450,6 +488,20 @@ export default function App() {
             <ConceptCards lesson={lesson} mode="browse" onDone={() => goHome(screen.from ?? 'learn')} onQuit={() => goHome(screen.from ?? 'learn')} />
           ) : null
         })()}
+      {screen.name === 'shop' && (
+        <ShopScreen
+          save={save}
+          onBuy={(id) => {
+            const r = buyItem(saveRef.current, id)
+            if (r.ok) {
+              commit(r.save)
+              playSfx('levelup', saveRef.current.settings.sound)
+            }
+          }}
+          onToggle={(id) => commit(toggleEquip(saveRef.current, id))}
+          onClose={() => goHome(screen.from)}
+        />
+      )}
       {screen.name === 'result' && (
         <ResultScreen
           kind={screen.kind}
@@ -469,5 +521,6 @@ export default function App() {
       )}
       {sheetWord && <WordSheet surface={sheetWord} onClose={() => setSheetWord(null)} />}
     </WordBankContext.Provider>
+    </DalkongLookContext.Provider>
   )
 }

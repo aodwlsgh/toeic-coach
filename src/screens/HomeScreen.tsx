@@ -6,7 +6,8 @@ import { DAILY_QUEST_SIZE, REVIEW_IN_QUEST, difficultyLabel, type Difficulty } f
 import { studyDays, thisWeek, weeklyMinutes, type StageSummary } from '../game/stats'
 import type { SaveData } from '../storage/save'
 
-export type Greeting = { small: string; big: string }
+/** action: 'weak' 이면 약점 연습(리뷰 탭)으로 가는 버튼을 같이 보여 준다 */
+export type Greeting = { small: string; big: string; action?: 'weak' }
 
 type Props = {
   save: SaveData
@@ -26,6 +27,8 @@ type Props = {
   onStartLesson: (lesson: Lesson) => void
   onGo: (tab: Tab) => void
   wordCount: number
+  shells: number
+  onOpenShop: () => void
   wordDue: number
   onOpenWords: () => void
 }
@@ -45,13 +48,19 @@ export default function HomeScreen(props: Props) {
         <div className="hero-text">
           <p className="hero-small">{greeting.small}</p>
           <p className="hero-big">{greeting.big}</p>
+          {greeting.action === 'weak' && (
+            <button className="hero-action" onClick={() => props.onGo('review')}>
+              🩺 연습하러 가기 ›
+            </button>
+          )}
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <span className="spark s1">✦</span>
-          <span className="spark s2">✦</span>
-          <span className="spark s3">✦</span>
-          <Dalkong size={112} mood={mood} className="mascot" />
-        </div>
+        <button className="hero-art" onClick={props.onOpenShop} aria-label={`조개 상점 열기 (조개 ${props.shells}개)`}>
+          <span className="spark s1" aria-hidden="true">✦</span>
+          <span className="spark s2" aria-hidden="true">✦</span>
+          <span className="spark s3" aria-hidden="true">✦</span>
+          <Dalkong size={112} mood={mood} className="mascot" withBg />
+          <span className="hero-shells">🐚 {props.shells}</span>
+        </button>
       </section>
 
       <MissionCard {...props} />
