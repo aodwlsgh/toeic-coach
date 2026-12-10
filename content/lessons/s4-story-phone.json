@@ -1,0 +1,154 @@
+{
+  "id": "s4-story-phone",
+  "title": "📖 이야기: 새 휴대폰 사기",
+  "intro": "휴대폰 가게에 갔어요. 비교(er), to + 동사, ing를 찾아보세요!",
+  "story": {
+    "title": "새 휴대폰 사기",
+    "picture": "📱",
+    "lines": [
+      {
+        "en": "I want to buy a new phone.",
+        "ko": "나는 새 휴대폰을 사고 싶어요."
+      },
+      {
+        "en": "This phone is cheaper than that phone.",
+        "ko": "이 휴대폰은 저 휴대폰보다 더 싸요."
+      },
+      {
+        "en": "But that phone is faster.",
+        "ko": "하지만 저 휴대폰이 더 빨라요."
+      },
+      {
+        "en": "The manager is helping a customer now.",
+        "ko": "매니저는 지금 고객을 돕고 있어요."
+      },
+      {
+        "en": "I need to wait.",
+        "ko": "나는 기다려야 해요."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s4-story-phone-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 무엇을 사고 싶나요?",
+      "choices": [
+        "새 휴대폰",
+        "새 가방",
+        "새 책상"
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 떠올려 보세요.",
+      "explanation": "I want to buy a new phone. 새 휴대폰을 사고 싶어요."
+    },
+    {
+      "id": "s4-story-phone-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "어느 휴대폰이 더 싼가요?",
+      "choices": [
+        "이 휴대폰",
+        "저 휴대폰",
+        "둘 다 같아요"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄을 떠올려 보세요.",
+      "explanation": "This phone is cheaper than that phone. 이 휴대폰이 더 싸요."
+    },
+    {
+      "id": "s4-story-phone-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "저 휴대폰은 어떤가요?",
+      "choices": [
+        "더 빨라요.",
+        "더 싸요.",
+        "더 작아요."
+      ],
+      "answer": 0,
+      "hint": "세 번째 줄의 faster를 떠올려 보세요.",
+      "explanation": "But that phone is faster. faster = 더 빠른"
+    },
+    {
+      "id": "s4-story-phone-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "매니저는 지금 무엇을 하고 있나요?",
+      "choices": [
+        "고객을 돕고 있어요.",
+        "점심을 먹고 있어요.",
+        "전화하고 있어요."
+      ],
+      "answer": 0,
+      "hint": "네 번째 줄을 떠올려 보세요.",
+      "explanation": "The manager is helping a customer now. 고객을 돕고 있어요."
+    },
+    {
+      "id": "s4-story-phone-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This phone is ___ than that phone.",
+      "translation": "이 휴대폰은 저 휴대폰보다 더 싸요.",
+      "choices": [
+        "cheaper",
+        "cheapest"
+      ],
+      "answer": 0,
+      "hint": "단서: than",
+      "explanation": "This phone is cheaper than that phone. than이 있으면 er!"
+    },
+    {
+      "id": "s4-story-phone-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I want ___ buy a new phone.",
+      "translation": "나는 새 휴대폰을 사고 싶어요.",
+      "choices": [
+        "to",
+        "for"
+      ],
+      "answer": 0,
+      "hint": "want 뒤에 동사가 오면?",
+      "explanation": "I want to buy a new phone. want + to + 동사"
+    },
+    {
+      "id": "s4-story-phone-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 기다려야 해요.",
+      "words": [
+        "I",
+        "need",
+        "to",
+        "wait"
+      ],
+      "ending": ".",
+      "hint": "나는 → 필요해요 → to → 기다리다",
+      "explanation": "I need to wait. need to = ~해야 한다"
+    },
+    {
+      "id": "s4-story-phone-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "But that phone is faster.",
+      "translation": "하지만 저 휴대폰이 더 빨라요.",
+      "choices": [
+        "But that phone is faster.",
+        "But that phone is cheaper."
+      ],
+      "answer": 0,
+      "hint": "\"패스터\"였나요, \"치퍼\"였나요?",
+      "explanation": "But that phone is faster. faster = 더 빠른"
+    }
+  ]
+}

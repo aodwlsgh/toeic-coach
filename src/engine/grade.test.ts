@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { BlankQuestion, ChoiceQuestion, ListenQuestion, OrderQuestion } from '../content/types.ts'
-import { answerSpeech, correctAnswerText, isCorrect, questionSpeech, shuffleWords } from './grade.ts'
+import { answerSpeech, correctAnswerText, isCorrect, questionSpeech, shuffleOrder, shuffleWords } from './grade.ts'
 
 const base = { level: 1 as const, prompt: 'p', hint: 'h', explanation: 'e' }
 const choice: ChoiceQuestion = { ...base, id: 'c', type: 'choice', question: 'apple', choices: ['사과', '배'], answer: 0 }
@@ -73,5 +73,20 @@ describe('듣고 고르기 + 읽어 줄 영어', () => {
     expect(questionSpeech(blank)).toBeNull()
     expect(questionSpeech(order)).toBeNull()
     expect(questionSpeech(listen)).toBe('fan')
+  })
+})
+
+describe('shuffleOrder (보기 순서 섞기)', () => {
+  it('0~n-1 번호를 하나씩 빠짐없이 돌려준다', () => {
+    let seed = 7
+    const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+    for (let t = 0; t < 30; t++) expect([...shuffleOrder(4, rand)].sort()).toEqual([0, 1, 2, 3])
+  })
+  it('정답(0번)이 여러 자리로 골고루 간다', () => {
+    let seed = 3
+    const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+    const where = new Set<number>()
+    for (let t = 0; t < 40; t++) where.add(shuffleOrder(4, rand).indexOf(0))
+    expect(where.size).toBe(4)
   })
 })

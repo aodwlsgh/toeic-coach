@@ -45,7 +45,8 @@ export function answerSpeech(question: Question): string | null {
     case 'order':
       return correctAnswerText(question)
     case 'listen':
-      return question.audio
+      // 질문-응답은 질문이 아니라 "알맞은 대답"을 읽어 준다 (질문은 위 🔊로 다시 들을 수 있음)
+      return question.respond ? question.choices[question.answer] : question.audio
   }
 }
 
@@ -75,6 +76,20 @@ export function shuffleWords(words: string[], random: Random): string[] {
   }
   // 20번 섞어도 같으면 한 칸씩 밀어서라도 다르게 만든다
   return [...words.slice(1), words[0]]
+}
+
+/**
+ * 보기 순서를 섞는다: [0,1,2,3] → 예) [2,0,3,1]
+ * 문제 파일에는 정답이 첫 번째에 있는 경우가 많아서, 화면에서는 섞어서 보여 준다.
+ * (정답 번호는 그대로 두고 "보여 주는 순서"만 바꾼다)
+ */
+export function shuffleOrder(count: number, random: Random): number[] {
+  const order = Array.from({ length: count }, (_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  return order
 }
 
 export function pick<T>(items: T[], random: Random): T {

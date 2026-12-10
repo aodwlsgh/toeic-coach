@@ -79,5 +79,23 @@ describe('검사기가 실수를 진짜로 잡아내는지', () => {
     it('뜻 보기(한국어)는 audio 비교 안 함', () => expect(run({ ...listen, choices: ['냄비', '선풍기'] })).toEqual([]))
     it('audio 오타', () => expect(run({ ...listen, audio: 'fna', choices: ['냄비', '선풍기'] }).join()).toContain('fna'))
   })
+  describe('질문-응답 듣기 (respond)', () => {
+    const respond = { id: 're', type: 'listen', respond: true, level: 3, prompt: 'p', hint: 'h', explanation: 'e',
+      audio: 'Where is the bank?', translation: '은행은 어디에 있나요?', choices: ['It is on Main Street.', 'Yes, I am.'], answer: 0 }
+    it('정상 문제는 통과 (들려주는 말과 정답이 달라도 됨)', () => expect(run(respond)).toEqual([]))
+    it('질문이 ? 로 끝나지 않음', () => expect(run({ ...respond, audio: 'The bank is big.' }).join()).toContain('? 로 끝나지'))
+    it('대답 끝 부호 빠짐', () => expect(run({ ...respond, choices: ['It is on Main Street', 'Yes, I am.'] }).join()).toContain('끝에'))
+    it('한국어 보기는 안 됨', () => expect(run({ ...respond, choices: ['은행', '공원'] }).join()).toContain('영어 대답'))
+  })
+  describe('독해 지문 (passage)', () => {
+    const reading = { id: 'rd', type: 'choice', level: 3, prompt: 'p', hint: 'h', explanation: 'e',
+      question: '회의는 언제인가요?', choices: ['At three.', 'At five.'], answer: 0,
+      passage: { title: '이메일', picture: '📧', lines: [{ en: 'The meeting is at three.', ko: '회의는 3시예요.' }] } }
+    it('정상 문제는 통과', () => expect(run(reading)).toEqual([]))
+    it('지문 오타', () =>
+      expect(run({ ...reading, passage: { ...reading.passage, lines: [{ en: 'The meetng is at three.', ko: '회의' }] } }).join()).toContain('meetng'))
+    it('지문 문장 부호 빠짐', () =>
+      expect(run({ ...reading, passage: { ...reading.passage, lines: [{ en: 'The meeting is at three', ko: '회의' }] } }).join()).toContain('문장 끝'))
+  })
 })
 

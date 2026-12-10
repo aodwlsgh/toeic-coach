@@ -3076,3 +3076,46 @@ button.hero-art {
 .cards-overlay .story-screen {
   margin: 0 auto;
 }
+
+/* ── 독해 지문 (4단계: 이메일, 공지문) ── */
+.passage {
+  margin: 4px 0 12px;
+  padding: 14px 14px 12px;
+  border-radius: calc(16px * var(--round));
+  background: var(--surface);
+  border: 2px solid var(--line);
+  text-align: left;
+}
+.passage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.passage-picture {
+  font-size: 1.5rem;
+}
+.passage-title {
+  flex: 1;
+  min-width: 0;
+}
+.passage-line {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.passage-ko {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.passage-toggle {
+  margin-top: 2px;
+}
+.question-main.is-reading {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}

@@ -141,12 +141,22 @@
         {
           "id": "s4-u1",
           "title": "토익 빈출 문법",
-          "lessons": []
+          "lessons": [
+            "s4-cmp",
+            "s4-to",
+            "s4-now",
+            "s4-story-phone"
+          ]
         },
         {
           "id": "s4-u2",
           "title": "짧은 독해",
-          "lessons": []
+          "lessons": [
+            "s4-email",
+            "s4-notice",
+            "s4-part2",
+            "s4-story-test"
+          ]
         }
       ]
     }

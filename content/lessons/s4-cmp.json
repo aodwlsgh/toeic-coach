@@ -1,0 +1,337 @@
+{
+  "id": "s4-cmp",
+  "title": "비교: 더 ~한, 가장 ~한",
+  "intro": "두 개를 비교할 때 \"더 싼\", 여러 개 중에서 \"가장 싼\"을 말해 봐요. 토익에 정말 자주 나와요!",
+  "cards": [
+    {
+      "title": "더 ~한: 끝에 er",
+      "picture": "📏",
+      "body": [
+        "두 개를 비교할 때는 형용사(꾸며 주는 말) 끝에 er을 붙여요.",
+        "\"~보다\"는 than이에요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "더 ~한"
+        ],
+        "rows": [
+          [
+            "cheap (싼)",
+            "cheaper (더 싼)"
+          ],
+          [
+            "fast (빠른)",
+            "faster (더 빠른)"
+          ],
+          [
+            "old (오래된)",
+            "older (더 오래된)"
+          ],
+          [
+            "small (작은)",
+            "smaller (더 작은)"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This bag is cheaper than that bag.",
+          "ko": "이 가방은 저 가방보다 더 싸요.",
+          "marks": [
+            {
+              "word": "cheaper",
+              "tag": "adj"
+            },
+            {
+              "word": "bag",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "The train is faster than the bus.",
+          "ko": "기차는 버스보다 더 빨라요.",
+          "marks": [
+            {
+              "word": "faster",
+              "tag": "adj"
+            },
+            {
+              "word": "train",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "가장 ~한: the + est",
+      "picture": "🏆",
+      "body": [
+        "셋 이상 중에서 \"가장 ~한\"을 말할 때는 앞에 the, 끝에 est를 붙여요."
+      ],
+      "table": {
+        "head": [
+          "더 ~한",
+          "가장 ~한"
+        ],
+        "rows": [
+          [
+            "cheaper",
+            "the cheapest"
+          ],
+          [
+            "faster",
+            "the fastest"
+          ],
+          [
+            "older",
+            "the oldest"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This is the cheapest bag in the store.",
+          "ko": "이것이 가게에서 가장 싼 가방이에요.",
+          "marks": [
+            {
+              "word": "cheapest",
+              "tag": "adj"
+            },
+            {
+              "word": "bag",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모양이 조금 바뀌는 친구들",
+      "picture": "✏️",
+      "body": [
+        "끝 글자를 한 번 더 쓰거나, y를 i로 바꾸는 단어도 있어요.",
+        "처음에는 규칙을 외우기보다 통째로 눈에 익혀요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "더 ~한 / 가장 ~한"
+        ],
+        "rows": [
+          [
+            "big (큰)",
+            "bigger / the biggest"
+          ],
+          [
+            "hot (더운)",
+            "hotter / the hottest"
+          ],
+          [
+            "busy (바쁜)",
+            "busier / the busiest"
+          ],
+          [
+            "easy (쉬운)",
+            "easier / the easiest"
+          ]
+        ]
+      },
+      "tip": "than이 보이면 er, the가 앞에 있으면 est를 떠올려요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-cmp-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "cheaper",
+      "choices": [
+        "더 싼",
+        "가장 싼",
+        "싼"
+      ],
+      "answer": 0,
+      "hint": "er이 붙으면 \"더 ~한\"이에요.",
+      "explanation": "cheaper = 더 싼. cheap(싼) + er"
+    },
+    {
+      "id": "s4-cmp-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This bag is ___ than that bag.",
+      "translation": "이 가방은 저 가방보다 더 싸요.",
+      "choices": [
+        "cheap",
+        "cheaper"
+      ],
+      "answer": 1,
+      "hint": "단서: than(~보다)",
+      "explanation": "This bag is cheaper than that bag. than이 있으면 er!"
+    },
+    {
+      "id": "s4-cmp-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My car is older ___ your car.",
+      "translation": "내 차는 네 차보다 더 오래됐어요.",
+      "choices": [
+        "than",
+        "that",
+        "then"
+      ],
+      "answer": 0,
+      "hint": "'~보다'는 어떤 말일까요?",
+      "explanation": "My car is older than your car. ~보다 = than"
+    },
+    {
+      "id": "s4-cmp-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "'fast(빠른)'의 \"더 빠른\" 모양은?",
+      "choices": [
+        "faster",
+        "fastest",
+        "fast"
+      ],
+      "answer": 0,
+      "hint": "\"더\"는 er이에요.",
+      "explanation": "fast → faster(더 빠른) → the fastest(가장 빠른)"
+    },
+    {
+      "id": "s4-cmp-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is the ___ bag in the store.",
+      "translation": "이것이 가게에서 가장 싼 가방이에요.",
+      "choices": [
+        "cheaper",
+        "cheapest"
+      ],
+      "answer": 1,
+      "hint": "단서: the + 가게에서 \"가장\"",
+      "explanation": "This is the cheapest bag in the store. 가장 = the + est"
+    },
+    {
+      "id": "s4-cmp-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The train is ___ than the bus.",
+      "translation": "기차는 버스보다 더 빨라요.",
+      "choices": [
+        "fast",
+        "faster",
+        "fastest"
+      ],
+      "answer": 1,
+      "hint": "단서: than",
+      "explanation": "The train is faster than the bus. than 앞에는 er!"
+    },
+    {
+      "id": "s4-cmp-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Today is hotter than yesterday.",
+      "translation": "오늘은 어제보다 더 더워요.",
+      "choices": [
+        "Today is hotter than yesterday.",
+        "Today is colder than yesterday."
+      ],
+      "answer": 0,
+      "hint": "\"핫\"이었나요, \"콜드\"였나요?",
+      "explanation": "Today is hotter than yesterday. hot(더운) → hotter(더 더운)"
+    },
+    {
+      "id": "s4-cmp-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Room 3 is ___ than Room 5.",
+      "translation": "3번 방은 5번 방보다 더 커요.",
+      "choices": [
+        "big",
+        "bigger",
+        "biggest"
+      ],
+      "answer": 1,
+      "hint": "단서: than",
+      "explanation": "Room 3 is bigger than Room 5. big은 g를 한 번 더 써서 bigger!"
+    },
+    {
+      "id": "s4-cmp-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "버스는 기차보다 더 느려요.",
+      "words": [
+        "The",
+        "bus",
+        "is",
+        "slower",
+        "than",
+        "the",
+        "train"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → is → 더 느린 → ~보다 → 무엇",
+      "explanation": "The bus is slower than the train. slow(느린) → slower(더 느린)"
+    },
+    {
+      "id": "s4-cmp-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Monday is the ___ day of the week.",
+      "translation": "월요일은 일주일 중 가장 바쁜 날이에요.",
+      "choices": [
+        "busier",
+        "busiest",
+        "busy"
+      ],
+      "answer": 1,
+      "hint": "단서: the + 일주일 중 \"가장\"",
+      "explanation": "Monday is the busiest day of the week. busy → the busiest (y를 i로!)"
+    },
+    {
+      "id": "s4-cmp-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This test is ___ than the last test.",
+      "translation": "이번 시험은 지난 시험보다 더 쉬워요.",
+      "choices": [
+        "easier",
+        "easiest",
+        "easy"
+      ],
+      "answer": 0,
+      "hint": "단서: than",
+      "explanation": "This test is easier than the last test. easy → easier (y를 i로!)"
+    },
+    {
+      "id": "s4-cmp-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Our new office is ___ than the old office.",
+      "translation": "우리 새 사무실은 예전 사무실보다 더 깨끗해요.",
+      "choices": [
+        "clean",
+        "cleaner",
+        "cleanest"
+      ],
+      "answer": 1,
+      "hint": "단서: than",
+      "explanation": "Our new office is cleaner than the old office. clean → cleaner"
+    }
+  ]
+}

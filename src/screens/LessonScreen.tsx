@@ -6,11 +6,11 @@ import StoryReader from '../components/StoryReader'
 import OrderAnswer from '../components/OrderAnswer'
 import SpeakButton from '../components/SpeakButton'
 import TappableText from '../components/WordTap'
-import type { CoachLines, Lesson, Question } from '../content/types'
+import type { CoachLines, Lesson, Question, Story } from '../content/types'
 import { usesHearts as kindUsesHearts, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
 import { speak, speechSupported } from '../sound/speech'
-import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleWords, type UserAnswer } from '../engine/grade'
+import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleOrder, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
 
 type Props = {
@@ -162,6 +162,11 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
     () => (question.type === 'order' ? shuffleWords(question.words, Math.random) : []),
     [question],
   )
+  // 보기는 화면에서 순서를 섞어 보여 준다 (정답이 늘 같은 자리에 있지 않게)
+  const order = useMemo(
+    () => (question.type === 'order' ? [] : shuffleOrder(question.choices.length, Math.random)),
+    [question],
+  )
   const feedback = session.phase === 'feedback'
   const correct = session.lastCorrect
 
@@ -190,8 +195,11 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
       </CoachBubble>
 
       <section className="question">
+        {question.type === 'choice' && question.passage && (
+          <PassageCard key={question.passage.title} passage={question.passage} reveal={feedback} />
+        )}
         {question.type === 'choice' && (
-          <p className="question-main">
+          <p className={`question-main ${question.passage ? 'is-reading' : ''}`}>
             {question.question}
             {questionSpeech(question) && <SpeakButton text={question.question} className="inline" />}
           </p>
@@ -224,6 +232,7 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
             selected={selected}
             reveal={feedback ? { answer: question.answer } : null}
             onSelect={setSelected}
+            order={order}
           />
         )}
       </section>
@@ -260,6 +269,41 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
         )}
       </footer>
     </>
+  )
+}
+
+/**
+ * 독해 지문 (이메일, 공지문). 🔊로 전체 듣기.
+ * 답을 확인하기 전에는 단어 뜻을 볼 수 없고, 확인한 뒤에는 단어 누르기 + 👀 한국어 뜻 보기.
+ */
+function PassageCard({ passage, reveal }: { passage: Story; reveal: boolean }) {
+  const [showKo, setShowKo] = useState(false)
+  const whole = passage.lines.map((l) => l.en).join(' ')
+  return (
+    <div className="passage">
+      <p className="passage-head">
+        <span className="passage-picture" aria-hidden>
+          {passage.picture}
+        </span>
+        <span className="passage-title">{passage.title}</span>
+        <SpeakButton text={whole} className="inline" />
+      </p>
+      {passage.lines.map((line, i) => (
+        <p key={i} className="passage-line" lang="en">
+          {reveal ? <TappableText text={line.en} /> : line.en}
+          {reveal && showKo && (
+            <span className="passage-ko" lang="ko">
+              {line.ko}
+            </span>
+          )}
+        </p>
+      ))}
+      {reveal && (
+        <button type="button" className="text-button passage-toggle" onClick={() => setShowKo((v) => !v)}>
+          {showKo ? '뜻 숨기기' : '👀 한국어 뜻 보기'}
+        </button>
+      )}
+    </div>
   )
 }
 

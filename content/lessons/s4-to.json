@@ -1,0 +1,320 @@
+{
+  "id": "s4-to",
+  "title": "to + 동사: ~하고 싶다, ~해야 한다",
+  "intro": "want, need 뒤에 다른 동사가 올 때는 to를 넣어요. 토익 Part 5 단골이에요!",
+  "cards": [
+    {
+      "title": "to + 동사",
+      "picture": "🎯",
+      "body": [
+        "want(원하다), need(필요하다) 뒤에 다른 동사가 오면 사이에 to를 넣어요.",
+        "to 뒤에는 동사의 원래 모양을 써요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "want to go",
+            "가고 싶다"
+          ],
+          [
+            "need to call",
+            "전화해야 한다"
+          ],
+          [
+            "plan to visit",
+            "방문할 계획이다"
+          ],
+          [
+            "decide to buy",
+            "사기로 결정하다"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I want to go home.",
+          "ko": "나는 집에 가고 싶어요.",
+          "marks": [
+            {
+              "word": "want",
+              "tag": "verb"
+            },
+            {
+              "word": "go",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She needs to call the customer.",
+          "ko": "그녀는 고객에게 전화해야 해요.",
+          "marks": [
+            {
+              "word": "needs",
+              "tag": "verb"
+            },
+            {
+              "word": "call",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "to 뒤에는 늘 원래 모양",
+      "picture": "🧱",
+      "body": [
+        "He·She가 주인공이어도, 지난 일이어도 to 뒤의 동사는 그대로예요.",
+        "s나 ed는 앞의 want, need에 붙어요."
+      ],
+      "examples": [
+        {
+          "en": "He wants to buy a new phone.",
+          "ko": "그는 새 휴대폰을 사고 싶어 해요.",
+          "marks": [
+            {
+              "word": "wants",
+              "tag": "verb"
+            },
+            {
+              "word": "buy",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He wants to buys a new phone.",
+          "ko": "(틀린 문장) to 뒤에 s를 붙였어요.",
+          "wrong": true
+        }
+      ]
+    },
+    {
+      "title": "\"~하려고\"도 to",
+      "picture": "💡",
+      "body": [
+        "\"~하려고, ~하기 위해서\"라고 이유를 말할 때도 to + 동사를 써요."
+      ],
+      "examples": [
+        {
+          "en": "I went to the bank to get money.",
+          "ko": "나는 돈을 찾으려고 은행에 갔어요.",
+          "marks": [
+            {
+              "word": "went",
+              "tag": "verb"
+            },
+            {
+              "word": "get",
+              "tag": "verb"
+            },
+            {
+              "word": "money",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "want, need, plan, decide 뒤에 빈칸이 있으면 \"to + 원래 모양\"을 먼저 떠올려요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-to-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "want to go",
+      "choices": [
+        "가고 싶다",
+        "갔다",
+        "가고 있다"
+      ],
+      "answer": 0,
+      "hint": "want = 원하다",
+      "explanation": "want to go = 가고 싶다"
+    },
+    {
+      "id": "s4-to-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I want ___ go home.",
+      "translation": "나는 집에 가고 싶어요.",
+      "choices": [
+        "to",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "hint": "want 뒤에 동사가 오면 사이에 무엇을 넣었죠?",
+      "explanation": "I want to go home. want + to + 동사"
+    },
+    {
+      "id": "s4-to-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She needs to ___ the customer.",
+      "translation": "그녀는 고객에게 전화해야 해요.",
+      "choices": [
+        "call",
+        "calls",
+        "called"
+      ],
+      "answer": 0,
+      "hint": "to 뒤에는 원래 모양!",
+      "explanation": "She needs to call the customer. to 뒤에는 원래 모양 call!"
+    },
+    {
+      "id": "s4-to-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We plan to ___ the new store next week.",
+      "translation": "우리는 다음 주에 새 가게를 방문할 계획이에요.",
+      "choices": [
+        "visit",
+        "visits",
+        "visited"
+      ],
+      "answer": 0,
+      "hint": "to 뒤에는 원래 모양!",
+      "explanation": "We plan to visit the new store next week. plan to = ~할 계획이다"
+    },
+    {
+      "id": "s4-to-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He wants to ___ a new phone.",
+      "translation": "그는 새 휴대폰을 사고 싶어 해요.",
+      "choices": [
+        "buy",
+        "buys",
+        "bought"
+      ],
+      "answer": 0,
+      "hint": "He라도 to 뒤에는 원래 모양!",
+      "explanation": "He wants to buy a new phone. s는 wants에만 붙어요."
+    },
+    {
+      "id": "s4-to-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I want ___ coffee.",
+      "translation": "나는 커피를 마시고 싶어요.",
+      "choices": [
+        "to drink",
+        "drink",
+        "drinks"
+      ],
+      "answer": 0,
+      "hint": "want 뒤에 동사가 오면?",
+      "explanation": "I want to drink coffee. want + to + 동사"
+    },
+    {
+      "id": "s4-to-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "알맞은 영어를 골라 보세요.",
+      "question": "\"나는 보고서를 써야 해요.\"",
+      "choices": [
+        "I need to write a report.",
+        "I need write a report.",
+        "I need to writes a report."
+      ],
+      "answer": 0,
+      "hint": "need + to + 원래 모양",
+      "explanation": "I need to write a report. need to = ~해야 한다"
+    },
+    {
+      "id": "s4-to-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I need to call my manager.",
+      "translation": "나는 매니저에게 전화해야 해요.",
+      "choices": [
+        "I need to call my manager.",
+        "I want to call my manager."
+      ],
+      "answer": 0,
+      "hint": "\"니드\"였나요, \"원트\"였나요?",
+      "explanation": "I need to call my manager. need to = ~해야 한다"
+    },
+    {
+      "id": "s4-to-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 집에 가고 싶어요.",
+      "words": [
+        "I",
+        "want",
+        "to",
+        "go",
+        "home"
+      ],
+      "ending": ".",
+      "hint": "나는 → 원해요 → to → 가다 → 집에",
+      "explanation": "I want to go home."
+    },
+    {
+      "id": "s4-to-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Kim went to the bank ___ get some money.",
+      "translation": "김 씨는 돈을 좀 찾으려고 은행에 갔어요.",
+      "choices": [
+        "to",
+        "for",
+        "at"
+      ],
+      "answer": 0,
+      "hint": "\"~하려고\" 뒤에 동사(get)가 와요.",
+      "explanation": "Ms. Kim went to the bank to get some money. ~하려고 = to + 동사"
+    },
+    {
+      "id": "s4-to-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They decided ___ a new printer.",
+      "translation": "그들은 새 인쇄기를 사기로 결정했어요.",
+      "choices": [
+        "to buy",
+        "buying",
+        "buy"
+      ],
+      "answer": 0,
+      "hint": "decide 뒤에 동사가 오면?",
+      "explanation": "They decided to buy a new printer. decide to = ~하기로 결정하다"
+    },
+    {
+      "id": "s4-to-012",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 고객에게 전화해야 해요.",
+      "words": [
+        "She",
+        "needs",
+        "to",
+        "call",
+        "the",
+        "customer"
+      ],
+      "ending": ".",
+      "hint": "그녀는 → 필요해요(s!) → to → 전화하다 → 고객",
+      "explanation": "She needs to call the customer."
+    }
+  ]
+}

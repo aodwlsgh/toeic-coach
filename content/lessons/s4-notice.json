@@ -1,0 +1,497 @@
+{
+  "id": "s4-notice",
+  "title": "공지문·광고 읽기",
+  "intro": "회사 공지문과 가게 광고를 읽어 봐요. 날짜, 시간, 장소를 찾는 연습이에요!",
+  "cards": [
+    {
+      "title": "공지문은 \"누구에게, 무엇을\"",
+      "picture": "📢",
+      "body": [
+        "공지문(안내문)은 여러 사람에게 한꺼번에 알리는 글이에요.",
+        "제목에 주제가 있어요. 날짜, 시간, 장소를 찾아요."
+      ]
+    },
+    {
+      "title": "광고는 \"무엇을, 언제, 얼마에\"",
+      "picture": "🏷️",
+      "body": [
+        "광고는 물건이나 가게를 알리는 글이에요.",
+        "무엇을 파는지, 언제까지인지, 가격이 어떤지 찾아요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "sale",
+            "할인 판매"
+          ],
+          [
+            "free",
+            "공짜의, 무료의"
+          ],
+          [
+            "half price",
+            "반값"
+          ],
+          [
+            "from A to B",
+            "A부터 B까지"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "요일은 꼭 외워요",
+      "picture": "📅",
+      "body": [
+        "공지문과 광고에는 요일이 정말 자주 나와요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "월요일"
+          ],
+          [
+            "Wednesday",
+            "수요일"
+          ],
+          [
+            "Thursday",
+            "목요일"
+          ],
+          [
+            "Friday",
+            "금요일"
+          ],
+          [
+            "Saturday",
+            "토요일"
+          ],
+          [
+            "Sunday",
+            "일요일"
+          ]
+        ]
+      },
+      "tip": "\"요일 앞에는 on\"도 다시 떠올려 봐요. on Friday!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-notice-001",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이 공지는 무엇에 대한 것인가요?",
+      "choices": [
+        "엘리베이터를 쓸 수 없어요.",
+        "계단을 청소해요.",
+        "사무실이 이사해요."
+      ],
+      "answer": 0,
+      "hint": "첫 문장을 보세요.",
+      "explanation": "The elevator will not work on Saturday. 엘리베이터를 쓸 수 없다는 공지예요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "The elevator will not work on Saturday.",
+            "ko": "엘리베이터는 토요일에 작동하지 않을 거예요."
+          },
+          {
+            "en": "Please use the stairs.",
+            "ko": "계단을 이용해 주세요."
+          },
+          {
+            "en": "We are sorry for the trouble.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-002",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "언제 엘리베이터가 작동하지 않나요?",
+      "choices": [
+        "On Saturday.",
+        "On Sunday.",
+        "Today."
+      ],
+      "answer": 0,
+      "hint": "on + 요일을 찾아보세요.",
+      "explanation": "The elevator will not work on Saturday. 토요일이에요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "The elevator will not work on Saturday.",
+            "ko": "엘리베이터는 토요일에 작동하지 않을 거예요."
+          },
+          {
+            "en": "Please use the stairs.",
+            "ko": "계단을 이용해 주세요."
+          },
+          {
+            "en": "We are sorry for the trouble.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What should people use?",
+      "choices": [
+        "The stairs.",
+        "The elevator.",
+        "The bus."
+      ],
+      "answer": 0,
+      "hint": "Please use ~를 찾아보세요.",
+      "explanation": "Please use the stairs. 계단을 이용해야 해요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "The elevator will not work on Saturday.",
+            "ko": "엘리베이터는 토요일에 작동하지 않을 거예요."
+          },
+          {
+            "en": "Please use the stairs.",
+            "ko": "계단을 이용해 주세요."
+          },
+          {
+            "en": "We are sorry for the trouble.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-004",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이 광고는 무엇을 알리나요?",
+      "choices": [
+        "새 카페가 문을 열어요.",
+        "카페가 문을 닫아요.",
+        "카페에서 직원을 구해요."
+      ],
+      "answer": 0,
+      "hint": "첫 문장을 보세요.",
+      "explanation": "A new cafe is opening on Main Street. 새 카페가 문을 여는 광고예요.",
+      "passage": {
+        "title": "광고: 새 카페",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "A new cafe is opening on Main Street.",
+            "ko": "Main Street에 새 카페가 문을 열어요."
+          },
+          {
+            "en": "Coffee is free on Friday.",
+            "ko": "금요일에는 커피가 공짜예요."
+          },
+          {
+            "en": "We are open from seven to nine.",
+            "ko": "7시부터 9시까지 문을 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "금요일에 커피는 어떤가요?",
+      "choices": [
+        "공짜예요.",
+        "더 비싸요.",
+        "팔지 않아요."
+      ],
+      "answer": 0,
+      "hint": "free의 뜻을 떠올려 보세요.",
+      "explanation": "Coffee is free on Friday. free = 공짜의",
+      "passage": {
+        "title": "광고: 새 카페",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "A new cafe is opening on Main Street.",
+            "ko": "Main Street에 새 카페가 문을 열어요."
+          },
+          {
+            "en": "Coffee is free on Friday.",
+            "ko": "금요일에는 커피가 공짜예요."
+          },
+          {
+            "en": "We are open from seven to nine.",
+            "ko": "7시부터 9시까지 문을 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Where is the new cafe?",
+      "choices": [
+        "On Main Street.",
+        "Near the airport.",
+        "In the office."
+      ],
+      "answer": 0,
+      "hint": "is opening on ~을 찾아보세요.",
+      "explanation": "A new cafe is opening on Main Street. 카페는 Main Street에 있어요.",
+      "passage": {
+        "title": "광고: 새 카페",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "A new cafe is opening on Main Street.",
+            "ko": "Main Street에 새 카페가 문을 열어요."
+          },
+          {
+            "en": "Coffee is free on Friday.",
+            "ko": "금요일에는 커피가 공짜예요."
+          },
+          {
+            "en": "We are open from seven to nine.",
+            "ko": "7시부터 9시까지 문을 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "회사 소풍은 언제인가요?",
+      "choices": [
+        "다음 주 금요일",
+        "이번 주 수요일",
+        "다음 주 월요일"
+      ],
+      "answer": 0,
+      "hint": "첫 문장을 보세요.",
+      "explanation": "Our company picnic is next Friday. 다음 주 금요일이에요. 수요일은 전화할 마감 날이에요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "Our company picnic is next Friday.",
+            "ko": "우리 회사 소풍은 다음 주 금요일이에요."
+          },
+          {
+            "en": "We will meet at the park at eleven.",
+            "ko": "11시에 공원에서 만날 거예요."
+          },
+          {
+            "en": "Lunch is free for all workers.",
+            "ko": "모든 직원에게 점심은 공짜예요."
+          },
+          {
+            "en": "Please call Ms. Lee before Wednesday.",
+            "ko": "수요일 전에 이 씨에게 전화해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "사람들은 어디에서 만나나요?",
+      "choices": [
+        "At the park.",
+        "At the office.",
+        "At the station."
+      ],
+      "answer": 0,
+      "hint": "We will meet ~를 찾아보세요.",
+      "explanation": "We will meet at the park at eleven. 공원에서 만나요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "Our company picnic is next Friday.",
+            "ko": "우리 회사 소풍은 다음 주 금요일이에요."
+          },
+          {
+            "en": "We will meet at the park at eleven.",
+            "ko": "11시에 공원에서 만날 거예요."
+          },
+          {
+            "en": "Lunch is free for all workers.",
+            "ko": "모든 직원에게 점심은 공짜예요."
+          },
+          {
+            "en": "Please call Ms. Lee before Wednesday.",
+            "ko": "수요일 전에 이 씨에게 전화해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Who should people call?",
+      "choices": [
+        "Ms. Lee.",
+        "Ms. Kim.",
+        "Mina."
+      ],
+      "answer": 0,
+      "hint": "Please call ~을 찾아보세요.",
+      "explanation": "Please call Ms. Lee before Wednesday. 이 씨에게 전화해요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "📢",
+        "lines": [
+          {
+            "en": "Our company picnic is next Friday.",
+            "ko": "우리 회사 소풍은 다음 주 금요일이에요."
+          },
+          {
+            "en": "We will meet at the park at eleven.",
+            "ko": "11시에 공원에서 만날 거예요."
+          },
+          {
+            "en": "Lunch is free for all workers.",
+            "ko": "모든 직원에게 점심은 공짜예요."
+          },
+          {
+            "en": "Please call Ms. Lee before Wednesday.",
+            "ko": "수요일 전에 이 씨에게 전화해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-010",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이 가게는 무엇을 파나요?",
+      "choices": [
+        "신발",
+        "가방",
+        "모자"
+      ],
+      "answer": 0,
+      "hint": "shoes의 뜻을 떠올려 보세요.",
+      "explanation": "All shoes are half price this week. shoes = 신발",
+      "passage": {
+        "title": "광고: 여름 세일",
+        "picture": "🏷️",
+        "lines": [
+          {
+            "en": "Big summer sale at Green Shoes!",
+            "ko": "Green Shoes에서 여름 대할인!"
+          },
+          {
+            "en": "All shoes are half price this week.",
+            "ko": "이번 주에는 모든 신발이 반값이에요."
+          },
+          {
+            "en": "The sale ends on Sunday.",
+            "ko": "할인은 일요일에 끝나요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-011",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이번 주 신발 가격은 어떤가요?",
+      "choices": [
+        "반값이에요.",
+        "두 배예요.",
+        "공짜예요."
+      ],
+      "answer": 0,
+      "hint": "half price의 뜻을 떠올려 보세요.",
+      "explanation": "All shoes are half price this week. half price = 반값",
+      "passage": {
+        "title": "광고: 여름 세일",
+        "picture": "🏷️",
+        "lines": [
+          {
+            "en": "Big summer sale at Green Shoes!",
+            "ko": "Green Shoes에서 여름 대할인!"
+          },
+          {
+            "en": "All shoes are half price this week.",
+            "ko": "이번 주에는 모든 신발이 반값이에요."
+          },
+          {
+            "en": "The sale ends on Sunday.",
+            "ko": "할인은 일요일에 끝나요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-notice-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "When does the sale end?",
+      "choices": [
+        "On Sunday.",
+        "On Monday.",
+        "Next month."
+      ],
+      "answer": 0,
+      "hint": "ends on ~을 찾아보세요.",
+      "explanation": "The sale ends on Sunday. 할인은 일요일에 끝나요.",
+      "passage": {
+        "title": "광고: 여름 세일",
+        "picture": "🏷️",
+        "lines": [
+          {
+            "en": "Big summer sale at Green Shoes!",
+            "ko": "Green Shoes에서 여름 대할인!"
+          },
+          {
+            "en": "All shoes are half price this week.",
+            "ko": "이번 주에는 모든 신발이 반값이에요."
+          },
+          {
+            "en": "The sale ends on Sunday.",
+            "ko": "할인은 일요일에 끝나요."
+          }
+        ]
+      }
+    }
+  ]
+}

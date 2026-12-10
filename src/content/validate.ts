@@ -74,6 +74,7 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
       checkText(where, 'question', q.question, problems)
       checkChoices(where, q.choices, q.answer, isEnglishChoices(q.choices), dictionary, problems)
       if (!HANGUL.test(q.question)) checkEnglish(where, 'question', q.question, dictionary, problems)
+      if (q.passage !== undefined) checkStory(`${where} 지문`, q.passage, dictionary, problems)
       break
     case 'blank': {
       checkText(where, 'sentence', q.sentence, problems)
@@ -109,8 +110,16 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
       if (typeof q.audio === 'string') checkEnglish(where, 'audio', q.audio, dictionary, problems)
       const english = isEnglishChoices(q.choices)
       checkChoices(where, q.choices, q.answer, english, dictionary, problems)
-      // 영어 보기라면: 들려주는 말 = 정답 보기, 다른 보기와는 달라야 함
-      if (english && Array.isArray(q.choices) && typeof q.audio === 'string') {
+      if (q.respond) {
+        // 질문-응답: 들려주는 말은 질문(?로 끝남), 보기는 영어 대답이어야 함
+        if (typeof q.audio === 'string' && !/\?$/.test(q.audio.trim())) problems.push({ where, message: '질문-응답 문제인데 들려주는 말이 ? 로 끝나지 않음' })
+        if (!english) problems.push({ where, message: '질문-응답 문제의 보기는 영어 대답이어야 함' })
+        for (const [i, c] of (Array.isArray(q.choices) ? q.choices : []).entries()) {
+          if (typeof c === 'string' && !/^[A-Z]/.test(c)) problems.push({ where, message: `보기 ${i + 1}: 대답이 대문자로 시작하지 않음` })
+          if (typeof c === 'string' && !/[.?!]$/.test(c)) problems.push({ where, message: `보기 ${i + 1}: 대답 끝에 . ? ! 가 없음` })
+        }
+      } else if (english && Array.isArray(q.choices) && typeof q.audio === 'string') {
+        // 영어 보기라면: 들려주는 말 = 정답 보기, 다른 보기와는 달라야 함
         const norm = (t: string) => t.toLowerCase().replace(/[.?!,]/g, '').trim()
         const hits = q.choices.filter((c) => norm(c) === norm(q.audio)).length
         if (norm(String(q.choices[q.answer] ?? '')) !== norm(q.audio)) problems.push({ where, message: '들려주는 말(audio)과 정답 보기가 다름' })
@@ -257,6 +266,8 @@ export function validateWordDict(dict: WordDict, lessons: Lesson[]): Problem[] {
     for (const q of lesson.questions) {
       const t = answerSpeech(q)
       if (t) texts.push(t)
+      if (q.type === 'listen' && q.respond) texts.push(q.audio)
+      if (q.type === 'choice') for (const line of q.passage?.lines ?? []) texts.push(line.en)
     }
     for (const c of lesson.cards ?? []) {
       for (const e of c.examples ?? []) if (!e.wrong) texts.push(e.en)

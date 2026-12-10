@@ -1,0 +1,155 @@
+{
+  "id": "s4-story-test",
+  "title": "📖 이야기: 토익 시험 날",
+  "intro": "드디어 토익 시험 날이에요! 지금까지 배운 것을 모두 찾아보세요.",
+  "story": {
+    "title": "토익 시험 날",
+    "picture": "📝",
+    "lines": [
+      {
+        "en": "Today is my TOEIC test.",
+        "ko": "오늘은 나의 토익 시험 날이에요."
+      },
+      {
+        "en": "I went to the school early.",
+        "ko": "나는 일찍 학교에 갔어요."
+      },
+      {
+        "en": "Many people were waiting.",
+        "ko": "많은 사람들이 기다리고 있었어요."
+      },
+      {
+        "en": "Listening was harder than reading.",
+        "ko": "듣기는 읽기보다 더 어려웠어요."
+      },
+      {
+        "en": "I want to study more!",
+        "ko": "나는 더 공부하고 싶어요!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s4-story-test-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "오늘은 무슨 날인가요?",
+      "choices": [
+        "토익 시험 날",
+        "생일",
+        "쉬는 날"
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 떠올려 보세요.",
+      "explanation": "Today is my TOEIC test. 토익 시험 날이에요."
+    },
+    {
+      "id": "s4-story-test-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"나\"는 학교에 언제 갔나요?",
+      "choices": [
+        "일찍",
+        "늦게",
+        "밤에"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 early를 떠올려 보세요.",
+      "explanation": "I went to the school early. early = 일찍"
+    },
+    {
+      "id": "s4-story-test-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "많은 사람들은 무엇을 하고 있었나요?",
+      "choices": [
+        "기다리고 있었어요.",
+        "자고 있었어요.",
+        "노래하고 있었어요."
+      ],
+      "answer": 0,
+      "hint": "세 번째 줄을 떠올려 보세요.",
+      "explanation": "Many people were waiting. 기다리고 있었어요."
+    },
+    {
+      "id": "s4-story-test-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "무엇이 더 어려웠나요?",
+      "choices": [
+        "듣기",
+        "읽기",
+        "둘 다 쉬웠어요"
+      ],
+      "answer": 0,
+      "hint": "네 번째 줄의 harder than을 떠올려 보세요.",
+      "explanation": "Listening was harder than reading. 듣기가 더 어려웠어요."
+    },
+    {
+      "id": "s4-story-test-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Many people ___ waiting.",
+      "translation": "많은 사람들이 기다리고 있었어요.",
+      "choices": [
+        "were",
+        "was"
+      ],
+      "answer": 0,
+      "hint": "people(사람들)은 여럿이에요.",
+      "explanation": "Many people were waiting. 여럿이니까 were!"
+    },
+    {
+      "id": "s4-story-test-006",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Listening was ___ than reading.",
+      "translation": "듣기는 읽기보다 더 어려웠어요.",
+      "choices": [
+        "harder",
+        "hardest"
+      ],
+      "answer": 0,
+      "hint": "단서: than",
+      "explanation": "Listening was harder than reading. than이 있으면 er!"
+    },
+    {
+      "id": "s4-story-test-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 더 공부하고 싶어요!",
+      "words": [
+        "I",
+        "want",
+        "to",
+        "study",
+        "more"
+      ],
+      "ending": "!",
+      "hint": "나는 → 원해요 → to → 공부하다 → 더",
+      "explanation": "I want to study more!"
+    },
+    {
+      "id": "s4-story-test-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I went to the school early.",
+      "translation": "나는 일찍 학교에 갔어요.",
+      "choices": [
+        "I went to the school early.",
+        "I go to the school early."
+      ],
+      "answer": 0,
+      "hint": "\"웬트\"였나요, \"고\"였나요?",
+      "explanation": "I went to the school early. went는 go의 지난 일이에요."
+    }
+  ]
+}

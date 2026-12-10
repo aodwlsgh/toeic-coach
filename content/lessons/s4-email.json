@@ -1,0 +1,478 @@
+{
+  "id": "s4-email",
+  "title": "이메일 읽기",
+  "intro": "토익 Part 7처럼 짧은 이메일을 읽어 봐요. 문제를 먼저 보고, 글에서 답을 찾아요!",
+  "cards": [
+    {
+      "title": "토익 이메일, 이렇게 읽어요",
+      "picture": "📧",
+      "body": [
+        "1. 누가 누구에게 보냈는지 봐요. (제목 줄)",
+        "2. 첫 문장에 \"왜 썼는지\"가 있을 때가 많아요.",
+        "3. 시간, 날짜, 장소, 숫자는 동그라미!"
+      ]
+    },
+    {
+      "title": "이메일에 자주 나오는 말",
+      "picture": "📬",
+      "body": [
+        "이 말들이 보이면 뜻을 바로 떠올려요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "Please ~",
+            "~해 주세요"
+          ],
+          [
+            "Can you ~?",
+            "~해 줄 수 있나요?"
+          ],
+          [
+            "Thank you for ~",
+            "~해 줘서 고마워요"
+          ],
+          [
+            "will + 동사",
+            "~할 거예요"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "문제를 먼저 읽어요",
+      "picture": "🔍",
+      "body": [
+        "문제를 먼저 보면 글에서 무엇을 찾아야 할지 알 수 있어요.",
+        "이 앱에서는 글이 문제 위에 있어요. 문제를 먼저 읽고 위로 올라가 답을 찾아보세요!"
+      ],
+      "tip": "모르는 단어가 있어도 괜찮아요. 답을 확인한 뒤 단어를 누르면 뜻이 나와요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-email-001",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이 이메일은 왜 썼나요?",
+      "choices": [
+        "회의 날짜를 알려 주려고",
+        "점심을 같이 먹으려고",
+        "새 직원을 소개하려고"
+      ],
+      "answer": 0,
+      "hint": "첫 문장을 보세요.",
+      "explanation": "The meeting is on Friday, not Thursday. 회의 날짜(금요일)를 알려 주는 이메일이에요.",
+      "passage": {
+        "title": "이메일: 김 매니저 → 미나",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "The meeting is on Friday, not Thursday.",
+            "ko": "회의는 목요일이 아니라 금요일이에요."
+          },
+          {
+            "en": "It starts at ten in Room 3.",
+            "ko": "10시에 3번 방에서 시작해요."
+          },
+          {
+            "en": "Please bring your report.",
+            "ko": "보고서를 가져와 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-002",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "회의는 몇 시에 시작하나요?",
+      "choices": [
+        "At ten.",
+        "At three.",
+        "At nine."
+      ],
+      "answer": 0,
+      "hint": "starts at ~를 찾아보세요. Room 3의 3은 방 번호예요!",
+      "explanation": "It starts at ten in Room 3. 10시에 시작해요. 3은 방 번호예요.",
+      "passage": {
+        "title": "이메일: 김 매니저 → 미나",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "The meeting is on Friday, not Thursday.",
+            "ko": "회의는 목요일이 아니라 금요일이에요."
+          },
+          {
+            "en": "It starts at ten in Room 3.",
+            "ko": "10시에 3번 방에서 시작해요."
+          },
+          {
+            "en": "Please bring your report.",
+            "ko": "보고서를 가져와 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What should Mina bring?",
+      "choices": [
+        "Her report.",
+        "Her phone.",
+        "Some coffee."
+      ],
+      "answer": 0,
+      "hint": "Please bring ~을 찾아보세요.",
+      "explanation": "Please bring your report. 보고서를 가져와야 해요.",
+      "passage": {
+        "title": "이메일: 김 매니저 → 미나",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "The meeting is on Friday, not Thursday.",
+            "ko": "회의는 목요일이 아니라 금요일이에요."
+          },
+          {
+            "en": "It starts at ten in Room 3.",
+            "ko": "10시에 3번 방에서 시작해요."
+          },
+          {
+            "en": "Please bring your report.",
+            "ko": "보고서를 가져와 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-004",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "내일 사무실은 어떻게 되나요?",
+      "choices": [
+        "문을 닫아요.",
+        "일찍 열어요.",
+        "이사를 가요."
+      ],
+      "answer": 0,
+      "hint": "첫 문장의 closed를 보세요.",
+      "explanation": "Our office is closed tomorrow. closed = 문을 닫은",
+      "passage": {
+        "title": "이메일: 이 매니저 → 팀원들",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Our office is closed tomorrow.",
+            "ko": "우리 사무실은 내일 문을 닫아요."
+          },
+          {
+            "en": "We will clean the building.",
+            "ko": "건물을 청소할 거예요."
+          },
+          {
+            "en": "Please work at home.",
+            "ko": "집에서 일해 주세요."
+          },
+          {
+            "en": "The office will open again on Thursday.",
+            "ko": "사무실은 목요일에 다시 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "내일 팀원들은 어디에서 일하나요?",
+      "choices": [
+        "At home.",
+        "At the office.",
+        "At the bank."
+      ],
+      "answer": 0,
+      "hint": "Please work ~를 찾아보세요.",
+      "explanation": "Please work at home. 집에서 일해요.",
+      "passage": {
+        "title": "이메일: 이 매니저 → 팀원들",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Our office is closed tomorrow.",
+            "ko": "우리 사무실은 내일 문을 닫아요."
+          },
+          {
+            "en": "We will clean the building.",
+            "ko": "건물을 청소할 거예요."
+          },
+          {
+            "en": "Please work at home.",
+            "ko": "집에서 일해 주세요."
+          },
+          {
+            "en": "The office will open again on Thursday.",
+            "ko": "사무실은 목요일에 다시 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "When will the office open again?",
+      "choices": [
+        "On Thursday.",
+        "Tomorrow.",
+        "On Monday."
+      ],
+      "answer": 0,
+      "hint": "open again을 찾아보세요.",
+      "explanation": "The office will open again on Thursday. 목요일에 다시 열어요.",
+      "passage": {
+        "title": "이메일: 이 매니저 → 팀원들",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Our office is closed tomorrow.",
+            "ko": "우리 사무실은 내일 문을 닫아요."
+          },
+          {
+            "en": "We will clean the building.",
+            "ko": "건물을 청소할 거예요."
+          },
+          {
+            "en": "Please work at home.",
+            "ko": "집에서 일해 주세요."
+          },
+          {
+            "en": "The office will open again on Thursday.",
+            "ko": "사무실은 목요일에 다시 열어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "미나는 무엇을 부탁하나요?",
+      "choices": [
+        "일정표를 보내 달라고",
+        "호텔을 예약해 달라고",
+        "회의를 바꿔 달라고"
+      ],
+      "answer": 0,
+      "hint": "Can you ~?는 부탁하는 말이에요.",
+      "explanation": "Can you send me the schedule? 일정표를 보내 달라고 부탁해요. 호텔은 미나가 직접 예약해요.",
+      "passage": {
+        "title": "이메일: 미나 → 이 매니저",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Can you send me the schedule?",
+            "ko": "저에게 일정표를 보내 줄 수 있나요?"
+          },
+          {
+            "en": "I need to check the dates.",
+            "ko": "날짜를 확인해야 해요."
+          },
+          {
+            "en": "I want to book a hotel for the trip.",
+            "ko": "출장을 위해 호텔을 예약하고 싶어요."
+          },
+          {
+            "en": "Thank you!",
+            "ko": "고마워요!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "미나는 왜 날짜를 확인해야 하나요?",
+      "choices": [
+        "호텔을 예약하려고",
+        "생일 파티를 하려고",
+        "시험을 보려고"
+      ],
+      "answer": 0,
+      "hint": "세 번째 문장을 보세요.",
+      "explanation": "I want to book a hotel for the trip. 출장 호텔을 예약하려고 날짜를 확인해요.",
+      "passage": {
+        "title": "이메일: 미나 → 이 매니저",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Can you send me the schedule?",
+            "ko": "저에게 일정표를 보내 줄 수 있나요?"
+          },
+          {
+            "en": "I need to check the dates.",
+            "ko": "날짜를 확인해야 해요."
+          },
+          {
+            "en": "I want to book a hotel for the trip.",
+            "ko": "출장을 위해 호텔을 예약하고 싶어요."
+          },
+          {
+            "en": "Thank you!",
+            "ko": "고마워요!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What does Mina want to book?",
+      "choices": [
+        "A hotel.",
+        "A table.",
+        "A train."
+      ],
+      "answer": 0,
+      "hint": "book(예약하다) 뒤를 보세요.",
+      "explanation": "I want to book a hotel. 호텔을 예약하고 싶어요.",
+      "passage": {
+        "title": "이메일: 미나 → 이 매니저",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Can you send me the schedule?",
+            "ko": "저에게 일정표를 보내 줄 수 있나요?"
+          },
+          {
+            "en": "I need to check the dates.",
+            "ko": "날짜를 확인해야 해요."
+          },
+          {
+            "en": "I want to book a hotel for the trip.",
+            "ko": "출장을 위해 호텔을 예약하고 싶어요."
+          },
+          {
+            "en": "Thank you!",
+            "ko": "고마워요!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-010",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "이 이메일은 누구에게 보냈나요?",
+      "choices": [
+        "물건을 주문한 고객",
+        "가게 직원",
+        "회사 매니저"
+      ],
+      "answer": 0,
+      "hint": "Thank you for your order.를 보세요.",
+      "explanation": "Thank you for your order. 주문한 고객에게 보낸 이메일이에요.",
+      "passage": {
+        "title": "이메일: 가구 가게 → 고객",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Thank you for your order.",
+            "ko": "주문해 주셔서 고마워요."
+          },
+          {
+            "en": "Your new desk will arrive on Monday.",
+            "ko": "새 책상은 월요일에 도착할 거예요."
+          },
+          {
+            "en": "Our driver will call you before ten.",
+            "ko": "저희 기사가 10시 전에 전화할 거예요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-011",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "책상은 언제 도착하나요?",
+      "choices": [
+        "On Monday.",
+        "On Friday.",
+        "Today."
+      ],
+      "answer": 0,
+      "hint": "arrive(도착하다)를 찾아보세요.",
+      "explanation": "Your new desk will arrive on Monday. 월요일에 도착해요.",
+      "passage": {
+        "title": "이메일: 가구 가게 → 고객",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Thank you for your order.",
+            "ko": "주문해 주셔서 고마워요."
+          },
+          {
+            "en": "Your new desk will arrive on Monday.",
+            "ko": "새 책상은 월요일에 도착할 거예요."
+          },
+          {
+            "en": "Our driver will call you before ten.",
+            "ko": "저희 기사가 10시 전에 전화할 거예요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-email-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Who will call the customer?",
+      "choices": [
+        "The driver.",
+        "The manager.",
+        "The teacher."
+      ],
+      "answer": 0,
+      "hint": "will call you를 찾아보세요.",
+      "explanation": "Our driver will call you before ten. 기사(driver)가 전화해요.",
+      "passage": {
+        "title": "이메일: 가구 가게 → 고객",
+        "picture": "📧",
+        "lines": [
+          {
+            "en": "Thank you for your order.",
+            "ko": "주문해 주셔서 고마워요."
+          },
+          {
+            "en": "Your new desk will arrive on Monday.",
+            "ko": "새 책상은 월요일에 도착할 거예요."
+          },
+          {
+            "en": "Our driver will call you before ten.",
+            "ko": "저희 기사가 10시 전에 전화할 거예요."
+          }
+        ]
+      }
+    }
+  ]
+}

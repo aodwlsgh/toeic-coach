@@ -23,6 +23,8 @@ export type ChoiceQuestion = QuestionBase & {
   choices: string[]
   /** 정답 보기의 순서 번호 (0부터 시작) */
   answer: number
+  /** 독해 문제: 문제 위에 보여 줄 짧은 글 (이메일, 공지문 등). 이야기와 같은 모양 */
+  passage?: Story
 }
 
 /** 빈칸 채우기: 문장 속 ___ 자리에 들어갈 말을 고른다 */
@@ -34,6 +36,11 @@ export type BlankQuestion = QuestionBase & {
   translation: string
   choices: string[]
   answer: number
+  /**
+   * 질문-응답 듣기 (토익 Part 2): audio 는 질문이고, 보기는 그 질문에 알맞은 "대답" 들이다.
+   * (보통 듣기 문제는 audio = 정답 보기)
+   */
+  respond?: true
 }
 
 /** 단어 순서 맞추기: 섞인 단어를 눌러 문장을 완성한다 */
@@ -56,6 +63,11 @@ export type ListenQuestion = QuestionBase & {
   translation: string
   choices: string[]
   answer: number
+  /**
+   * 질문-응답 듣기 (토익 Part 2): audio 는 질문이고, 보기는 그 질문에 알맞은 "대답" 들이다.
+   * (보통 듣기 문제는 audio = 정답 보기)
+   */
+  respond?: true
 }
 
 export type Question = ChoiceQuestion | BlankQuestion | OrderQuestion | ListenQuestion

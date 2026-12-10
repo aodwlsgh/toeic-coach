@@ -1,0 +1,270 @@
+{
+  "id": "s4-part2",
+  "title": "Part 2 실전: 소리만 듣고 대답하기",
+  "intro": "이제 질문 글자 없이 소리만 듣고 알맞은 대답을 골라요. 진짜 토익 Part 2와 같은 방식이에요!",
+  "cards": [
+    {
+      "title": "이제 글자 없이 들어요",
+      "picture": "🎧",
+      "body": [
+        "토익 Part 2는 질문을 소리로만 들려줘요.",
+        "맨 앞 단어(Where, When, Who…)를 꼭 잡아요!",
+        "못 들었으면 🔊, 🐢로 다시 들어도 돼요. 정말 모르겠으면 👀 글자로 보기!"
+      ]
+    },
+    {
+      "title": "첫 단어로 대답 고르기",
+      "picture": "🧭",
+      "body": [
+        "질문의 첫 단어를 들으면 어떤 대답이 올지 알 수 있어요."
+      ],
+      "table": {
+        "head": [
+          "질문 첫 단어",
+          "어울리는 대답"
+        ],
+        "rows": [
+          [
+            "Where (어디)",
+            "장소: In Room 3."
+          ],
+          [
+            "When (언제)",
+            "때: On Monday."
+          ],
+          [
+            "Who (누가)",
+            "사람: Ms. Kim."
+          ],
+          [
+            "What time (몇 시)",
+            "시각: At nine."
+          ],
+          [
+            "Why (왜)",
+            "이유: Because ~"
+          ],
+          [
+            "Do·Is·Can (~하나요?)",
+            "Yes / No"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "소리 함정 조심!",
+      "picture": "🪤",
+      "body": [
+        "질문에 나온 단어와 소리가 비슷한 단어가 보기에 나오면 함정일 때가 많아요.",
+        "예: Where is the copy room? → Coffee is hot. (X) \"카피\"와 \"커피\"가 비슷하죠?"
+      ],
+      "tip": "소리가 비슷한 보기보다 \"질문에 맞는 대답\"을 골라요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-part2-001",
+      "type": "listen",
+      "level": 1,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Where is the meeting?",
+      "translation": "회의는 어디에서 하나요?",
+      "choices": [
+        "In Room 3.",
+        "At three.",
+        "Yes, it is."
+      ],
+      "answer": 0,
+      "hint": "Where = 어디. 장소를 골라요.",
+      "explanation": "Where is the meeting? → In Room 3. Where에는 장소로 대답해요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-002",
+      "type": "listen",
+      "level": 1,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "When is your birthday?",
+      "translation": "생일이 언제예요?",
+      "choices": [
+        "In May.",
+        "At the office.",
+        "I am fine."
+      ],
+      "answer": 0,
+      "hint": "When = 언제. 때를 골라요.",
+      "explanation": "When is your birthday? → In May. When에는 때로 대답해요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-003",
+      "type": "listen",
+      "level": 1,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Who is your manager?",
+      "translation": "당신의 매니저는 누구예요?",
+      "choices": [
+        "Ms. Kim is.",
+        "In the morning.",
+        "Yes, I do."
+      ],
+      "answer": 0,
+      "hint": "Who = 누구. 사람을 골라요.",
+      "explanation": "Who is your manager? → Ms. Kim is. Who에는 사람으로 대답해요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-004",
+      "type": "listen",
+      "level": 1,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "What time does the store open?",
+      "translation": "가게는 몇 시에 문을 열어요?",
+      "choices": [
+        "At nine.",
+        "On Main Street.",
+        "No, it is not."
+      ],
+      "answer": 0,
+      "hint": "What time = 몇 시. 시각을 골라요.",
+      "explanation": "What time does the store open? → At nine. 시각으로 대답해요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-005",
+      "type": "listen",
+      "level": 2,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Do you like coffee?",
+      "translation": "커피 좋아해요?",
+      "choices": [
+        "Yes, I do.",
+        "At the cafe.",
+        "It is Monday."
+      ],
+      "answer": 0,
+      "hint": "Do로 시작하면 Yes나 No로 대답할 수 있어요.",
+      "explanation": "Do you like coffee? → Yes, I do. Do 질문에는 Yes/No!",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-006",
+      "type": "listen",
+      "level": 2,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Is this your bag?",
+      "translation": "이거 당신 가방이에요?",
+      "choices": [
+        "No, it is not.",
+        "Yes, I am.",
+        "On the desk."
+      ],
+      "answer": 0,
+      "hint": "Is this ~?에는 it으로 대답해요.",
+      "explanation": "Is this your bag? → No, it is not. this(이것)는 it으로 받아요. Yes, I am은 짝이 안 맞아요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Where did you put the report?",
+      "translation": "보고서를 어디에 뒀어요?",
+      "choices": [
+        "On your desk.",
+        "Yesterday.",
+        "Ms. Lee did."
+      ],
+      "answer": 0,
+      "hint": "Where = 어디. 장소를 골라요.",
+      "explanation": "Where did you put the report? → On your desk. 장소로 대답해요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "When will the train arrive?",
+      "translation": "기차는 언제 도착해요?",
+      "choices": [
+        "At ten.",
+        "At the station.",
+        "Yes, it will."
+      ],
+      "answer": 0,
+      "hint": "When = 언제. 때를 골라요.",
+      "explanation": "When will the train arrive? → At ten. At the station은 장소라서 Where에 맞는 대답이에요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-009",
+      "type": "listen",
+      "level": 3,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Who called this morning?",
+      "translation": "오늘 아침에 누가 전화했어요?",
+      "choices": [
+        "A customer did.",
+        "At nine.",
+        "In the office."
+      ],
+      "answer": 0,
+      "hint": "Who = 누가. 사람을 골라요.",
+      "explanation": "Who called this morning? → A customer did. 고객이 했어요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-010",
+      "type": "listen",
+      "level": 3,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Can you help me?",
+      "translation": "저 좀 도와줄 수 있어요?",
+      "choices": [
+        "Sure, I can.",
+        "At the bank.",
+        "It is red."
+      ],
+      "answer": 0,
+      "hint": "Can you ~?는 부탁이에요.",
+      "explanation": "Can you help me? → Sure, I can. 물론이죠, 할 수 있어요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-011",
+      "type": "listen",
+      "level": 3,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Where is the copy room?",
+      "translation": "복사실은 어디에 있어요?",
+      "choices": [
+        "Near the elevator.",
+        "Coffee is hot.",
+        "At two."
+      ],
+      "answer": 0,
+      "hint": "\"카피\"와 \"커피\"는 소리 함정이에요!",
+      "explanation": "Where is the copy room? → Near the elevator. Coffee는 소리만 비슷한 함정이에요.",
+      "respond": true
+    },
+    {
+      "id": "s4-part2-012",
+      "type": "listen",
+      "level": 3,
+      "prompt": "질문을 듣고, 알맞은 대답을 골라 보세요.",
+      "audio": "Why are you late?",
+      "translation": "왜 늦었어요?",
+      "choices": [
+        "Because the bus was late.",
+        "At the bus stop.",
+        "Yes, I am."
+      ],
+      "answer": 0,
+      "hint": "Why = 왜. 이유(Because)를 골라요.",
+      "explanation": "Why are you late? → Because the bus was late. Why에는 Because로 대답해요.",
+      "respond": true
+    }
+  ]
+}

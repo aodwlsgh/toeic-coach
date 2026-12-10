@@ -1,0 +1,317 @@
+{
+  "id": "s4-now",
+  "title": "지금 하는 일 vs 늘 하는 일",
+  "intro": "now, every day 같은 단서를 보고 \"하고 있다\"와 \"늘 한다\"를 골라 봐요. 토익에서 아주 자주 묻는 문제예요!",
+  "cards": [
+    {
+      "title": "지금 vs 늘",
+      "picture": "⏱️",
+      "body": [
+        "지금 하고 있는 일은 am·is·are + ing",
+        "늘 하는 일(습관)은 동사의 원래 모양 (He·She·It이면 끝에 s)"
+      ],
+      "table": {
+        "head": [
+          "단서",
+          "모양"
+        ],
+        "rows": [
+          [
+            "now, at the moment (지금)",
+            "is working"
+          ],
+          [
+            "every day (매일)",
+            "works"
+          ],
+          [
+            "usually (보통)",
+            "works"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Mina is working now.",
+          "ko": "미나는 지금 일하고 있어요.",
+          "marks": [
+            {
+              "word": "working",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Mina works every day.",
+          "ko": "미나는 매일 일해요.",
+          "marks": [
+            {
+              "word": "works",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "물어볼 때는 be를 앞으로",
+      "picture": "❓",
+      "body": [
+        "\"지금 ~하고 있나요?\"는 am·is·are를 맨 앞으로 보내요."
+      ],
+      "examples": [
+        {
+          "en": "Are you working now?",
+          "ko": "지금 일하고 있나요?",
+          "marks": [
+            {
+              "word": "working",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Is he eating lunch?",
+          "ko": "그는 점심을 먹고 있나요?",
+          "marks": [
+            {
+              "word": "eating",
+              "tag": "verb"
+            },
+            {
+              "word": "lunch",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "그때 하고 있던 일",
+      "picture": "⏪",
+      "body": [
+        "지난 일 중에서 \"그때 ~하고 있었다\"는 was·were + ing예요.",
+        "I·He·She·It은 was, You·We·They는 were!"
+      ],
+      "examples": [
+        {
+          "en": "I was sleeping at ten.",
+          "ko": "나는 10시에 자고 있었어요.",
+          "marks": [
+            {
+              "word": "sleeping",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "We were eating dinner.",
+          "ko": "우리는 저녁을 먹고 있었어요.",
+          "marks": [
+            {
+              "word": "eating",
+              "tag": "verb"
+            },
+            {
+              "word": "dinner",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "빈칸 근처에 now가 있으면 ing, every day·usually가 있으면 원래 모양(+s)!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-now-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mina is ___ now.",
+      "translation": "미나는 지금 일하고 있어요.",
+      "choices": [
+        "working",
+        "works"
+      ],
+      "answer": 0,
+      "hint": "단서: is + now",
+      "explanation": "Mina is working now. is 뒤, now(지금)니까 ing!"
+    },
+    {
+      "id": "s4-now-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mina ___ every day.",
+      "translation": "미나는 매일 일해요.",
+      "choices": [
+        "works",
+        "working"
+      ],
+      "answer": 0,
+      "hint": "단서: every day(매일)",
+      "explanation": "Mina works every day. 늘 하는 일 + 미나(She)니까 s!"
+    },
+    {
+      "id": "s4-now-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They are ___ lunch now.",
+      "translation": "그들은 지금 점심을 먹고 있어요.",
+      "choices": [
+        "eating",
+        "eat",
+        "eats"
+      ],
+      "answer": 0,
+      "hint": "are 뒤에는 ing!",
+      "explanation": "They are eating lunch now."
+    },
+    {
+      "id": "s4-now-004",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He usually ___ the bus to work.",
+      "translation": "그는 보통 버스를 타고 출근해요.",
+      "choices": [
+        "takes",
+        "taking",
+        "take"
+      ],
+      "answer": 0,
+      "hint": "단서: usually(보통) + He",
+      "explanation": "He usually takes the bus to work. 늘 하는 일 + He니까 s!"
+    },
+    {
+      "id": "s4-now-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ you working now?",
+      "translation": "지금 일하고 있나요?",
+      "choices": [
+        "Are",
+        "Do",
+        "Is"
+      ],
+      "answer": 0,
+      "hint": "working(ing)과 짝꿍이 되는 be는? You와 짝꿍은?",
+      "explanation": "Are you working now? You와 짝꿍인 be는 are!"
+    },
+    {
+      "id": "s4-now-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ sleeping at ten last night.",
+      "translation": "나는 어젯밤 10시에 자고 있었어요.",
+      "choices": [
+        "was",
+        "am",
+        "were"
+      ],
+      "answer": 0,
+      "hint": "단서: last night(어젯밤) + I",
+      "explanation": "I was sleeping at ten last night. 지난 일 + I니까 was!"
+    },
+    {
+      "id": "s4-now-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "She is talking on the phone.",
+      "translation": "그녀는 통화하고 있어요.",
+      "choices": [
+        "She is talking on the phone.",
+        "She talks on the phone."
+      ],
+      "answer": 0,
+      "hint": "\"이즈 토킹\"이 들렸나요?",
+      "explanation": "She is talking on the phone. 지금 통화하고 있어요."
+    },
+    {
+      "id": "s4-now-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "단서 now(지금)가 있으면?",
+      "choices": [
+        "is working",
+        "works",
+        "worked"
+      ],
+      "answer": 0,
+      "hint": "now = 지금 하고 있는 일",
+      "explanation": "now가 있으면 be + ing! is working"
+    },
+    {
+      "id": "s4-now-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리는 지금 회의를 하고 있어요.",
+      "words": [
+        "We",
+        "are",
+        "having",
+        "a",
+        "meeting",
+        "now"
+      ],
+      "ending": ".",
+      "hint": "우리는 → are → 하고 있는 → 회의 → 지금",
+      "explanation": "We are having a meeting now. have a meeting = 회의를 하다"
+    },
+    {
+      "id": "s4-now-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The manager ___ a report at the moment.",
+      "translation": "매니저는 지금 보고서를 쓰고 있어요.",
+      "choices": [
+        "is writing",
+        "writes",
+        "wrote"
+      ],
+      "answer": 0,
+      "hint": "단서: at the moment(지금)",
+      "explanation": "The manager is writing a report at the moment. at the moment = now"
+    },
+    {
+      "id": "s4-now-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Lee ___ her email every morning.",
+      "translation": "이 씨는 매일 아침 이메일을 확인해요.",
+      "choices": [
+        "checks",
+        "checking",
+        "check"
+      ],
+      "answer": 0,
+      "hint": "단서: every morning + Ms. Lee(그녀)",
+      "explanation": "Ms. Lee checks her email every morning. 늘 하는 일 + 그녀니까 s!"
+    },
+    {
+      "id": "s4-now-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "At seven last night, we ___ dinner.",
+      "translation": "어젯밤 7시에 우리는 저녁을 먹고 있었어요.",
+      "choices": [
+        "were eating",
+        "are eating",
+        "was eating"
+      ],
+      "answer": 0,
+      "hint": "단서: last night + we",
+      "explanation": "At seven last night, we were eating dinner. 지난 일 + we니까 were + ing!"
+    }
+  ]
+}

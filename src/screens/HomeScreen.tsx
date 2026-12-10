@@ -215,7 +215,7 @@ function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
               ▶ {nextLesson.title}
             </button>
           ) : (
-            <span className="road-next-soon">🚧 준비 중</span>
+            <span className="road-next-soon">🎉 모든 레슨을 끝냈어요!</span>
           )}
         </div>
       </div>
