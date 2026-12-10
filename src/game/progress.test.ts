@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { ChoiceQuestion } from '../content/types.ts'
-import { goNext, startSession, submitAnswer, toBookmark, type SessionState } from '../engine/session.ts'
+import { goNext, startSession, submitAnswer, toBookmark, type AnswerRecord, type SessionState } from '../engine/session.ts'
 import { createEmptySave, type SaveData } from '../storage/save.ts'
 import {
-  answerAndBookmark, applyAnswer, applyWholeSession, bookmarkKey, createBookmark, finishBookmark, settleOnOpen,
+  answerAndBookmark, applyAnswer, applyCompletion, applyWholeSession, bookmarkKey, createBookmark, finishBookmark, settleOnOpen,
 } from './progress.ts'
+import { XP } from './level.ts'
 
 const q = (id: string): ChoiceQuestion => ({
   id, type: 'choice', level: 1, prompt: 'p', hint: 'h', explanation: 'e', question: id, choices: ['O', 'X'], answer: 0,
@@ -120,5 +121,33 @@ describe('책갈피와 바로 저장', () => {
     const opened = settleOnOpen(save, tomorrow).save
     expect(opened.bookmarks.quest).toBeUndefined()
     expect(opened.bookmarks[key]).toBeDefined()
+  })
+})
+
+describe('복습 계열 (리뷰 테스트 · 오답 다시 풀기)', () => {
+  const now = new Date(2026, 11, 10, 12)
+  const wrongRec: AnswerRecord = { q: 'x', ok: false, at: now.toISOString(), retry: false }
+  const rightRec: AnswerRecord = { q: 'x', ok: true, at: now.toISOString(), retry: false }
+  for (const kind of ['review', 'retry'] as const) {
+    it(`${kind}: 틀려도 하트가 안 줄고, 맞히면 하트 +1 · XP 10`, () => {
+      const base = { ...createEmptySave(now), hearts: 2 }
+      expect(applyAnswer(base, wrongRec, kind, now).save.hearts).toBe(2)
+      const r = applyAnswer(base, rightRec, kind, now)
+      expect(r.save.hearts).toBe(3)
+      expect(r.xp).toBe(XP.correct)
+    })
+    it(`${kind}: 끝까지 하면 완료 보너스와 연속 학습일 인정 (오늘의 퀘스트 완료는 아님)`, () => {
+      const r = applyCompletion(createEmptySave(now), { kind, firstTryCorrect: 3, total: 3 }, now)
+      expect(r.bonusXp).toBe(XP.lessonComplete + XP.perfectBonus)
+      expect(r.save.streak.count).toBe(1)
+      expect(r.save.daily.questDone).toBe(false)
+    })
+  }
+  it('하트는 5개를 넘지 않음', () => {
+    expect(applyAnswer({ ...createEmptySave(now), hearts: 5 }, rightRec, 'review', now).save.hearts).toBe(5)
+  })
+  it('책갈피 이름이 따로따로', () => {
+    expect(bookmarkKey('review')).toBe('review')
+    expect(bookmarkKey('retry')).toBe('retry')
   })
 })

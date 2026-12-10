@@ -3,7 +3,7 @@ import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
 import OrderAnswer from '../components/OrderAnswer'
 import type { CoachLines, Question } from '../content/types'
-import type { SessionKind } from '../game/progress'
+import { isReviewKind, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
 import { correctAnswerText, pick, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
@@ -26,7 +26,7 @@ type Props = {
 export default function LessonScreen(props: Props) {
   const { kind, initialSession, coach, hearts, sound, onAnswered, onFinish, onQuit, onHeartsOut } = props
   const [session, setSession] = useState(initialSession)
-  const usesHearts = kind !== 'recovery'
+  const usesHearts = !isReviewKind(kind)
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
   const question = currentQuestion(session)
@@ -69,9 +69,13 @@ export default function LessonScreen(props: Props) {
           <span key={hearts} className={`lesson-hearts ${hearts <= 1 ? 'is-low' : ''}`} aria-label={`하트 ${hearts}개`}>
             ❤️ {hearts}
           </span>
-        ) : (
+        ) : kind === 'recovery' ? (
           <span className="lesson-hearts recovery" aria-label="하트 충전 중">
             ❤️ +{session.records.filter((r) => r.ok).length}
+          </span>
+        ) : (
+          <span key={hearts} className="lesson-hearts recovery" aria-label={`복습 중: 틀려도 하트가 줄지 않아요. 하트 ${hearts}개`}>
+            ❤️ {hearts}
           </span>
         )}
       </header>

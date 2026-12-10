@@ -6,7 +6,16 @@ import { dayKey } from './day.ts'
 import { levelInfo, XP } from './level.ts'
 import { recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
 
-export type SessionKind = 'lesson' | 'quest' | 'recovery'
+/**
+ * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
+ * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기
+ */
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry'
+
+/** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
+export function isReviewKind(kind: SessionKind): boolean {
+  return kind === 'recovery' || kind === 'review' || kind === 'retry'
+}
 
 export type Reward = {
   xp: number
@@ -18,7 +27,7 @@ export type Reward = {
   questCompletedNow: boolean
 }
 
-/** 책갈피 이름: 퀘스트 1칸, 하트 충전 1칸, 레슨마다 1칸 */
+/** 책갈피 이름: 퀘스트·하트 충전·리뷰·오답 다시 풀기 각 1칸, 레슨마다 1칸 */
 export function bookmarkKey(kind: SessionKind, lessonId?: string): string {
   return kind === 'lesson' ? `lesson:${lessonId}` : kind
 }
@@ -37,8 +46,8 @@ export function applyAnswer(
 ): { save: SaveData; xp: number; heartsChange: number } {
   const xp = !record.ok ? 0 : kind === 'recovery' ? XP.recoveryCorrect : record.retry ? XP.retryCorrect : XP.correct
   let hearts = save.hearts
-  if (kind === 'recovery' && record.ok) hearts = Math.min(MAX_HEARTS, hearts + 1)
-  if (kind !== 'recovery' && !record.ok) hearts = Math.max(0, hearts - 1)
+  if (isReviewKind(kind) && record.ok) hearts = Math.min(MAX_HEARTS, hearts + 1)
+  if (!isReviewKind(kind) && !record.ok) hearts = Math.max(0, hearts - 1)
   const daily = freshDaily(save, dayKey(now))
   return {
     save: { ...addAnswers(save, [record]), xp: save.xp + xp, hearts, daily: { ...daily, xp: daily.xp + xp } },
@@ -47,7 +56,10 @@ export function applyAnswer(
   }
 }
 
-/** 레슨/퀘스트를 끝까지 했을 때: 완료 보너스, 레슨 완료 기록, 오늘의 퀘스트, 연속일 */
+/**
+ * 끝까지 했을 때: 완료 보너스, 레슨 완료 기록, 오늘의 퀘스트, 연속일.
+ * 하트 충전은 보너스·연속일 없음. 리뷰·오답 다시 풀기는 "퀘스트"라서 완료 보너스와 연속일을 준다.
+ */
 export function applyCompletion(
   save: SaveData,
   params: { kind: SessionKind; lessonId?: string; firstTryCorrect: number; total: number },

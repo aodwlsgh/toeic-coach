@@ -9,7 +9,9 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
 ]
 
 /** 화면 맨 아래 메뉴 */
-export default function TabBar({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
+type Props = { tab: Tab; onChange: (tab: Tab) => void; badges?: Partial<Record<Tab, number>> }
+
+export default function TabBar({ tab, onChange, badges = {} }: Props) {
   return (
     <nav className="tabbar" aria-label="메뉴">
       {TABS.map((t) => (
@@ -32,6 +34,11 @@ export default function TabBar({ tab, onChange }: { tab: Tab; onChange: (tab: Ta
             dangerouslySetInnerHTML={{ __html: t.icon }}
           />
           <span>{t.label}</span>
+          {(badges[t.id] ?? 0) > 0 && (
+            <span className="tab-badge" aria-label={`할 일 ${badges[t.id]}개`}>
+              {badges[t.id]}
+            </span>
+          )}
         </button>
       ))}
     </nav>

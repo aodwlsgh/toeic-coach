@@ -102,7 +102,7 @@ export type WrongNote = {
   q: string
   /** 틀린 횟수 */
   wrong: number
-  /** 마지막으로 풀었을 때 맞혔는지 */
+  /** 틀린 뒤에 다른 판에서 다시 맞혔는지 (같은 판의 '다시 도전'은 치지 않음) */
   fixed: boolean
   /** 마지막으로 틀린 때 */
   lastWrongAt: string
@@ -115,7 +115,7 @@ export function wrongNotes(history: AnswerRecord[]): WrongNote[] {
     const note = notes.get(r.q)
     if (!r.ok) {
       notes.set(r.q, { q: r.q, wrong: (note?.wrong ?? 0) + 1, fixed: false, lastWrongAt: r.at })
-    } else if (note) {
+    } else if (note && !r.retry) {
       note.fixed = true
     }
   }

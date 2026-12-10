@@ -1,11 +1,17 @@
-// 오늘의 퀘스트와 하트 충전 퀘스트에 낼 문제를 고른다.
+// 오늘의 퀘스트, 복습 퀘스트, 하트 충전 퀘스트에 낼 문제를 고른다.
 import type { Question } from '../content/types.ts'
 import type { AnswerRecord } from '../engine/session.ts'
 import type { Random } from '../engine/grade.ts'
+import { dueCards, reviewCards, weakCards } from './review.ts'
+import { wrongNotes } from './stats.ts'
 
 export const DAILY_QUEST_SIZE = 15
 export const REVIEW_IN_QUEST = 5
+export const REVIEW_QUEST_SIZE = 15
 export const RECOVERY_QUEST_SIZE = 5
+
+/** 난이도 조절에 쓰는 최근 풀이 수 */
+export const RECENT_FOR_LEVEL = 20
 
 type Seen = { lastAt: string; lastOk: boolean }
 
@@ -53,27 +59,87 @@ function interleave(fresh: Question[], review: Question[], random: Random): Ques
   return out
 }
 
+/** 카드 목록을 문제 목록으로 (지금 열려 있는 문제만) */
+function toQuestions(ids: string[], pool: Question[]): Question[] {
+  const byId = new Map(pool.map((q) => [q.id, q]))
+  return ids.map((id) => byId.get(id)).filter((q): q is Question => q !== undefined)
+}
+
+/** 오늘 복습할 날이 된 문제들 */
+export function dueQuestions(pool: Question[], history: AnswerRecord[], today: string): Question[] {
+  return toQuestions(dueCards(reviewCards(history), today).map((c) => c.q), pool)
+}
+
+export type Difficulty = 'easier' | 'normal' | 'harder'
+
 /**
- * 오늘의 퀘스트: 복습(틀렸던 문제) 최대 5개 + 안 풀어 본 문제 + 오래전에 푼 문제, 합쳐서 최대 15개.
+ * 난이도 자동 조절: 최근 20문제(처음 푼 것만)의 정답률을 본다.
+ * 85% 이상이면 어려운 문제 먼저, 60% 미만이면 쉬운 문제 먼저. 5문제 미만이면 보통.
+ */
+export function difficultyFor(history: AnswerRecord[]): { level: Difficulty; rate: number | null } {
+  const recent = history.filter((r) => !r.retry).slice(-RECENT_FOR_LEVEL)
+  if (recent.length < 5) return { level: 'normal', rate: null }
+  const rate = recent.filter((r) => r.ok).length / recent.length
+  return { level: rate >= 0.85 ? 'harder' : rate < 0.6 ? 'easier' : 'normal', rate }
+}
+
+/** 새 문제 순서를 난이도에 맞게 바꾼다 (같은 난이도끼리는 원래 순서 유지) */
+function orderByDifficulty(questions: Question[], level: Difficulty): Question[] {
+  if (level === 'normal') return questions
+  const dir = level === 'harder' ? -1 : 1
+  return questions
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => dir * (a.q.level - b.q.level) || a.i - b.i)
+    .map((x) => x.q)
+}
+
+/**
+ * 오늘의 퀘스트: 복습 날이 된 문제 최대 5개 + 안 풀어 본 문제(난이도 조절) + 오래전에 푼 문제, 합쳐서 최대 15개.
  * pool은 지금 열려 있는 레슨들의 문제 (커리큘럼 순서).
  */
 export function buildDailyQuest(
   pool: Question[],
   history: AnswerRecord[],
   random: Random,
+  today: string,
   size = DAILY_QUEST_SIZE,
 ): Question[] {
   const seen = lastSeen(history)
-  const review = recentlyWrong(pool, seen).slice(0, REVIEW_IN_QUEST)
+  const review = dueQuestions(pool, history, today).slice(0, REVIEW_IN_QUEST)
   const reviewIds = new Set(review.map((q) => q.id))
-  const unseen = pool.filter((q) => !seen.has(q.id))
+  const unseen = orderByDifficulty(
+    pool.filter((q) => !seen.has(q.id)),
+    difficultyFor(history).level,
+  )
   const old = oldestSeenFirst(pool, seen).filter((q) => !reviewIds.has(q.id))
   const fresh = takeUnique([unseen, old], size - review.length)
   return interleave(fresh, review, random)
 }
 
-/** 하트 충전 퀘스트: 틀렸던 문제 먼저, 모자라면 오래전에 푼 문제, 그래도 모자라면 아무 문제 */
-export function buildRecoveryQuest(pool: Question[], history: AnswerRecord[], size = RECOVERY_QUEST_SIZE): Question[] {
+/** 복습 퀘스트(리뷰 테스트): 복습 날이 된 문제만, 최대 15개 */
+export function buildReviewQuest(pool: Question[], history: AnswerRecord[], today: string, size = REVIEW_QUEST_SIZE): Question[] {
+  return dueQuestions(pool, history, today).slice(0, size)
+}
+
+/** 오답노트 "다시 풀기": 틀린 뒤 아직 다른 판에서 다시 못 맞힌 문제들, 최근에 틀린 것부터 */
+export function buildWrongRetryQuest(pool: Question[], history: AnswerRecord[], size = REVIEW_QUEST_SIZE): Question[] {
+  const ids = wrongNotes(history).filter((n) => !n.fixed).map((n) => n.q)
+  return toQuestions(ids, pool).slice(0, size)
+}
+
+/**
+ * 하트 충전 퀘스트: 복습 날이 된 문제 → 약한 문제(낮은 칸) → 최근에 틀린 문제 → 오래전에 푼 문제 → 아무 문제
+ */
+export function buildRecoveryQuest(
+  pool: Question[],
+  history: AnswerRecord[],
+  today: string,
+  size = RECOVERY_QUEST_SIZE,
+): Question[] {
   const seen = lastSeen(history)
-  return takeUnique([recentlyWrong(pool, seen), oldestSeenFirst(pool, seen), pool], size)
+  const weak = toQuestions(weakCards(reviewCards(history)).map((c) => c.q), pool)
+  return takeUnique(
+    [dueQuestions(pool, history, today), weak, recentlyWrong(pool, seen), oldestSeenFirst(pool, seen), pool],
+    size,
+  )
 }

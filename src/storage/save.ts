@@ -10,7 +10,7 @@ export const CORRUPT_PREFIX = 'toeic-coach:corrupt:'
 export const CURRENT_VERSION = 2
 export const MAX_HEARTS = 5
 /** 문제 풀이 기록은 최근 것만 남긴다 (서랍이 넘치지 않게) */
-export const MAX_HISTORY = 2000
+export const MAX_HISTORY = 5000
 
 export type LessonRecord = {
   /** 처음 시도에서 가장 많이 맞힌 개수 */
@@ -44,7 +44,7 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
 }
 
 export type SavedBookmark = Bookmark & {
-  kind: 'lesson' | 'quest' | 'recovery'
+  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry'
   lessonId?: string
   /** 시작한 날 */
   day: string

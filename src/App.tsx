@@ -8,11 +8,14 @@ import {
   bookmarkKey,
   createBookmark,
   finishBookmark,
+  isReviewKind,
   settleOnOpen,
   type Reward,
   type SessionKind,
 } from './game/progress'
-import { buildDailyQuest, buildRecoveryQuest } from './game/quest'
+import { dayKey } from './game/day'
+import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, dueQuestions } from './game/quest'
+import { reviewCards } from './game/review'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
@@ -107,6 +110,9 @@ export default function App() {
   const pool = useMemo(() => questionPool(completed), [completed])
   const questSize = Math.min(pool.length, 15)
   const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
+  const today = dayKey(now)
+  const cards = useMemo(() => reviewCards(save.history), [save.history])
+  const dueCount = useMemo(() => dueQuestions(pool, save.history, today).length, [pool, save.history, today])
   const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
   const goHome = (tab: Tab = 'home') => {
     setNow(new Date())
@@ -123,7 +129,7 @@ export default function App() {
    */
   const play = (kind: SessionKind, build: () => Question[], lessonId?: string) => {
     const current = saveRef.current
-    if (kind !== 'recovery' && current.hearts === 0) {
+    if (!isReviewKind(kind) && current.hearts === 0) {
       setScreen({ name: 'hearts-out' })
       return
     }
@@ -134,13 +140,18 @@ export default function App() {
       setScreen({ name: 'play', kind, key, session: resumed, round: Date.now() })
       return
     }
-    const session = startSession(build())
+    const questions = build()
+    if (questions.length === 0) return
+    const session = startSession(questions)
     commit(createBookmark(current, kind, lessonId, toBookmark(session), new Date()))
     setScreen({ name: 'play', kind, key, session, round: Date.now() })
   }
 
-  const startQuest = () => play('quest', () => buildDailyQuest(pool, saveRef.current.history, Math.random))
-  const startRecovery = () => play('recovery', () => buildRecoveryQuest(pool, saveRef.current.history))
+  const todayKey = () => dayKey(new Date())
+  const startQuest = () => play('quest', () => buildDailyQuest(pool, saveRef.current.history, Math.random, todayKey()))
+  const startRecovery = () => play('recovery', () => buildRecoveryQuest(pool, saveRef.current.history, todayKey()))
+  const startReview = () => play('review', () => buildReviewQuest(pool, saveRef.current.history, todayKey()))
+  const startRetry = () => play('retry', () => buildWrongRetryQuest(pool, saveRef.current.history))
   const startLesson = (lesson: Lesson) => play('lesson', () => lesson.questions, lesson.id)
 
   /** 문제 하나 풀 때마다 바로 저장 */
@@ -192,6 +203,7 @@ export default function App() {
                 stages={stages}
                 nextLesson={nextLesson}
                 questSize={questSize}
+                dueCount={dueCount}
                 greeting={coachMessage}
                 installed={isInstalled()}
                 onStartQuest={startQuest}
@@ -209,11 +221,21 @@ export default function App() {
                 onStartLesson={startLesson}
               />
             )}
-            {screen.tab === 'wrong' && <WrongNoteScreen save={save} findQuestion={(id) => questionById.get(id)} />}
-            {screen.tab === 'review' && <ReviewScreen save={save} onGo={goHome} />}
+            {screen.tab === 'wrong' && (
+              <WrongNoteScreen
+                save={save}
+                today={today}
+                cards={cards}
+                findQuestion={(id) => questionById.get(id)}
+                onRetry={startRetry}
+              />
+            )}
+            {screen.tab === 'review' && (
+              <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
+            )}
             {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggleSound={toggleSound} />}
           </main>
-          <TabBar tab={screen.tab} onChange={goHome} />
+          <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount }} />
         </>
       )}
       {screen.name === 'play' && (

@@ -2,7 +2,7 @@ import Dalkong from '../components/Dalkong'
 import type { Tab } from '../components/TabBar'
 import type { Lesson } from '../content/types'
 import { dayKey } from '../game/day'
-import { DAILY_QUEST_SIZE } from '../game/quest'
+import { DAILY_QUEST_SIZE, REVIEW_IN_QUEST } from '../game/quest'
 import { studyDays, thisWeek, weeklyMinutes, type StageSummary } from '../game/stats'
 import type { SaveData } from '../storage/save'
 
@@ -15,6 +15,8 @@ type Props = {
   stages: StageSummary[]
   nextLesson: Lesson | null
   questSize: number
+  /** 오늘 복습할 문제 수 */
+  dueCount: number
   greeting: Greeting
   installed: boolean
   onStartQuest: () => void
@@ -58,7 +60,13 @@ export default function HomeScreen(props: Props) {
       <div className="tiles">
         <Tile color="peach" icon="📖" title="학습하기" sub="레슨 지도" onClick={() => props.onGo('learn')} />
         <Tile color="blue" icon="📒" title="오답노트" sub="틀린 문제 복습" onClick={() => props.onGo('wrong')} />
-        <Tile color="green" icon="🎯" title="리뷰 테스트" sub="곧 열려요" onClick={() => props.onGo('review')} />
+        <Tile
+          color="green"
+          icon="🎯"
+          title="리뷰 테스트"
+          sub={props.dueCount > 0 ? `오늘 ${props.dueCount}개` : '오늘 끝!'}
+          onClick={() => props.onGo('review')}
+        />
         <Tile color="purple" icon="🏅" title="내 기록" sub="레벨·연속일" onClick={() => props.onGo('my')} />
       </div>
 
@@ -67,7 +75,7 @@ export default function HomeScreen(props: Props) {
   )
 }
 
-function MissionCard({ save, questSize, onStartQuest, onStartRecovery }: Props) {
+function MissionCard({ save, questSize, dueCount, onStartQuest, onStartRecovery }: Props) {
   const noHearts = save.hearts === 0
   const questDone = save.daily.questDone
   const bm = save.bookmarks.quest
@@ -94,6 +102,9 @@ function MissionCard({ save, questSize, onStartQuest, onStartRecovery }: Props) 
               <p className="mission-sub">
                 {questDone ? `오늘 ${save.daily.xp} XP를 모았어요 ✅` : `약 ${Math.max(5, questSize)}분 · 완료하면 보너스 XP 🎁`}
               </p>
+              {!questDone && !bm && dueCount > 0 && (
+                <p className="mission-sub">🧠 복습 {Math.min(dueCount, REVIEW_IN_QUEST)}개 포함</p>
+              )}
               {bm && <span className="mission-bubble">🔖 {bm.answeredCount}문제 풀었어요!</span>}
             </div>
             <div className="mission-art" aria-hidden="true">

@@ -77,4 +77,8 @@ describe('오답 노트', () => {
     expect(notes[0]).toMatchObject({ wrong: 2, fixed: false })
     expect(notes[1]).toMatchObject({ wrong: 1, fixed: true })
   })
+  it('같은 판의 "다시 도전"에서 맞힌 것은 아직 다시 맞힌 걸로 치지 않음', () => {
+    const notes = wrongNotes([rec('2026-12-08T10:00:00', false, 'a'), { ...rec('2026-12-08T10:03:00', true, 'a'), retry: true }])
+    expect(notes[0]).toMatchObject({ wrong: 1, fixed: false })
+  })
 })

@@ -1,20 +1,33 @@
 import Dalkong from '../components/Dalkong'
 import type { Question } from '../content/types'
+import { scheduleText, type ReviewCard } from '../game/review'
 import { wrongNotes } from '../game/stats'
 import type { SaveData } from '../storage/save'
 
-type Props = { save: SaveData; findQuestion: (id: string) => Question | undefined }
+type Props = {
+  save: SaveData
+  today: string
+  cards: Map<string, ReviewCard>
+  findQuestion: (id: string) => Question | undefined
+  onRetry: () => void
+}
 
 /** 오답 노트: 틀렸던 문제와 정답, 설명 */
-export default function WrongNoteScreen({ save, findQuestion }: Props) {
+export default function WrongNoteScreen({ save, today, cards, findQuestion, onRetry }: Props) {
   const notes = wrongNotes(save.history).filter((n) => findQuestion(n.q))
   const left = notes.filter((n) => !n.fixed).length
+  const bm = save.bookmarks.retry
   return (
     <>
       <div className="page-head">
         <h1>📒 오답노트</h1>
         <p>{notes.length === 0 ? '아직 틀린 문제가 없어요' : `틀렸던 문제 ${notes.length}개 · 아직 못 맞힌 문제 ${left}개`}</p>
       </div>
+      {(left > 0 || bm) && (
+        <button className="big-button" onClick={onRetry}>
+          {bm ? `🔁 다시 풀기 이어서 (${bm.answeredCount}/${bm.total})` : `🔁 틀린 문제 다시 풀기 (${Math.min(left, 15)}개)`}
+        </button>
+      )}
       {notes.length === 0 && (
         <div className="empty">
           <Dalkong size={110} mood="happy" />
@@ -29,6 +42,7 @@ export default function WrongNoteScreen({ save, findQuestion }: Props) {
               <div className="note-tags">
                 <span className={n.fixed ? 'tag tag-ok' : 'tag tag-bad'}>{n.fixed ? '✅ 다시 맞혔어요' : '🔁 다시 도전!'}</span>
                 <span className="tag">틀린 횟수 {n.wrong}번</span>
+                <span className="tag tag-plan">{scheduleText(cards.get(n.q), today)}</span>
               </div>
               <NoteBody q={q} />
               <p className="note-explain">💡 {q.explanation}</p>
