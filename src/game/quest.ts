@@ -143,3 +143,17 @@ export function buildRecoveryQuest(
     size,
   )
 }
+
+/** 난이도를 화면에 보여 줄 글자 (기죽지 않게 응원하는 말투로) */
+export function difficultyLabel(d: { level: Difficulty; rate: number | null }): {
+  icon: string
+  name: string
+  note: string
+} {
+  const names = { easier: ['🌱', '쉽게'], normal: ['🙂', '보통'], harder: ['🔥', '어렵게'] } as const
+  const [icon, name] = names[d.level]
+  if (d.rate === null) return { icon, name, note: '5문제를 풀면 난이도가 맞춰져요' }
+  const pct = `최근 정답률 ${Math.round(d.rate * 100)}%`
+  const cheer = { easier: '기초부터 탄탄하게!', normal: '딱 좋은 속도예요', harder: '실력이 쑥쑥!' }[d.level]
+  return { icon, name, note: `${pct} · ${cheer}` }
+}

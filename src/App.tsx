@@ -14,7 +14,7 @@ import {
   type SessionKind,
 } from './game/progress'
 import { dayKey } from './game/day'
-import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, dueQuestions } from './game/quest'
+import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, dueQuestions } from './game/quest'
 import { reviewCards } from './game/review'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
@@ -113,6 +113,7 @@ export default function App() {
   const today = dayKey(now)
   const cards = useMemo(() => reviewCards(save.history), [save.history])
   const dueCount = useMemo(() => dueQuestions(pool, save.history, today).length, [pool, save.history, today])
+  const difficulty = useMemo(() => difficultyFor(save.history), [save.history])
   const nextLesson = lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ?? null
   const goHome = (tab: Tab = 'home') => {
     setNow(new Date())
@@ -204,6 +205,7 @@ export default function App() {
                 nextLesson={nextLesson}
                 questSize={questSize}
                 dueCount={dueCount}
+                difficulty={difficulty}
                 greeting={coachMessage}
                 installed={isInstalled()}
                 onStartQuest={startQuest}

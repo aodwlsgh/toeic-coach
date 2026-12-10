@@ -2,7 +2,7 @@ import Dalkong from '../components/Dalkong'
 import type { Tab } from '../components/TabBar'
 import type { Lesson } from '../content/types'
 import { dayKey } from '../game/day'
-import { DAILY_QUEST_SIZE, REVIEW_IN_QUEST } from '../game/quest'
+import { DAILY_QUEST_SIZE, REVIEW_IN_QUEST, difficultyLabel, type Difficulty } from '../game/quest'
 import { studyDays, thisWeek, weeklyMinutes, type StageSummary } from '../game/stats'
 import type { SaveData } from '../storage/save'
 
@@ -17,6 +17,8 @@ type Props = {
   questSize: number
   /** 오늘 복습할 문제 수 */
   dueCount: number
+  /** 지금 난이도 (최근 정답률로 자동 조절) */
+  difficulty: { level: Difficulty; rate: number | null }
   greeting: Greeting
   installed: boolean
   onStartQuest: () => void
@@ -75,7 +77,7 @@ export default function HomeScreen(props: Props) {
   )
 }
 
-function MissionCard({ save, questSize, dueCount, onStartQuest, onStartRecovery }: Props) {
+function MissionCard({ save, questSize, dueCount, difficulty, onStartQuest, onStartRecovery }: Props) {
   const noHearts = save.hearts === 0
   const questDone = save.daily.questDone
   const bm = save.bookmarks.quest
@@ -112,6 +114,7 @@ function MissionCard({ save, questSize, dueCount, onStartQuest, onStartRecovery 
             </div>
           </div>
           <Steps total={total} done={done} />
+          <DifficultyChip difficulty={difficulty} />
           {!questDone && questSize < DAILY_QUEST_SIZE && (
             <p className="quest-note">문제가 더 생기면 하루 {DAILY_QUEST_SIZE}개가 돼요</p>
           )}
@@ -127,6 +130,19 @@ function MissionCard({ save, questSize, dueCount, onStartQuest, onStartRecovery 
         </>
       )}
     </section>
+  )
+}
+
+/** 지금 난이도 표시: 🌱 쉽게 / 🙂 보통 / 🔥 어렵게 */
+function DifficultyChip({ difficulty }: { difficulty: Props['difficulty'] }) {
+  const d = difficultyLabel(difficulty)
+  return (
+    <p className={`difficulty is-${difficulty.level}`}>
+      <span className="difficulty-name">
+        {d.icon} 난이도 {d.name}
+      </span>
+      <span className="difficulty-note">{d.note}</span>
+    </p>
   )
 }
 

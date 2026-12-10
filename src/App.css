@@ -1732,3 +1732,31 @@
 .main-screen > .big-button {
   max-width: none;
 }
+
+/* 난이도 표시 (퀘스트 카드) */
+.difficulty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+}
+.difficulty-name {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  background: var(--track);
+  color: var(--ink);
+}
+.difficulty.is-easier .difficulty-name {
+  background: #e3f6e6;
+  color: #1f6a2c;
+}
+.difficulty.is-harder .difficulty-name {
+  background: #ffe6d6;
+  color: #a33f00;
+}
+.difficulty-note {
+  color: var(--ink-soft);
+}

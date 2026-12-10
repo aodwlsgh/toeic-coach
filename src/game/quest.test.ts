@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ChoiceQuestion, Level } from '../content/types.ts'
 import type { AnswerRecord } from '../engine/session.ts'
-import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor } from './quest.ts'
+import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, difficultyLabel } from './quest.ts'
 
 const q = (id: string, level: Level = 1): ChoiceQuestion => ({
   id, type: 'choice', level, prompt: 'p', hint: 'h', explanation: 'e', question: id, choices: ['O', 'X'], answer: 0,
@@ -83,5 +83,19 @@ describe('하트 충전 퀘스트', () => {
     expect(ids).toHaveLength(5)
     // q10: 복습 날 지남 / q20: 0번 칸(약함) / q05: 1번 칸
     expect(ids.slice(0, 3)).toEqual(['q10', 'q20', 'q05'])
+  })
+})
+
+describe('difficultyLabel', () => {
+  it('기록이 적으면 보통 + 안내', () => {
+    expect(difficultyLabel({ level: 'normal', rate: null })).toEqual({
+      icon: '🙂',
+      name: '보통',
+      note: '5문제를 풀면 난이도가 맞춰져요',
+    })
+  })
+  it('정답률과 응원 문구', () => {
+    expect(difficultyLabel({ level: 'easier', rate: 0.5 }).note).toBe('최근 정답률 50% · 기초부터 탄탄하게!')
+    expect(difficultyLabel({ level: 'harder', rate: 0.9 })).toMatchObject({ icon: '🔥', name: '어렵게' })
   })
 })
