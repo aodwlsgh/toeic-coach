@@ -62,7 +62,7 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, placed,
                         onClick={() => onStartLesson(lesson)}
                         aria-label={`${lesson.title} ${done ? '완료' : open ? '시작하기' : '잠김'}`}
                       >
-                        {done ? '⭐' : open ? '▶' : '🔒'}
+                        {done ? '⭐' : !open ? '🔒' : lesson.story ? '📖' : '▶'}
                       </button>
                       <span className="map-node-label">{lesson.title}</span>
                       {skippable && <span className="map-node-skip">✅ 건너뛰기 가능</span>}
@@ -71,9 +71,9 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, placed,
                           🔖 이어서 {bm.answeredCount}/{bm.answeredCount + bm.queue.length}
                         </span>
                       )}
-                      {done && lesson.cards && lesson.cards.length > 0 && (
+                      {done && ((lesson.cards && lesson.cards.length > 0) || lesson.story) && (
                         <button className="map-node-cards" onClick={() => onOpenCards(lesson)}>
-                          📖 카드 보기
+                          {lesson.story ? '📖 다시 읽기' : '📖 카드 보기'}
                         </button>
                       )}
                     </div>

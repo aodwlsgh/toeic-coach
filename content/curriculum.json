@@ -26,7 +26,8 @@
           "lessons": [
             "s1-pos",
             "s1-noun",
-            "s1-adj"
+            "s1-adj",
+            "s1-story-bag"
           ]
         },
         {
@@ -35,7 +36,8 @@
           "lessons": [
             "s1-be",
             "s1-be-not",
-            "s1-be-q"
+            "s1-be-q",
+            "s1-story-friend"
           ]
         },
         {
@@ -44,7 +46,8 @@
           "lessons": [
             "s1-verb",
             "s1-verb-not",
-            "s1-verb-q"
+            "s1-verb-q",
+            "s1-story-dog"
           ]
         }
       ]

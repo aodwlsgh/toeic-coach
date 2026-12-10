@@ -2981,3 +2981,98 @@ button.hero-art {
     animation: none;
   }
 }
+
+/* ── 짧은 이야기 ── */
+.story-badge {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.story-card {
+  margin-top: 12px;
+  padding: 18px 16px 16px;
+  border-radius: calc(20px * var(--round));
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 calc(4px * var(--depth)) 0 var(--line);
+}
+.story-picture {
+  margin: 0;
+  font-size: 3rem;
+  text-align: center;
+}
+.story-title {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-size: 1.3rem;
+}
+.story-play {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.story-play .big-button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.story-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.story-line {
+  padding: 10px 12px;
+  border-radius: calc(14px * var(--round));
+  background: var(--accent-softer);
+}
+.story-en {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.story-en .speak-button {
+  flex-shrink: 0;
+}
+.story-ko,
+.story-ko-toggle {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--muted-strong);
+  text-align: left;
+  cursor: pointer;
+}
+.story-all-ko {
+  display: block;
+  margin: 12px auto 0;
+}
+.story-tip {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted-strong);
+  text-align: center;
+}
+.story-screen {
+  gap: 14px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 170px);
+}
+.cards-overlay .story-screen {
+  margin: 0 auto;
+}

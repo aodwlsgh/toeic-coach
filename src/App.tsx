@@ -44,6 +44,7 @@ import { UpdateBanner } from './components/UpdatePanel'
 import HomeScreen, { type Greeting } from './screens/HomeScreen'
 import ConceptCards from './components/ConceptCards'
 import LearnScreen from './screens/LearnScreen'
+import StoryReader from './components/StoryReader'
 import MyScreen from './screens/MyScreen'
 import ReviewScreen from './screens/ReviewScreen'
 import WrongNoteScreen from './screens/WrongNoteScreen'
@@ -525,9 +526,13 @@ export default function App() {
       {screen.name === 'cards' &&
         (() => {
           const lesson = lessons.find((l) => l.id === screen.lessonId)
-          return lesson ? (
-            <ConceptCards lesson={lesson} mode="browse" onDone={() => goHome(screen.from ?? 'learn')} onQuit={() => goHome(screen.from ?? 'learn')} />
-          ) : null
+          if (!lesson) return null
+          const back = () => goHome(screen.from ?? 'learn')
+          return lesson.story ? (
+            <StoryReader lesson={lesson} mode="browse" onDone={back} onQuit={back} />
+          ) : (
+            <ConceptCards lesson={lesson} mode="browse" onDone={back} onQuit={back} />
+          )
         })()}
       {screen.name === 'shop' && (
         <ShopScreen

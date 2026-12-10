@@ -90,6 +90,14 @@ export type ConceptCard = {
   tip?: string
 }
 
+/** 짧은 이야기: 한 줄씩 영어 + 한국어 뜻 */
+export type Story = {
+  title: string
+  /** 이야기 위에 크게 보여 줄 그림 (이모지) */
+  picture: string
+  lines: { en: string; ko: string }[]
+}
+
 export type Lesson = {
   id: string
   title: string
@@ -97,6 +105,8 @@ export type Lesson = {
   intro: string
   /** 문제 풀기 전에 보는 설명 카드 (없어도 됨) */
   cards?: ConceptCard[]
+  /** 이야기 레슨: 문제 풀기 전에 읽는 짧은 이야기 (설명 카드 대신) */
+  story?: Story
   questions: Question[]
 }
 

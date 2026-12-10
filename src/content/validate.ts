@@ -2,7 +2,7 @@
 // 브라우저 기능을 쓰지 않으므로 node 스크립트와 테스트 양쪽에서 쓸 수 있다.
 import { answerSpeech } from '../engine/grade.ts'
 import { checkDict, missingWords, type WordDict } from './words.ts'
-import type { CoachLines, ConceptCard, Curriculum, Lesson, Question } from './types.ts'
+import type { CoachLines, ConceptCard, Curriculum, Lesson, Question, Story } from './types.ts'
 
 export type Problem = { where: string; message: string }
 
@@ -163,6 +163,25 @@ function checkCard(where: string, card: ConceptCard, dictionary: Set<string>, pr
   }
 }
 
+/** 이야기 검사: 줄이 있는지, 영어 문장 모양(대문자 시작, 끝 부호), 오타, 한국어 뜻 */
+function checkStory(where: string, story: Story, dictionary: Set<string>, problems: Problem[]) {
+  checkText(where, 'story.title', story.title, problems)
+  checkText(where, 'story.picture', story.picture, problems)
+  if (!Array.isArray(story.lines) || story.lines.length === 0) {
+    problems.push({ where, message: 'story: 줄이 하나도 없음' })
+    return
+  }
+  story.lines.forEach((line, i) => {
+    const at = `이야기 ${i + 1}번째 줄`
+    checkText(where, `${at} en`, line.en, problems)
+    checkText(where, `${at} ko`, line.ko, problems)
+    if (typeof line.en !== 'string') return
+    checkEnglish(where, `${at} en`, line.en, dictionary, problems)
+    if (!/^[A-Z]/.test(line.en)) problems.push({ where, message: `${at}: 대문자로 시작하지 않음` })
+    if (!/[.?!]$/.test(line.en)) problems.push({ where, message: `${at}: 문장 끝에 . ? ! 가 없음` })
+  })
+}
+
 export function validateLessons(lessons: Lesson[], dictionary: Set<string>): Problem[] {
   const problems: Problem[] = []
   const lessonIds = new Set<string>()
@@ -177,6 +196,7 @@ export function validateLessons(lessons: Lesson[], dictionary: Set<string>): Pro
       if (!Array.isArray(lesson.cards) || lesson.cards.length === 0) problems.push({ where, message: 'cards: 카드가 비어 있음' })
       else lesson.cards.forEach((card, i) => checkCard(`${where} 카드 ${i + 1}`, card, dictionary, problems))
     }
+    if (lesson.story !== undefined) checkStory(where, lesson.story, dictionary, problems)
     if (!Array.isArray(lesson.questions) || lesson.questions.length === 0) {
       problems.push({ where, message: '문제가 하나도 없음' })
       continue
@@ -241,6 +261,7 @@ export function validateWordDict(dict: WordDict, lessons: Lesson[]): Problem[] {
     for (const c of lesson.cards ?? []) {
       for (const e of c.examples ?? []) if (!e.wrong) texts.push(e.en)
     }
+    for (const line of lesson.story?.lines ?? []) texts.push(line.en)
     for (const w of missingWords(dict, texts)) {
       problems.push({ where: lesson.id, message: `단어 "${w}" 의 뜻이 content/words.json 에 없어요 (단어를 눌렀을 때 뜻을 보여 줄 수 없어요)` })
     }

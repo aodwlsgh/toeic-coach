@@ -1,0 +1,157 @@
+{
+  "id": "s1-story-dog",
+  "title": "📖 이야기: 나의 강아지",
+  "intro": "일반동사로 강아지 이야기를 읽어 봐요. likes, does not을 찾아보세요!",
+  "story": {
+    "title": "나의 강아지",
+    "picture": "🐶",
+    "lines": [
+      {
+        "en": "I have a dog.",
+        "ko": "나는 강아지 한 마리가 있어요."
+      },
+      {
+        "en": "My dog likes balls.",
+        "ko": "내 강아지는 공을 좋아해요."
+      },
+      {
+        "en": "It does not like baths.",
+        "ko": "그것은 목욕을 좋아하지 않아요."
+      },
+      {
+        "en": "We play every day.",
+        "ko": "우리는 매일 놀아요."
+      },
+      {
+        "en": "Do you have a dog?",
+        "ko": "당신은 강아지가 있나요?"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s1-story-dog-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "강아지가 좋아하는 것은 무엇인가요?",
+      "choices": [
+        "공",
+        "목욕",
+        "우유"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 balls를 떠올려 보세요.",
+      "explanation": "My dog likes balls. ball은 \"공\"이에요."
+    },
+    {
+      "id": "s1-story-dog-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "강아지가 좋아하지 않는 것은 무엇인가요?",
+      "choices": [
+        "공",
+        "목욕",
+        "빵"
+      ],
+      "answer": 1,
+      "hint": "세 번째 줄에 does not이 있어요.",
+      "explanation": "It does not like baths. bath는 \"목욕\"이에요."
+    },
+    {
+      "id": "s1-story-dog-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "\"우리\"는 언제 노나요?",
+      "choices": [
+        "매일",
+        "주말에만",
+        "아침에만"
+      ],
+      "answer": 0,
+      "hint": "every day를 떠올려 보세요.",
+      "explanation": "We play every day. every day는 \"매일\"이에요."
+    },
+    {
+      "id": "s1-story-dog-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My dog ___ balls.",
+      "translation": "내 강아지는 공을 좋아해요.",
+      "choices": [
+        "like",
+        "likes"
+      ],
+      "answer": 1,
+      "hint": "My dog(내 강아지)은 It과 같아요.",
+      "explanation": "My dog likes balls. 한 마리(It)라서 동사 끝에 s가 붙어요."
+    },
+    {
+      "id": "s1-story-dog-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "It ___ not like baths.",
+      "translation": "그것은 목욕을 좋아하지 않아요.",
+      "choices": [
+        "do",
+        "does"
+      ],
+      "answer": 1,
+      "hint": "It에는 s가 붙은 도우미를 써요.",
+      "explanation": "It does not like baths. It 뒤에는 does not을 써요."
+    },
+    {
+      "id": "s1-story-dog-006",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 강아지 한 마리가 있어요.",
+      "words": [
+        "I",
+        "have",
+        "a",
+        "dog"
+      ],
+      "ending": ".",
+      "hint": "나는(I) → 가지고 있다(have) → 강아지 한 마리(a dog) 순서예요.",
+      "explanation": "I have a dog. 하나라서 a를 붙여요."
+    },
+    {
+      "id": "s1-story-dog-007",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "너는 강아지가 있니?",
+      "words": [
+        "Do",
+        "you",
+        "have",
+        "a",
+        "dog"
+      ],
+      "ending": "?",
+      "hint": "Do가 맨 앞에 와요.",
+      "explanation": "Do you have a dog? 일반동사 질문은 Do로 시작해요."
+    },
+    {
+      "id": "s1-story-dog-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "We play every day.",
+      "translation": "우리는 매일 놀아요.",
+      "choices": [
+        "We play every day.",
+        "We eat every day.",
+        "They play every day."
+      ],
+      "answer": 0,
+      "hint": "첫 단어와 두 번째 단어를 잘 들어 보세요.",
+      "explanation": "We play every day. 우리는 매일 놀아요."
+    }
+  ]
+}

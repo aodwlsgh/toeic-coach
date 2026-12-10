@@ -1,0 +1,156 @@
+{
+  "id": "s1-story-bag",
+  "title": "📖 이야기: 나의 가방",
+  "intro": "배운 단어로 짧은 이야기를 읽어 봐요. 한 줄씩 들어 보고, 모르는 단어는 눌러 보세요!",
+  "story": {
+    "title": "나의 가방",
+    "picture": "🎒",
+    "lines": [
+      {
+        "en": "I have a bag.",
+        "ko": "나는 가방이 하나 있어요."
+      },
+      {
+        "en": "It is a big red bag.",
+        "ko": "그것은 크고 빨간 가방이에요."
+      },
+      {
+        "en": "I have two books.",
+        "ko": "나는 책 두 권이 있어요."
+      },
+      {
+        "en": "I have three pens.",
+        "ko": "나는 펜 세 개가 있어요."
+      },
+      {
+        "en": "It is a happy day!",
+        "ko": "행복한 날이에요!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s1-story-bag-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "가방은 어떤 색깔인가요?",
+      "choices": [
+        "빨간색",
+        "파란색",
+        "하얀색"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄에서 red를 찾아보세요.",
+      "explanation": "It is a big red bag. red는 \"빨간\"이에요."
+    },
+    {
+      "id": "s1-story-bag-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "가방의 크기는 어떤가요?",
+      "choices": [
+        "커요",
+        "작아요"
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 big을 떠올려 보세요.",
+      "explanation": "It is a big red bag. big은 \"큰\"이에요."
+    },
+    {
+      "id": "s1-story-bag-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "책은 몇 권 있나요?",
+      "choices": [
+        "한 권",
+        "두 권",
+        "세 권"
+      ],
+      "answer": 1,
+      "hint": "I have two books. two는 몇일까요?",
+      "explanation": "I have two books. two는 \"둘\"이에요."
+    },
+    {
+      "id": "s1-story-bag-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "펜은 몇 개 있나요?",
+      "choices": [
+        "두 개",
+        "세 개",
+        "네 개"
+      ],
+      "answer": 1,
+      "hint": "I have three pens. three는 몇일까요?",
+      "explanation": "I have three pens. three는 \"셋\"이에요."
+    },
+    {
+      "id": "s1-story-bag-005",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I have two ___.",
+      "translation": "나는 책 두 권이 있어요.",
+      "choices": [
+        "book",
+        "books"
+      ],
+      "answer": 1,
+      "hint": "two(둘)는 여럿이에요.",
+      "explanation": "I have two books. 여럿이라 끝에 s가 붙어요."
+    },
+    {
+      "id": "s1-story-bag-006",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그것은 큰 가방이에요.",
+      "words": [
+        "It",
+        "is",
+        "a",
+        "big",
+        "bag"
+      ],
+      "ending": ".",
+      "hint": "a → 꾸미기(big) → 이름표(bag) 순서예요.",
+      "explanation": "It is a big bag. 꾸미기 big은 bag 바로 앞에 와요."
+    },
+    {
+      "id": "s1-story-bag-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I have three pens.",
+      "translation": "나는 펜 세 개가 있어요.",
+      "choices": [
+        "I have two pens.",
+        "I have three pens.",
+        "I have three books."
+      ],
+      "answer": 1,
+      "hint": "숫자와 물건 이름을 잘 들어 보세요.",
+      "explanation": "I have three pens. 나는 펜 세 개가 있어요."
+    },
+    {
+      "id": "s1-story-bag-008",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "It is a happy day!",
+      "translation": "행복한 날이에요!",
+      "choices": [
+        "행복한 날이에요!",
+        "슬픈 날이에요!",
+        "바쁜 날이에요!"
+      ],
+      "answer": 0,
+      "hint": "happy(해피)가 들렸나요?",
+      "explanation": "It is a happy day! 행복한 날이에요!"
+    }
+  ]
+}

@@ -13,9 +13,17 @@ export function placementQuestionOf(lesson: Lesson): Question | undefined {
   return hardest.find((q) => q.type !== 'listen') ?? hardest[0]
 }
 
-/** 진단 테스트 문제: 유닛 순서대로, 레슨마다 한 문제 */
+/** 유닛에서 진단할 문제: 레슨마다 한 문제 (이야기 레슨은 빼고) */
+function unitQuestions(u: PlacementUnit): Question[] {
+  return u.lessons
+    .filter((l) => !l.story)
+    .map(placementQuestionOf)
+    .filter((q): q is Question => q !== undefined)
+}
+
+/** 진단 테스트 문제: 유닛 순서대로, 레슨마다 한 문제 (이야기 레슨 제외) */
 export function buildPlacementTest(units: PlacementUnit[]): Question[] {
-  return units.flatMap((u) => u.lessons.map(placementQuestionOf).filter((q): q is Question => q !== undefined))
+  return units.flatMap(unitQuestions)
 }
 
 export type PlacementOutcome = {
@@ -28,7 +36,7 @@ export type PlacementOutcome = {
 export function placementOutcome(units: PlacementUnit[], results: Record<string, boolean>, warmup: string[] = []): PlacementOutcome {
   const out: PlacementOutcome = { units: [], lessons: [] }
   for (const u of units) {
-    const qs = u.lessons.map(placementQuestionOf).filter((q): q is Question => q !== undefined)
+    const qs = unitQuestions(u)
     const passed = qs.length > 0 && qs.every((q) => results[q.id] === true)
     out.units.push({ id: u.id, title: u.title, passed })
     if (passed) out.lessons.push(...u.lessons.map((l) => l.id))

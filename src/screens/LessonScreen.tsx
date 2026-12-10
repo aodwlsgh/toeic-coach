@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
 import ConceptCards from '../components/ConceptCards'
+import StoryReader from '../components/StoryReader'
 import OrderAnswer from '../components/OrderAnswer'
 import SpeakButton from '../components/SpeakButton'
 import TappableText from '../components/WordTap'
@@ -38,7 +39,7 @@ export default function LessonScreen(props: Props) {
   const [session, setSession] = useState(initialSession)
   // 설명 카드: 레슨을 처음 시작할 때(아직 한 문제도 안 풀었을 때) 자동으로 보여 준다
   const [cards, setCards] = useState<{ lesson: Lesson; mode: 'start' | 'peek' } | null>(() =>
-    kind === 'lesson' && lesson?.cards?.length && initialSession.answeredCount === 0 ? { lesson, mode: 'start' } : null,
+    kind === 'lesson' && (lesson?.cards?.length || lesson?.story) && initialSession.answeredCount === 0 ? { lesson, mode: 'start' } : null,
   )
   const usesHearts = kindUsesHearts(kind)
   // 문제가 바뀔 때마다 고른 답을 초기화하기 위해 "몇 번째로 푸는 중인지"를 열쇠로 쓴다
@@ -49,10 +50,14 @@ export default function LessonScreen(props: Props) {
   if (!question) return null
   const cardsLesson = lessonOf(question.id)
   // 수준 진단 테스트에서는 설명 카드를 열 수 없다 (실력을 재는 중이니까)
-  const canPeek = kind !== 'placement' && Boolean(cardsLesson?.cards?.length)
+  const canPeek = kind !== 'placement' && Boolean(cardsLesson?.cards?.length || cardsLesson?.story)
 
   if (cards?.mode === 'start') {
-    return <ConceptCards lesson={cards.lesson} mode="start" onDone={() => setCards(null)} onQuit={onQuit} />
+    return cards.lesson.story ? (
+      <StoryReader lesson={cards.lesson} mode="start" onDone={() => setCards(null)} onQuit={onQuit} />
+    ) : (
+      <ConceptCards lesson={cards.lesson} mode="start" onDone={() => setCards(null)} onQuit={onQuit} />
+    )
   }
 
   const check = (answer: UserAnswer) => {
@@ -93,7 +98,7 @@ export default function LessonScreen(props: Props) {
           <button
             className="icon-button peek-button"
             onClick={() => cardsLesson && setCards({ lesson: cardsLesson, mode: 'peek' })}
-            aria-label="설명 카드 다시 보기"
+            aria-label={cardsLesson?.story ? '이야기 다시 읽기' : '설명 카드 다시 보기'}
           >
             📖
           </button>
@@ -129,7 +134,11 @@ export default function LessonScreen(props: Props) {
 
       {cards?.mode === 'peek' && (
         <div className="cards-overlay" role="dialog" aria-label="설명 카드">
-          <ConceptCards lesson={cards.lesson} mode="peek" onDone={() => setCards(null)} onQuit={() => setCards(null)} />
+          {cards.lesson.story ? (
+            <StoryReader lesson={cards.lesson} mode="peek" onDone={() => setCards(null)} onQuit={() => setCards(null)} />
+          ) : (
+            <ConceptCards lesson={cards.lesson} mode="peek" onDone={() => setCards(null)} onQuit={() => setCards(null)} />
+          )}
         </div>
       )}
     </main>
