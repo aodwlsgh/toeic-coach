@@ -1,12 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
 import ConceptCards from '../components/ConceptCards'
 import OrderAnswer from '../components/OrderAnswer'
+import SpeakButton from '../components/SpeakButton'
 import type { CoachLines, Lesson, Question } from '../content/types'
 import { isReviewKind, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
-import { correctAnswerText, pick, shuffleWords, type UserAnswer } from '../engine/grade'
+import { speak, speechSupported } from '../sound/speech'
+import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
 
 type Props = {
@@ -16,6 +18,8 @@ type Props = {
   coach: CoachLines
   hearts: number
   sound: boolean
+  /** 답을 확인하면 정답 영어를 자동으로 읽어 줄지 */
+  autoSpeak: boolean
   /** 문제 하나를 풀 때마다 (바로 저장) */
   onAnswered: (record: AnswerRecord, session: SessionState) => void
   onFinish: (session: SessionState) => void
@@ -29,7 +33,7 @@ type Props = {
 }
 
 export default function LessonScreen(props: Props) {
-  const { kind, initialSession, coach, hearts, sound, onAnswered, onFinish, onQuit, onHeartsOut, lesson, lessonOf } = props
+  const { kind, initialSession, coach, hearts, sound, autoSpeak, onAnswered, onFinish, onQuit, onHeartsOut, lesson, lessonOf } = props
   const [session, setSession] = useState(initialSession)
   // 설명 카드: 레슨을 처음 시작할 때(아직 한 문제도 안 풀었을 때) 자동으로 보여 준다
   const [cards, setCards] = useState<{ lesson: Lesson; mode: 'start' | 'peek' } | null>(() =>
@@ -53,6 +57,9 @@ export default function LessonScreen(props: Props) {
     const next = submitAnswer(session, answer, new Date())
     setCoachLine(pick(next.lastCorrect ? coach.praise : coach.encourage, Math.random))
     playSfx(next.lastCorrect ? 'correct' : 'wrong', sound)
+    // 정답 영어 읽어 주기 (효과음과 겹치지 않게 조금 뒤에)
+    const said = answerSpeech(question)
+    if (autoSpeak && said) window.setTimeout(() => speak(said), sound ? 450 : 0)
     onAnswered(next.records[next.records.length - 1], next)
     setSession(next)
     // 작은 화면에서도 코치의 칭찬/힌트가 보이도록 맨 위로
@@ -168,7 +175,13 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
       </CoachBubble>
 
       <section className="question">
-        {question.type === 'choice' && <p className="question-main">{question.question}</p>}
+        {question.type === 'choice' && (
+          <p className="question-main">
+            {question.question}
+            {questionSpeech(question) && <SpeakButton text={question.question} className="inline" />}
+          </p>
+        )}
+        {question.type === 'listen' && <ListenBox key={question.id} audio={question.audio} reveal={feedback} />}
         {question.type === 'blank' && (
           <>
             <p className="question-sentence">
@@ -205,6 +218,18 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
           <div className="feedback">
             <p className="feedback-title">{correct ? '⭕ 정답이에요!' : '❌ 아쉬워요'}</p>
             {!correct && <p className="feedback-answer">정답: {correctAnswerText(question)}</p>}
+            {question.type === 'listen' && (
+              <p className="feedback-answer">
+                🎧 {question.audio} = {question.translation}
+              </p>
+            )}
+            {answerSpeech(question) && (
+              <p className="feedback-listen">
+                <SpeakButton text={answerSpeech(question)!} />
+                <SpeakButton text={answerSpeech(question)!} slow />
+                <span lang="en">{answerSpeech(question)}</span>
+              </p>
+            )}
             <p className="feedback-explain">{question.explanation}</p>
           </div>
         )}
@@ -219,5 +244,41 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
         )}
       </footer>
     </>
+  )
+}
+
+/** 듣고 고르기: 큰 🔊 버튼 + 🐢 천천히 + 👀 글자로 보기 */
+function ListenBox({ audio, reveal }: { audio: string; reveal: boolean }) {
+  const supported = speechSupported()
+  const [showText, setShowText] = useState(!supported)
+  // 문제가 나오면 한 번 자동으로 읽어 준다
+  useEffect(() => {
+    if (supported) speak(audio)
+  }, [audio, supported])
+
+  return (
+    <div className="listen-box">
+      {supported ? (
+        <div className="listen-buttons">
+          <button type="button" className="listen-main" onClick={() => speak(audio)} aria-label="다시 듣기">
+            🔊
+          </button>
+          <button type="button" className="listen-slow" onClick={() => speak(audio, { slow: true })} aria-label="천천히 듣기">
+            🐢
+          </button>
+        </div>
+      ) : (
+        <p className="listen-note">이 폰에서는 영어 목소리를 찾지 못했어요. 글자를 보고 풀어 주세요.</p>
+      )}
+      {showText || reveal ? (
+        <p className="listen-text" lang="en">
+          {audio}
+        </p>
+      ) : (
+        <button type="button" className="text-button listen-peek" onClick={() => setShowText(true)}>
+          👀 글자로 보기
+        </button>
+      )}
+    </div>
   )
 }

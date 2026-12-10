@@ -47,7 +47,18 @@ export type OrderQuestion = QuestionBase & {
   ending: '.' | '?' | '!'
 }
 
-export type Question = ChoiceQuestion | BlankQuestion | OrderQuestion
+/** 듣고 고르기: 영어를 듣고 들린 단어/문장이나 뜻을 고른다 */
+export type ListenQuestion = QuestionBase & {
+  type: 'listen'
+  /** 읽어 줄 영어 (단어나 문장) */
+  audio: string
+  /** 영어 뜻 (답을 확인한 뒤 보여 줌) */
+  translation: string
+  choices: string[]
+  answer: number
+}
+
+export type Question = ChoiceQuestion | BlankQuestion | OrderQuestion | ListenQuestion
 
 /** 품사 색깔 표시: 명사(이름표) / 동사(움직임) / 형용사(꾸미기) / be동사 */
 export type PartTag = 'noun' | 'verb' | 'adj' | 'be'

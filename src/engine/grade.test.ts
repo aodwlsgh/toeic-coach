@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { BlankQuestion, ChoiceQuestion, OrderQuestion } from '../content/types.ts'
-import { correctAnswerText, isCorrect, shuffleWords } from './grade.ts'
+import type { BlankQuestion, ChoiceQuestion, ListenQuestion, OrderQuestion } from '../content/types.ts'
+import { answerSpeech, correctAnswerText, isCorrect, questionSpeech, shuffleWords } from './grade.ts'
 
 const base = { level: 1 as const, prompt: 'p', hint: 'h', explanation: 'e' }
 const choice: ChoiceQuestion = { ...base, id: 'c', type: 'choice', question: 'apple', choices: ['사과', '배'], answer: 0 }
@@ -47,5 +47,31 @@ describe('단어 섞기', () => {
       expect([...r].sort()).toEqual(['a', 'b', 'c', 'd'])
       expect(r).not.toEqual(['a', 'b', 'c', 'd'])
     }
+  })
+})
+
+describe('듣고 고르기 + 읽어 줄 영어', () => {
+  const listen: ListenQuestion = {
+    ...base, id: 'l', type: 'listen', audio: 'fan', translation: '선풍기', choices: ['pan', 'fan'], answer: 1,
+  }
+  it('듣고 고르기 판정', () => {
+    expect(isCorrect(listen, { kind: 'choice', index: 1 })).toBe(true)
+    expect(isCorrect(listen, { kind: 'choice', index: 0 })).toBe(false)
+    expect(correctAnswerText(listen)).toBe('fan')
+  })
+  it('답을 확인한 뒤 읽어 줄 영어', () => {
+    expect(answerSpeech(choice)).toBe('apple')
+    expect(answerSpeech({ ...choice, question: '고양이 🐱', choices: ['dog', 'cat'], answer: 1 })).toBe('cat')
+    expect(answerSpeech({ ...choice, question: 'happy', choices: ['명사', '형용사'] })).toBe('happy')
+    expect(answerSpeech({ ...choice, question: '다음 중 명사는?', choices: ['명사', '동사'] })).toBeNull()
+    expect(answerSpeech(blank)).toBe('I am a student.')
+    expect(answerSpeech(order)).toBe('I am hungry.')
+    expect(answerSpeech(listen)).toBe('fan')
+  })
+  it('문제 화면 🔊: 답을 알려 주지 않는 것만', () => {
+    expect(questionSpeech(choice)).toBe('apple')
+    expect(questionSpeech(blank)).toBeNull()
+    expect(questionSpeech(order)).toBeNull()
+    expect(questionSpeech(listen)).toBe('fan')
   })
 })

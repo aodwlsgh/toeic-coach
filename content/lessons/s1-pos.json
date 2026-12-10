@@ -6,20 +6,13 @@
     {
       "title": "단어에도 '팀'이 있어요",
       "picture": "🏷️ 🏃 🎨",
-      "body": [
-        "영어 단어는 하는 일에 따라 팀이 나뉘어요.",
-        "이 팀 이름을 '품사'라고 불러요.",
-        "오늘은 딱 3팀만 알면 돼요: 이름표 팀, 움직임 팀, 꾸미기 팀!"
-      ],
+      "body": ["영어 단어는 하는 일에 따라 팀이 나뉘어요.", "이 팀 이름을 '품사'라고 불러요.", "오늘은 딱 3팀만 알면 돼요: 이름표 팀, 움직임 팀, 꾸미기 팀!"],
       "tip": "품사를 알면 영어 문장이 레고처럼 착착 조립돼요."
     },
     {
       "title": "명사 = 이름표",
       "picture": "🏷️",
-      "body": [
-        "사람, 동물, 물건, 장소의 '이름'이에요.",
-        "\"이게 뭐야?\" 하고 물었을 때 대답이 되는 말이에요."
-      ],
+      "body": ["사람, 동물, 물건, 장소의 '이름'이에요.", "\"이게 뭐야?\" 하고 물었을 때 대답이 되는 말이에요."],
       "chips": [
         { "en": "cat", "ko": "고양이", "tag": "noun" },
         { "en": "desk", "ko": "책상", "tag": "noun" },
@@ -30,10 +23,7 @@
     {
       "title": "동사 = 움직임 버튼",
       "picture": "🏃",
-      "body": [
-        "'하는 일'을 나타내는 말이에요.",
-        "한국어로 바꾸면 '~하다', '~다'로 끝나요."
-      ],
+      "body": ["'하는 일'을 나타내는 말이에요.", "한국어로 바꾸면 '~하다', '~다'로 끝나요."],
       "chips": [
         { "en": "eat", "ko": "먹다", "tag": "verb" },
         { "en": "sing", "ko": "노래하다", "tag": "verb" },
@@ -44,10 +34,7 @@
     {
       "title": "형용사 = 꾸미기 스티커",
       "picture": "🎨",
-      "body": [
-        "크기, 색깔, 기분처럼 '어떤지'를 알려 주는 말이에요.",
-        "한국어로 바꾸면 '~한', '~ㄴ'으로 끝나요."
-      ],
+      "body": ["크기, 색깔, 기분처럼 '어떤지'를 알려 주는 말이에요.", "한국어로 바꾸면 '~한', '~ㄴ'으로 끝나요."],
       "chips": [
         { "en": "big", "ko": "큰", "tag": "adj" },
         { "en": "small", "ko": "작은", "tag": "adj" },
@@ -55,27 +42,39 @@
         { "en": "tall", "ko": "키가 큰", "tag": "adj" }
       ],
       "examples": [
-        { "en": "I like big dogs.", "ko": "나는 큰 개를 좋아해요.", "marks": [{ "word": "big", "tag": "adj" }, { "word": "dogs", "tag": "noun" }] }
+        {
+          "en": "I like big dogs.",
+          "ko": "나는 큰 개를 좋아해요.",
+          "marks": [
+            { "word": "big", "tag": "adj" },
+            { "word": "dogs", "tag": "noun" }
+          ]
+        }
       ],
       "tip": "꾸미기 스티커는 이름표(명사) 바로 앞에 붙어요. big dogs = 큰 개"
     },
     {
       "title": "한 문장 속 3총사",
       "picture": "🧩",
-      "body": [
-        "문장 하나에 세 팀이 함께 들어 있어요.",
-        "색깔을 보면서 어느 팀인지 찾아보세요!"
-      ],
+      "body": ["문장 하나에 세 팀이 함께 들어 있어요.", "색깔을 보면서 어느 팀인지 찾아보세요!"],
       "examples": [
         {
           "en": "I like red apples.",
           "ko": "나는 빨간 사과를 좋아해요.",
-          "marks": [{ "word": "like", "tag": "verb" }, { "word": "red", "tag": "adj" }, { "word": "apples", "tag": "noun" }]
+          "marks": [
+            { "word": "like", "tag": "verb" },
+            { "word": "red", "tag": "adj" },
+            { "word": "apples", "tag": "noun" }
+          ]
         },
         {
           "en": "I eat small cakes.",
           "ko": "나는 작은 케이크를 먹어요.",
-          "marks": [{ "word": "eat", "tag": "verb" }, { "word": "small", "tag": "adj" }, { "word": "cakes", "tag": "noun" }]
+          "marks": [
+            { "word": "eat", "tag": "verb" },
+            { "word": "small", "tag": "adj" },
+            { "word": "cakes", "tag": "noun" }
+          ]
         }
       ]
     }
@@ -192,6 +191,30 @@
       "ending": ".",
       "hint": "나는(I) → 좋아해요(like) → 작은(small) → 고양이(cats) 순서예요.",
       "explanation": "I like small cats. 꾸미기 스티커 small이 이름표 cats 바로 앞에 붙었어요."
+    },
+    {
+      "id": "s1-pos-011",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻을 골라 보세요.",
+      "audio": "happy",
+      "translation": "행복한",
+      "choices": ["배고픈", "행복한", "슬픈"],
+      "answer": 1,
+      "hint": "기분이 아주 좋을 때 쓰는 꾸미기 단어예요. 😄",
+      "explanation": "happy는 '행복한'이라는 뜻의 형용사예요."
+    },
+    {
+      "id": "s1-pos-012",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "I like small cats.",
+      "translation": "나는 작은 고양이를 좋아해요.",
+      "choices": ["나는 빨간 사과를 좋아해요.", "나는 큰 개를 좋아해요.", "나는 작은 고양이를 좋아해요."],
+      "answer": 2,
+      "hint": "small(작은)과 cats(고양이)가 들렸나요?",
+      "explanation": "I like small cats. 나는 작은 고양이를 좋아해요."
     }
   ]
 }

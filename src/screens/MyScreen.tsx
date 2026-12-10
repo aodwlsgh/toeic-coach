@@ -1,13 +1,16 @@
+import { useEffect, useState } from 'react'
 import Dalkong from '../components/Dalkong'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
 import { studyDays } from '../game/stats'
+import { currentVoice, onVoicesChanged, speak, speechSupported } from '../sound/speech'
 import type { SaveData } from '../storage/save'
 
-type Props = { save: SaveData; installed: boolean; onToggleSound: () => void }
+type SettingKey = 'sound' | 'autoSpeak' | 'slowSpeak'
+type Props = { save: SaveData; installed: boolean; onToggle: (key: SettingKey) => void }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggleSound }: Props) {
+export default function MyScreen({ save, installed, onToggle }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -48,12 +51,10 @@ export default function MyScreen({ save, installed, onToggleSound }: Props) {
 
       <section className="setting-card">
         <h2>설정</h2>
-        <button className="setting-row" role="switch" aria-checked={save.settings.sound} onClick={onToggleSound}>
-          <span>🔊 효과음</span>
-          <span className={save.settings.sound ? 'switch is-on' : 'switch'} aria-hidden="true">
-            <span />
-          </span>
-        </button>
+        <Switch label="🔔 효과음" on={save.settings.sound} onClick={() => onToggle('sound')} />
+        <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? true} onClick={() => onToggle('autoSpeak')} />
+        <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
+        <VoiceCheck />
         <p className="small-note">백업(기록 옮기기) 기능은 나중 단계에서 여기에 생겨요.</p>
       </section>
 
@@ -65,3 +66,35 @@ export default function MyScreen({ save, installed, onToggleSound }: Props) {
     </>
   )
 }
+
+function Switch({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) {
+  return (
+    <button className="setting-row" role="switch" aria-checked={on} onClick={onClick}>
+      <span>{label}</span>
+      <span className={on ? 'switch is-on' : 'switch'} aria-hidden="true">
+        <span />
+      </span>
+    </button>
+  )
+}
+
+/** 영어 목소리 시험하기: 어떤 목소리를 쓰는지 보여 주고, 눌러서 들어 보기 */
+function VoiceCheck() {
+  const [voice, setVoice] = useState(() => currentVoice())
+  useEffect(() => onVoicesChanged(() => setVoice(currentVoice())), [])
+  if (!speechSupported()) {
+    return <p className="small-note voice-note">⚠️ 이 브라우저는 영어 읽어 주기를 지원하지 않아요.</p>
+  }
+  return (
+    <div className="voice-check">
+      <button className="big-button soft" onClick={() => speak('Hello! Nice to meet you. Let’s study English together.')}>
+        🔊 영어 목소리 들어 보기
+      </button>
+      <p className="small-note voice-note">
+        {voice ? `목소리: ${voice.name} (${voice.lang})` : '영어 목소리를 찾는 중이에요… 안 들리면 아래 안내를 봐 주세요.'}
+      </p>
+      <p className="small-note">소리가 안 나면 ① 폰 옆 무음 스위치 ② 볼륨 버튼을 확인해 주세요.</p>
+    </div>
+  )
+}
+

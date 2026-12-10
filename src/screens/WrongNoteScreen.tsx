@@ -87,5 +87,14 @@ function NoteBody({ q }: { q: Question }) {
           <p className="note-trans">{q.translation}</p>
         </>
       )
+    case 'listen':
+      return (
+        <>
+          <p className="note-main">
+            🎧 <b>{q.audio}</b> → <span className="note-answer">{q.choices[q.answer]}</span>
+          </p>
+          <p className="note-trans">{q.translation}</p>
+        </>
+      )
   }
 }

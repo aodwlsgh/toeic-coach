@@ -23,6 +23,7 @@ import StatusBar from './components/StatusBar'
 import TabBar, { type Tab } from './components/TabBar'
 import { UpdateBanner } from './components/UpdatePanel'
 import HomeScreen, { type Greeting } from './screens/HomeScreen'
+import ConceptCards from './components/ConceptCards'
 import LearnScreen from './screens/LearnScreen'
 import MyScreen from './screens/MyScreen'
 import ReviewScreen from './screens/ReviewScreen'
@@ -30,6 +31,7 @@ import WrongNoteScreen from './screens/WrongNoteScreen'
 import LessonScreen from './screens/LessonScreen'
 import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
+import { setSpeechPrefs, unlockSpeech } from './sound/speech'
 import { loadSave, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
@@ -44,6 +46,7 @@ type Screen =
   | { name: 'play'; kind: SessionKind; key: string; session: SessionState; round: number; lessonId?: string }
   | { name: 'result'; kind: SessionKind; reward: Reward; correct: number; total: number; message: string }
   | { name: 'hearts-out' }
+  | { name: 'cards'; lessonId: string }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
@@ -86,6 +89,17 @@ export default function App() {
     setSaveFailed(!writeSave(window.localStorage, next))
   }, [])
 
+  // 아이폰: 첫 터치 때 영어 읽기 기능을 깨워 둔다
+  useEffect(() => {
+    const wake = () => unlockSpeech()
+    document.addEventListener('pointerdown', wake, { once: true })
+    return () => document.removeEventListener('pointerdown', wake)
+  }, [])
+
+  // 천천히 읽기 설정을 읽기 엔진에 알려 준다
+  const slowSpeak = save.settings.slowSpeak ?? false
+  useEffect(() => setSpeechPrefs({ slow: slowSpeak }), [slowSpeak])
+
   // 다른 앱에 갔다가 돌아왔을 때 날짜가 바뀌었으면 처리 (새벽 4시 기준)
   useEffect(() => {
     const onVisible = () => {
@@ -107,7 +121,17 @@ export default function App() {
 
   const completed = useMemo(() => new Set(Object.keys(save.lessons)), [save.lessons])
   const unlocked = useMemo(() => unlockedLessonIds(completed), [completed])
-  const pool = useMemo(() => questionPool(completed), [completed])
+  // 시작해 본 레슨: 끝냈거나, 문제를 풀어 봤거나, 책갈피가 있는 레슨 (퀘스트에는 이 레슨들 문제만 나온다)
+  const started = useMemo(() => {
+    const ids = new Set(completed)
+    for (const r of save.history) {
+      const l = lessonOfQuestion.get(r.q)
+      if (l) ids.add(l.id)
+    }
+    for (const key of Object.keys(save.bookmarks)) if (key.startsWith('lesson:')) ids.add(key.slice('lesson:'.length))
+    return ids
+  }, [completed, save.history, save.bookmarks])
+  const pool = useMemo(() => questionPool(completed, started), [completed, started])
   const questSize = Math.min(pool.length, 15)
   const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
   const today = dayKey(now)
@@ -119,9 +143,11 @@ export default function App() {
     setNow(new Date())
     setScreen({ name: 'home', tab })
   }
-  const toggleSound = () => {
+  const DEFAULTS = { sound: true, autoSpeak: true, slowSpeak: false }
+  const toggleSetting = (key: 'sound' | 'autoSpeak' | 'slowSpeak') => {
     const cur = saveRef.current
-    commit({ ...cur, settings: { ...cur.settings, sound: !cur.settings.sound } })
+    const now = cur.settings[key] ?? DEFAULTS[key]
+    commit({ ...cur, settings: { ...cur.settings, [key]: !now } })
   }
 
   /**
@@ -221,6 +247,7 @@ export default function App() {
                 lessons={lessonsInOrder}
                 unlocked={unlocked}
                 onStartLesson={startLesson}
+                onOpenCards={(lesson) => setScreen({ name: 'cards', lessonId: lesson.id })}
               />
             )}
             {screen.tab === 'wrong' && (
@@ -235,7 +262,7 @@ export default function App() {
             {screen.tab === 'review' && (
               <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
             )}
-            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggleSound={toggleSound} />}
+            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggle={toggleSetting} />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount }} />
         </>
@@ -248,6 +275,7 @@ export default function App() {
           coach={coach}
           hearts={save.hearts}
           sound={save.settings.sound}
+          autoSpeak={save.settings.autoSpeak ?? true}
           onAnswered={(record, s) => answered(screen.key, record, s)}
           onFinish={(s) => finish(screen.kind, screen.key, s)}
           onQuit={() => pause({ name: 'home', tab: 'home' })}
@@ -256,6 +284,13 @@ export default function App() {
           lessonOf={(id) => lessonOfQuestion.get(id)}
         />
       )}
+      {screen.name === 'cards' &&
+        (() => {
+          const lesson = lessons.find((l) => l.id === screen.lessonId)
+          return lesson ? (
+            <ConceptCards lesson={lesson} mode="browse" onDone={() => goHome('learn')} onQuit={() => goHome('learn')} />
+          ) : null
+        })()}
       {screen.name === 'result' && (
         <ResultScreen
           kind={screen.kind}

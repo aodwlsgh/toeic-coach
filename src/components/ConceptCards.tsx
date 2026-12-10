@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { CardExample, ConceptCard, Lesson, PartTag } from '../content/types'
+import { speak, speechSupported } from '../sound/speech'
 import CoachBubble from './CoachBubble'
+import SpeakButton from './SpeakButton'
 
 /** 품사 색깔 이름표 */
 const PART_LABEL: Record<PartTag, { icon: string; name: string }> = {
@@ -12,8 +14,8 @@ const PART_LABEL: Record<PartTag, { icon: string; name: string }> = {
 
 type Props = {
   lesson: Lesson
-  /** start: 레슨 시작 전 / peek: 문제 풀다가 다시 보기 */
-  mode: 'start' | 'peek'
+  /** start: 레슨 시작 전 / peek: 문제 풀다가 다시 보기 / browse: 학습 탭에서 카드만 보기 */
+  mode: 'start' | 'peek' | 'browse'
   onDone: () => void
   onQuit: () => void
 }
@@ -32,7 +34,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
   }
 
   return (
-    <main className={`screen cards-screen ${mode === 'peek' ? 'is-peek' : ''}`}>
+    <main className={`screen cards-screen is-${mode}`}>
       <header className="lesson-top">
         <button className="icon-button" onClick={mode === 'start' ? onQuit : onDone} aria-label={mode === 'start' ? '그만두기' : '설명 닫기'}>
           ✕
@@ -48,7 +50,9 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
       </header>
 
       {index === 0 && (
-        <CoachBubble mood="happy">{mode === 'start' ? lesson.intro : '설명을 다시 볼까요? 천천히 읽어 봐요 📖'}</CoachBubble>
+        <CoachBubble mood="happy">
+          {mode === 'start' ? lesson.intro : mode === 'peek' ? '설명을 다시 볼까요? 천천히 읽어 봐요 📖' : `「${lesson.title}」 개념을 다시 훑어봐요! 📖`}
+        </CoachBubble>
       )}
 
       <CardView key={index} card={card} />
@@ -60,7 +64,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
           </button>
         )}
         <button className="big-button" onClick={() => (last ? onDone() : go(index + 1))} autoFocus>
-          {!last ? '다음' : mode === 'start' ? '문제 풀러 가기 ✏️' : '문제로 돌아가기'}
+          {!last ? '다음' : mode === 'start' ? '문제 풀러 가기 ✏️' : mode === 'peek' ? '문제로 돌아가기' : '다 봤어요 ✅'}
         </button>
       </footer>
     </main>
@@ -90,10 +94,13 @@ function CardView({ card }: { card: ConceptCard }) {
         <ul className="concept-chips">
           {card.chips.map((c) => (
             <li key={c.en} className={c.tag ? `pos-box pos-${c.tag}` : 'pos-box'}>
-              <span className="chip-en" lang="en">
-                {c.en}
-              </span>
-              <span className="chip-ko">{c.ko}</span>
+              <button type="button" className="chip-button" onClick={() => speak(c.en)} aria-label={`${c.en} 듣기 (${c.ko})`}>
+                <span className="chip-en" lang="en">
+                  {c.en}
+                  {speechSupported() && <span className="chip-speak" aria-hidden="true"> 🔊</span>}
+                </span>
+                <span className="chip-ko">{c.ko}</span>
+              </button>
             </li>
           ))}
         </ul>
@@ -129,12 +136,13 @@ function CardView({ card }: { card: ConceptCard }) {
                   {ex.wrong ? '❌' : '✅'}
                 </span>
               )}
-              <div>
+              <div className="example-text">
                 <p className="example-en" lang="en">
                   <MarkedSentence example={ex} />
                 </p>
                 <p className="example-ko">{ex.ko}</p>
               </div>
+              {!ex.wrong && <SpeakButton text={ex.en} />}
             </li>
           ))}
         </ul>

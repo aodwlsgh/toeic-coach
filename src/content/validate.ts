@@ -101,6 +101,21 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
       if (!['.', '?', '!'].includes(q.ending)) problems.push({ where, message: 'ending은 . ? ! 중 하나여야 함' })
       break
     }
+    case 'listen': {
+      checkText(where, 'audio', q.audio, problems)
+      checkText(where, 'translation', q.translation, problems)
+      if (typeof q.audio === 'string') checkEnglish(where, 'audio', q.audio, dictionary, problems)
+      const english = isEnglishChoices(q.choices)
+      checkChoices(where, q.choices, q.answer, english, dictionary, problems)
+      // 영어 보기라면: 들려주는 말 = 정답 보기, 다른 보기와는 달라야 함
+      if (english && Array.isArray(q.choices) && typeof q.audio === 'string') {
+        const norm = (t: string) => t.toLowerCase().replace(/[.?!,]/g, '').trim()
+        const hits = q.choices.filter((c) => norm(c) === norm(q.audio)).length
+        if (norm(String(q.choices[q.answer] ?? '')) !== norm(q.audio)) problems.push({ where, message: '들려주는 말(audio)과 정답 보기가 다름' })
+        else if (hits > 1) problems.push({ where, message: '들려주는 말과 같은 보기가 두 개 이상 (정답이 둘)' })
+      }
+      break
+    }
     default:
       problems.push({ where, message: `알 수 없는 문제 유형 "${(q as { type: string }).type}"` })
   }

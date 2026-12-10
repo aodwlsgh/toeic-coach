@@ -7,6 +7,8 @@ type Props = {
   save: SaveData
   unlocked: Set<string>
   onStartLesson: (lesson: Lesson) => void
+  /** 끝낸 레슨의 설명 카드만 다시 보기 */
+  onOpenCards: (lesson: Lesson) => void
 }
 
 /** 학습 지도: 단계 → 유닛 → 레슨 동그라미 */
@@ -23,7 +25,7 @@ function zigzagOffsets(curriculum: Curriculum): Map<string, number> {
   return offsets
 }
 
-export default function LessonMap({ curriculum, lessons, save, unlocked, onStartLesson }: Props) {
+export default function LessonMap({ curriculum, lessons, save, unlocked, onStartLesson, onOpenCards }: Props) {
   const offsets = zigzagOffsets(curriculum)
   return (
     <section className="map" aria-label="학습 지도">
@@ -62,6 +64,11 @@ export default function LessonMap({ curriculum, lessons, save, unlocked, onStart
                         <span className="map-node-resume">
                           🔖 이어서 {bm.answeredCount}/{bm.answeredCount + bm.queue.length}
                         </span>
+                      )}
+                      {done && lesson.cards && lesson.cards.length > 0 && (
+                        <button className="map-node-cards" onClick={() => onOpenCards(lesson)}>
+                          📖 카드 보기
+                        </button>
                       )}
                     </div>
                   )

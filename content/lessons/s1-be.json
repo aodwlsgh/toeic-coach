@@ -6,23 +6,28 @@
     {
       "title": "be동사는 '=' 다리예요",
       "picture": "🌉",
-      "body": [
-        "be동사는 앞말과 뒷말을 '=' 처럼 이어 주는 다리예요.",
-        "한국어로는 '~이에요', '~해요'가 돼요.",
-        "모양이 세 가지예요: am, is, are"
-      ],
+      "body": ["be동사는 앞말과 뒷말을 '=' 처럼 이어 주는 다리예요.", "한국어로는 '~이에요', '~해요'가 돼요.", "모양이 세 가지예요: am, is, are"],
       "examples": [
-        { "en": "I am a student.", "ko": "나는 학생이에요. (나 = 학생)", "marks": [{ "word": "am", "tag": "be" }] },
-        { "en": "She is happy.", "ko": "그녀는 행복해요. (그녀 = 행복한)", "marks": [{ "word": "is", "tag": "be" }] }
+        {
+          "en": "I am a student.",
+          "ko": "나는 학생이에요. (나 = 학생)",
+          "marks": [
+            { "word": "am", "tag": "be" }
+          ]
+        },
+        {
+          "en": "She is happy.",
+          "ko": "그녀는 행복해요. (그녀 = 행복한)",
+          "marks": [
+            { "word": "is", "tag": "be" }
+          ]
+        }
       ]
     },
     {
       "title": "주인에 따라 옷을 갈아입어요",
       "picture": "👕 👚 🧥",
-      "body": [
-        "be동사는 앞에 누가 오느냐(주인)에 따라 옷을 바꿔 입어요.",
-        "아래 짝꿍만 외우면 끝!"
-      ],
+      "body": ["be동사는 앞에 누가 오느냐(주인)에 따라 옷을 바꿔 입어요.", "아래 짝꿍만 외우면 끝!"],
       "table": {
         "head": ["누가 (주인)", "be동사"],
         "rows": [
@@ -36,14 +41,32 @@
     {
       "title": "다리 건너편에는 무엇이 올까요?",
       "picture": "🏷️ 🎨",
-      "body": [
-        "be동사 뒤에는 이름표(명사)나 꾸미기 스티커(형용사)가 와요.",
-        "이름표가 오면 '~이에요', 꾸미기가 오면 '~해요'예요."
-      ],
+      "body": ["be동사 뒤에는 이름표(명사)나 꾸미기 스티커(형용사)가 와요.", "이름표가 오면 '~이에요', 꾸미기가 오면 '~해요'예요."],
       "examples": [
-        { "en": "He is a teacher.", "ko": "그는 선생님이에요.", "marks": [{ "word": "is", "tag": "be" }, { "word": "teacher", "tag": "noun" }] },
-        { "en": "You are tall.", "ko": "너는 키가 커요.", "marks": [{ "word": "are", "tag": "be" }, { "word": "tall", "tag": "adj" }] },
-        { "en": "They are hungry.", "ko": "그들은 배고파요.", "marks": [{ "word": "are", "tag": "be" }, { "word": "hungry", "tag": "adj" }] }
+        {
+          "en": "He is a teacher.",
+          "ko": "그는 선생님이에요.",
+          "marks": [
+            { "word": "is", "tag": "be" },
+            { "word": "teacher", "tag": "noun" }
+          ]
+        },
+        {
+          "en": "You are tall.",
+          "ko": "너는 키가 커요.",
+          "marks": [
+            { "word": "are", "tag": "be" },
+            { "word": "tall", "tag": "adj" }
+          ]
+        },
+        {
+          "en": "They are hungry.",
+          "ko": "그들은 배고파요.",
+          "marks": [
+            { "word": "are", "tag": "be" },
+            { "word": "hungry", "tag": "adj" }
+          ]
+        }
       ]
     }
   ],
@@ -163,6 +186,30 @@
       "ending": ".",
       "hint": "그녀는(She) → 이에요(is) → 한 명의 선생님(a teacher) 순서예요.",
       "explanation": "She is a teacher. She 뒤에는 is를 쓰고, 그 뒤에 이름표 teacher가 와요."
+    },
+    {
+      "id": "s1-be-011",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 뜻에 맞는 것을 골라 보세요.",
+      "audio": "She is happy.",
+      "translation": "그녀는 행복해요.",
+      "choices": ["그는 행복해요.", "그녀는 행복해요.", "그녀는 배고파요."],
+      "answer": 1,
+      "hint": "She(그녀)와 happy(행복한)가 들렸나요?",
+      "explanation": "She is happy. 그녀는 행복해요. He는 '그', She는 '그녀'예요."
+    },
+    {
+      "id": "s1-be-012",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "They are students.",
+      "translation": "그들은 학생이에요.",
+      "choices": ["We are students.", "You are students.", "They are students."],
+      "answer": 2,
+      "hint": "첫 단어를 잘 들어 보세요. '데이'처럼 들렸나요?",
+      "explanation": "They are students. 그들은 학생이에요."
     }
   ]
 }

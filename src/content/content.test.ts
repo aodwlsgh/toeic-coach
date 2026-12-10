@@ -70,4 +70,14 @@ describe('검사기가 실수를 진짜로 잡아내는지', () => {
     it('표 칸 수 오류', () =>
       expect(runCard({ ...card, table: { head: ['a', 'b'], rows: [['I']] } }).join()).toContain('칸이 2개'))
   })
+
+  describe('듣고 고르기', () => {
+    const listen = { id: 'li', type: 'listen', level: 1, prompt: 'p', hint: 'h', explanation: 'e',
+      audio: 'fan', translation: '선풍기', choices: ['pan', 'fan'], answer: 1 }
+    it('정상 문제는 통과', () => expect(run(listen)).toEqual([]))
+    it('들려주는 말과 정답 보기가 다름', () => expect(run({ ...listen, answer: 0 }).join()).toContain('audio'))
+    it('뜻 보기(한국어)는 audio 비교 안 함', () => expect(run({ ...listen, choices: ['냄비', '선풍기'] })).toEqual([]))
+    it('audio 오타', () => expect(run({ ...listen, audio: 'fna', choices: ['냄비', '선풍기'] }).join()).toContain('fna'))
+  })
 })
+

@@ -3,7 +3,7 @@
 import coachJson from '../../content/coach.json'
 import curriculumJson from '../../content/curriculum.json'
 import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
-import { openLessons } from './unlock.ts'
+import { openLessons, questLessons } from './unlock.ts'
 
 const lessonFiles = import.meta.glob<Lesson>('../../content/lessons/*.json', { eager: true, import: 'default' })
 
@@ -24,10 +24,12 @@ export function unlockedLessonIds(completed: Set<string>): Set<string> {
 /** 레슨 id로 그 레슨 찾기 + 문제 id로 그 문제가 들어 있는 레슨 찾기 */
 export const lessonOfQuestion = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, l] as const)))
 
-/** 열린 레슨들의 모든 문제 (퀘스트에 쓰임) */
-export function questionPool(completed: Set<string>): Question[] {
-  const open = unlockedLessonIds(completed)
-  return lessonsInOrder.filter((l) => open.has(l.id)).flatMap((l) => l.questions)
+/**
+ * 퀘스트·복습에 쓸 문제: 열린 레슨 중 시작해 본 레슨의 문제들.
+ * started = 끝냈거나, 문제를 풀어 봤거나, 책갈피가 있는 레슨 id
+ */
+export function questionPool(completed: Set<string>, started: Set<string>): Question[] {
+  return questLessons(lessonsInOrder, unlockedLessonIds(completed), started).flatMap((l) => l.questions)
 }
 
 export function findLesson(id: string): Lesson | undefined {

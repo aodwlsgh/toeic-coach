@@ -8,6 +8,7 @@ export function isCorrect(question: Question, answer: UserAnswer): boolean {
   switch (question.type) {
     case 'choice':
     case 'blank':
+    case 'listen':
       return answer.kind === 'choice' && answer.index === question.answer
     case 'order':
       return (
@@ -27,7 +28,32 @@ export function correctAnswerText(question: Question): string {
       return question.sentence.replace('___', question.choices[question.answer])
     case 'order':
       return question.words.join(' ') + question.ending
+    case 'listen':
+      return question.choices[question.answer]
   }
+}
+
+const HANGUL = /[ㄱ-ㆎ가-힣]/
+
+/** 답을 확인한 뒤 달콩이가 읽어 줄 영어 (읽을 영어가 없으면 null) */
+export function answerSpeech(question: Question): string | null {
+  switch (question.type) {
+    case 'choice':
+      if (!HANGUL.test(question.question)) return question.question
+      return HANGUL.test(question.choices[question.answer]) ? null : question.choices[question.answer]
+    case 'blank':
+    case 'order':
+      return correctAnswerText(question)
+    case 'listen':
+      return question.audio
+  }
+}
+
+/** 문제 화면에 🔊 버튼으로 읽어 줄 영어 (답을 알려 주지 않는 것만. 없으면 null) */
+export function questionSpeech(question: Question): string | null {
+  if (question.type === 'choice' && !HANGUL.test(question.question)) return question.question
+  if (question.type === 'listen') return question.audio
+  return null
 }
 
 /** 0 이상 1 미만의 수를 돌려주는 주사위 (테스트에서는 고정된 주사위를 넣는다) */
