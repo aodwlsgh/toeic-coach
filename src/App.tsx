@@ -98,7 +98,8 @@ export default function App() {
 
   // 천천히 읽기 설정을 읽기 엔진에 알려 준다
   const slowSpeak = save.settings.slowSpeak ?? false
-  useEffect(() => setSpeechPrefs({ slow: slowSpeak }), [slowSpeak])
+  const voicePref = save.settings.voice
+  useEffect(() => setSpeechPrefs({ slow: slowSpeak, voice: voicePref }), [slowSpeak, voicePref])
 
   // 다른 앱에 갔다가 돌아왔을 때 날짜가 바뀌었으면 처리 (새벽 4시 기준)
   useEffect(() => {
@@ -144,6 +145,13 @@ export default function App() {
     setScreen({ name: 'home', tab })
   }
   const DEFAULTS = { sound: true, autoSpeak: false, slowSpeak: false }
+  const chooseVoice = (voice: string | undefined) => {
+    const cur = saveRef.current
+    const settings = { ...cur.settings }
+    if (voice) settings.voice = voice
+    else delete settings.voice
+    commit({ ...cur, settings })
+  }
   const toggleSetting = (key: 'sound' | 'autoSpeak' | 'slowSpeak') => {
     const cur = saveRef.current
     const now = cur.settings[key] ?? DEFAULTS[key]
@@ -262,7 +270,7 @@ export default function App() {
             {screen.tab === 'review' && (
               <ReviewScreen save={save} today={today} dueCount={dueCount} cards={cards} onStartReview={startReview} />
             )}
-            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggle={toggleSetting} />}
+            {screen.tab === 'my' && <MyScreen save={save} installed={isInstalled()} onToggle={toggleSetting} onChooseVoice={chooseVoice} />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount }} />
         </>

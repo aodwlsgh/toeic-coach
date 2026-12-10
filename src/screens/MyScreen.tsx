@@ -3,14 +3,20 @@ import Dalkong from '../components/Dalkong'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
 import { studyDays } from '../game/stats'
-import { currentVoice, onVoicesChanged, speak, speechSupported } from '../sound/speech'
+import { allVoices, currentVoice, englishVoiceList, onVoicesChanged, speak, speechSupported, voiceKey } from '../sound/speech'
 import type { SaveData } from '../storage/save'
 
 type SettingKey = 'sound' | 'autoSpeak' | 'slowSpeak'
-type Props = { save: SaveData; installed: boolean; onToggle: (key: SettingKey) => void }
+type Props = {
+  save: SaveData
+  installed: boolean
+  onToggle: (key: SettingKey) => void
+  /** 영어 목소리 직접 고르기 (undefined = 자동) */
+  onChooseVoice: (voice: string | undefined) => void
+}
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -54,7 +60,7 @@ export default function MyScreen({ save, installed, onToggle }: Props) {
         <Switch label="🔔 효과음" on={save.settings.sound} onClick={() => onToggle('sound')} />
         <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
         <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
-        <VoiceCheck />
+        <VoiceCheck chosen={save.settings.voice} onChoose={onChooseVoice} />
         <p className="small-note">백업(기록 옮기기) 기능은 나중 단계에서 여기에 생겨요.</p>
       </section>
 
@@ -78,23 +84,60 @@ function Switch({ label, on, onClick }: { label: string; on: boolean; onClick: (
   )
 }
 
-/** 영어 목소리 시험하기: 어떤 목소리를 쓰는지 보여 주고, 눌러서 들어 보기 */
-function VoiceCheck() {
-  const [voice, setVoice] = useState(() => currentVoice())
-  useEffect(() => onVoicesChanged(() => setVoice(currentVoice())), [])
+const SAMPLE = 'Hello! Nice to meet you. Let’s study English together.'
+
+/** 영어 목소리 시험하기 + 직접 고르기 */
+function VoiceCheck({ chosen, onChoose }: { chosen?: string; onChoose: (voice: string | undefined) => void }) {
+  const [, setTick] = useState(0)
+  useEffect(() => onVoicesChanged(() => setTick((t) => t + 1)), [])
   if (!speechSupported()) {
     return <p className="small-note voice-note">⚠️ 이 브라우저는 영어 읽어 주기를 지원하지 않아요.</p>
   }
+  const voice = currentVoice()
+  const list = englishVoiceList(allVoices())
   return (
     <div className="voice-check">
-      <button className="big-button soft" onClick={() => speak('Hello! Nice to meet you. Let’s study English together.')}>
+      <button className="big-button soft" onClick={() => speak(SAMPLE)}>
         🔊 영어 목소리 들어 보기
       </button>
       <p className="small-note voice-note">
-        {voice ? `목소리: ${voice.name} (${voice.lang})` : '영어 목소리를 찾는 중이에요… 안 들리면 아래 안내를 봐 주세요.'}
+        {voice ? `지금 목소리: ${voice.name} (${voice.lang})` : '영어 목소리를 찾는 중이에요… 안 들리면 아래 안내를 봐 주세요.'}
       </p>
       <p className="small-note">소리가 안 나면 ① 폰 옆 무음 스위치 ② 볼륨 버튼을 확인해 주세요.</p>
+      {list.length > 0 && (
+        <details className="voice-picker">
+          <summary>🎙️ 목소리 직접 고르기 (이 폰에서 찾은 영어 목소리 {list.length}개)</summary>
+          <p className="small-note">누르면 그 목소리로 들려주고, 앞으로 그 목소리로 읽어요.</p>
+          <ul>
+            <li>
+              <button className={`voice-option ${!chosen ? 'is-on' : ''}`} onClick={() => onChoose(undefined)}>
+                <span>✨ 자동으로 고르기 (추천)</span>
+                {!chosen && <span aria-hidden="true">✓</span>}
+              </button>
+            </li>
+            {list.map((v) => {
+              const key = voiceKey(v)
+              const on = chosen === key
+              return (
+                <li key={key}>
+                  <button
+                    className={`voice-option ${on ? 'is-on' : ''}`}
+                    onClick={() => {
+                      onChoose(key)
+                      speak(SAMPLE, { voice: v })
+                    }}
+                  >
+                    <span>
+                      {v.name} <small>({v.lang})</small>
+                    </span>
+                    {on && <span aria-hidden="true">✓</span>}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </details>
+      )}
     </div>
   )
 }
-

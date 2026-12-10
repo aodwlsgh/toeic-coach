@@ -2160,3 +2160,48 @@
 .voice-note {
   font-weight: 700;
 }
+
+/* 목소리 직접 고르기 */
+.voice-picker {
+  margin-top: 4px;
+  text-align: left;
+}
+.voice-picker summary {
+  padding: 12px 4px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+.voice-picker ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.voice-option {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: calc(14px * var(--round));
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+.voice-option small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.voice-option.is-on {
+  border-color: var(--select);
+  background: var(--select-bg);
+}
