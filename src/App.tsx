@@ -56,7 +56,7 @@ import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
 import { setSpeechPrefs, unlockSpeech } from './sound/speech'
 import { needsBackup } from './storage/backup'
-import { BEFORE_RESTORE_KEY, loadSave, migrate, writeSave, type SaveData } from './storage/save'
+import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
 /** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
@@ -139,11 +139,11 @@ function readBeforeRestore(): SaveData | null {
 }
 
 /** 앱을 열 때: 불러오기 → 이사(버전 업) → 빼먹은 날 처리 → 바로 저장 */
-function loadInitial(): { save: SaveData; events: StreakEvent[]; saved: boolean } {
+function loadInitial(): { save: SaveData; events: StreakEvent[]; saved: boolean; recovered: boolean } {
   const now = new Date()
-  const loaded = loadSave(window.localStorage, now).data
+  const { data: loaded, recovered } = loadSave(window.localStorage, now)
   const { save, events } = settleOnOpen(loaded, now, finishContext)
-  return { save, events, saved: writeSave(window.localStorage, save) }
+  return { save, events, saved: writeSave(window.localStorage, save), recovered }
 }
 
 export default function App() {
@@ -152,6 +152,8 @@ export default function App() {
   const [coachMessage, setCoachMessage] = useState(() => greeting(initial.save, initial.events))
   const [screen, setScreen] = useState<Screen>({ name: 'home', tab: 'home' })
   const [saveFailed, setSaveFailed] = useState(!initial.saved)
+  // 망가진 기록을 발견해서 새로 시작했다는 안내 (닫으면 이번에는 다시 안 보임)
+  const [recoveredClosed, setRecoveredClosed] = useState(false)
   // 홈 화면의 "이번 주" 계산에 쓰는 지금 시각 (앱을 다시 볼 때, 홈으로 올 때 새로 잰다)
   const [now, setNow] = useState(() => new Date())
   // 이벤트(다른 앱 갔다 오기 등)에서 최신 일기장을 읽기 위한 메모
@@ -208,10 +210,24 @@ export default function App() {
     commit(settled)
     setCoachMessage(greeting(settled, events))
   }
+  /** 기록 지우기: 지우기 직전 기록을 되돌리기용으로 보관하고, 설정만 남기고 새로 시작 */
+  const resetAll = () => {
+    try {
+      window.localStorage.setItem(BEFORE_RESTORE_KEY, JSON.stringify(saveRef.current))
+      setCanUndoRestore(true)
+    } catch {
+      // 보관에 실패해도 지우기는 한다 (사용자가 두 번 확인했으므로)
+    }
+    const now = new Date()
+    const fresh = { ...createEmptySave(now), settings: saveRef.current.settings }
+    const { save: settled, events } = settleOnOpen(fresh, now, finishContext)
+    commit(settled)
+    setCoachMessage(greeting(settled, events))
+  }
   const undoRestore = () => {
     const before = readBeforeRestore()
     if (!before) return
-    if (!window.confirm('백업을 불러오기 전 기록으로 되돌릴까요?')) return
+    if (!window.confirm('바꾸기 전(백업 불러오기·기록 지우기 전) 기록으로 되돌릴까요?')) return
     const { save: settled, events } = settleOnOpen(before, new Date(), finishContext)
     commit(settled)
     setCoachMessage(greeting(settled, events))
@@ -402,6 +418,14 @@ export default function App() {
     <DalkongLookContext.Provider value={look}>
     <WordBankContext.Provider value={wordBank}>
       {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
+      {initial.recovered && !recoveredClosed && (
+        <p className="warning" role="alert">
+          ⚠️ 저장된 기록을 읽지 못해서 새로 시작했어요. 백업 코드가 있으면 <b>마이 → 📥 백업 불러오기</b>로 되살릴 수 있어요. (읽지 못한 기록도 폰 안에 따로 보관해 뒀어요)
+          <button className="link-button" onClick={() => setRecoveredClosed(true)}>
+            알겠어요
+          </button>
+        </p>
+      )}
       {screen.name === 'home' && (
         <>
           <main className="screen main-screen">
@@ -501,6 +525,7 @@ export default function App() {
                 canUndoRestore={canUndoRestore}
                 onUndoRestore={undoRestore}
                 onOpenShop={() => openShop('my')}
+                onReset={resetAll}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />

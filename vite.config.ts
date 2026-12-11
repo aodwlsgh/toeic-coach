@@ -13,6 +13,20 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_ID__: JSON.stringify((process.env.GITHUB_SHA ?? 'local').slice(0, 7)),
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // 앱 파일을 세 덩어리로 나눈다: 화면 코드 / React(앱의 뼈대 도구) / 학습 콘텐츠(문제·단어)
+        // → 문제만 바뀐 업데이트 때 폰이 전부를 새로 받지 않아도 되고, "파일이 너무 크다" 경고도 사라진다.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'content', test: /[\\/]content[\\/].*\.json$/ },
+          ],
+        },
+      },
+    },
+  },
   test: {
     include: ['src/**/*.test.ts'],
   },

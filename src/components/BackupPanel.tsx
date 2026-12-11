@@ -145,7 +145,7 @@ export default function BackupPanel({ save, onBackedUp, onRestore, canUndo, onUn
         )}
         {canUndo && (
           <button className="link-button" onClick={onUndo}>
-            ↩️ 불러오기 전 기록으로 되돌리기
+            ↩️ 바꾸기 전 기록으로 되돌리기
           </button>
         )}
       </details>

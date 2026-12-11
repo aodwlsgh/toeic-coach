@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
+import ResetPanel from '../components/ResetPanel'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
 import { shellBalance } from '../game/shop'
@@ -20,20 +21,21 @@ type Props = {
   canUndoRestore: boolean
   onUndoRestore: () => void
   onOpenShop: () => void
+  onReset: () => void
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
   const stats = [
-    { icon: '🔥', label: '연속 학습', value: `${save.streak.count}일`, sub: `최고 ${save.streak.best}일` },
-    { icon: '🧊', label: '보호권', value: `${save.streak.freezes}개`, sub: '7일 연속마다 +1' },
-    { icon: '📅', label: '공부한 날', value: `${studyDays(save.history).size}일`, sub: '전체' },
-    { icon: '✏️', label: '푼 문제', value: `${save.history.length}개`, sub: '다시 푼 것 포함' },
-    { icon: '🎯', label: '한 번에 맞힘', value: `${rate}%`, sub: '처음 풀었을 때' },
-    { icon: '⭐', label: '완료한 레슨', value: `${Object.keys(save.lessons).length}개`, sub: '' },
+    { icon: '🔥', label: '연속', value: `${save.streak.count}일`, sub: `최고 ${save.streak.best}일` },
+    { icon: '🧊', label: '보호권', value: `${save.streak.freezes}개`, sub: '7일마다 +1' },
+    { icon: '📅', label: '공부일', value: `${studyDays(save.history).size}일`, sub: '전체' },
+    { icon: '✏️', label: '푼 문제', value: `${save.history.length}개`, sub: '전체' },
+    { icon: '🎯', label: '정답률', value: `${rate}%`, sub: '처음 시도' },
+    { icon: '⭐', label: '레슨', value: `${Object.keys(save.lessons).length}개`, sub: '완료' },
   ]
   return (
     <>
@@ -81,6 +83,8 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
         {!installed && <p className="small-note">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
         <UpdatePanel />
       </section>
+
+      <ResetPanel onReset={onReset} canUndo={canUndoRestore} onUndo={onUndoRestore} />
     </>
   )
 }

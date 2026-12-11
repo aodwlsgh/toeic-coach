@@ -808,7 +808,7 @@
 }
 
 .tb-pct {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -1054,7 +1054,7 @@
   border-radius: 50%;
   background: var(--track);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 900;
 }
 
@@ -1068,7 +1068,7 @@
 }
 
 .step-num {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -1187,7 +1187,7 @@
 }
 
 .road-name {
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   line-height: 1.25;
   color: var(--navy-ink);
 }
@@ -1207,7 +1207,7 @@
 }
 
 .road-next-label {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--navy-ink);
 }
 
@@ -1220,7 +1220,7 @@
   background: var(--accent);
   color: #fff;
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 800;
   line-height: 1.25;
 }
@@ -1293,7 +1293,7 @@
 
 .small-note {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -1313,7 +1313,7 @@
 }
 
 .week-name {
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   color: var(--ink-soft);
 }
 
@@ -1326,7 +1326,7 @@
   border-radius: 50%;
   border: 2px solid var(--line);
   color: #fff;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -1416,7 +1416,7 @@
 }
 
 .tile-sub {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
 }
 
@@ -1462,7 +1462,7 @@
   background: none;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -1525,7 +1525,7 @@
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--track);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 800;
 }
 
@@ -1597,7 +1597,8 @@
 }
 
 .stat-box-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
   font-weight: 700;
   color: var(--ink-soft);
 }
@@ -1607,7 +1608,7 @@
 }
 
 .stat-box-sub {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -1686,7 +1687,7 @@
   border-radius: 999px;
   background: var(--bad);
   color: #fff;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 800;
   line-height: 18px;
 }
@@ -1721,7 +1722,7 @@
 }
 
 .box span {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
 }
 
@@ -3118,4 +3119,96 @@ button.hero-art {
 .question-main.is-reading {
   font-size: 1.3rem;
   line-height: 1.4;
+}
+
+/* 아이폰은 글자 크기가 16px보다 작은 입력 칸을 누르면 화면을 저절로 확대한다 → 입력 칸은 16px 이상 */
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+
+/* ── 기록 지우기 (마이 맨 아래) ── */
+.reset-card summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.reset-card summary::-webkit-details-marker {
+  display: none;
+}
+.reset-card summary h2 {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.reset-card summary::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--muted);
+}
+.reset-card details[open] summary::after {
+  content: '▴';
+}
+.reset-tip {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+.reset-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 12px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.reset-input {
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: calc(12px * var(--round));
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+}
+.big-button.danger {
+  min-height: 52px;
+  background: var(--bad, #e5534b);
+  box-shadow: 0 calc(4px * var(--depth)) 0 var(--bad-dark, #b23b35);
+  color: #fff;
+}
+.big-button.danger:disabled {
+  background: var(--line);
+  box-shadow: none;
+  color: var(--muted-strong);
+  cursor: not-allowed;
+}
+
+/* ── 안전망: 앱이 멈췄을 때 화면 ── */
+.crash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 48px 20px;
+  text-align: center;
+}
+.crash-otter {
+  margin: 0;
+  font-size: 4rem;
+}
+.crash-screen h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.crash-detail {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.crash-detail code {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
 }

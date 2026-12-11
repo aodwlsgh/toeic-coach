@@ -102,3 +102,21 @@ describe('저장과 불러오기', () => {
     expect(data.lessons.sample).toMatchObject({ bestCorrect: 7, timesCompleted: 2 })
   })
 })
+
+describe('오래 써도 저장 공간이 넘치지 않는지 (Phase 8)', () => {
+  it(`기록이 ${MAX_HISTORY}개로 꽉 차도 저장 데이터는 1MB보다 작다 (폰 서랍은 약 5MB)`, () => {
+    const start = Date.parse('2026-01-01T09:00:00Z')
+    const records = Array.from({ length: MAX_HISTORY + 300 }, (_, i) => ({
+      q: `s4-notice-${String(i % 999).padStart(3, '0')}`,
+      ok: i % 3 !== 0,
+      at: new Date(start + i * 60_000).toISOString(),
+      retry: i % 7 === 0,
+    }))
+    const full = addAnswers(createEmptySave(new Date(start)), records)
+    expect(full.history).toHaveLength(MAX_HISTORY)
+    // 넘친 기록은 가장 오래된 것부터 빠진다
+    expect(full.history[0].at).toBe(records[300].at)
+    const bytes = new TextEncoder().encode(JSON.stringify(full)).length
+    expect(bytes).toBeLessThan(1_000_000)
+  })
+})
