@@ -4,8 +4,8 @@ import manifest from '../assets/sky/manifest.json'
 
 const urls = import.meta.glob<string>('../assets/sky/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** 그림을 2.5배 촘촘하게 찍어 두었다 → 화면 크기 = 그림 픽셀 ÷ 2.5 (폰 화면에서도 선명) */
-const DENSITY = 2.5
+/** 그림을 3배 촘촘하게 찍어 두었다 → 화면 크기 = 그림 픽셀 ÷ 3 (폰 화면에서도 선명) */
+const DENSITY = 3
 
 type Entry = { w: number; h: number; anchor?: number[] }
 const table = manifest as Record<string, Entry>
@@ -27,3 +27,13 @@ export function skyArt(name: SkyName, scale = 1) {
 export const ISLAND_COUNT = 6
 export const islandName = (i: number) => `island-${i % ISLAND_COUNT}` as SkyName
 
+
+/** 달콩이 표정 */
+export type Mood = 'normal' | 'happy' | 'sad'
+
+/** 꾸미기 아이템(모자·안경·배경)의 3D 그림 이름. 그림이 없는 id면 undefined */
+export function accessoryArt(id: string | undefined): SkyName | undefined {
+  if (!id) return undefined
+  const name = `acc-${id}`
+  return name in table ? (name as SkyName) : undefined
+}

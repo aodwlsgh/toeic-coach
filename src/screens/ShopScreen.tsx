@@ -66,7 +66,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
           return (
             <li key={i.id}>
               <button className={`shop-item ${picked === i.id ? 'is-picked' : ''} ${on ? 'is-on' : ''}`} onClick={() => setPicked(i.id)}>
-                <Dalkong size={76} withBg={i.slot === 'bg'} look={{ [i.slot]: i.id }} />
+                <Dalkong size={84} withBg={i.slot === 'bg'} look={{ [i.slot]: i.id }} className={i.slot === 'bg' ? '' : 'shop-thumb-zoom'} />
                 <span className="shop-item-name">
                   {i.icon} {i.name}
                 </span>

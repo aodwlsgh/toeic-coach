@@ -1,9 +1,33 @@
 import { useState } from 'react'
 import LessonMap from '../components/LessonMap'
+import Dalkong from '../components/Dalkong'
 import { SkyImg } from '../components/sky3d'
+import { skyArt } from '../components/sky3d-art'
 import type { Curriculum, Lesson } from '../content/types'
 import { studyDays, thisWeek } from '../game/stats'
 import type { SaveData } from '../storage/save'
+
+/** 작은 섬 위에 선 3D 달콩이 (입은 옷도 함께 보인다) */
+const HERO_ISLE = 0.8
+const HERO_OTTER = 100
+const HERO_TOP = 66
+function HeroOtter() {
+  const isle = skyArt('hero-island', HERO_ISLE)
+  const otter = skyArt('otter-happy')
+  const feetX = isle.ax * isle.w
+  const feetY = HERO_TOP + isle.ay * isle.h
+  return (
+    <div className="sky-hero-otter" style={{ width: isle.w, height: HERO_TOP + isle.h * 0.62 }}>
+      <SkyImg name="hero-island" className="sky-hero-isle" scale={HERO_ISLE} style={{ top: HERO_TOP }} />
+      <Dalkong
+        size={HERO_OTTER}
+        mood="happy"
+        className="sky-hero-dalkong"
+        style={{ left: feetX - otter.ax * HERO_OTTER, top: feetY - otter.ay * HERO_OTTER }}
+      />
+    </div>
+  )
+}
 
 type Props = {
   save: SaveData
@@ -111,9 +135,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
   return (
     <div className="sky-world">
       <header className="sky-hero">
-        <div className="sky-hero-otter">
-          <SkyImg name="hero-island" className="dalkong" />
-        </div>
+        <HeroOtter />
         <div className="sky-bubble">
           <b>{bubble.big}</b>
           <span>{bubble.small}</span>

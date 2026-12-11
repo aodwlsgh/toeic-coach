@@ -2,8 +2,9 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { otter, ACCESSORIES, BACKGROUNDS } from './otter.js'
 
-const SS = 2 // 크게 찍어서 줄이기 (계단 현상 없애기)
+const SS = 3 // 크게 찍어서 줄이기 (계단 현상 없애기)
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
 renderer.setPixelRatio(1)
@@ -128,6 +129,17 @@ function voxelIsland({ seed = 1, R = 4.3, RZ = 3.0, depth = 4, decor = [], bumps
         const rot = dx !== 0 ? new THREE.Euler(0, Math.PI / 2, 0) : null
         b.add('drip', DRIP, new THREE.Vector3(px, 0.42 + raise - len / 2, pz), jitter('#74c043', r, 0.05), rot, new THREE.Vector3(1, len / 0.5, 1))
       }
+    }
+  }
+  // 풀잎 뭉치 (가운데 팻말 자리는 비움)
+  for (const [kk, raise] of top) {
+    const [x, z] = kk.split(',').map(Number)
+    if (Math.abs(x) < 2 && Math.abs(z) < 2) continue
+    if (r() > 0.3) continue
+    const bx = x + (r() - 0.5) * 0.5, bz = z + (r() - 0.5) * 0.5
+    for (let k = 0; k < 3; k++) {
+      const h = 0.18 + r() * 0.16
+      b.add('blade', SMALL, new THREE.Vector3(bx + (k - 1) * 0.08, 0.71 + raise + h / 2, bz + (r() - 0.5) * 0.1), jitter('#5fb53b', r, 0.06), new THREE.Euler(0, r() * 3, (k - 1) * 0.3), new THREE.Vector3(0.06, h, 0.06))
     }
   }
   // 아래로 매달린 블록
@@ -543,68 +555,6 @@ function trophy() {
   return g
 }
 
-/* ---------------- 달콩이 (3D) ---------------- */
-function otter() {
-  const g = new THREE.Group()
-  const fur = std({ color: '#8a5a3b', roughness: 0.75 })
-  const fur2 = std({ color: '#a86f48', roughness: 0.75 })
-  const cream = std({ color: '#f3d9bf', roughness: 0.7 })
-  const dark = std({ color: '#3b2618', roughness: 0.35 })
-  const white = std({ color: '#ffffff', roughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.4 })
-  const pink = std({ color: '#ff9a8b', roughness: 0.7, transparent: true, opacity: 0.85 })
-  const S = (r, mat, [x, y, z], [sx, sy, sz] = [1, 1, 1]) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), mat)
-    m.position.set(x, y, z)
-    m.scale.set(sx, sy, sz)
-    m.castShadow = m.receiveShadow = true
-    g.add(m)
-    return m
-  }
-  // 꼬리
-  const tail = S(0.42, fur2, [0.55, 0.45, -0.8], [1, 0.8, 1.6])
-  tail.rotation.y = 0.6
-  // 몸
-  S(1.0, fur, [0, 1.0, 0], [1.0, 1.0, 0.9])
-  S(0.72, cream, [0, 0.95, 0.42], [0.9, 0.95, 0.55])
-  // 발
-  S(0.3, fur2, [-0.45, 0.16, 0.55], [1.1, 0.6, 1.3])
-  S(0.3, fur2, [0.45, 0.16, 0.55], [1.1, 0.6, 1.3])
-  // 머리
-  S(1.08, fur, [0, 2.4, 0.05], [1.05, 0.95, 0.95])
-  S(0.62, cream, [0, 2.2, 0.72], [1.35, 0.9, 0.62])
-  S(0.13, dark, [0, 2.38, 1.08], [1.35, 0.95, 0.9])
-  // 눈 (웃는 눈: 반달)
-  for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.045, 12, 24, Math.PI), dark)
-    eye.position.set(s * 0.42, 2.6, 0.93)
-    eye.rotation.set(-0.25, s * 0.35, 0)
-    g.add(eye)
-    S(0.17, pink, [s * 0.68, 2.22, 0.78], [1, 0.6, 0.35])
-    // 귀
-    S(0.25, fur, [s * 0.82, 3.18, 0.05], [1, 0.9, 0.7])
-    S(0.13, std({ color: '#d9a47e' }), [s * 0.82, 3.17, 0.2], [1, 0.9, 0.4])
-  }
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 10, 24, Math.PI), dark)
-  mouth.position.set(0, 2.17, 1.1)
-  mouth.rotation.set(0.2, 0, Math.PI)
-  g.add(mouth)
-  S(0.06, white, [-0.36, 2.7, 1.0])
-  // 팔 + 조개
-  for (const s of [-1, 1]) {
-    const arm = S(0.24, fur, [s * 0.42, 1.25, 0.78], [1, 1.5, 1])
-    arm.rotation.z = s * 0.7
-  }
-  const shell = S(0.36, std({ color: '#f28aa5', roughness: 0.45 }), [0, 1.35, 0.98], [1.1, 0.85, 0.45])
-  shell.rotation.x = -0.3
-  for (let i = -2; i <= 2; i++) {
-    const rib = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.5, 0.04), std({ color: '#ffc9d6' }))
-    rib.position.set(i * 0.12, 1.33, 1.13)
-    rib.rotation.z = i * 0.22
-    g.add(rib)
-  }
-  return g
-}
-
 /* ---------------- 사진 찍기 ---------------- */
 function lights(scene, box, { sun = 2.7 } = {}) {
   scene.add(new THREE.HemisphereLight('#d8ecff', '#8a6a4a', 1.25))
@@ -626,6 +576,9 @@ function lights(scene, box, { sun = 2.7 } = {}) {
   const f = new THREE.DirectionalLight('#bcd8ff', 0.7)
   f.position.copy(c).add(new THREE.Vector3(1, 0.3, 0.6).multiplyScalar(size))
   scene.add(f)
+  const rim = new THREE.DirectionalLight('#eaf6ff', 1.1)
+  rim.position.copy(c).add(new THREE.Vector3(0.7, 0.6, -1).multiplyScalar(size))
+  scene.add(rim)
 }
 
 export function shoot(obj, { ppu = 0, width = 480, az = 0.62, el = 0.5, sun, envI = 0.18, extraAnchors = {} } = {}) {
@@ -695,6 +648,87 @@ export function shoot(obj, { ppu = 0, width = 480, az = 0.62, el = 0.5, sun, env
   return { url: out.toDataURL('image/webp', 0.86), w: out.width, h: out.height, anchors }
 }
 
+/* ---------------- 달콩이 사진 (모든 층이 같은 자리에 겹치도록 고정된 카메라) ---------------- */
+const P = { size: 480, target: new THREE.Vector3(0, 2.3, 0.2), dist: 19.5, fov: 15, az: 0.2, el: 0.12 }
+function portraitCam() {
+  const cam = new THREE.PerspectiveCamera(P.fov, 1, 1, 100)
+  const dir = new THREE.Vector3(Math.sin(P.az) * Math.cos(P.el), Math.sin(P.el), Math.cos(P.az) * Math.cos(P.el))
+  cam.position.copy(P.target).add(dir.multiplyScalar(P.dist))
+  cam.lookAt(P.target)
+  cam.updateMatrixWorld(true)
+  return cam
+}
+function portraitLights(scene) {
+  scene.add(new THREE.HemisphereLight('#e6f2ff', '#9a7a5a', 1.0))
+  const key = new THREE.DirectionalLight('#fff0dc', 2.6)
+  key.position.set(-5, 9, 8)
+  key.castShadow = true
+  key.shadow.mapSize.set(2048, 2048)
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 6, bottom: -2, near: 1, far: 30 })
+  key.shadow.bias = -0.0004
+  key.shadow.normalBias = 0.02
+  key.shadow.radius = 4
+  scene.add(key)
+  const fill = new THREE.DirectionalLight('#cfe2ff', 0.8)
+  fill.position.set(6, 3, 6)
+  scene.add(fill)
+  const rim = new THREE.DirectionalLight('#ffffff', 1.8)
+  rim.position.set(3, 6, -8)
+  scene.add(rim)
+}
+function renderSquare(scene, cam, size) {
+  const W = size * SS
+  renderer.setSize(W, W, false)
+  renderer.render(scene, cam)
+  const out = document.createElement('canvas')
+  out.width = out.height = size
+  const x = out.getContext('2d')
+  x.imageSmoothingQuality = 'high'
+  x.drawImage(renderer.domElement, 0, 0, size, size)
+  return out
+}
+function portrait(layer, { shadow = false, occluder = false } = {}) {
+  const scene = new THREE.Scene()
+  scene.environment = ENV
+  scene.environmentIntensity = 0.3
+  portraitLights(scene)
+  if (shadow) {
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), new THREE.ShadowMaterial({ opacity: 0.22 }))
+    ground.rotation.x = -Math.PI / 2
+    ground.receiveShadow = true
+    scene.add(ground)
+  }
+  if (occluder) {
+    const o = otter('normal')
+    const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false })
+    o.traverse((m) => {
+      if (m.isMesh) {
+        m.material = depthOnly
+        m.castShadow = false
+      }
+    })
+    scene.add(o)
+  }
+  scene.add(layer)
+  const cam = portraitCam()
+  const out = renderSquare(scene, cam, P.size)
+  const feet = new THREE.Vector3(0, 0, 0.4).project(cam)
+  return { url: out.toDataURL('image/webp', 0.88), w: P.size, h: P.size, anchors: { anchor: [+((feet.x + 1) / 2).toFixed(4), +((1 - feet.y) / 2).toFixed(4)] } }
+}
+function background(group) {
+  const scene = new THREE.Scene()
+  scene.add(new THREE.HemisphereLight('#ffffff', '#b0a090', 1.3))
+  const d = new THREE.DirectionalLight('#fff4e0', 1.6)
+  d.position.set(-3, 5, 6)
+  scene.add(d)
+  scene.add(group)
+  const cam = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 50)
+  cam.position.set(0, 0, 10)
+  cam.lookAt(0, 0, 0)
+  const out = renderSquare(scene, cam, 360)
+  return { url: out.toDataURL('image/webp', 0.86), w: 360, h: 360, anchors: {} }
+}
+
 const ISLANDS = [
   { seed: 11, decor: [['tree', -2.6, -1, 1], ['flowers', 2.4, 0.6], ['bush', 2.2, -1.4, 0.9]] },
   { seed: 23, decor: [['tree', 2.6, -1.1, 1.05], ['rock', -2.6, 0.6], ['flowers', -2.2, -1.2]] },
@@ -705,12 +739,12 @@ const ISLANDS = [
 ]
 
 export const assets = {
-  ...Object.fromEntries(ISLANDS.map((o, i) => [`island-${i}`, () => shoot(voxelIsland(o), { ppu: 46 })])),
-  'tab-locked': () => shoot(tablet('locked'), { ppu: 70, az: 0.35, el: 0.28 }),
-  'tab-done': () => shoot(tablet('done'), { ppu: 70, az: 0.35, el: 0.28 }),
-  'tab-current': () => shoot(tablet('current'), { ppu: 70, az: 0.35, el: 0.28 }),
-  'tab-story': () => shoot(tablet('story'), { ppu: 70, az: 0.35, el: 0.28 }),
-  chest: () => shoot(chest(), { ppu: 66, az: 0.45, el: 0.4 }),
+  ...Object.fromEntries(ISLANDS.map((o, i) => [`island-${i}`, () => shoot(voxelIsland(o), { ppu: 55 })])),
+  'tab-locked': () => shoot(tablet('locked'), { ppu: 84, az: 0.35, el: 0.28 }),
+  'tab-done': () => shoot(tablet('done'), { ppu: 84, az: 0.35, el: 0.28 }),
+  'tab-current': () => shoot(tablet('current'), { ppu: 84, az: 0.35, el: 0.28 }),
+  'tab-story': () => shoot(tablet('story'), { ppu: 84, az: 0.35, el: 0.28 }),
+  chest: () => shoot(chest(), { ppu: 79, az: 0.45, el: 0.4 }),
   'castle-island': () => {
     const g = new THREE.Group()
     const isl = voxelIsland({ seed: 91, R: 3.2, RZ: 2.4, depth: 6, decor: [['tree', -2.4, 1.2, 0.8], ['bush', 2.4, 1.3, 0.8]] })
@@ -718,26 +752,21 @@ export const assets = {
     c.position.set(0, 0.71, -0.4)
     c.scale.setScalar(0.85)
     g.add(isl, c)
-    return shoot(g, { ppu: 40 })
+    return shoot(g, { ppu: 48 })
   },
-  'hero-island': () => {
-    const g = new THREE.Group()
-    const isl = voxelIsland({ seed: 5, R: 2.8, RZ: 2.0, depth: 4, decor: [['flowers', 2.0, 0.8], ['bush', -2.0, -0.8, 0.8]] })
-    const o = otter()
-    o.position.set(0, 0.71, 0.2)
-    o.scale.setScalar(0.92)
-    g.add(isl, o)
-    return shoot(g, { ppu: 52, az: 0.4, el: 0.35 })
-  },
-  'cloud-0': () => shoot(cloud(3), { ppu: 44, az: 0, el: 0.15 }),
-  'cloud-1': () => shoot(cloud(8), { ppu: 44, az: 0, el: 0.15 }),
-  'cloud-2': () => shoot(cloud(13), { ppu: 44, az: 0, el: 0.15 }),
-  'far-0': () => shoot(voxelIsland({ seed: 101, R: 2.6, RZ: 2, depth: 4, tall: 5, decor: [['tree', -1, -0.6, 1], ['tree', 1.2, 0.4, 0.8]], waterfall: { x: 1, z: 1 } }), { ppu: 34 }),
-  'far-1': () => shoot(voxelIsland({ seed: 202, R: 3.0, RZ: 2.2, depth: 3, decor: [['tree', 0.5, -0.5, 1.1], ['bush', -1.6, 0.6, 0.9]] }), { ppu: 34 }),
-  'far-2': () => shoot(voxelIsland({ seed: 303, R: 2.2, RZ: 1.8, depth: 4, tall: 7, decor: [['tree', 0, -0.4, 1]], waterfall: { x: -0.5, z: 1 } }), { ppu: 34 }),
-  board: () => shoot(board(6.4, 2.0, '', 3), { ppu: 120, az: 0, el: 0.05 }),
-  start: () => shoot(startSign(), { ppu: 70, az: 0.3, el: 0.15 }),
-  trophy: () => shoot(trophy(), { ppu: 66, az: 0.2, el: 0.2 }),
+  'hero-island': () => shoot(voxelIsland({ seed: 5, R: 3.0, RZ: 2.2, depth: 4, decor: [['flowers', 2.2, 0.9], ['bush', -2.3, -1.0, 0.8]] }), { ppu: 62, az: 0.4, el: 0.35 }),
+  'cloud-0': () => shoot(cloud(3), { ppu: 53, az: 0, el: 0.15 }),
+  'cloud-1': () => shoot(cloud(8), { ppu: 53, az: 0, el: 0.15 }),
+  'cloud-2': () => shoot(cloud(13), { ppu: 53, az: 0, el: 0.15 }),
+  'far-0': () => shoot(voxelIsland({ seed: 101, R: 2.6, RZ: 2, depth: 4, tall: 5, decor: [['tree', -1, -0.6, 1], ['tree', 1.2, 0.4, 0.8]], waterfall: { x: 1, z: 1 } }), { ppu: 41 }),
+  'far-1': () => shoot(voxelIsland({ seed: 202, R: 3.0, RZ: 2.2, depth: 3, decor: [['tree', 0.5, -0.5, 1.1], ['bush', -1.6, 0.6, 0.9]] }), { ppu: 41 }),
+  'far-2': () => shoot(voxelIsland({ seed: 303, R: 2.2, RZ: 1.8, depth: 4, tall: 7, decor: [['tree', 0, -0.4, 1]], waterfall: { x: -0.5, z: 1 } }), { ppu: 41 }),
+  board: () => shoot(board(6.4, 2.0, '', 3), { ppu: 144, az: 0, el: 0.05 }),
+  start: () => shoot(startSign(), { ppu: 84, az: 0.3, el: 0.15 }),
+  trophy: () => shoot(trophy(), { ppu: 79, az: 0.2, el: 0.2 }),
 }
+for (const mood of ['normal', 'happy', 'sad']) assets[`otter-${mood}`] = () => portrait(otter(mood), { shadow: true })
+for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${id}`] = () => portrait(make(), { occluder: true })
+for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets
 window.ready = true

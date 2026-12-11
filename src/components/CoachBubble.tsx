@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Dalkong from './Dalkong'
-import type { Mood } from './dalkong-art'
+import type { Mood } from './sky3d-art'
 
 type Props = { mood: Mood; children: ReactNode }
 

@@ -3114,15 +3114,19 @@ select {
 .sky-hero-otter {
   position: relative;
   flex: none;
-  width: 122px;
-  height: 150px;
   overflow: visible;
+  filter: drop-shadow(0 12px 14px rgba(40, 90, 140, 0.22));
 }
-.sky-hero-otter .dalkong {
+.sky-hero-isle {
   position: absolute;
   left: 0;
-  top: -6px;
-  filter: drop-shadow(0 12px 14px rgba(40, 90, 140, 0.22));
+}
+.sky-hero-otter .sky-hero-dalkong {
+  position: absolute;
+  animation: hero-bob 3.2s ease-in-out infinite;
+}
+@keyframes hero-bob {
+  50% { transform: translateY(-4px); }
 }
 .sky-bubble {
   position: relative;
@@ -3659,7 +3663,8 @@ select {
   .sky-node.is-current .sky-isle,
   .sky-node .map-node.is-current,
   .sky-glow,
-  .sky-go {
+  .sky-go,
+  .sky-hero-otter .sky-hero-dalkong {
     animation: none;
   }
 }
@@ -3719,4 +3724,34 @@ select {
 .sky-world .placement-card-head {
   margin: 0;
   align-items: center;
+}
+
+/* ═════ 3D 달콩이 (v0.19) ═════ */
+.dalkong3d {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.dalkong3d img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.dalkong3d .dk-bg {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+/* 상점 머리·얼굴 아이템: 얼굴 쪽을 크게 보여 줘서 아이템이 잘 보이게 */
+.dalkong3d.shop-thumb-zoom {
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff7ea, #ffe7c4);
+}
+.dalkong3d.shop-thumb-zoom img {
+  transform: scale(1.55);
+  transform-origin: 50% 18%;
 }
