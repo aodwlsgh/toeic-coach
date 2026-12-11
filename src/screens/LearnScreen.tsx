@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import Dalkong from '../components/Dalkong'
 import LessonMap from '../components/LessonMap'
-import { Island } from '../components/sky-art'
+import { SkyImg } from '../components/sky3d'
 import type { Curriculum, Lesson } from '../content/types'
 import { studyDays, thisWeek } from '../game/stats'
 import type { SaveData } from '../storage/save'
@@ -113,8 +112,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
     <div className="sky-world">
       <header className="sky-hero">
         <div className="sky-hero-otter">
-          <Dalkong size={88} mood="happy" className="dalkong" />
-          <Island variant={1} className="sky-hero-island" />
+          <SkyImg name="hero-island" className="dalkong" />
         </div>
         <div className="sky-bubble">
           <b>{bubble.big}</b>
@@ -143,9 +141,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
           <b>{weekDone}</b> / 7일
         </span>
         <span className="sky-week-sub">{weekDone >= 5 ? '정말 대단해요! 🔥' : '목표를 향해 달려요!'}</span>
-        <span className="sky-week-cup" aria-hidden="true">
-          🏆
-        </span>
+        <SkyImg name="trophy" className="sky-week-cup" scale={0.72} />
       </div>
 
       {picking && (

@@ -1,0 +1,15 @@
+# 학습 지도 3D 그림 공방
+
+학습 지도의 섬·팻말·상자·성·구름·달콩이 그림은 여기서 **3D로 만들어 사진을 찍은 것**이다.
+앱은 3D를 직접 돌리지 않고 찍어 둔 그림(webp)만 쓴다 → 폰이 가볍고 배터리를 덜 쓴다.
+
+다시 찍는 방법 (이 폴더에서):
+
+1. `npm init -y && npm i three@0.187.0` (3D 그리기 도구, 이 폴더에만 설치)
+2. `node server.cjs &` (그림 공방 페이지를 여는 작은 서버, 주소 localhost:4180)
+3. `node shoot.cjs` (전부) 또는 `node shoot.cjs island-0,chest` (일부만) → `out/` 에 webp + manifest.json
+4. `out/*.webp` 를 `src/assets/sky/` 로 복사하고, manifest.json 은 w·h·anchor 만 남겨 `src/assets/sky/manifest.json` 으로.
+
+- 모양은 scene.js 안에 있다: voxelIsland(섬), tablet(돌 팻말), chest(상자), castle(성), otter(3D 달콩이) 등.
+- anchor = 그림 안에서 "팻말·상자를 세울 자리"(섬 윗면 가운데)의 위치 (가로·세로 비율).
+- 모두 직접 만든 오리지널 모양이다.
