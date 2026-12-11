@@ -1,28 +1,37 @@
+/* 글꼴: 원티드 산스 (Wanted Sans, OFL 무료 글꼴). 앱에 쓰는 글자만 남겨 작게 만든 파일 (인터넷 없이도 보임) */
+@font-face {
+  font-family: 'Wanted Sans';
+  src: url('./assets/fonts/WantedSans.woff2') format('woff2');
+  font-weight: 400 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* 색깔과 모양은 모두 여기(디자인 토큰)에서 정한다. 색을 바꾸고 싶으면 여기만 고치면 앱 전체가 바뀐다. */
-  --bg: #fffaf4;
+  --bg: #f3f5f8;
   --surface: #fff;
-  --ink: #2b1d12;
-  --ink-soft: #5e4c3c;
-  --ink-warm: #5e4430;
-  --muted: #7d6b58;
-  --muted-strong: #75624f;
-  --faint: #b3a693;
-  --line: #f1e3d1;
-  --line-soft: #f5eadc;
-  --track: #efe6da;
-  --track-dark: #d9cdb8;
-  --dashed: #d0c3ab;
-  --disabled-bg: #e9e2d6;
-  --disabled-shadow: #d4cbbb;
+  --ink: #18202e;
+  --ink-soft: #465063;
+  --ink-warm: #4a3b31;
+  --muted: #687285;
+  --muted-strong: #5d6779;
+  --faint: #a7afbd;
+  --line: #e2e7ee;
+  --line-soft: #ebeff4;
+  --track: #e6eaf0;
+  --track-dark: #cfd6e0;
+  --dashed: #c5cdd8;
+  --disabled-bg: #e4e8ee;
+  --disabled-shadow: #cbd2dc;
 
-  --accent: #ee6c00;
-  --accent-dark: #c95600;
+  --accent: #ff6a13;
+  --accent-dark: #d4500a;
   --on-accent: #fff;
-  --accent-soft: #fff0e0;
-  --accent-softer: #ffe6cc;
-  --accent-line: #ffd2a8;
-  --accent-ink: #b85000;
+  --accent-soft: #fff1e8;
+  --accent-softer: #ffe4d3;
+  --accent-line: #ffcfb2;
+  --accent-ink: #b9480a;
 
   --ok: #2f9e5b;
   --on-ok: #fff;
@@ -63,7 +72,10 @@
   /* 모양: 둥글기 배율, 입체 버튼 두께 배율 */
   --round: 1.1;
   --depth: 1;
-  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-family: 'Wanted Sans', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-weight: 500;
+  font-feature-settings: 'tnum' 0;
+  letter-spacing: -0.01em;
   font-size: 20px;
   line-height: 1.5;
   color: var(--ink);

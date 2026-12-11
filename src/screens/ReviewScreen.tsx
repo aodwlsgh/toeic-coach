@@ -30,15 +30,15 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
   return (
     <>
       <div className="page-head">
-        <h1>🎯 리뷰 테스트</h1>
+        <h1>리뷰 테스트</h1>
         <p>잊어버릴 때쯤 다시 풀면 오래 기억해요</p>
       </div>
 
       {dueCount > 0 || bm ? (
         <section className="mission-card review-card">
-          <p className="mission-label">🧠 오늘의 복습</p>
+          <p className="mission-label">오늘의 복습</p>
           <h2>{bm ? `복습 ${bm.answeredCount}/${bm.total}` : `복습할 문제 ${dueCount}개`}</h2>
-          <p className="mission-sub">틀려도 하트가 줄지 않아요. 맞히면 하트 +1 ❤️</p>
+          <p className="mission-sub">틀려도 하트가 줄지 않아요. 맞히면 하트 +1</p>
           <button className="big-button" onClick={onStartReview}>
             {bm ? '이어서 하기' : '복습 시작'} <span aria-hidden="true">›</span>
           </button>
@@ -47,7 +47,7 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
         <div className="empty">
           <Dalkong size={110} mood="happy" pose="cheer" />
           <p>
-            <b>오늘 복습 끝! 🎉</b>
+            <b>오늘 복습 끝</b>
           </p>
           <p className="small-note">
             {nextDay
@@ -58,9 +58,9 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
       )}
 
       <section className="mission-card speak-entry">
-        <p className="mission-label">🗣️ 따라 말하기</p>
+        <p className="mission-label">따라 말하기</p>
         <h2>배운 문장 5개 소리 내어 말하기</h2>
-        <p className="mission-sub">🎤를 누르고 말하면 달콩이가 알아들은 단어를 초록색으로 보여 줘요. 하트는 줄지 않아요.</p>
+        <p className="mission-sub">마이크를 누르고 말하면 달콩이가 알아들은 단어를 초록색으로 보여 줘요. 하트는 줄지 않아요.</p>
         {speakCount > 0 ? (
           <button className="big-button" onClick={onStartSpeak}>
             말하기 시작 <span aria-hidden="true">›</span>
@@ -73,7 +73,7 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
       {report}
 
       <section className="setting-card">
-        <h2>📦 기억 상자</h2>
+        <h2>기억 상자</h2>
         <p className="small-note">맞힐 때마다 오른쪽 칸으로 옮겨 가고, 틀리면 맨 왼쪽(1일) 칸으로 돌아와요.</p>
         <ol className="boxes">
           {BOX_LABELS.map((label, i) => (
@@ -84,7 +84,7 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
           ))}
           <li className="box is-master">
             <b>{counts[MASTERED_BOX]}</b>
-            <span>🏆 졸업</span>
+            <span>졸업</span>
           </li>
         </ol>
       </section>

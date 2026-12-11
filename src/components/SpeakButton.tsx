@@ -1,4 +1,5 @@
 import { speak, speechSupported } from '../sound/speech'
+import Icon from './Icon'
 
 type Props = {
   text: string
@@ -20,7 +21,7 @@ export default function SpeakButton({ text, slow, className = '' }: Props) {
       }}
       aria-label={slow ? `천천히 듣기: ${text}` : `듣기: ${text}`}
     >
-      {slow ? '🐢' : '🔊'}
+      <Icon name={slow ? 'slow' : 'speaker'} />
     </button>
   )
 }

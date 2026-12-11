@@ -8,3 +8,7 @@
 
 자세한 결정 사항은 [docs/decisions.md](docs/decisions.md),
 진행 순서는 [docs/roadmap.md](docs/roadmap.md)에 있습니다.
+
+## 글꼴
+
+Wanted Sans (© Wanted Lab, SIL Open Font License 1.1). 앱에서 쓰는 글자만 남겨 담았어요. 라이선스: src/assets/fonts/OFL-WantedSans.txt

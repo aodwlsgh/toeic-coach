@@ -45,7 +45,7 @@ export default function WordsScreen({ save, today, unsavedLearned, onAddAll, onR
         <div className="empty">
           <Dalkong size={110} mood="happy" />
           <p>
-            문제를 풀고 <b>답을 확인한 뒤</b>, 아래에 나오는 영어 문장의 단어를 눌러 보세요. 뜻이 나오고 <b>⭐ 단어장에 담기</b>를 누르면 여기에 모여요!
+            문제를 풀고 <b>답을 확인한 뒤</b>, 아래에 나오는 영어 문장의 단어를 눌러 보세요. 뜻이 나오고 <b>단어장에 담기</b>를 누르면 여기에 모여요!
           </p>
         </div>
       )}

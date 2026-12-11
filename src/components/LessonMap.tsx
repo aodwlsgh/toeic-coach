@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import Icon from './Icon'
 import type { Curriculum, Lesson } from '../content/types'
 import { starsFor } from '../game/stars'
 import type { SaveData } from '../storage/save'
@@ -143,12 +144,12 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
       <SkyImg name="castle-island" className="sky-castle" scale={0.85} />
       <div className={`sky-goal ${gotGift ? 'is-open' : ''}`} style={{ top: GOAL_Y }}>
         <IslandWithTop island="island-4" glow={!gotGift}>
-          <span className="sky-chest-ribbon">{gotGift ? '🎉 받았어요!' : '⭐ 최종 목표!'}</span>
+          <span className="sky-chest-ribbon">{gotGift ? '받았어요' : '최종 목표'}</span>
           <SkyImg name="chest" className="sky-chest-img" />
         </IslandWithTop>
         <div className="sky-card sky-goal-card" style={{ marginTop: (CARD_BELOW - (1 - goalIsl.ay)) * goalIsl.h }}>
           <b>{stage.title} 완료 선물</b>
-          <span>{gotGift ? '🏅 선물을 받았어요' : '⭐+200 · 🐚+50 · 🧊+1'}</span>
+          <span>{gotGift ? '선물을 받았어요' : '경험치 200, 조개 50, 보호권 1'}</span>
         </div>
       </div>
 
@@ -187,22 +188,22 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
                   유닛 {unitIndex + 1} · {unitTitle}
                 </span>
               )}
-              <span className="sky-step">STEP {String(i + 1).padStart(2, '0')}</span>
+              <span className="sky-step">레슨 {i + 1}</span>
               <span className="map-node-label">{lesson.title}</span>
               {done && <Stars n={starsFor(save.lessons[id])} />}
-              {skippable && <span className="map-node-skip">✅ 건너뛰기 가능</span>}
-              {!open && <span className="sky-locked" title="앞 레슨을 끝내면 열려요">🔒 잠김</span>}
+              {skippable && <span className="map-node-skip"><Icon name="check" /> 건너뛰기 가능</span>}
+              {!open && <span className="sky-locked" title="앞 레슨을 끝내면 열려요"><Icon name="lock" /> 잠김</span>}
               {bm && (
                 <span className="map-node-resume">
                   <span className="sky-bar">
                     <span style={{ width: `${total ? (bm.answeredCount / total) * 100 : 0}%` }} />
                   </span>
-                  🔖 이어서 {bm.answeredCount}/{total}
+                  <Icon name="bookmark" /> 이어서 {bm.answeredCount}/{total}
                 </span>
               )}
               {done && ((lesson.cards && lesson.cards.length > 0) || lesson.story) && (
                 <button className="map-node-cards" onClick={() => onOpenCards(lesson)}>
-                  {lesson.story ? '📖 다시 읽기' : '📖 카드 보기'}
+                  <Icon name="book" /> {lesson.story ? '다시 읽기' : '카드 보기'}
                 </button>
               )}
             </div>

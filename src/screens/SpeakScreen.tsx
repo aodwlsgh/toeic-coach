@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Icon from '../components/Icon'
 import CoachBubble from '../components/CoachBubble'
 import Dalkong from '../components/Dalkong'
 import { scoreSpeech, type SpeechScore } from '../game/speaking'
@@ -24,9 +25,9 @@ type Phase =
   | { k: 'record-error'; error: RecordError }
 
 const VERDICT = {
-  great: { mood: 'happy' as const, text: '완벽해요! 원어민 같아요 🎉' },
+  great: { mood: 'happy' as const, text: '완벽해요! 원어민 같아요' },
   good: { mood: 'normal' as const, text: '좋아요! 회색 단어만 한 번 더 또박또박 말해 볼까요?' },
-  retry: { mood: 'normal' as const, text: '괜찮아요! 🔊로 한 번 더 듣고 천천히 따라 해 봐요' },
+  retry: { mood: 'normal' as const, text: '괜찮아요. 소리를 한 번 더 듣고 천천히 따라 해 봐요' },
 }
 
 /**
@@ -98,16 +99,16 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
     return (
       <main className="screen speak-screen speak-done">
         <Dalkong size={150} mood="happy" pose="cheer" className="mascot" />
-        <h1>따라 말하기 완료! 🎉</h1>
+        <h1>따라 말하기 완료!</h1>
         <p className="speak-summary">
           {mode === 'listen' ? `${sentences.length}문장 중 ${great}문장을 또박또박 말했어요!` : `${sentences.length}문장을 따라 말해 봤어요!`}
         </p>
         {reward ? (
           <p className="speak-reward">
-            ⭐ +{reward.xp} XP{reward.first ? ' (오늘 첫 말하기 보너스!)' : ''}
-            {reward.levelAfter > reward.levelBefore && <><br />🎊 레벨 업! Lv.{reward.levelAfter}</>}
-            {reward.shells > 0 && <><br />🐚 모은 조개 +{reward.shells}</>}
-            <br />🔥 오늘 공부한 날로 인정!
+            +{reward.xp} XP{reward.first ? ' (오늘 첫 말하기 보너스!)' : ''}
+            {reward.levelAfter > reward.levelBefore && <><br />레벨 업! Lv.{reward.levelAfter}</>}
+            {reward.shells > 0 && <><br />모은 조개 +{reward.shells}</>}
+            <br />오늘 공부한 날로 인정!
           </p>
         ) : (
           <p className="small-note">3문장 이상 말해 보면 경험치와 연속 학습일을 받아요.</p>
@@ -129,17 +130,15 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
         : phase.k === 'record-error'
           ? { mood: 'sad' as const, text: RECORD_ERROR_TEXT[phase.error] }
           : phase.k === 'recorded'
-            ? { mood: 'happy' as const, text: '▶ 내 목소리와 🔊 원래 소리를 번갈아 들어 보세요!' }
+            ? { mood: 'happy' as const, text: '내 목소리와 원래 소리를 번갈아 들어 보세요!' }
             : busy
               ? { mood: 'normal' as const, text: '듣고 있어요… 다 말했으면 버튼을 한 번 더 눌러요' }
-              : { mood: 'normal' as const, text: '🔊로 먼저 듣고, 🎤를 눌러 따라 말해 보세요!' }
+              : { mood: 'normal' as const, text: '먼저 소리를 듣고, 말하기를 눌러 따라 해 보세요' }
 
   return (
     <main className="screen lesson speak-screen">
       <header className="lesson-top">
-        <button className="icon-button" onClick={onClose} aria-label="따라 말하기 그만하기">
-          ✕
-        </button>
+        <button className="icon-button" onClick={onClose} aria-label="따라 말하기 그만하기"><Icon name="close" /></button>
         <div className="progress" role="progressbar" aria-valuenow={Math.round((index / sentences.length) * 100)}>
           <div className="progress-fill" style={{ width: `${(index / sentences.length) * 100}%` }} />
         </div>
@@ -163,10 +162,10 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
         {speechSupported() && (
           <div className="listen-buttons">
             <button type="button" className="listen-main" onClick={() => speak(sentence)} aria-label="듣기">
-              🔊
+             
             </button>
             <button type="button" className="listen-slow" onClick={() => speak(sentence, { slow: true })} aria-label="천천히 듣기">
-              🐢
+             
             </button>
           </div>
         )}
@@ -180,14 +179,14 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
 
       <div className="speak-actions">
         {mode === 'none' ? (
-          <p className="small-note">이 폰에서는 마이크를 쓸 수 없어요. 🔊를 듣고 소리 내어 따라 말해 보세요!</p>
+          <p className="small-note">이 폰에서는 마이크를 쓸 수 없어요. 소리를 듣고 소리 내어 따라 말해 보세요.</p>
         ) : (
           <button
             className={`speak-mic ${busy ? 'is-on' : ''}`}
             onClick={busy ? () => stopRef.current() : mode === 'listen' ? startListening : startRecording}
             aria-label={busy ? '말하기 끝' : '말하기 시작'}
           >
-            <span aria-hidden="true">{busy ? '⏹' : '🎤'}</span>
+            <span aria-hidden="true"><Icon name={busy ? 'stop' : 'mic'} /></span>
             {busy ? (mode === 'listen' ? '듣는 중… 누르면 끝' : '녹음 중… 누르면 끝') : phase.k === 'ready' ? '말하기' : '다시 말하기'}
           </button>
         )}

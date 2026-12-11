@@ -1,4 +1,5 @@
 import { levelInfo } from '../game/level'
+import Icon from './Icon'
 
 type Props = {
   streak: number
@@ -14,7 +15,7 @@ export default function StatusBar({ streak, freezes, hearts, xp }: Props) {
   return (
     <header className="topbar">
       <div className="tb-item" aria-label={`연속 ${streak}일째`}>
-        <span className={streak > 0 ? 'tb-icon' : 'tb-icon dim'}>🔥</span>
+        <Icon name="flame" size={1.15} dim={streak === 0} className="tb-icon" />
         <span className="tb-long">
           연속 <b>{streak}</b>일째
         </span>
@@ -24,11 +25,11 @@ export default function StatusBar({ streak, freezes, hearts, xp }: Props) {
       </div>
       <span className="tb-sep" aria-hidden="true" />
       <div className="tb-item" aria-label={`보호권 ${freezes}개`}>
-        <span className={freezes > 0 ? 'tb-icon' : 'tb-icon dim'}>🧊</span>
+        <Icon name="ice" size={1.1} dim={freezes === 0} className="tb-icon" />
         <b>{freezes}</b>
       </div>
       <div className="tb-item" aria-label={`하트 ${hearts}개`}>
-        <span className="tb-icon">❤️</span>
+        <Icon name="heart" size={1.1} className="tb-icon" />
         <b>{hearts}</b>
       </div>
       <span className="tb-sep" aria-hidden="true" />

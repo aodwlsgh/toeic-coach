@@ -96,10 +96,10 @@ function returnTab(kind: SessionKind): Tab {
 /** 수준 진단 테스트를 끝냈을 때 달콩이 한마디 */
 function placementMessage(reward: Reward): string {
   const passed = reward.placement?.units.filter((u) => u.passed).length ?? 0
-  if (passed === 0) return '처음부터 차근차근 가면 돼요! 달콩이가 하나씩 알려 줄게요 🦦'
+  if (passed === 0) return '처음부터 차근차근 가면 돼요! 달콩이가 하나씩 알려 줄게요'
   const total = reward.placement?.units.length ?? 0
-  if (passed === total) return '와! 1단계를 거의 다 알고 있네요. 모르는 것만 골라서 복습해 봐요 ✨'
-  return `${passed}개 유닛은 건너뛸 수 있어요! 나머지를 같이 공부해 봐요 💪`
+  if (passed === total) return '와! 1단계를 거의 다 알고 있네요. 모르는 것만 골라서 복습해 봐요'
+  return `${passed}개 유닛은 건너뛸 수 있어요! 나머지를 같이 공부해 봐요`
 }
 
 /** 약점 인사말을 마지막으로 보여 준 날 (하루 한 번만 알려 주기) */
@@ -121,14 +121,14 @@ function topWeakLesson(save: SaveData): string | null {
 /** 앱을 열 때 달콩이가 할 말 (작은 줄 + 큰 줄) */
 function greeting(save: SaveData, events: StreakEvent[]): Greeting {
   const used = events.find((e) => e.kind === 'freeze-used')
-  if (used && used.kind === 'freeze-used') return { small: `🧊 보호권 ${used.used}개 사용!`, big: '연속 기록을 지켰어요. 오늘도 이어 가요' }
+  if (used && used.kind === 'freeze-used') return { small: `보호권 ${used.used}개를 썼어요`, big: '연속 기록을 지켰어요. 오늘도 이어 가요' }
   const broken = events.find((e) => e.kind === 'broken')
-  if (broken && broken.kind === 'broken') return { small: '괜찮아요!', big: '오늘부터 다시 연속 기록을 쌓아 봐요 🔥' }
+  if (broken && broken.kind === 'broken') return { small: '괜찮아요!', big: '오늘부터 다시 연속 기록을 쌓아 봐요' }
   if (save.hearts === 0) return { small: '하트 충전이 필요해요', big: '틀렸던 문제를 다시 풀면 하트가 돌아와요' }
   const weak = weakHintShownToday() ? null : topWeakLesson(save)
-  if (weak) return { small: '🩺 약점을 찾았어요', big: `'${weak}' 다시 연습해 볼까요?`, action: 'weak' }
-  if (save.daily.questDone) return { small: '오늘 목표 달성! 🎉', big: '정말 대단해요. 내일도 만나요' }
-  if (save.streak.count > 0) return { small: `연속 ${save.streak.count}일째 🔥`, big: '오늘도 목표 달성 도전해 볼까요?' }
+  if (weak) return { small: '약점을 찾았어요', big: `'${weak}' 다시 연습해 볼까요?`, action: 'weak' }
+  if (save.daily.questDone) return { small: '오늘 목표 달성', big: '정말 대단해요. 내일도 만나요' }
+  if (save.streak.count > 0) return { small: `연속 ${save.streak.count}일째`, big: '오늘도 목표 달성 도전해 볼까요?' }
   return { small: '안녕하세요!', big: '오늘도 목표 달성 도전해 볼까요?' }
 }
 
@@ -409,7 +409,7 @@ export default function App() {
     const good = session.firstTryCorrect >= Math.ceil(session.total * 0.7)
     const message =
       kind === 'recovery'
-        ? '하트가 돌아왔어요! 다시 힘내서 가 봐요 💪'
+        ? '하트가 돌아왔어요. 다시 힘내서 가 봐요'
         : kind === 'placement'
           ? placementMessage(reward)
           : pick(good ? coach.finishGood : coach.finishOkay, Math.random)
@@ -436,10 +436,10 @@ export default function App() {
   return (
     <DalkongLookContext.Provider value={look}>
     <WordBankContext.Provider value={wordBank}>
-      {saveFailed && <p className="warning">⚠️ 기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
+      {saveFailed && <p className="warning">기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {initial.recovered && !recoveredClosed && (
         <p className="warning" role="alert">
-          ⚠️ 저장된 기록을 읽지 못해서 새로 시작했어요. 백업 코드가 있으면 <b>마이 → 📥 백업 불러오기</b>로 되살릴 수 있어요. (읽지 못한 기록도 폰 안에 따로 보관해 뒀어요)
+          저장된 기록을 읽지 못해서 새로 시작했어요. 백업 코드가 있으면 <b>마이 &gt; 백업 불러오기</b>로 되살릴 수 있어요. (읽지 못한 기록도 폰 안에 따로 보관해 뒀어요)
           <button className="link-button" onClick={() => setRecoveredClosed(true)}>
             알겠어요
           </button>
@@ -494,10 +494,10 @@ export default function App() {
               <>
                 <div className="segment" role="tablist" aria-label="노트 고르기">
                   <button role="tab" aria-selected={noteView === 'wrong'} className={noteView === 'wrong' ? 'is-on' : ''} onClick={() => setNoteView('wrong')}>
-                    📒 오답노트
+                    오답노트
                   </button>
                   <button role="tab" aria-selected={noteView === 'words'} className={noteView === 'words' ? 'is-on' : ''} onClick={() => setNoteView('words')}>
-                    ⭐ 단어장 {savedWords(save).length > 0 && <span className="segment-count">{savedWords(save).length}</span>}
+                    단어장 {savedWords(save).length > 0 && <span className="segment-count">{savedWords(save).length}</span>}
                   </button>
                 </div>
                 {noteView === 'wrong' ? (

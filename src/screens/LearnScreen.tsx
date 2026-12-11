@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../components/Icon'
 import LessonMap from '../components/LessonMap'
 import Dalkong from '../components/Dalkong'
 import { SkyImg } from '../components/sky3d'
@@ -52,10 +53,10 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
     return (
       <section className="placement-card" aria-label="수준 진단 테스트">
         <div className="placement-card-head">
-          <span className="placement-card-icon">🧭</span>
+          <span className="placement-card-icon"><Icon name="compass" /></span>
           <div>
             <strong>수준 진단 테스트 푸는 중</strong>
-            <span>🔖 {bm.answeredCount}문제 풀었어요</span>
+            <span><Icon name="bookmark" /> {bm.answeredCount}문제 풀었어요</span>
           </div>
         </div>
         <button className="big-button" onClick={onStart}>
@@ -68,7 +69,7 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
     return (
       <section className="placement-card" aria-label="수준 진단 테스트">
         <div className="placement-card-head">
-          <span className="placement-card-icon">🧭</span>
+          <span className="placement-card-icon"><Icon name="compass" /></span>
           <div>
             <strong>수준 진단 테스트</strong>
             <span>12문제 · 5분. 아는 유닛은 건너뛰어요!</span>
@@ -84,7 +85,7 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
   return (
     <section className="placement-card" aria-label="수준 진단 테스트 결과">
       <div className="placement-card-head">
-        <span className="placement-card-icon">🧭</span>
+        <span className="placement-card-icon"><Icon name="compass" /></span>
         <div>
           <strong>진단 결과: {passed > 0 ? `${passed}개 유닛 건너뛰기 가능` : '처음부터 차근차근'}</strong>
           <span>실력이 늘면 다시 봐도 돼요</span>
@@ -121,7 +122,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
   const resuming = current && save.bookmarks[`lesson:${current.id}`]
   const bubble =
     currentId === null
-      ? { big: '모든 레슨 완료! 🎉', small: '복습으로 실력을 지켜 가요!' }
+      ? { big: '모든 레슨 완료', small: '복습으로 실력을 지켜 가요!' }
       : resuming
         ? { big: '이어서 풀어 볼까요?', small: `'${current.title}' 하던 곳부터 시작해요` }
         : !ids.includes(currentId)
@@ -145,7 +146,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
 
       <div className="wood-sign">
         <span className="wood-step">{step}</span>
-        <b>🚩 {name} 로드맵</b>
+        <b>{name} 로드맵</b>
         <span>
           차근차근 미션을 풀며 토익 고수에 도전! · {doneCount}/{ids.length} 완료
         </span>
@@ -159,18 +160,18 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
       <LessonMap {...props} stage={stage} />
 
       <div className="sky-week">
-        <span className="sky-week-title">📊 이번 주 학습 기록</span>
+        <span className="sky-week-title">이번 주 학습 기록</span>
         <span className="sky-week-num">
           <b>{weekDone}</b> / 7일
         </span>
-        <span className="sky-week-sub">{weekDone >= 5 ? '정말 대단해요! 🔥' : '목표를 향해 달려요!'}</span>
+        <span className="sky-week-sub">{weekDone >= 5 ? '이번 주 목표 달성' : '하루에 한 레슨씩 가 봐요'}</span>
         <SkyImg name="trophy" className="sky-week-cup" scale={0.72} />
       </div>
 
       {picking && (
         <div className="stage-sheet-back" onClick={() => setPicking(false)}>
           <div className="stage-sheet" role="dialog" aria-label="단계 고르기" onClick={(e) => e.stopPropagation()}>
-            <h2>🗺️ 토익 600 로드맵</h2>
+            <h2>토익 600 로드맵</h2>
             {curriculum.stages.map((s) => {
               const sIds = s.units.flatMap((u) => u.lessons)
               const sDone = sIds.filter((id) => save.lessons[id]).length
@@ -185,7 +186,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
                     setPicking(false)
                   }}
                 >
-                  <span className="stage-pick-icon">{locked ? '🔒' : sDone === sIds.length ? '⭐' : '🏝️'}</span>
+                  <span className="stage-pick-icon"><Icon name={locked ? 'lock' : sDone === sIds.length ? 'check' : 'flag'} /></span>
                   <span className="stage-pick-text">
                     <small>{t.step}</small>
                     <b>{t.name}</b>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../components/Icon'
 import Dalkong from '../components/Dalkong'
 import { currentLook, SHOP_ITEMS, shellBalance, shopState, SLOT_LABEL, XP_PER_SHELL, type ItemSlot, type ShopItem } from '../game/shop'
 import type { SaveData } from '../storage/save'
@@ -26,12 +27,10 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
   return (
     <main className="screen shop-screen">
       <header className="shop-head">
-        <button className="icon-button" onClick={onClose} aria-label="상점 닫기">
-          ✕
-        </button>
-        <h1>🐚 조개 상점</h1>
+        <button className="icon-button" onClick={onClose} aria-label="상점 닫기"><Icon name="close" /></button>
+        <h1>조개 상점</h1>
         <span className="shell-chip" aria-label={`가진 조개 ${balance}개`}>
-          🐚 {balance}
+          <Icon name="shell" /> {balance}
         </span>
       </header>
 
@@ -68,10 +67,10 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
               <button className={`shop-item ${picked === i.id ? 'is-picked' : ''} ${on ? 'is-on' : ''}`} onClick={() => setPicked(i.id)}>
                 <Dalkong size={84} withBg={i.slot === 'bg'} look={{ [i.slot]: i.id }} className={i.slot === 'bg' ? '' : 'shop-thumb-zoom'} />
                 <span className="shop-item-name">
-                  {i.icon} {i.name}
+                  {i.name}
                 </span>
                 <span className={`shop-item-price ${owned ? 'is-owned' : balance >= i.price ? '' : 'is-poor'}`}>
-                  {on ? '✓ 입는 중' : owned ? '가지고 있어요' : `🐚 ${i.price}`}
+                  {on ? <><Icon name="check" /> 입는 중</> : owned ? '가지고 있어요' : <><Icon name="shell" /> {i.price}</>}
                 </span>
               </button>
             </li>
@@ -90,9 +89,9 @@ function ItemAction({ item, save, balance, onBuy, onToggle }: { item: ShopItem; 
     <div className="shop-action" role="status">
       <p>
         <b>
-          {item.icon} {item.name}
+          {item.name}
         </b>{' '}
-        {owned ? '' : `· 🐚 ${item.price}`}
+        {owned ? '' : <>, <Icon name="shell" /> {item.price}</>}
       </p>
       {owned ? (
         <button className={`big-button ${on ? 'soft' : ''}`} onClick={() => onToggle(item.id)}>
@@ -105,7 +104,7 @@ function ItemAction({ item, save, balance, onBuy, onToggle }: { item: ShopItem; 
             if (window.confirm(`조개 ${item.price}개로 '${item.name}'을(를) 살까요?`)) onBuy(item.id)
           }}
         >
-          🐚 {item.price}개로 사기
+          <Icon name="shell" /> {item.price}개로 사기
         </button>
       ) : (
         <button className="big-button" disabled>

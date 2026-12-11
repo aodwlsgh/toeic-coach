@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Icon from './Icon'
 import { wordDict } from '../content'
 import { displayWord, lookupWord, POS_LABEL } from '../content/words'
 import SpeakButton from './SpeakButton'
@@ -25,9 +26,7 @@ export default function WordSheet({ surface, onClose }: { surface: string; onClo
           </b>
           <SpeakButton text={head} />
           <SpeakButton text={head} slow />
-          <button className="sheet-close" onClick={onClose} aria-label="닫기">
-            ✕
-          </button>
+          <button className="sheet-close" onClick={onClose} aria-label="닫기"><Icon name="close" /></button>
         </div>
         <span className={`word-pos word-pos-${found.entry.pos}`}>{POS_LABEL[found.entry.pos]}</span>
         <p className="word-sheet-ko">{found.entry.ko}</p>
@@ -37,7 +36,7 @@ export default function WordSheet({ surface, onClose }: { surface: string; onClo
           </p>
         )}
         <button className={`big-button ${saved ? 'soft' : ''}`} onClick={() => bank.toggle(found.head)}>
-          {saved ? '✓ 단어장에 있어요 (누르면 빼기)' : '⭐ 단어장에 담기'}
+          {saved ? '단어장에 있어요 (누르면 빼기)' : '단어장에 담기'}
         </button>
       </div>
     </div>

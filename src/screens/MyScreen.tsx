@@ -1,4 +1,5 @@
 import MicTest from '../components/MicTest'
+import Icon, { type IconName } from '../components/Icon'
 import { useEffect, useState } from 'react'
 import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
@@ -31,12 +32,12 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
   const stats = [
-    { icon: '🔥', label: '연속', value: `${save.streak.count}일`, sub: `최고 ${save.streak.best}일` },
-    { icon: '🧊', label: '보호권', value: `${save.streak.freezes}개`, sub: '7일마다 +1' },
-    { icon: '📅', label: '공부일', value: `${studyDays(save.history).size}일`, sub: '전체' },
-    { icon: '✏️', label: '푼 문제', value: `${save.history.length}개`, sub: '전체' },
-    { icon: '🎯', label: '정답률', value: `${rate}%`, sub: '처음 시도' },
-    { icon: '⭐', label: '레슨', value: `${Object.keys(save.lessons).length}개`, sub: '완료' },
+    { icon: 'flame' as IconName, label: '연속', value: `${save.streak.count}일`, sub: `최고 ${save.streak.best}일` },
+    { icon: 'ice' as IconName, label: '보호권', value: `${save.streak.freezes}개`, sub: '7일마다 +1' },
+    { icon: 'calendar' as IconName, label: '공부일', value: `${studyDays(save.history).size}일`, sub: '전체' },
+    { icon: 'pencil' as IconName, label: '푼 문제', value: `${save.history.length}개`, sub: '전체' },
+    { icon: 'target' as IconName, label: '정답률', value: `${rate}%`, sub: '처음 시도' },
+    { icon: 'star' as IconName, label: '레슨', value: `${Object.keys(save.lessons).length}개`, sub: '완료' },
   ]
   return (
     <>
@@ -54,14 +55,14 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
       </section>
 
       <button className="big-button shop-open" onClick={onOpenShop}>
-        🐚 조개 상점 · 달콩이 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
+        <Icon name="shell" /> 조개 상점, 달콩이 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
       </button>
 
       <section className="stat-grid" aria-label="내 기록">
         {stats.map((s) => (
           <div key={s.label} className="stat-box">
             <span className="stat-box-label">
-              {s.icon} {s.label}
+              <Icon name={s.icon} /> {s.label}
             </span>
             <b>{s.value}</b>
             {s.sub && <span className="stat-box-sub">{s.sub}</span>}
@@ -71,9 +72,9 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
 
       <section className="setting-card">
         <h2>설정</h2>
-        <Switch label="🔔 효과음" on={save.settings.sound} onClick={() => onToggle('sound')} />
-        <Switch label="🗣️ 정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
-        <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
+        <Switch label="효과음" on={save.settings.sound} onClick={() => onToggle('sound')} />
+        <Switch label="정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
+        <Switch label="천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
         <VoiceCheck chosen={save.settings.voice} onChoose={onChooseVoice} />
       </section>
 
@@ -83,7 +84,7 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
 
       <section className="setting-card">
         <h2>앱 정보</h2>
-        {!installed && <p className="small-note">📌 기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
+        {!installed && <p className="small-note">기록은 홈 화면 아이콘으로 열었을 때만 이어져요</p>}
         <UpdatePanel />
       </section>
 
@@ -110,14 +111,14 @@ function VoiceCheck({ chosen, onChoose }: { chosen?: string; onChoose: (voice: s
   const [, setTick] = useState(0)
   useEffect(() => onVoicesChanged(() => setTick((t) => t + 1)), [])
   if (!speechSupported()) {
-    return <p className="small-note voice-note">⚠️ 이 브라우저는 영어 읽어 주기를 지원하지 않아요.</p>
+    return <p className="small-note voice-note">이 브라우저는 영어 읽어 주기를 지원하지 않아요.</p>
   }
   const voice = currentVoice()
   const list = englishVoiceList(allVoices())
   return (
     <div className="voice-check">
       <button className="big-button soft" onClick={() => speak(SAMPLE)}>
-        🔊 영어 목소리 들어 보기
+        <Icon name="speaker" /> 영어 목소리 들어 보기
       </button>
       <p className="small-note voice-note">
         {voice ? `지금 목소리: ${voice.name} (${voice.lang})` : '영어 목소리를 찾는 중이에요… 안 들리면 아래 안내를 봐 주세요.'}
@@ -125,13 +126,13 @@ function VoiceCheck({ chosen, onChoose }: { chosen?: string; onChoose: (voice: s
       <p className="small-note">소리가 안 나면 ① 폰 옆 무음 스위치 ② 볼륨 버튼을 확인해 주세요.</p>
       {list.length > 0 && (
         <details className="voice-picker">
-          <summary>🎙️ 목소리 직접 고르기 (이 폰에서 찾은 영어 목소리 {list.length}개)</summary>
+          <summary>목소리 직접 고르기 (이 폰에서 찾은 영어 목소리 {list.length}개)</summary>
           <p className="small-note">누르면 그 목소리로 들려주고, 앞으로 그 목소리로 읽어요.</p>
           <ul>
             <li>
               <button className={`voice-option ${!chosen ? 'is-on' : ''}`} onClick={() => onChoose(undefined)}>
-                <span>✨ 자동으로 고르기 (추천)</span>
-                {!chosen && <span aria-hidden="true">✓</span>}
+                <span>자동으로 고르기 (추천)</span>
+                {!chosen && <Icon name="check" />}
               </button>
             </li>
             {list.map((v) => {
@@ -149,7 +150,7 @@ function VoiceCheck({ chosen, onChoose }: { chosen?: string; onChoose: (voice: s
                     <span>
                       {v.name} <small>({v.lang})</small>
                     </span>
-                    {on && <span aria-hidden="true">✓</span>}
+                    {on && <Icon name="check" />}
                   </button>
                 </li>
               )

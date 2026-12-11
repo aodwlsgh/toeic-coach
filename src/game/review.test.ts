@@ -77,8 +77,8 @@ describe('오늘 복습할 문제 고르기', () => {
 describe('복습 안내 문구', () => {
   const cards = reviewCards([rec('2026-12-10', false, 'a'), rec('2026-12-10', true, 'b')])
   it('내일 / n일 뒤 / 오늘', () => {
-    expect(scheduleText(cards.get('a'), '2026-12-10')).toBe('📅 내일 복습')
-    expect(scheduleText(cards.get('b'), '2026-12-10')).toBe('📅 3일 뒤 복습')
-    expect(scheduleText(cards.get('a'), '2026-12-11')).toBe('📅 오늘 복습')
+    expect(scheduleText(cards.get('a'), '2026-12-10')).toBe('내일 복습')
+    expect(scheduleText(cards.get('b'), '2026-12-10')).toBe('3일 뒤 복습')
+    expect(scheduleText(cards.get('a'), '2026-12-11')).toBe('오늘 복습')
   })
 })

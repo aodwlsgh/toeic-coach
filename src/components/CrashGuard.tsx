@@ -1,5 +1,6 @@
 import { Component, useState, type ErrorInfo, type ReactNode } from 'react'
 import { makeBackupCode } from '../storage/backup'
+import Dalkong from './Dalkong'
 import { migrate, STORAGE_KEY } from '../storage/save'
 
 type State = { error: Error | null }
@@ -46,7 +47,7 @@ function CrashScreen({ message }: { message: string }) {
     if (!code) return
     try {
       await navigator.clipboard.writeText(code)
-      setNote('✅ 복사했어요! 메모 앱이나 카톡 "나와의 채팅"에 붙여 넣어 두세요.')
+      setNote('복사했어요! 메모 앱이나 카톡 "나와의 채팅"에 붙여 넣어 두세요.')
     } catch {
       setNote('복사가 안 돼요. 글자 칸을 길게 눌러 직접 복사해 주세요.')
     }
@@ -55,23 +56,23 @@ function CrashScreen({ message }: { message: string }) {
   return (
     <div className="app crash-screen" role="alert">
       <p className="crash-otter" aria-hidden>
-        🦦💦
+        <Dalkong size={120} mood="sad" />
       </p>
       <h1>앗! 앱에 문제가 생겼어요</h1>
       <p>공부 기록은 폰에 그대로 있어요. 아래 버튼으로 다시 열어 보세요.</p>
       <button className="big-button" onClick={() => window.location.reload()}>
-        🔄 다시 열기
+        다시 열기
       </button>
       <p className="small-note">계속 이 화면이 나오면, 기록을 지키기 위해 백업 코드를 먼저 만들어 두세요.</p>
       {!code ? (
         <button className="big-button soft" onClick={makeCode}>
-          📦 백업 코드 만들기
+          백업 코드 만들기
         </button>
       ) : (
         <>
           <textarea className="backup-text" readOnly value={code} rows={4} aria-label="백업 코드" onFocus={(e) => e.currentTarget.select()} />
           <button className="big-button soft" onClick={copy}>
-            📋 복사하기
+            복사하기
           </button>
         </>
       )}

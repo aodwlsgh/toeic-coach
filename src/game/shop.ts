@@ -9,9 +9,9 @@ export type ItemSlot = 'hat' | 'glasses' | 'bg'
 export type ShopItem = { id: string; slot: ItemSlot; name: string; icon: string; price: number }
 
 export const SLOT_LABEL: Record<ItemSlot, string> = {
-  hat: '🎩 머리',
-  glasses: '👓 얼굴',
-  bg: '🖼️ 배경',
+  hat: '머리',
+  glasses: '얼굴',
+  bg: '배경',
 }
 
 /** 상점 물건 (싼 것 → 비싼 것). id는 한 번 정하면 바꾸지 않는다 (산 기록이 id로 저장됨) */

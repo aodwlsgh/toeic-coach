@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import Icon from '../components/Icon'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
 import ConceptCards from '../components/ConceptCards'
@@ -88,9 +89,7 @@ export default function LessonScreen(props: Props) {
   return (
     <main className="screen lesson">
       <header className="lesson-top">
-        <button className="icon-button" onClick={quit} aria-label="그만두기">
-          ✕
-        </button>
+        <button className="icon-button" onClick={quit} aria-label="그만두기"><Icon name="close" /></button>
         <div className="progress" role="progressbar" aria-valuenow={Math.round(progress(session) * 100)}>
           <div className="progress-fill" style={{ width: `${progress(session) * 100}%` }} />
         </div>
@@ -99,25 +98,23 @@ export default function LessonScreen(props: Props) {
             className="icon-button peek-button"
             onClick={() => cardsLesson && setCards({ lesson: cardsLesson, mode: 'peek' })}
             aria-label={cardsLesson?.story ? '이야기 다시 읽기' : '설명 카드 다시 보기'}
-          >
-            📖
-          </button>
+          ><Icon name="book" /></button>
         )}
         {usesHearts ? (
           <span key={hearts} className={`lesson-hearts ${hearts <= 1 ? 'is-low' : ''}`} aria-label={`하트 ${hearts}개`}>
-            ❤️ {hearts}
+            <Icon name="heart" /> {hearts}
           </span>
         ) : kind === 'placement' ? (
           <span className="lesson-hearts recovery" aria-label="수준 진단 테스트: 하트가 줄지 않아요">
-            🧭 진단
+            진단
           </span>
         ) : kind === 'recovery' ? (
           <span className="lesson-hearts recovery" aria-label="하트 충전 중">
-            ❤️ +{session.records.filter((r) => r.ok).length}
+            <Icon name="heart" /> +{session.records.filter((r) => r.ok).length}
           </span>
         ) : (
           <span key={hearts} className="lesson-hearts recovery" aria-label={`복습 중: 틀려도 하트가 줄지 않아요. 하트 ${hearts}개`}>
-            ❤️ {hearts}
+            <Icon name="heart" /> {hearts}
           </span>
         )}
       </header>
@@ -181,7 +178,7 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
       <CoachBubble mood={!feedback ? 'normal' : correct ? 'happy' : 'sad'}>
         {!feedback && (
           <>
-            {isRetry && <span className="retry-tag">🔁 다시 도전</span>}
+            {isRetry && <span className="retry-tag">다시 도전</span>}
             {question.prompt}
           </>
         )}
@@ -189,7 +186,7 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
         {feedback && !correct && (
           <>
             {coachLine}
-            <span className="coach-hint">💡 {question.hint}</span>
+            <span className="coach-hint">힌트: {question.hint}</span>
           </>
         )}
       </CoachBubble>
@@ -240,11 +237,16 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
       <footer className={`action-bar ${feedback ? (correct ? 'is-correct' : 'is-wrong') : ''}`}>
         {feedback && (
           <div className="feedback">
-            <p className="feedback-title">{correct ? '⭕ 정답이에요!' : '❌ 아쉬워요'}</p>
+            <p className="feedback-title">
+              <span className="feedback-mark" aria-hidden="true">
+                <Icon name={correct ? 'check' : 'x'} size={0.8} />
+              </span>
+              {correct ? '정답이에요' : '아쉬워요'}
+            </p>
             {!correct && <p className="feedback-answer">정답: {correctAnswerText(question)}</p>}
             {question.type === 'listen' && (
               <p className="feedback-answer">
-                🎧 {question.audio} = {question.translation}
+                {question.audio} = {question.translation}
               </p>
             )}
             {answerSpeech(question) && (
@@ -254,7 +256,7 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
                 <TappableText text={answerSpeech(question)!} />
               </p>
             )}
-            {answerSpeech(question) && !question.id.startsWith('word:') && <p className="feedback-tip">👆 단어를 누르면 뜻을 보고 단어장에 담을 수 있어요</p>}
+            {answerSpeech(question) && !question.id.startsWith('word:') && <p className="feedback-tip">밑줄 친 단어를 누르면 뜻을 보고 단어장에 담을 수 있어요</p>}
             <p className="feedback-explain">{question.explanation}</p>
           </div>
         )}
@@ -300,7 +302,7 @@ function PassageCard({ passage, reveal }: { passage: Story; reveal: boolean }) {
       ))}
       {reveal && (
         <button type="button" className="text-button passage-toggle" onClick={() => setShowKo((v) => !v)}>
-          {showKo ? '뜻 숨기기' : '👀 한국어 뜻 보기'}
+          {showKo ? '뜻 숨기기' : '한국어 뜻 보기'}
         </button>
       )}
     </div>
@@ -321,10 +323,10 @@ function ListenBox({ audio, reveal }: { audio: string; reveal: boolean }) {
       {supported ? (
         <div className="listen-buttons">
           <button type="button" className="listen-main" onClick={() => speak(audio)} aria-label="다시 듣기">
-            🔊
+           
           </button>
           <button type="button" className="listen-slow" onClick={() => speak(audio, { slow: true })} aria-label="천천히 듣기">
-            🐢
+           
           </button>
         </div>
       ) : (
@@ -336,7 +338,7 @@ function ListenBox({ audio, reveal }: { audio: string; reveal: boolean }) {
         </p>
       ) : (
         <button type="button" className="text-button listen-peek" onClick={() => setShowText(true)}>
-          👀 글자로 보기
+          글자로 보기
         </button>
       )}
     </div>

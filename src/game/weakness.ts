@@ -26,10 +26,10 @@ export type AreaStat = {
 }
 
 export const TYPE_LABEL: Record<Question['type'], string> = {
-  choice: '🔤 뜻·문법 고르기',
-  blank: '✏️ 빈칸 채우기',
-  order: '🧩 순서 맞추기',
-  listen: '🎧 듣고 고르기',
+  choice: '뜻·문법 고르기',
+  blank: '빈칸 채우기',
+  order: '순서 맞추기',
+  listen: '듣고 고르기',
 }
 
 /** 처음 푼 일반 문제 기록만 (오래된 것 → 최근 것) */

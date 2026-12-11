@@ -21,7 +21,7 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
   if (totalAnswers < REPORT_MIN_TOTAL) {
     return (
       <section className="setting-card weak-card">
-        <h2>🩺 약점 리포트</h2>
+        <h2>약점 리포트</h2>
         <p className="small-note weak-wait">
           문제를 {REPORT_MIN_TOTAL}개 이상 풀면 달콩이가 약한 곳을 찾아 줘요. (지금 {totalAnswers}개)
         </p>
@@ -36,13 +36,13 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
   const weakType = weakAreas(typeStats)[0]
   return (
     <section className="setting-card weak-card">
-      <h2>🩺 약점 리포트</h2>
+      <h2>약점 리포트</h2>
       <div className="weak-coach">
         <Dalkong size={56} mood={weak.length ? 'normal' : 'happy'} pose="point" />
         <p>
           {weak.length
             ? `'${weak[0].title}'에서 자주 틀려요. 카드를 다시 보고 같이 연습해 봐요!`
-            : '눈에 띄는 약점이 없어요! 지금처럼만 하면 돼요 👍'}
+            : '눈에 띄는 약점이 없어요! 지금처럼만 하면 돼요'}
         </p>
       </div>
 
@@ -64,11 +64,11 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
                 <div className="weak-buttons">
                   {lesson.cards?.length ? (
                     <button className="big-button soft" onClick={() => onOpenCards(lesson)}>
-                      📖 카드 다시 보기
+                      카드 다시 보기
                     </button>
                   ) : null}
                   <button className="big-button" onClick={() => onPractice(lesson)}>
-                    {bm ? `✏️ 이어서 (${bm.answeredCount}/${bm.total})` : `✏️ 약점 연습 (${Math.min(WEAK_PRACTICE_SIZE, lesson.questions.length)}문제)`}
+                    {bm ? `이어서 (${bm.answeredCount}/${bm.total})` : `약점 연습 (${Math.min(WEAK_PRACTICE_SIZE, lesson.questions.length)}문제)`}
                   </button>
                 </div>
               </li>
@@ -77,7 +77,7 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
         </ul>
       )}
 
-      {strong && <p className="weak-strong">💪 잘하는 곳: {strong.title} ({pct(strong.rate)})</p>}
+      {strong && <p className="weak-strong">잘하는 곳: {strong.title} ({pct(strong.rate)})</p>}
 
       {typeStats.length > 0 && (
         <div className="type-stats">
@@ -89,7 +89,7 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
               <span className="type-pct">{t.total >= 5 ? pct(t.rate) : '–'}</span>
             </div>
           ))}
-          {weakType && <p className="small-note">⚠️ {weakType.title.slice(2).trim()} 문제가 조금 약해요. 리뷰 테스트와 오답노트로 자주 만나 봐요.</p>}
+          {weakType && <p className="small-note">{weakType.title} 문제가 조금 약해요. 리뷰 테스트와 오답노트로 자주 만나 봐요.</p>}
           <p className="small-note">유형마다 최근 20문제로 계산해요. 5문제 미만은 '–'로 보여요.</p>
         </div>
       )}

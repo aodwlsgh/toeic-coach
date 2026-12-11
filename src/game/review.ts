@@ -64,12 +64,12 @@ export function weakCards(cards: Map<string, ReviewCard>): ReviewCard[] {
 /** 화면에 보여 줄 다음 복습 안내 */
 export function scheduleText(card: ReviewCard | undefined, today: string): string {
   if (!card) return ''
-  if (card.due === null) return '🏆 완벽히 외웠어요'
-  if (card.due <= today) return '📅 오늘 복습'
+  if (card.due === null) return '완벽히 외웠어요'
+  if (card.due <= today) return '오늘 복습'
   const [y1, m1, d1] = today.split('-').map(Number)
   const [y2, m2, d2] = card.due.split('-').map(Number)
   const days = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000)
-  return days === 1 ? '📅 내일 복습' : `📅 ${days}일 뒤 복습`
+  return days === 1 ? '내일 복습' : `${days}일 뒤 복습`
 }
 
 /** 칸별 카드 수 (0~4번 칸 + 졸업) */

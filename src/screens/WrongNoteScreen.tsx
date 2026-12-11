@@ -22,12 +22,12 @@ export default function WrongNoteScreen({ save, today, cards, findQuestion, onRe
   return (
     <>
       <div className="page-head">
-        <h1>📒 오답노트</h1>
+        <h1>오답노트</h1>
         <p>{notes.length === 0 ? '아직 틀린 문제가 없어요' : `틀렸던 문제 ${notes.length}개 · 아직 못 맞힌 문제 ${left}개`}</p>
       </div>
       {(left > 0 || bm) && (
         <button className="big-button" onClick={onRetry}>
-          {bm ? `🔁 다시 풀기 이어서 (${bm.answeredCount}/${bm.total})` : `🔁 틀린 문제 다시 풀기 (${Math.min(left, 15)}개)`}
+          {bm ? `다시 풀기 이어서 (${bm.answeredCount}/${bm.total})` : `틀린 문제 다시 풀기 (${Math.min(left, 15)}개)`}
         </button>
       )}
       {notes.length === 0 && (
@@ -42,17 +42,17 @@ export default function WrongNoteScreen({ save, today, cards, findQuestion, onRe
           return (
             <li key={n.q} className="note">
               <div className="note-tags">
-                <span className={n.fixed ? 'tag tag-ok' : 'tag tag-bad'}>{n.fixed ? '✅ 다시 맞혔어요' : '🔁 다시 도전!'}</span>
+                <span className={n.fixed ? 'tag tag-ok' : 'tag tag-bad'}>{n.fixed ? '다시 맞혔어요' : '다시 도전!'}</span>
                 <span className="tag">틀린 횟수 {n.wrong}번</span>
                 <span className="tag tag-plan">{scheduleText(cards.get(n.q), today)}</span>
               </div>
               <NoteBody q={q} />
               {answerSpeech(q) && (
                 <p className="note-tap">
-                  🔤 <TappableText text={answerSpeech(q)!} />
+                  <TappableText text={answerSpeech(q)!} />
                 </p>
               )}
-              <p className="note-explain">💡 {q.explanation}</p>
+              <p className="note-explain">{q.explanation}</p>
             </li>
           )
         })}
@@ -98,7 +98,7 @@ function NoteBody({ q }: { q: Question }) {
       return (
         <>
           <p className="note-main">
-            🎧 <b>{q.audio}</b> → <span className="note-answer">{q.choices[q.answer]}</span>
+            <b>{q.audio}</b> → <span className="note-answer">{q.choices[q.answer]}</span>
           </p>
           <p className="note-trans">{q.translation}</p>
         </>

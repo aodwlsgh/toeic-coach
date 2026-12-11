@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from './Icon'
 import type { CardExample, ConceptCard, Lesson, PartTag } from '../content/types'
 import { speak, speechSupported } from '../sound/speech'
 import CoachBubble from './CoachBubble'
@@ -37,9 +38,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
   return (
     <main className={`screen cards-screen is-${mode}`}>
       <header className="lesson-top">
-        <button className="icon-button" onClick={mode === 'start' ? onQuit : onDone} aria-label={mode === 'start' ? '그만두기' : '설명 닫기'}>
-          ✕
-        </button>
+        <button className="icon-button" onClick={mode === 'start' ? onQuit : onDone} aria-label={mode === 'start' ? '그만두기' : '설명 닫기'}><Icon name="close" /></button>
         <ol className="card-dots" aria-label={`설명 카드 ${cards.length}장 중 ${index + 1}번째`}>
           {cards.map((_, i) => (
             <li key={i} className={i === index ? 'is-now' : i < index ? 'is-done' : ''} />
@@ -52,7 +51,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
 
       {index === 0 && (
         <CoachBubble mood="happy">
-          {mode === 'start' ? lesson.intro : mode === 'peek' ? '설명을 다시 볼까요? 천천히 읽어 봐요 📖' : `「${lesson.title}」 개념을 다시 훑어봐요! 📖`}
+          {mode === 'start' ? lesson.intro : mode === 'peek' ? '설명을 다시 볼까요? 천천히 읽어 봐요' : `「${lesson.title}」 개념을 다시 훑어봐요!`}
         </CoachBubble>
       )}
 
@@ -65,7 +64,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
           </button>
         )}
         <button className="big-button" onClick={() => (last ? onDone() : go(index + 1))} autoFocus>
-          {!last ? '다음' : mode === 'start' ? '문제 풀러 가기 ✏️' : mode === 'peek' ? '문제로 돌아가기' : '다 봤어요 ✅'}
+          {!last ? '다음' : mode === 'start' ? '문제 풀러 가기' : mode === 'peek' ? '문제로 돌아가기' : '다 봤어요'}
         </button>
       </footer>
     </main>
@@ -98,7 +97,7 @@ function CardView({ card }: { card: ConceptCard }) {
               <button type="button" className="chip-button" onClick={() => speak(c.en)} aria-label={`${c.en} 듣기 (${c.ko})`}>
                 <span className="chip-en" lang="en">
                   {c.en}
-                  {speechSupported() && <span className="chip-speak" aria-hidden="true"> 🔊</span>}
+                  {speechSupported() && <span className="chip-speak" aria-hidden="true"><Icon name="speaker" size={0.85} /></span>}
                 </span>
                 <span className="chip-ko">{c.ko}</span>
               </button>
@@ -134,7 +133,7 @@ function CardView({ card }: { card: ConceptCard }) {
             <li key={ex.en} className={`concept-example ${ex.wrong ? 'is-wrong' : ''}`}>
               {(hasWrong || ex.wrong) && (
                 <span className="example-mark" aria-label={ex.wrong ? '틀린 문장' : '맞는 문장'}>
-                  {ex.wrong ? '❌' : '✅'}
+                  <Icon name={ex.wrong ? 'x' : 'check'} />
                 </span>
               )}
               <div className="example-text">
@@ -161,7 +160,7 @@ function CardView({ card }: { card: ConceptCard }) {
         </p>
       )}
 
-      {card.tip && <p className="concept-tip">💡 {card.tip}</p>}
+      {card.tip && <p className="concept-tip">{card.tip}</p>}
     </article>
   )
 }
