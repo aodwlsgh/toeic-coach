@@ -47,6 +47,8 @@ import LearnScreen from './screens/LearnScreen'
 import StoryReader from './components/StoryReader'
 import MyScreen from './screens/MyScreen'
 import ReviewScreen from './screens/ReviewScreen'
+import SpeakScreen from './screens/SpeakScreen'
+import { pickSpeakSentences } from './game/speaking'
 import WrongNoteScreen from './screens/WrongNoteScreen'
 import WordsScreen from './screens/WordsScreen'
 import WordSheet from './components/WordSheet'
@@ -72,6 +74,7 @@ type Screen =
   | { name: 'hearts-out' }
   | { name: 'cards'; lessonId: string; from?: Tab }
   | { name: 'shop'; from: Tab }
+  | { name: 'speak'; sentences: string[]; from: Tab }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
@@ -371,6 +374,11 @@ export default function App() {
   const todayKey = () => dayKey(new Date())
   const startQuest = () => play('quest', () => buildDailyQuest(pool, saveRef.current.history, Math.random, todayKey()))
   const startRecovery = () => play('recovery', () => buildRecoveryQuest(pool, saveRef.current.history, todayKey()))
+  const speakSentences = useMemo(() => pickSpeakSentences(pool, 999, () => 0.5), [pool])
+  const startSpeak = () => {
+    unlockSpeech()
+    setScreen({ name: 'speak', sentences: pickSpeakSentences(pool, 5, Math.random), from: 'review' })
+  }
   const startReview = () => play('review', () => buildReviewQuest(pool, saveRef.current.history, todayKey()))
   const startRetry = () => play('retry', () => buildWrongRetryQuest(pool, saveRef.current.history))
   const startWeak = (lesson: Lesson) => play('weak', () => buildWeakPractice(lesson.questions, saveRef.current.history), lesson.id)
@@ -502,6 +510,8 @@ export default function App() {
                 dueCount={dueCount}
                 cards={cards}
                 onStartReview={startReview}
+                speakCount={speakSentences.length}
+                onStartSpeak={startSpeak}
                 report={
                   <WeakReport
                     save={save}
@@ -559,6 +569,8 @@ export default function App() {
             <ConceptCards lesson={lesson} mode="browse" onDone={back} onQuit={back} />
           )
         })()}
+      {screen.name === 'speak' && <SpeakScreen sentences={screen.sentences} onClose={() => goHome(screen.from)} />}
+
       {screen.name === 'shop' && (
         <ShopScreen
           save={save}

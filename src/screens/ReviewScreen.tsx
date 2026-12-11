@@ -10,6 +10,9 @@ type Props = {
   dueCount: number
   cards: Map<string, ReviewCard>
   onStartReview: () => void
+  /** 따라 말할 수 있는 문장 수 (0이면 버튼 대신 안내) */
+  speakCount: number
+  onStartSpeak: () => void
   /** 약점 리포트 (기억 상자 위에 보여 줌) */
   report?: ReactNode
 }
@@ -17,7 +20,7 @@ type Props = {
 const BOX_LABELS = ['1일', '3일', '7일', '14일', '30일']
 
 /** 리뷰 테스트: 복습 날이 된 문제 풀기 + 기억 상자 */
-export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, report }: Props) {
+export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, speakCount, onStartSpeak, report }: Props) {
   const bm = save.bookmarks.review
   const counts = boxCounts(cards)
   const upcoming = [...cards.values()].filter((c) => c.due !== null && c.due > today).map((c) => c.due!)
@@ -53,6 +56,19 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
           </p>
         </div>
       )}
+
+      <section className="mission-card speak-entry">
+        <p className="mission-label">🗣️ 따라 말하기</p>
+        <h2>배운 문장 5개 소리 내어 말하기</h2>
+        <p className="mission-sub">🎤를 누르고 말하면 달콩이가 알아들은 단어를 초록색으로 보여 줘요. 하트는 줄지 않아요.</p>
+        {speakCount > 0 ? (
+          <button className="big-button" onClick={onStartSpeak}>
+            말하기 시작 <span aria-hidden="true">›</span>
+          </button>
+        ) : (
+          <p className="small-note">레슨을 하나 풀면 그 문장으로 말하기 연습을 할 수 있어요.</p>
+        )}
+      </section>
 
       {report}
 

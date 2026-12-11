@@ -1,3 +1,4 @@
+import MicTest from '../components/MicTest'
 import { useEffect, useState } from 'react'
 import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
@@ -75,6 +76,8 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
         <Switch label="🐢 천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
         <VoiceCheck chosen={save.settings.voice} onChoose={onChooseVoice} />
       </section>
+
+      <MicTest installed={installed} />
 
       <BackupPanel save={save} onBackedUp={onBackedUp} onRestore={onRestore} canUndo={canUndoRestore} onUndo={onUndoRestore} />
 
