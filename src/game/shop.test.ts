@@ -32,22 +32,22 @@ describe('사기 / 입기', () => {
   })
 
   it('같은 물건을 두 번 살 수 없다', () => {
-    const r = buyItem(rich(1000), 'hat-cap')
+    const r = buyItem(rich(1000), 'hat-phones')
     if (!r.ok) throw new Error()
-    expect(buyItem(r.save, 'hat-cap')).toEqual({ ok: false, reason: 'owned' })
+    expect(buyItem(r.save, 'hat-phones')).toEqual({ ok: false, reason: 'owned' })
   })
 
   it('같은 칸(머리)은 하나만 입는다, 다시 누르면 벗는다', () => {
     let s = rich(5000)
-    for (const id of ['hat-cap', 'hat-crown', 'glasses-round']) {
+    for (const id of ['hat-phones', 'hat-crown', 'glasses-round']) {
       const r = buyItem(s, id)
       if (!r.ok) throw new Error(id)
       s = r.save
     }
     expect(currentLook(s)).toEqual({ hat: 'hat-crown', glasses: 'glasses-round' })
-    s = toggleEquip(s, 'hat-cap')
-    expect(currentLook(s).hat).toBe('hat-cap')
-    s = toggleEquip(s, 'hat-cap')
+    s = toggleEquip(s, 'hat-phones')
+    expect(currentLook(s).hat).toBe('hat-phones')
+    s = toggleEquip(s, 'hat-phones')
     expect(currentLook(s).hat).toBeUndefined()
   })
 
@@ -68,6 +68,16 @@ describe('사기 / 입기', () => {
   it('달콩이 자세마다 쓰는 표정 그림이 모두 있다', () => {
     const need = ['front-normal', 'front-happy', 'front-sad', 'point-normal', 'point-happy', 'point-sad', 'shop-happy', 'cheer-happy']
     for (const n of need) expect(`otter-${n}` in manifest, n).toBe(true)
+  })
+})
+
+describe('없어진 물건', () => {
+  it('파란 모자를 샀던 사람은 듣기 헤드폰을 대신 갖고, 조개는 그대로', () => {
+    const s = { ...rich(1000), shop: { spent: 80, owned: ['hat-cap', 'glasses-round'], equipped: { hat: 'hat-cap', glasses: 'glasses-round' } } }
+    expect(currentLook(s)).toEqual({ hat: 'hat-phones', glasses: 'glasses-round' })
+    expect(shellBalance(s)).toBe(20)
+    expect(buyItem(s, 'hat-phones')).toEqual({ ok: false, reason: 'owned' })
+    expect(currentLook(toggleEquip(s, 'hat-phones'))).toEqual({ glasses: 'glasses-round' })
   })
 })
 

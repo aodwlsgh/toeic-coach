@@ -18,7 +18,7 @@ export const SLOT_LABEL: Record<ItemSlot, string> = {
 export const SHOP_ITEMS: ShopItem[] = [
   { id: 'hat-flower', slot: 'hat', name: '노란 꽃핀', icon: '🌼', price: 30 },
   { id: 'hat-ribbon', slot: 'hat', name: '분홍 리본', icon: '🎀', price: 40 },
-  { id: 'hat-cap', slot: 'hat', name: '파란 모자', icon: '🧢', price: 80 },
+  { id: 'hat-phones', slot: 'hat', name: '듣기 헤드폰', icon: '🎧', price: 80 },
   { id: 'hat-grad', slot: 'hat', name: '토익 합격 학사모', icon: '🎓', price: 150 },
   { id: 'hat-crown', slot: 'hat', name: '반짝 왕관', icon: '👑', price: 250 },
   { id: 'glasses-round', slot: 'glasses', name: '동그란 안경', icon: '👓', price: 50 },
@@ -34,8 +34,16 @@ export type Look = Partial<Record<ItemSlot, string>>
 /** bonus: 단계 완료 선물로 받은 조개 */
 export type ShopState = { spent: number; owned: string[]; equipped: Look; bonus?: number }
 
+/** 없어진 물건 → 대신 주는 물건 (산 사람이 조개를 잃지 않게). 파란 모자(v0.19.2까지) → 듣기 헤드폰 */
+const RETIRED: Record<string, string> = { 'hat-cap': 'hat-phones' }
+
 export function shopState(save: SaveData): ShopState {
-  return save.shop ?? { spent: 0, owned: [], equipped: {} }
+  const shop = save.shop ?? { spent: 0, owned: [], equipped: {} }
+  if (!shop.owned.some((id) => id in RETIRED)) return shop
+  const swap = (id: string) => RETIRED[id] ?? id
+  const equipped: Look = {}
+  for (const [slot, id] of Object.entries(shop.equipped) as [ItemSlot, string][]) equipped[slot] = swap(id)
+  return { ...shop, owned: [...new Set(shop.owned.map(swap))], equipped }
 }
 
 /** 지금까지 모은 조개 (XP에서 계산) */

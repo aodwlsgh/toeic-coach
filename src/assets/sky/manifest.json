@@ -39,14 +39,6 @@
    0.9475
   ]
  },
- "acc-cheer-hat-cap": {
-  "w": 480,
-  "h": 480,
-  "anchor": [
-   0.4923,
-   0.9475
-  ]
- },
  "acc-cheer-hat-crown": {
   "w": 480,
   "h": 480,
@@ -64,6 +56,14 @@
   ]
  },
  "acc-cheer-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-cheer-hat-phones": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -103,14 +103,6 @@
    0.9475
   ]
  },
- "acc-front-hat-cap": {
-  "w": 480,
-  "h": 480,
-  "anchor": [
-   0.4923,
-   0.9475
-  ]
- },
  "acc-front-hat-crown": {
   "w": 480,
   "h": 480,
@@ -128,6 +120,14 @@
   ]
  },
  "acc-front-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-phones": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -167,14 +167,6 @@
    0.9475
   ]
  },
- "acc-point-hat-cap": {
-  "w": 480,
-  "h": 480,
-  "anchor": [
-   0.4923,
-   0.9475
-  ]
- },
  "acc-point-hat-crown": {
   "w": 480,
   "h": 480,
@@ -192,6 +184,14 @@
   ]
  },
  "acc-point-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-phones": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -231,14 +231,6 @@
    0.9475
   ]
  },
- "acc-shop-hat-cap": {
-  "w": 480,
-  "h": 480,
-  "anchor": [
-   0.4923,
-   0.9475
-  ]
- },
  "acc-shop-hat-crown": {
   "w": 480,
   "h": 480,
@@ -256,6 +248,14 @@
   ]
  },
  "acc-shop-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-phones": {
   "w": 480,
   "h": 480,
   "anchor": [

@@ -12,10 +12,36 @@ const C = {
   shell: '#f58fab',
 }
 
+/** 털결: 짧은 선을 잔뜩 그린 그림을 울퉁불퉁 지도(bump)로 써서 털 느낌을 낸다 */
+let FUR_BUMP = null
+function furBump() {
+  if (FUR_BUMP) return FUR_BUMP
+  const c = document.createElement('canvas')
+  c.width = c.height = 512
+  const x = c.getContext('2d')
+  x.fillStyle = '#808080'
+  x.fillRect(0, 0, 512, 512)
+  let seed = 7
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  for (let i = 0; i < 9000; i++) {
+    const px = rnd() * 512, py = rnd() * 512, len = 3 + rnd() * 6, a = Math.PI / 2 + (rnd() - 0.5) * 0.7
+    const v = 90 + rnd() * 90
+    x.strokeStyle = `rgb(${v},${v},${v})`
+    x.lineWidth = 0.8 + rnd() * 0.9
+    x.beginPath()
+    x.moveTo(px, py)
+    x.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len)
+    x.stroke()
+  }
+  FUR_BUMP = new THREE.CanvasTexture(c)
+  FUR_BUMP.wrapS = FUR_BUMP.wrapT = THREE.RepeatWrapping
+  FUR_BUMP.repeat.set(3, 3)
+  return FUR_BUMP
+}
 const fur = (color) =>
-  new THREE.MeshPhysicalMaterial({ color, roughness: 0.72, sheen: 0.55, sheenColor: new THREE.Color('#c08a64'), sheenRoughness: 0.5 })
+  new THREE.MeshPhysicalMaterial({ color, roughness: 0.74, sheen: 0.55, sheenColor: new THREE.Color('#c08a64'), sheenRoughness: 0.5, bumpMap: furBump(), bumpScale: 1.2 })
 const creamM = () =>
-  new THREE.MeshPhysicalMaterial({ color: C.cream, roughness: 0.75, sheen: 1, sheenColor: new THREE.Color('#fff4e6'), sheenRoughness: 0.5 })
+  new THREE.MeshPhysicalMaterial({ color: C.cream, roughness: 0.78, sheen: 1, sheenColor: new THREE.Color('#fff4e6'), sheenRoughness: 0.5, bumpMap: furBump(), bumpScale: 0.8 })
 const gloss = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ...extra })
 
 const HEAD = { c: new THREE.Vector3(0, 2.86, 0.05), r: new THREE.Vector3(1.38, 1.2, 1.24) }
@@ -116,6 +142,34 @@ export function posedAccessory(item, poseName = 'front', faceYaw = 0) {
   return g
 }
 
+function smooth(e0, e1, x) {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
+  return t * t * (3 - 2 * t)
+}
+/** 몸통 공: 앞쪽 배 부분(타원)만 크림색으로 부드럽게 물들인다 */
+function bellyBody(g, mat, r, pos, scale) {
+  const geo = new THREE.SphereGeometry(r, 64, 44)
+  const P = geo.attributes.position, cols = []
+  const brown = new THREE.Color(C.fur), cream = new THREE.Color(C.cream), c = new THREE.Color()
+  for (let i = 0; i < P.count; i++) {
+    const nx = P.getX(i) / r, ny = P.getY(i) / r, nz = P.getZ(i) / r
+    const x = pos[0] + P.getX(i) * scale[0], y = pos[1] + P.getY(i) * scale[1]
+    const d = Math.pow(x / 0.56, 2) + Math.pow((y - 1.0) / 0.62, 2)
+    const w = (1 - smooth(0.7, 1.0, d)) * smooth(0.25, 0.55, nz)
+    void nx
+    void ny
+    c.copy(brown).lerp(cream, w)
+    cols.push(c.r, c.g, c.b)
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3))
+  const m = new THREE.Mesh(geo, mat)
+  m.position.set(...pos)
+  m.scale.set(...scale)
+  m.castShadow = m.receiveShadow = true
+  g.add(m)
+  return m
+}
+
 /** 달콩이 몸 + 얼굴. mood: normal | happy | sad */
 export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   const pose = POSES[poseName]
@@ -124,13 +178,32 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   const dark = gloss(C.dark)
   const white = new THREE.MeshBasicMaterial({ color: '#ffffff' })
 
-  // 꼬리 (뒤쪽, 오른쪽으로 말림)
-  const tail = [[0.55, 0.42, -0.75, 0.42], [0.95, 0.3, -0.85, 0.34], [1.3, 0.22, -0.7, 0.26], [1.52, 0.18, -0.45, 0.19]]
-  for (const [x, y, z, r] of tail) sphere(g, r, FD, [x, y, z], [1, 0.85, 1])
+  // 꼬리: 진짜 수달처럼 뿌리는 굵고 끝으로 갈수록 가늘어지는 일자 꼬리 (뒤쪽 바닥에 쭉 뻗음)
+  {
+    const L = 2.0
+    const prof = []
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24
+      const r = 0.36 * Math.pow(1 - t, 0.75) * (1 - Math.pow(1 - t, 14) * 0.08) + 0.045
+      prof.push(new THREE.Vector2(r, t * L))
+    }
+    prof.unshift(new THREE.Vector2(0, -0.02))
+    prof.push(new THREE.Vector2(0, L + 0.05))
+    const tg = new THREE.LatheGeometry(prof, 40)
+    const tail = new THREE.Mesh(tg, FD)
+    tail.scale.set(1, 1, 0.82)
+    const dir = new THREE.Vector3(0.82, -0.12, -0.56).normalize()
+    tail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir)
+    tail.position.set(0.32, 0.5, -0.5)
+    tail.castShadow = tail.receiveShadow = true
+    g.add(tail)
+  }
   // 몸 (배 아래가 통통한 서양배 모양)
-  sphere(g, 1.0, F, [0, 1.32, -0.02], [1.0, 1.08, 0.92])
-  sphere(g, 0.98, F, [0, 0.86, 0], [1.1, 0.78, 0.98])
-  sphere(g, 0.82, CR, [0, 1.08, 0.42], [0.92, 1.15, 0.62])
+  // 배는 따로 붙이지 않고 몸 색을 부드럽게 크림색으로 물들인다 (경계가 자연스럽게)
+  const BODY = fur('#ffffff')
+  BODY.vertexColors = true
+  bellyBody(g, BODY, 1.0, [0, 1.32, -0.02], [1.0, 1.08, 0.92])
+  bellyBody(g, BODY, 0.98, [0, 0.86, 0], [1.1, 0.78, 0.98])
   // 발 + 발바닥 점
   for (const s of [-1, 1]) {
     sphere(g, 0.34, FL, [s * 0.5, 0.18, 0.55], [1.0, 0.55, 1.32])
@@ -158,6 +231,13 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     for (let k = 0; k < 3; k++) {
       const w = onHead(s * (0.38 + k * 0.1), 2.58 - (k % 2) * 0.08, 0.16)
       sphere(H, 0.025, fur('#6b4a35'), w.p, [1, 1, 1], 12)
+    }
+    // 수염: 볼에서 바깥으로 뻗은 가는 털 3가닥
+    const whiskerM = new THREE.MeshPhysicalMaterial({ color: '#fbf3ea', roughness: 0.5 })
+    for (let k = 0; k < 3; k++) {
+      const from = onHead(s * 0.62, 2.62 - k * 0.09, 0.12).p
+      const to = from.clone().add(new THREE.Vector3(s * 0.62, 0.1 - k * 0.12, -0.05 + k * 0.02))
+      limb(H, whiskerM, from.toArray(), to.toArray(), 0.012)
     }
   }
   sphere(H, 0.36, CR, onHead(0, 2.34, -0.2).p, [1.1, 0.8, 0.85])
@@ -238,6 +318,8 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     limb(g, F, sh, paw, 0.2)
     const pw = sphere(g, 0.22, FL, paw, [1, 1, 1])
     pw.scale.set(1, 1.05, 0.9)
+    // 손바닥 젤리 (분홍빛)
+    sphere(g, 0.09, new THREE.MeshPhysicalMaterial({ color: '#d98b7a', roughness: 0.6 }), new THREE.Vector3(...paw).add(new THREE.Vector3(0, 0, 0.18)), [1, 1, 0.5], 16)
   }
   const sh = scallop()
   if (arms === 'hold') {
@@ -320,33 +402,53 @@ function skullEdge(a, out = 0) {
   v.applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt)
   return v.add(HEAD.c)
 }
-function cap() {
+/** 듣기 헤드폰 (토익 듣기 공부용!) */
+function headphones() {
   const g = new THREE.Group()
-  const blue = new THREE.MeshPhysicalMaterial({ color: '#2f6fd0', roughness: 0.62, sheen: 0.4, sheenColor: new THREE.Color('#8fc0ff'), side: THREE.DoubleSide })
-  g.add(skullCap(blue))
-  // 모자 조각 사이 바느질 선
-  const seamM = new THREE.MeshPhysicalMaterial({ color: '#2459a8', roughness: 0.7 })
-  for (const a of [-0.9, 0, 0.9]) {
-    const curve = new THREE.CatmullRomCurve3(
-      Array.from({ length: 12 }, (_, i) => {
-        const t = (i / 11) * SKULL.polar
-        const v = new THREE.Vector3(Math.sin(a) * Math.sin(t) * HEAD.r.x * SKULL.scale[0] * 1.004, Math.cos(t) * HEAD.r.y * SKULL.scale[1] * 1.004, Math.cos(a) * Math.sin(t) * HEAD.r.z * SKULL.scale[2] * 1.004)
-        return v.applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt).add(HEAD.c)
-      }),
-    )
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.022, 6), seamM))
+  const shellM = gloss('#7fd6c2', { roughness: 0.32, clearcoat: 0.8 })
+  const whiteM = gloss('#fffaf2', { roughness: 0.35, clearcoat: 0.6 })
+  const cushionM = new THREE.MeshPhysicalMaterial({ color: '#ffe3c8', roughness: 0.8, sheen: 0.6, sheenColor: new THREE.Color('#fff4e6') })
+  // 머리띠: 머리 위를 넘어가는 둥근 띠 (귀 뒤쪽으로)
+  const a = 1.52, b = 1.36, zc = -0.22
+  const pts = []
+  for (let i = 0; i <= 40; i++) {
+    const t = 0.06 * Math.PI + (i / 40) * 0.88 * Math.PI
+    pts.push(new THREE.Vector3(Math.cos(t) * a, HEAD.c.y + Math.sin(t) * b, zc))
   }
-  // 앞챙: 납작한 반달, 앞쪽으로 살짝 숙임
-  const front = skullEdge(0)
-  const brim = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 16), gloss('#2a62bd', { roughness: 0.4, clearcoat: 0.4 }))
-  brim.scale.set(0.92, 0.05, 0.72)
-  brim.position.set(0, front.y - 0.03, front.z - 0.05)
-  brim.rotation.x = 0.16
-  brim.castShadow = true
-  g.add(brim)
-  // 꼭대기 단추
-  const top = new THREE.Vector3(0, HEAD.r.y * SKULL.scale[1], 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt).add(HEAD.c)
-  sphere(g, 0.12, blue, top, [1, 0.55, 1], 20)
+  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.085, 16), whiteM)
+  band.scale.set(1, 1, 1.5)
+  band.position.z = zc * -0.5
+  g.add(band)
+  // 귀덮개 두 개
+  for (const s of [-1, 1]) {
+    const cup = new THREE.Group()
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.4, 0.26, 48), shellM)
+    body.rotation.z = Math.PI / 2
+    cup.add(body)
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shellM)
+    cap.scale.set(1, 0.35, 1)
+    cap.rotation.z = -s * Math.PI / 2
+    cap.position.x = s * 0.13
+    cup.add(cap)
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.1, 16, 48), cushionM)
+    ring.rotation.y = Math.PI / 2
+    ring.position.x = -s * 0.15
+    cup.add(ring)
+    const cloth = new THREE.Mesh(new THREE.CircleGeometry(0.34, 40), new THREE.MeshPhysicalMaterial({ color: '#e7c9ab', roughness: 0.9, side: THREE.DoubleSide }))
+    cloth.rotation.y = Math.PI / 2
+    cloth.position.x = -s * 0.12
+    cup.add(cloth)
+    // 가운데 작은 음표 장식
+    sphere(cup, 0.1, whiteM, [s * 0.27, 0, 0], [0.5, 1, 1], 20)
+    cup.position.set(s * 1.5, 2.92, -0.08)
+    cup.rotation.y = s * 0.12
+    g.add(cup)
+    // 띠와 귀덮개를 잇는 연결 고리
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.3, 4, 12), whiteM)
+    arm.position.set(s * 1.52, 3.3, -0.14)
+    g.add(arm)
+  }
+  g.traverse((m) => m.isMesh && (m.castShadow = true))
   return g
 }
 function gradCap() {
@@ -460,7 +562,7 @@ function glasses(kind) {
 export const ACCESSORIES = {
   'hat-flower': flowerPin,
   'hat-ribbon': ribbon,
-  'hat-cap': cap,
+  'hat-phones': headphones,
   'hat-grad': gradCap,
   'hat-crown': crown,
   'glasses-round': () => glasses('round'),
