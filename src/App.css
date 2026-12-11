@@ -495,96 +495,6 @@
 }
 
 /* 학습 지도 */
-.map {
-  width: 100%;
-  max-width: 400px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.map-stage-title {
-  margin: 16px 0 4px;
-  padding: 10px 14px;
-  border-radius: calc(16px * var(--round));
-  background: var(--accent-softer);
-  font-size: 1.1rem;
-}
-
-.map-unit-title {
-  margin: 12px 0 6px;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-.map-nodes {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.map-node-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.map-node-wrap.offset-0 {
-  transform: translateX(0);
-}
-.map-node-wrap.offset-1 {
-  transform: translateX(40px);
-}
-.map-node-wrap.offset-2 {
-  transform: translateX(0);
-}
-.map-node-wrap.offset-3 {
-  transform: translateX(-40px);
-}
-
-.map-node {
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 50%;
-  font-size: 1.7rem;
-  font-family: inherit;
-}
-
-.map-node.is-current {
-  background: var(--accent);
-  box-shadow: 0 calc(6px * var(--depth)) 0 var(--accent-dark);
-  color: var(--on-accent);
-  animation: pulse 1.6s ease-in-out infinite;
-}
-
-.map-node.is-done {
-  background: var(--gold);
-  box-shadow: 0 calc(6px * var(--depth)) 0 var(--gold-dark);
-}
-
-.map-node.is-locked,
-.map-node.is-soon {
-  background: var(--track);
-  box-shadow: 0 calc(6px * var(--depth)) 0 var(--track-dark);
-  color: var(--muted);
-}
-
-.map-node.is-soon {
-  border: 3px dashed var(--dashed);
-  box-shadow: none;
-  font-size: 1.4rem;
-}
-
-.map-node-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
 @keyframes pulse {
   50% {
     transform: scale(1.07);
@@ -678,13 +588,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .confetti,
-  .map-node.is-current {
+  .confetti {
     display: none;
     animation: none;
-  }
-  .map-node.is-current {
-    display: grid;
   }
 }
 
@@ -726,16 +632,6 @@
   white-space: nowrap;
 }
 
-/* 책갈피 (이어 풀기) */
-
-.map-node-resume {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--accent-ink);
-}
 
 /* ===== v0.4 새 홈 화면 (탭 메뉴) ===== */
 .main-screen {
@@ -1189,6 +1085,8 @@
 .road-name {
   font-size: 0.78rem;
   line-height: 1.25;
+  word-break: keep-all;
+  text-wrap: balance;
   color: var(--navy-ink);
 }
 
@@ -2039,19 +1937,6 @@
   flex: none;
 }
 
-/* 학습 지도: 끝낸 레슨의 카드 보기 버튼 */
-.map-node-cards {
-  margin-top: 2px;
-  padding: 6px 12px;
-  min-height: 36px;
-  border: 2px solid var(--pos-noun-bg);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--pos-noun);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
 
 /* ===== Phase 6 소리 ===== */
 .speak-button {
@@ -2967,16 +2852,6 @@ button.hero-art {
   color: var(--muted-strong);
   line-height: 1.45;
 }
-.map-node.is-open {
-  background: var(--surface);
-  color: var(--accent-ink);
-  border: 3px dashed var(--accent);
-}
-.map-node-skip {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--muted-strong);
-}
 @media (prefers-reduced-motion: reduce) {
   .stage-clear {
     animation: none;
@@ -3211,4 +3086,670 @@ select {
   display: block;
   margin-top: 6px;
   overflow-wrap: anywhere;
+}
+
+/* ═════ 학습 지도: 하늘 섬 (v0.18) ═════ */
+.main-screen.is-sky {
+  background: linear-gradient(180deg, #86cbff 0%, #b5e0ff 30%, #d9f0ff 70%, #eef8ff 100%);
+  overflow-x: hidden;
+}
+.sky-world {
+  position: relative;
+  width: calc(100% + 40px);
+  margin: 0 -20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+}
+
+/* 위: 달콩이 + 말풍선 */
+.sky-hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px 14px 0;
+}
+.sky-hero-otter {
+  position: relative;
+  flex: none;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sky-hero-otter .dalkong {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -26px;
+}
+.sky-hero-island {
+  width: 118px;
+  height: auto;
+}
+.sky-bubble {
+  position: relative;
+  flex: 1;
+  margin-bottom: 52px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff8ec;
+  border: 2px solid #f1dcc0;
+  box-shadow: 0 6px 16px rgba(40, 90, 140, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sky-bubble::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 18px;
+  border: 8px solid transparent;
+  border-right-color: #fff8ec;
+}
+.sky-bubble b {
+  font-size: 1.05rem;
+  color: #6b3d15;
+}
+.sky-bubble span {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* 나무 팻말 */
+.wood-sign {
+  position: relative;
+  margin: -34px 14px 0;
+  padding: 12px 16px 12px;
+  border-radius: 14px;
+  background: repeating-linear-gradient(180deg, #b9773f 0 22px, #a8692f 22px 24px), #b9773f;
+  border: 3px solid #7d4a1f;
+  box-shadow: 0 5px 0 #6a3d18, 0 10px 18px rgba(60, 30, 10, 0.25);
+  color: #fff7e8;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 2;
+}
+.wood-sign::before,
+.wood-sign::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6a3d18;
+}
+.wood-sign::before {
+  left: 8px;
+}
+.wood-sign::after {
+  right: 8px;
+}
+.wood-step {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffd9a8;
+}
+.wood-sign b {
+  font-size: 1.3rem;
+  text-shadow: 0 2px 0 #6a3d18;
+}
+.wood-sign > span:last-child {
+  font-size: 0.85rem;
+  color: #ffeccf;
+}
+.sky-all {
+  align-self: flex-end;
+  margin: 2px 14px 0;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(40, 60, 80, 0.72);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.sky-world .placement-card {
+  width: auto;
+  margin: 4px 14px 0;
+}
+
+/* 지도 */
+.sky-map {
+  position: relative;
+  width: 100%;
+}
+.sky-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky-path,
+.sky-path-glow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.sky-path {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 5;
+  stroke-dasharray: 2 12;
+}
+.sky-path-glow {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 14;
+}
+.is-done > .sky-path {
+  stroke: #ffd54f;
+  stroke-dasharray: 10 8;
+}
+.is-done > .sky-path-glow {
+  stroke: rgba(255, 213, 79, 0.45);
+}
+
+/* 배경 장식 */
+.cloud {
+  position: absolute;
+  width: 110px;
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.cloud.c1 {
+  top: 4%;
+  left: -24px;
+}
+.cloud.c2 {
+  top: 38%;
+  right: -30px;
+  width: 140px;
+  opacity: 0.75;
+}
+.cloud.c3 {
+  top: 72%;
+  left: -40px;
+  width: 130px;
+  opacity: 0.7;
+}
+.sky-far {
+  position: absolute;
+  width: 86px;
+  opacity: 0.55;
+  filter: saturate(0.8);
+  pointer-events: none;
+}
+.sky-far .island {
+  width: 100%;
+  height: auto;
+}
+.sky-far.f1 {
+  top: 22%;
+  right: -22px;
+}
+.sky-far.f2 {
+  top: 58%;
+  left: -26px;
+  width: 70px;
+}
+.sky-fall {
+  position: absolute;
+  left: 44%;
+  top: 70%;
+  width: 10px;
+  height: 90px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(180, 225, 255, 0));
+}
+
+/* 맨 위: 성 + 선물 상자 */
+.sky-goal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+}
+.castle {
+  position: absolute;
+  right: 8px;
+  top: -4px;
+  width: 104px;
+  height: auto;
+}
+.sky-chest {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  width: 172px;
+  padding: 26px 10px 10px;
+  border-radius: 18px;
+  background: #fff8ec;
+  border: 3px solid #ffcf66;
+  box-shadow: 0 0 0 6px rgba(255, 213, 79, 0.25), 0 8px 18px rgba(40, 90, 140, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.sky-chest-ribbon {
+  position: absolute;
+  top: -14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ffcf40;
+  color: #6b3d15;
+  font-weight: 900;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.sky-chest-icon {
+  position: absolute;
+  top: -2px;
+  left: -18px;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+}
+.sky-chest-text b {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.sky-chest.is-open {
+  border-color: #8fdc63;
+  box-shadow: 0 0 0 6px rgba(143, 220, 99, 0.25), 0 8px 18px rgba(40, 90, 140, 0.18);
+}
+.sky-chest.is-open .sky-chest-ribbon {
+  background: #8fdc63;
+}
+
+/* 레슨 섬 하나 */
+.sky-node {
+  position: absolute;
+  width: 156px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sky-node .island {
+  width: 150px;
+  height: auto;
+  margin-top: 30px;
+  filter: drop-shadow(0 10px 10px rgba(40, 90, 140, 0.18));
+}
+.island.is-locked {
+  filter: grayscale(0.55) brightness(1.05) drop-shadow(0 10px 10px rgba(40, 90, 140, 0.12));
+  opacity: 0.88;
+}
+.sky-node.is-current .island {
+  animation: island-bob 3s ease-in-out infinite;
+}
+@keyframes island-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* 섬 위의 돌 팻말 = 레슨 시작 버튼 */
+.sky-node .map-node {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60px;
+  height: 66px;
+  margin-left: -30px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 30px 30px 10px 10px;
+  background: linear-gradient(180deg, #f2ebe0, #d6c9b5);
+  box-shadow: 0 5px 0 #a99a84, 0 8px 12px rgba(0, 0, 0, 0.15);
+  color: #8b7d6b;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 900;
+  z-index: 1;
+}
+.sky-node .map-node.is-done span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3fbf5a;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: inset 0 -3px 0 #2c9a45;
+}
+.sky-node .map-node.is-current {
+  background: linear-gradient(180deg, #ffbf6a, #ff8a2a);
+  box-shadow: 0 5px 0 #d8661a, 0 0 0 8px rgba(255, 190, 90, 0.35), 0 0 30px 10px rgba(255, 200, 100, 0.55);
+  color: #fff;
+  font-size: 1.9rem;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.sky-node .map-node.is-open {
+  background: linear-gradient(180deg, #fff6e8, #ffe2b8);
+  box-shadow: 0 5px 0 #e9b979, 0 8px 12px rgba(0, 0, 0, 0.12);
+  color: var(--accent-ink);
+}
+.sky-node .map-node:disabled {
+  cursor: default;
+}
+
+/* 섬 아래 이름표 카드 */
+.sky-card {
+  position: relative;
+  width: 150px;
+  margin-top: -26px;
+  padding: 8px 8px 9px;
+  border-radius: 14px;
+  background: #fff8ec;
+  border: 2px solid #f1dcc0;
+  box-shadow: 0 6px 14px rgba(40, 90, 140, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+.sky-node.is-current .sky-card {
+  border-color: #ffb547;
+  box-shadow: 0 0 0 4px rgba(255, 181, 71, 0.3), 0 6px 14px rgba(40, 90, 140, 0.16);
+}
+.sky-step {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #ef7d1a;
+  letter-spacing: 0.04em;
+}
+.sky-card .map-node-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.sky-stars {
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  color: #e3dccf;
+}
+.sky-stars .is-on {
+  color: #ffc21a;
+  text-shadow: 0 1px 0 #d99a00;
+}
+.sky-locked {
+  font-size: 0.75rem;
+  color: var(--muted-strong);
+}
+.sky-card .map-node-skip {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #2c9a45;
+}
+.map-node-resume {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.sky-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: #f1e4d2;
+  overflow: hidden;
+}
+.sky-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ffb547, #ff8a2a);
+}
+.map-node-cards {
+  margin-top: 2px;
+  padding: 4px 12px;
+  min-height: 34px;
+  border: 2px solid var(--pos-noun-bg);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--pos-noun);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+/* 말풍선, START, 유닛 이름표 */
+.sky-go {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: #ffe9b0;
+  border: 2px solid #ffc34d;
+  color: #e0560f;
+  font-weight: 900;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.sky-node.is-current {
+  z-index: 3;
+}
+.sky-start {
+  position: absolute;
+  bottom: -54px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(180deg, #b9773f 0 14px, #a8692f 14px 16px);
+  border: 3px solid #7d4a1f;
+  color: #fff7e8;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 0 #6a3d18;
+  box-shadow: 0 4px 0 #6a3d18;
+}
+.sky-unit {
+  align-self: stretch;
+  margin: -2px -2px 2px;
+  padding: 3px 6px;
+  border-radius: 9px;
+  background: #e3f2ff;
+  color: #1f4f7a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+/* 이번 주 학습 기록 */
+.sky-week {
+  position: relative;
+  align-self: flex-end;
+  width: 190px;
+  margin: -110px 14px 8px 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff8ec;
+  border: 2px solid #f1dcc0;
+  box-shadow: 0 8px 18px rgba(40, 90, 140, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1;
+}
+.sky-week-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.sky-week-num {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.sky-week-num b {
+  font-size: 2rem;
+  color: var(--ink);
+}
+.sky-week-sub {
+  font-size: 0.78rem;
+  color: var(--muted-strong);
+}
+.sky-week-cup {
+  position: absolute;
+  right: 12px;
+  top: 30px;
+  font-size: 2.2rem;
+}
+
+/* 전체 보기: 단계 고르기 */
+.stage-sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(20, 40, 60, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.stage-sheet {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px 18px calc(env(safe-area-inset-bottom) + 18px);
+  border-radius: 24px 24px 0 0;
+  background: var(--bg, #fff8ec);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: sheet-up 0.25s ease;
+}
+.stage-sheet h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.stage-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-family: inherit;
+  text-align: left;
+  color: var(--ink);
+}
+.stage-pick.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.stage-pick.is-locked {
+  opacity: 0.7;
+}
+.stage-pick-icon {
+  font-size: 1.8rem;
+}
+.stage-pick-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.stage-pick-text small {
+  font-size: 0.78rem;
+  color: var(--muted-strong);
+  font-weight: 700;
+}
+.stage-pick-text b {
+  font-size: 1.05rem;
+}
+.stage-pick-count {
+  font-weight: 900;
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-node.is-current .island,
+  .sky-node .map-node.is-current {
+    animation: none;
+  }
+}
+
+/* 학습 지도 위쪽을 작게: 진단 테스트는 한 줄 카드 */
+.sky-world .placement-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+.sky-world .placement-card-head {
+  flex: 1;
+  min-width: 0;
+}
+.sky-world .placement-card-head strong {
+  font-size: 0.95rem;
+}
+.sky-world .placement-card-head span {
+  font-size: 0.8rem;
+}
+.sky-world .placement-card .big-button {
+  flex: none;
+  width: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 1rem;
+}
+.sky-world .placement-card-icon {
+  font-size: 1.6rem;
+}
+.sky-bubble {
+  margin-bottom: 44px;
+  padding: 10px 12px;
+}
+.sky-bubble b {
+  font-size: 0.98rem;
+}
+.sky-bubble span {
+  font-size: 0.8rem;
+}
+.wood-sign {
+  padding: 9px 14px 10px;
+  gap: 1px;
+}
+.wood-sign b {
+  font-size: 1.15rem;
+}
+.wood-sign > span:last-child {
+  font-size: 0.8rem;
+}
+.sky-all {
+  min-height: 36px;
+  margin-top: -2px;
+}
+.sky-world .placement-card-head {
+  margin: 0;
+  align-items: center;
 }

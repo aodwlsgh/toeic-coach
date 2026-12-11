@@ -1,5 +1,9 @@
+import { useState } from 'react'
+import Dalkong from '../components/Dalkong'
 import LessonMap from '../components/LessonMap'
+import { Island } from '../components/sky-art'
 import type { Curriculum, Lesson } from '../content/types'
+import { studyDays, thisWeek } from '../game/stats'
 import type { SaveData } from '../storage/save'
 
 type Props = {
@@ -27,11 +31,11 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
           <span className="placement-card-icon">🧭</span>
           <div>
             <strong>수준 진단 테스트 푸는 중</strong>
-            <span>🔖 {bm.answeredCount}문제 풀었어요. 이어서 풀어 볼까요?</span>
+            <span>🔖 {bm.answeredCount}문제 풀었어요</span>
           </div>
         </div>
         <button className="big-button" onClick={onStart}>
-          이어서 하기
+          이어서
         </button>
       </section>
     )
@@ -43,11 +47,11 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
           <span className="placement-card-icon">🧭</span>
           <div>
             <strong>수준 진단 테스트</strong>
-            <span>1단계 문제 12개 · 약 5분. 이미 아는 유닛은 건너뛸 수 있게 열어 줘요. 하트는 줄지 않아요!</span>
+            <span>12문제 · 5분. 아는 유닛은 건너뛰어요!</span>
           </div>
         </div>
         <button className="big-button" onClick={onStart}>
-          테스트 보기
+          보기
         </button>
       </section>
     )
@@ -59,7 +63,7 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
         <span className="placement-card-icon">🧭</span>
         <div>
           <strong>진단 결과: {passed > 0 ? `${passed}개 유닛 건너뛰기 가능` : '처음부터 차근차근'}</strong>
-          <span>실력이 늘었다고 느껴지면 다시 봐도 돼요. 한 번 열린 레슨은 닫히지 않아요.</span>
+          <span>실력이 늘면 다시 봐도 돼요</span>
         </div>
       </div>
       <button className="big-button soft" onClick={onStart}>
@@ -69,16 +73,116 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
   )
 }
 
-/** 학습 탭: 전체 학습 지도 */
-export default function LearnScreen({ onStartPlacement, ...props }: Props) {
+/** "1단계 왕초보 탈출" → { step: '1단계', name: '왕초보 탈출' } */
+function splitTitle(title: string): { step: string; name: string } {
+  const m = title.match(/^(\d+단계)\s*(.*)$/)
+  return m ? { step: m[1], name: m[2] } : { step: '', name: title }
+}
+
+/** 학습 탭: 하늘 섬 학습 지도 (한 번에 한 단계, "전체 보기"로 다른 단계) */
+export default function LearnScreen({ onStartPlacement, curriculum, ...props }: Props) {
+  const { save, lessons, unlocked, currentId } = props
+  // 처음에는 "지금 할 레슨"이 있는 단계를 보여 준다 (다 끝냈으면 마지막 단계)
+  const homeStage =
+    curriculum.stages.find((s) => s.units.some((u) => currentId !== null && u.lessons.includes(currentId))) ??
+    curriculum.stages[curriculum.stages.length - 1]
+  const [stageId, setStageId] = useState(homeStage.id)
+  const [picking, setPicking] = useState(false)
+  const stage = curriculum.stages.find((s) => s.id === stageId) ?? homeStage
+  const { step, name } = splitTitle(stage.title)
+
+  const ids = stage.units.flatMap((u) => u.lessons)
+  const doneCount = ids.filter((id) => save.lessons[id]).length
+  const current = lessons.find((l) => l.id === currentId)
+  const resuming = current && save.bookmarks[`lesson:${current.id}`]
+  const bubble =
+    currentId === null
+      ? { big: '모든 레슨 완료! 🎉', small: '복습으로 실력을 지켜 가요!' }
+      : resuming
+        ? { big: '이어서 풀어 볼까요?', small: `'${current.title}' 하던 곳부터 시작해요` }
+        : !ids.includes(currentId)
+          ? { big: '여기는 아직 잠겨 있어요', small: '지금 단계를 끝내면 열려요!' }
+          : { big: '오늘도 화이팅이에요!', small: `이 단계 레슨 ${ids.length - doneCount}개 남았어요. 한 걸음씩!` }
+
+  const [today] = useState(() => new Date())
+  const week = thisWeek(today)
+  const studied = studyDays(save.history)
+  const weekDone = week.filter((d) => studied.has(d)).length
+
   return (
-    <>
-      <div className="page-head">
-        <h1>📖 학습 지도</h1>
-        <p>레슨을 하나 끝내면 다음 레슨이 열려요. 끝낸 레슨은 📖로 설명만 다시 볼 수 있어요</p>
+    <div className="sky-world">
+      <header className="sky-hero">
+        <div className="sky-hero-otter">
+          <Dalkong size={88} mood="happy" className="dalkong" />
+          <Island variant={1} className="sky-hero-island" />
+        </div>
+        <div className="sky-bubble">
+          <b>{bubble.big}</b>
+          <span>{bubble.small}</span>
+        </div>
+      </header>
+
+      <div className="wood-sign">
+        <span className="wood-step">{step}</span>
+        <b>🚩 {name} 로드맵</b>
+        <span>
+          차근차근 미션을 풀며 토익 고수에 도전! · {doneCount}/{ids.length} 완료
+        </span>
       </div>
-      <PlacementCard save={props.save} onStart={onStartPlacement} />
-      <LessonMap {...props} />
-    </>
+      <button className="sky-all" onClick={() => setPicking(true)}>
+        전체 보기 ›
+      </button>
+
+      {stage.id === curriculum.stages[0].id && <PlacementCard save={save} onStart={onStartPlacement} />}
+
+      <LessonMap {...props} stage={stage} />
+
+      <div className="sky-week">
+        <span className="sky-week-title">📊 이번 주 학습 기록</span>
+        <span className="sky-week-num">
+          <b>{weekDone}</b> / 7일
+        </span>
+        <span className="sky-week-sub">{weekDone >= 5 ? '정말 대단해요! 🔥' : '목표를 향해 달려요!'}</span>
+        <span className="sky-week-cup" aria-hidden="true">
+          🏆
+        </span>
+      </div>
+
+      {picking && (
+        <div className="stage-sheet-back" onClick={() => setPicking(false)}>
+          <div className="stage-sheet" role="dialog" aria-label="단계 고르기" onClick={(e) => e.stopPropagation()}>
+            <h2>🗺️ 토익 600 로드맵</h2>
+            {curriculum.stages.map((s) => {
+              const sIds = s.units.flatMap((u) => u.lessons)
+              const sDone = sIds.filter((id) => save.lessons[id]).length
+              const locked = !sIds.some((id) => unlocked.has(id))
+              const t = splitTitle(s.title)
+              return (
+                <button
+                  key={s.id}
+                  className={`stage-pick ${s.id === stage.id ? 'is-on' : ''} ${locked ? 'is-locked' : ''}`}
+                  onClick={() => {
+                    setStageId(s.id)
+                    setPicking(false)
+                  }}
+                >
+                  <span className="stage-pick-icon">{locked ? '🔒' : sDone === sIds.length ? '⭐' : '🏝️'}</span>
+                  <span className="stage-pick-text">
+                    <small>{t.step}</small>
+                    <b>{t.name}</b>
+                  </span>
+                  <span className="stage-pick-count">
+                    {sDone}/{sIds.length}
+                  </span>
+                </button>
+              )
+            })}
+            <button className="big-button soft" onClick={() => setPicking(false)}>
+              닫기
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

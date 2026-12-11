@@ -428,7 +428,7 @@ export default function App() {
       )}
       {screen.name === 'home' && (
         <>
-          <main className="screen main-screen">
+          <main className={`screen main-screen ${screen.tab === 'learn' ? 'is-sky' : ''}`}>
             <StatusBar
               streak={save.streak.count}
               freezes={save.streak.freezes}
