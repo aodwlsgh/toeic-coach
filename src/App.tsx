@@ -20,6 +20,7 @@ import {
   answerAndBookmark,
   bookmarkKey,
   createBookmark,
+  applySpeakCompletion,
   finishBookmark,
   settleOnOpen,
   usesHearts,
@@ -416,6 +417,16 @@ export default function App() {
     setScreen({ name: 'result', kind, reward, correct: session.firstTryCorrect, total: session.total, message })
   }
 
+  /** 따라 말하기를 끝냄: 경험치 + 연속 학습일 */
+  const completeSpeak = (tried: number) => {
+    const result = applySpeakCompletion(saveRef.current, tried, new Date())
+    if (!result) return null
+    commit(result.save)
+    playSfx(result.reward.levelAfter > result.reward.levelBefore ? 'levelup' : 'complete', result.save.settings.sound)
+    setCoachMessage(greeting(result.save, result.reward.streakEvents))
+    return result.reward
+  }
+
   /** 중간에 멈춤: 이미 문제마다 저장했으니 화면만 바꾼다 */
   const pause = (next: Screen) => {
     setCoachMessage(greeting(saveRef.current, []))
@@ -569,7 +580,7 @@ export default function App() {
             <ConceptCards lesson={lesson} mode="browse" onDone={back} onQuit={back} />
           )
         })()}
-      {screen.name === 'speak' && <SpeakScreen sentences={screen.sentences} onClose={() => goHome(screen.from)} />}
+      {screen.name === 'speak' && <SpeakScreen sentences={screen.sentences} onClose={() => goHome(screen.from)} onComplete={completeSpeak} />}
 
       {screen.name === 'shop' && (
         <ShopScreen

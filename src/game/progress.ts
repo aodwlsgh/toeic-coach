@@ -266,3 +266,41 @@ export function applyWholeSession(
   }
   return finishBookmark(next, key, now, ctx)!
 }
+
+/** 따라 말하기 보상을 받으려면 최소 몇 문장을 말해(녹음해) 봐야 하는지 */
+export const SPEAK_MIN_TRIED = 3
+
+export type SpeakReward = {
+  xp: number
+  /** 오늘 첫 따라 말하기인지 */
+  first: boolean
+  streakEvents: StreakEvent[]
+  levelBefore: number
+  levelAfter: number
+  shells: number
+}
+
+/**
+ * 따라 말하기를 끝냈을 때: 하루 첫 번째는 +30 XP, 그다음은 +10 XP. 연속 학습일로 인정.
+ * 말해 본 문장이 SPEAK_MIN_TRIED개보다 적으면(건너뛰기만 했으면) 보상 없음.
+ */
+export function applySpeakCompletion(save: SaveData, tried: number, now: Date): { save: SaveData; reward: SpeakReward } | null {
+  if (tried < SPEAK_MIN_TRIED) return null
+  const today = dayKey(now)
+  const daily = freshDaily(save, today)
+  const first = !daily.speakDone
+  const xp = first ? XP.speakFirst : XP.speakAgain
+  const { streak, events } = recordStudyDay(save.streak, today)
+  const next: SaveData = { ...save, streak, xp: save.xp + xp, daily: { ...daily, xp: daily.xp + xp, speakDone: true } }
+  return {
+    save: next,
+    reward: {
+      xp,
+      first,
+      streakEvents: events,
+      levelBefore: levelInfo(save.xp).level,
+      levelAfter: levelInfo(next.xp).level,
+      shells: shellsGained(save.xp, next.xp),
+    },
+  }
+}

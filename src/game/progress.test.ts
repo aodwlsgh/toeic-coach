@@ -212,3 +212,26 @@ describe('수준 진단 테스트', () => {
     expect(second.placement?.lessons.sort()).toEqual(['A', 'B', 'sample'])
   })
 })
+
+describe('따라 말하기 보상', () => {
+  const at = (h: number) => new Date(2026, 11, 11, h)
+  it('하루 첫 번째는 +30 XP, 그다음은 +10 XP, 연속 학습일 인정', async () => {
+    const { applySpeakCompletion } = await import('./progress.ts')
+    const s0 = createEmptySave(at(9))
+    const a = applySpeakCompletion(s0, 5, at(10))!
+    expect(a.reward.xp).toBe(30)
+    expect(a.reward.first).toBe(true)
+    expect(a.save.xp).toBe(s0.xp + 30)
+    expect(a.save.daily.speakDone).toBe(true)
+    expect(a.save.streak.lastDay).toBe('2026-12-11')
+    const b = applySpeakCompletion(a.save, 3, at(12))!
+    expect(b.reward.xp).toBe(10)
+    expect(b.reward.first).toBe(false)
+    // 다음 날은 다시 +30
+    expect(applySpeakCompletion(b.save, 5, new Date(2026, 11, 12, 10))!.reward.xp).toBe(30)
+  })
+  it('3문장보다 적게 말하면 보상 없음', async () => {
+    const { applySpeakCompletion } = await import('./progress.ts')
+    expect(applySpeakCompletion(createEmptySave(at(9)), 2, at(10))).toBeNull()
+  })
+})

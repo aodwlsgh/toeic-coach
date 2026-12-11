@@ -8,6 +8,9 @@ export const XP = {
   perfectBonus: 10,
   questComplete: 30,
   recoveryCorrect: 5,
+  /** 따라 말하기: 하루 첫 번째 / 그다음부터 */
+  speakFirst: 30,
+  speakAgain: 10,
 } as const
 
 export function xpForLevel(level: number): number {

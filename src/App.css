@@ -3890,3 +3890,14 @@ select {
 .mic-result.is-bad {
   color: #c0392b;
 }
+
+.speak-reward {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #fff4d6;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: center;
+}

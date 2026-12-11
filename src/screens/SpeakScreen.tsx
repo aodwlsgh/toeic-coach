@@ -5,10 +5,13 @@ import { scoreSpeech, type SpeechScore } from '../game/speaking'
 import { LISTEN_ERROR_TEXT, listenOnce, recognitionSupported, type ListenError } from '../sound/listen'
 import { RECORD_ERROR_TEXT, recordClip, recorderSupported, type RecordError } from '../sound/recorder'
 import { speak, speechSupported, stopSpeaking } from '../sound/speech'
+import type { SpeakReward } from '../game/progress.ts'
 
 type Props = {
   sentences: string[]
   onClose: () => void
+  /** 다 끝났을 때: 말해 본 문장 수를 알려 주면 받은 보상을 돌려준다 (보상 없으면 null) */
+  onComplete: (tried: number) => SpeakReward | null
 }
 
 type Phase =
@@ -36,10 +39,11 @@ function displayWords(sentence: string, words: string[]): string[] {
   return shown.length === words.length ? shown : words
 }
 
-export default function SpeakScreen({ sentences, onClose }: Props) {
+export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState<Phase>({ k: 'ready' })
   const [best, setBest] = useState<number[]>([])
+  const [reward, setReward] = useState<SpeakReward | null>(null)
   const stopRef = useRef<() => void>(() => {})
   const mode = recognitionSupported() ? 'listen' : recorderSupported() ? 'record' : 'none'
   const done = index >= sentences.length
@@ -80,6 +84,11 @@ export default function SpeakScreen({ sentences, onClose }: Props) {
 
   const next = () => {
     stopRef.current()
+    if (index + 1 >= sentences.length) {
+      // 마이크를 못 쓰는 폰은 확인할 방법이 없으니 모두 말해 본 것으로 친다
+      const tried = mode === 'none' ? sentences.length : best.filter((r) => r !== undefined).length
+      setReward(onComplete(tried))
+    }
     setPhase({ k: 'ready' })
     setIndex((i) => i + 1)
   }
@@ -93,6 +102,16 @@ export default function SpeakScreen({ sentences, onClose }: Props) {
         <p className="speak-summary">
           {mode === 'listen' ? `${sentences.length}문장 중 ${great}문장을 또박또박 말했어요!` : `${sentences.length}문장을 따라 말해 봤어요!`}
         </p>
+        {reward ? (
+          <p className="speak-reward">
+            ⭐ +{reward.xp} XP{reward.first ? ' (오늘 첫 말하기 보너스!)' : ''}
+            {reward.levelAfter > reward.levelBefore && <><br />🎊 레벨 업! Lv.{reward.levelAfter}</>}
+            {reward.shells > 0 && <><br />🐚 모은 조개 +{reward.shells}</>}
+            <br />🔥 오늘 공부한 날로 인정!
+          </p>
+        ) : (
+          <p className="small-note">3문장 이상 말해 보면 경험치와 연속 학습일을 받아요.</p>
+        )}
         <p className="small-note">소리 내어 말할수록 듣기도 쉬워져요. 내일 또 해 봐요!</p>
         <button className="big-button" onClick={onClose}>
           돌아가기
