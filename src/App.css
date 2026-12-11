@@ -3740,9 +3740,23 @@ select {
   user-select: none;
   -webkit-user-drag: none;
 }
-.dalkong3d .dk-bg {
+/* 배경이 있을 때: 달콩이를 조금 작게 해서 동그란 배경 안에 쏙 들어가게 (꼬리·발이 밖으로 안 나감) */
+.dalkong3d.has-bg {
   border-radius: 50%;
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  isolation: isolate;
+}
+.dalkong3d.has-bg img:not(.dk-bg) {
+  transform: scale(0.8);
+  transform-origin: 50% 62%;
+}
+.dalkong3d.has-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
 }
 
 /* 상점 머리·얼굴 아이템: 얼굴 쪽을 크게 보여 줘서 아이템이 잘 보이게 */

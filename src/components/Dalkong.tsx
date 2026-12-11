@@ -31,7 +31,7 @@ export default function Dalkong({ size = 160, mood = 'normal', pose = 'front', c
   const glasses = accessoryArt(l.glasses, pose)
   const hat = accessoryArt(l.hat, pose)
   return (
-    <span className={`dalkong3d ${className}`} style={{ width: size, height: size, ...style }} role="img" aria-label="코치 달콩이">
+    <span className={`dalkong3d ${bg ? 'has-bg' : ''} ${className}`} style={{ width: size, height: size, ...style }} role="img" aria-label="코치 달콩이">
       {bg && <Layer name={bg} className="dk-bg" />}
       <Layer name={otterArt(pose, mood)} />
       {glasses && <Layer name={glasses} />}

@@ -303,50 +303,75 @@ function ribbon() {
   g.rotateZ(-0.35)
   return g
 }
+/** 머리 윗부분을 감싸는 모자 몸통 (머리보다 조금 크게, 앞쪽이 살짝 내려오게) */
+const SKULL = { polar: Math.PI * 0.35, scale: [1.07, 1.12, 1.08], tilt: 0.04 }
+function skullCap(mat) {
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 36, 0, Math.PI * 2, 0, SKULL.polar), mat)
+  dome.scale.set(HEAD.r.x * SKULL.scale[0], HEAD.r.y * SKULL.scale[1], HEAD.r.z * SKULL.scale[2])
+  dome.position.copy(HEAD.c)
+  dome.rotation.x = SKULL.tilt
+  dome.castShadow = true
+  return dome
+}
+/** 모자 둘레 위의 점 (각도 a: 0 = 앞, π/2 = 오른쪽) */
+function skullEdge(a, out = 0) {
+  const sp = Math.sin(SKULL.polar), cp = Math.cos(SKULL.polar)
+  const v = new THREE.Vector3(Math.sin(a) * sp * (HEAD.r.x * SKULL.scale[0] + out), cp * HEAD.r.y * SKULL.scale[1], Math.cos(a) * sp * (HEAD.r.z * SKULL.scale[2] + out))
+  v.applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt)
+  return v.add(HEAD.c)
+}
 function cap() {
   const g = new THREE.Group()
-  const blue = new THREE.MeshPhysicalMaterial({ color: '#2a66c4', roughness: 0.6, sheen: 0.15, sheenColor: new THREE.Color('#7fb3f5'), side: THREE.DoubleSide })
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.36), blue)
-  dome.scale.set(HEAD.r.x * 1.025, HEAD.r.y * 1.03, HEAD.r.z * 1.03)
-  dome.position.copy(HEAD.c).add(new THREE.Vector3(0, 0.0, -0.02))
-  dome.rotation.x = -0.22
-  dome.castShadow = true
-  g.add(dome)
-  const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.045, 12, 96), gloss('#1f4f99', { roughness: 0.5, clearcoat: 0.2 }))
-  band.scale.set(HEAD.r.x * 1.03 * Math.sin(Math.PI * 0.36), HEAD.r.z * 1.04 * Math.sin(Math.PI * 0.36), 1)
-  band.rotation.x = Math.PI / 2 - 0.22
-  band.position.copy(HEAD.c).add(new THREE.Vector3(0, HEAD.r.y * Math.cos(Math.PI * 0.36) * 1.0, 0.1))
-  g.add(band)
-  const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.07, 64, 1, false, -Math.PI * 0.22, Math.PI * 0.44), gloss('#2f6db5', { roughness: 0.45, clearcoat: 0.3 }))
-  brim.position.set(0, HEAD.c.y + 0.62, HEAD.c.z - 0.05)
-  brim.rotation.x = -0.08
+  const blue = new THREE.MeshPhysicalMaterial({ color: '#2f6fd0', roughness: 0.62, sheen: 0.4, sheenColor: new THREE.Color('#8fc0ff'), side: THREE.DoubleSide })
+  g.add(skullCap(blue))
+  // 모자 조각 사이 바느질 선
+  const seamM = new THREE.MeshPhysicalMaterial({ color: '#2459a8', roughness: 0.7 })
+  for (const a of [-0.9, 0, 0.9]) {
+    const curve = new THREE.CatmullRomCurve3(
+      Array.from({ length: 12 }, (_, i) => {
+        const t = (i / 11) * SKULL.polar
+        const v = new THREE.Vector3(Math.sin(a) * Math.sin(t) * HEAD.r.x * SKULL.scale[0] * 1.004, Math.cos(t) * HEAD.r.y * SKULL.scale[1] * 1.004, Math.cos(a) * Math.sin(t) * HEAD.r.z * SKULL.scale[2] * 1.004)
+        return v.applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt).add(HEAD.c)
+      }),
+    )
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.022, 6), seamM))
+  }
+  // 앞챙: 납작한 반달, 앞쪽으로 살짝 숙임
+  const front = skullEdge(0)
+  const brim = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 16), gloss('#2a62bd', { roughness: 0.4, clearcoat: 0.4 }))
+  brim.scale.set(0.92, 0.05, 0.72)
+  brim.position.set(0, front.y - 0.03, front.z - 0.05)
+  brim.rotation.x = 0.16
   brim.castShadow = true
   g.add(brim)
-  sphere(g, 0.1, blue, [0, TOPY + 0.06, -0.18], [1, 0.6, 1], 16)
+  // 꼭대기 단추
+  const top = new THREE.Vector3(0, HEAD.r.y * SKULL.scale[1], 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt).add(HEAD.c)
+  sphere(g, 0.12, blue, top, [1, 0.55, 1], 20)
   return g
 }
 function gradCap() {
   const g = new THREE.Group()
-  const black = gloss('#2b2f3a', { roughness: 0.45, clearcoat: 0.3 })
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.8, 0.4, 48), black)
-  base.position.set(0, TOPY - 0.12, -0.05)
-  base.rotation.x = -0.18
-  g.add(base)
-  const board = new THREE.Mesh(new RoundedBoxGeometry(1.9, 0.1, 1.9, 2, 0.04), black)
-  board.position.set(0, TOPY + 0.1, -0.08)
-  board.rotation.set(-0.18, Math.PI / 4, 0)
+  const black = gloss('#2b2f3a', { roughness: 0.5, clearcoat: 0.25 })
+  g.add(skullCap(black))
+  // 모자 둘레 띠
+  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => skullEdge((i / 48) * Math.PI * 2, 0.02)), true), 96, 0.05, 8, true), black)
+  g.add(band)
+  // 네모 판 (위에서 보면 다이아몬드)
+  const topY = HEAD.c.y + HEAD.r.y * SKULL.scale[1] - 0.02
+  const board = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.1, 2.3, 2, 0.04), black)
+  board.position.set(0, topY + 0.08, 0.02)
+  board.rotation.set(0.3, 0, 0)
+  board.rotateY(Math.PI / 4)
+  board.castShadow = true
   g.add(board)
   const gold = gloss('#ffc531', { metalness: 0.3, roughness: 0.3 })
-  sphere(g, 0.07, gold, [0, TOPY + 0.18, -0.08], [1, 0.6, 1], 16)
-  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.95, 8), gold)
-  cord.position.set(0.48, TOPY + 0.15, 0.2)
-  cord.rotation.set(0, 0, Math.PI / 2 - 0.15)
+  sphere(g, 0.09, gold, [0, topY + 0.16, 0.02], [1, 0.55, 1], 16)
+  // 술: 가운데 단추 → 오른쪽 모서리 → 아래로
+  const corner = new THREE.Vector3(1.55, topY + 0.06, 0.12)
+  const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, topY + 0.16, 0.02), new THREE.Vector3(0.8, topY + 0.16, 0.06), corner, corner.clone().add(new THREE.Vector3(0.04, -0.5, 0.02))]), 32, 0.028, 8), gold)
   g.add(cord)
-  const hang = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 8), gold)
-  hang.position.set(0.95, TOPY - 0.12, 0.22)
-  g.add(hang)
-  const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 16), gold)
-  tassel.position.set(0.95, TOPY - 0.45, 0.22)
+  const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.36, 16), gold)
+  tassel.position.copy(corner).add(new THREE.Vector3(0.04, -0.66, 0.02))
   g.add(tassel)
   g.traverse((m) => m.isMesh && (m.castShadow = true))
   return g
