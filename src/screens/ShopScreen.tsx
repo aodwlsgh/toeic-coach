@@ -36,7 +36,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
       </header>
 
       <section className="shop-stage">
-        <Dalkong size={170} mood="happy" withBg look={preview} />
+        <Dalkong size={170} mood="happy" pose="shop" withBg look={preview} />
         <p className="small-note">문제를 맞혀 {XP_PER_SHELL} XP를 모을 때마다 조개 1개! 진짜 돈은 쓰지 않아요.</p>
       </section>
 

@@ -58,7 +58,16 @@ describe('사기 / 입기', () => {
 
   it('모든 물건에 그림이 있고, id가 겹치지 않는다', () => {
     expect(new Set(SHOP_ITEMS.map((i) => i.id)).size).toBe(SHOP_ITEMS.length)
-    for (const i of SHOP_ITEMS) expect(`acc-${i.id}` in manifest, i.id).toBe(true)
+    for (const i of SHOP_ITEMS) {
+      if (i.slot === 'bg') expect(`acc-${i.id}` in manifest, i.id).toBe(true)
+      // 모자·안경은 달콩이 자세 4가지마다 그림이 있어야 한다
+      else for (const pose of ['front', 'point', 'shop', 'cheer']) expect(`acc-${pose}-${i.id}` in manifest, `${pose} ${i.id}`).toBe(true)
+    }
+  })
+
+  it('달콩이 자세마다 쓰는 표정 그림이 모두 있다', () => {
+    const need = ['front-normal', 'front-happy', 'front-sad', 'point-normal', 'point-happy', 'point-sad', 'shop-happy', 'cheer-happy']
+    for (const n of need) expect(`otter-${n}` in manifest, n).toBe(true)
   })
 })
 

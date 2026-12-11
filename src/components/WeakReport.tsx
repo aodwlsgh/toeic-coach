@@ -38,7 +38,7 @@ export default function WeakReport({ save, totalAnswers, lessonStats, typeStats,
     <section className="setting-card weak-card">
       <h2>🩺 약점 리포트</h2>
       <div className="weak-coach">
-        <Dalkong size={56} mood={weak.length ? 'normal' : 'happy'} />
+        <Dalkong size={56} mood={weak.length ? 'normal' : 'happy'} pose="point" />
         <p>
           {weak.length
             ? `'${weak[0].title}'에서 자주 틀려요. 카드를 다시 보고 같이 연습해 봐요!`

@@ -11,7 +11,9 @@
 4. `out/*.webp` 를 `src/assets/sky/` 로 복사하고, manifest.json 은 w·h·anchor 만 남겨 `src/assets/sky/manifest.json` 으로.
 
 - 모양은 scene.js 안에 있다: voxelIsland(섬), tablet(돌 팻말), chest(상자), castle(성) 등.
-- 달콩이는 otter.js 안에 있다: otter(mood) = 몸+표정(normal/happy/sad), ACCESSORIES = 모자·안경 8개, BACKGROUNDS = 상점 배경 4개.
+- 달콩이는 otter.js 안에 있다: otter(mood, pose) = 몸+표정(normal/happy/sad), ACCESSORIES = 모자·안경 8개, BACKGROUNDS = 상점 배경 4개.
+  - 자세(POSES): front 정면 인사 / point 오른쪽 가리키며 설명 / shop 갸웃+손 흔들기 / cheer 만세. 고개는 목을 중심으로 돌아간다.
+  - 그림 이름: otter-<자세>-<표정>, 모자·안경은 acc-<자세>-<id> (자세마다 머리 위치가 달라서 따로 찍는다), 배경은 acc-bg-….
   - 달콩이 그림은 모두 같은 카메라(portrait)로 480×480에 찍어서, 앱에서 배경 → 몸 → 안경 → 모자 순서로 그대로 겹친다(src/components/Dalkong.tsx).
   - 모자·안경은 보이지 않는 달콩이(깊이만 있는 가림막)와 함께 찍어서, 머리 뒤로 가는 부분이 알맞게 가려진다.
   - 새 아이템을 만들면 src/game/shop.ts 의 ITEMS 에 같은 id 를 넣는다(acc-<id>.webp 가 있어야 테스트 통과).

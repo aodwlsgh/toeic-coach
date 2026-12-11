@@ -45,7 +45,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
         </ul>
         <p className="placement-note">건너뛸 수 있는 레슨도 열려만 있어요. 직접 끝내야 ⭐와 단계 완료 선물을 받아요.</p>
         <div className="result-coach">
-          <Dalkong size={90} mood="happy" className="mascot" />
+          <Dalkong size={90} mood="happy" pose="point" className="mascot" />
           <div className="coach-bubble">{message}</div>
         </div>
         <button className="big-button" onClick={onHome}>
@@ -123,7 +123,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
       </ul>
 
       <div className="result-coach">
-        <Dalkong size={90} mood="happy" className="mascot" />
+        <Dalkong size={96} mood="happy" pose="cheer" className="mascot" />
         <div className="coach-bubble">{message}</div>
       </div>
 

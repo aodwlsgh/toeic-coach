@@ -15,7 +15,7 @@
   "w": 360,
   "h": 360
  },
- "acc-glasses-heart": {
+ "acc-cheer-glasses-heart": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -23,7 +23,7 @@
    0.9475
   ]
  },
- "acc-glasses-round": {
+ "acc-cheer-glasses-round": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -31,7 +31,7 @@
    0.9475
   ]
  },
- "acc-glasses-sun": {
+ "acc-cheer-glasses-sun": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -39,7 +39,7 @@
    0.9475
   ]
  },
- "acc-hat-cap": {
+ "acc-cheer-hat-cap": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -47,7 +47,7 @@
    0.9475
   ]
  },
- "acc-hat-crown": {
+ "acc-cheer-hat-crown": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -55,7 +55,7 @@
    0.9475
   ]
  },
- "acc-hat-flower": {
+ "acc-cheer-hat-flower": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -63,7 +63,7 @@
    0.9475
   ]
  },
- "acc-hat-grad": {
+ "acc-cheer-hat-grad": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -71,7 +71,199 @@
    0.9475
   ]
  },
- "acc-hat-ribbon": {
+ "acc-cheer-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-cap": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-cap": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-cap": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-hat-ribbon": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -187,7 +379,7 @@
    0.3497
   ]
  },
- "otter-happy": {
+ "otter-cheer-happy": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -195,7 +387,7 @@
    0.9475
   ]
  },
- "otter-normal": {
+ "otter-front-happy": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -203,7 +395,47 @@
    0.9475
   ]
  },
- "otter-sad": {
+ "otter-front-normal": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-front-sad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-point-happy": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-point-normal": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-point-sad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-shop-happy": {
   "w": 480,
   "h": 480,
   "anchor": [

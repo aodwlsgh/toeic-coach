@@ -13,7 +13,7 @@ const HERO_OTTER = 100
 const HERO_TOP = 66
 function HeroOtter() {
   const isle = skyArt('hero-island', HERO_ISLE)
-  const otter = skyArt('otter-happy')
+  const otter = skyArt('otter-point-happy')
   const feetX = isle.ax * isle.w
   const feetY = HERO_TOP + isle.ay * isle.h
   return (
@@ -22,6 +22,7 @@ function HeroOtter() {
       <Dalkong
         size={HERO_OTTER}
         mood="happy"
+        pose="point"
         className="sky-hero-dalkong"
         style={{ left: feetX - otter.ax * HERO_OTTER, top: feetY - otter.ay * HERO_OTTER }}
       />

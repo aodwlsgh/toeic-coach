@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { otter, ACCESSORIES, BACKGROUNDS } from './otter.js'
+import { otter, posedAccessory, ACCESSORIES, BACKGROUNDS } from './otter.js'
 
 const SS = 3 // 크게 찍어서 줄이기 (계단 현상 없애기)
 
@@ -687,7 +687,7 @@ function renderSquare(scene, cam, size) {
   x.drawImage(renderer.domElement, 0, 0, size, size)
   return out
 }
-function portrait(layer, { shadow = false, occluder = false } = {}) {
+function portrait(layer, { shadow = false, occluder = null } = {}) {
   const scene = new THREE.Scene()
   scene.environment = ENV
   scene.environmentIntensity = 0.3
@@ -699,7 +699,7 @@ function portrait(layer, { shadow = false, occluder = false } = {}) {
     scene.add(ground)
   }
   if (occluder) {
-    const o = otter('normal')
+    const o = otter('normal', occluder, P.az)
     const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false })
     o.traverse((m) => {
       if (m.isMesh) {
@@ -765,8 +765,12 @@ export const assets = {
   start: () => shoot(startSign(), { ppu: 84, az: 0.3, el: 0.15 }),
   trophy: () => shoot(trophy(), { ppu: 79, az: 0.2, el: 0.2 }),
 }
-for (const mood of ['normal', 'happy', 'sad']) assets[`otter-${mood}`] = () => portrait(otter(mood), { shadow: true })
-for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${id}`] = () => portrait(make(), { occluder: true })
+// 자세마다 쓰는 표정: front(홈·마이·하트) / point(학습·코치) / shop(상점) / cheer(결과)
+const POSE_MOODS = { front: ['normal', 'happy', 'sad'], point: ['normal', 'happy', 'sad'], shop: ['happy'], cheer: ['happy'] }
+for (const [pose, moods] of Object.entries(POSE_MOODS)) {
+  for (const mood of moods) assets[`otter-${pose}-${mood}`] = () => portrait(otter(mood, pose, P.az), { shadow: true })
+  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose })
+}
 for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets
 window.ready = true

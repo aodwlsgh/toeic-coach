@@ -42,7 +42,7 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
         </section>
       ) : (
         <div className="empty">
-          <Dalkong size={110} mood="happy" />
+          <Dalkong size={110} mood="happy" pose="cheer" />
           <p>
             <b>오늘 복습 끝! 🎉</b>
           </p>

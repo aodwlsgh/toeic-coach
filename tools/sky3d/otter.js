@@ -77,8 +77,48 @@ function scallop() {
   return g
 }
 
+/**
+ * 화면마다 어울리는 자세.
+ * yaw: 몸을 돌리는 정도(+ = 보는 사람 기준 오른쪽), head: 고개 [끄덕(x), 돌리기(y), 갸웃(z)]
+ */
+export const POSES = {
+  front: { yaw: 0, head: [0, 0, 0], arms: 'hold' }, // 홈·마이: 정면을 보고 인사
+  point: { yaw: 0.6, head: [0.05, -0.3, 0.05], arms: 'point' }, // 학습·코치: 오른쪽을 가리키며 설명
+  shop: { yaw: -0.12, head: [0.02, 0.1, 0.17], arms: 'wave' }, // 상점: 고개 갸웃 + 손 흔들며 뽐내기
+  cheer: { yaw: 0, head: [-0.1, 0, 0], arms: 'cheer' }, // 결과: 만세
+}
+const NECK = new THREE.Vector3(0, 2.05, 0.05)
+function headPivot(inner, pose) {
+  const pivot = new THREE.Group()
+  pivot.position.copy(NECK)
+  inner.position.copy(NECK).negate()
+  pivot.add(inner)
+  pivot.rotation.set(pose.head[0], pose.head[1], pose.head[2], 'YXZ')
+  return pivot
+}
+function limb(g, mat, a, b, r) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b)
+  const d = B.clone().sub(A)
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length() - r), 8, 24), mat)
+  m.position.copy(A).add(B).multiplyScalar(0.5)
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())
+  m.castShadow = m.receiveShadow = true
+  g.add(m)
+}
+/** 꾸미기 아이템을 그 자세의 머리 위치에 맞춘다 */
+export function posedAccessory(item, poseName = 'front', faceYaw = 0) {
+  const pose = POSES[poseName]
+  const g = new THREE.Group()
+  const H = new THREE.Group()
+  H.add(item)
+  g.add(headPivot(H, pose))
+  g.rotation.y = faceYaw + pose.yaw
+  return g
+}
+
 /** 달콩이 몸 + 얼굴. mood: normal | happy | sad */
-export function otter(mood = 'normal') {
+export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
+  const pose = POSES[poseName]
   const g = new THREE.Group()
   const F = fur(C.fur), FD = fur(C.furDark), FL = fur(C.furLight), CR = creamM()
   const dark = gloss(C.dark)
@@ -96,40 +136,41 @@ export function otter(mood = 'normal') {
     sphere(g, 0.34, FL, [s * 0.5, 0.18, 0.55], [1.0, 0.55, 1.32])
     for (let k = -1; k <= 1; k++) sphere(g, 0.06, fur('#5e3a24'), [s * 0.5 + k * 0.12, 0.2, 0.98], [1, 0.8, 0.6], 16)
   }
-  // 머리
-  sphere(g, 1, F, HEAD.c, [HEAD.r.x, HEAD.r.y, HEAD.r.z], 64)
+  // 머리 (목을 중심으로 돌릴 수 있게 따로 묶음)
+  const H = new THREE.Group()
+  sphere(H, 1, F, HEAD.c, [HEAD.r.x, HEAD.r.y, HEAD.r.z], 64)
   // 정수리 털 뭉치
-  sphere(g, 0.16, F, [0.05, TOPY - 0.02, 0.2], [1, 1.3, 1])
-  sphere(g, 0.12, F, [-0.12, TOPY - 0.04, 0.25], [1, 1.2, 1])
+  sphere(H, 0.16, F, [0.05, TOPY - 0.02, 0.2], [1, 1.3, 1])
+  sphere(H, 0.12, F, [-0.12, TOPY - 0.04, 0.25], [1, 1.2, 1])
   // 귀
   for (const s of [-1, 1]) {
     const e = onHead(s * 1.02, 3.62, -0.1)
-    const ear = sphere(g, 0.34, FD, e.p, [1, 0.9, 0.55])
+    const ear = sphere(H, 0.34, FD, e.p, [1, 0.9, 0.55])
     faceTo(ear, e.n)
-    const inner = sphere(g, 0.17, fur('#e5a184'), e.p.clone().add(e.n.clone().multiplyScalar(0.1)), [1, 0.9, 0.4])
+    const inner = sphere(H, 0.17, fur('#e5a184'), e.p.clone().add(e.n.clone().multiplyScalar(0.1)), [1, 0.9, 0.4])
     faceTo(inner, e.n)
   }
   // 얼굴 아래 크림색: 볼 두 개 + 턱
   for (const s of [-1, 1]) {
     const ch = onHead(s * 0.34, 2.5, -0.22)
-    sphere(g, 0.44, CR, ch.p, [1.05, 0.82, 0.78])
+    sphere(H, 0.44, CR, ch.p, [1.05, 0.82, 0.78])
     // 수염 점
     for (let k = 0; k < 3; k++) {
       const w = onHead(s * (0.38 + k * 0.1), 2.58 - (k % 2) * 0.08, 0.16)
-      sphere(g, 0.025, fur('#6b4a35'), w.p, [1, 1, 1], 12)
+      sphere(H, 0.025, fur('#6b4a35'), w.p, [1, 1, 1], 12)
     }
   }
-  sphere(g, 0.36, CR, onHead(0, 2.34, -0.2).p, [1.1, 0.8, 0.85])
+  sphere(H, 0.36, CR, onHead(0, 2.34, -0.2).p, [1.1, 0.8, 0.85])
   // 코 (반짝이는 둥근 세모)
   const nz = onHead(0, 2.7, 0.08)
-  const nose = sphere(g, 0.17, dark, nz.p, [1.35, 0.92, 0.85])
+  const nose = sphere(H, 0.17, dark, nz.p, [1.35, 0.92, 0.85])
   faceTo(nose, nz.n)
-  sphere(g, 0.04, white, nz.p.clone().add(new THREE.Vector3(-0.07, 0.05, 0.13)), [1.4, 0.8, 0.5], 12)
+  sphere(H, 0.04, white, nz.p.clone().add(new THREE.Vector3(-0.07, 0.05, 0.13)), [1.4, 0.8, 0.5], 12)
   // 볼 터치
   const blushM = new THREE.MeshPhysicalMaterial({ color: C.pink, roughness: 0.8, transparent: true, opacity: mood === 'sad' ? 0.45 : 0.75 })
   for (const s of [-1, 1]) {
     const b = onHead(s * 0.84, 2.7, 0.0)
-    const bl = sphere(g, 0.2, blushM, b.p, [1.1, 0.62, 0.22])
+    const bl = sphere(H, 0.2, blushM, b.p, [1.1, 0.62, 0.22])
     faceTo(bl, b.n)
   }
   // 눈
@@ -139,20 +180,20 @@ export function otter(mood = 'normal') {
       const arc = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 16, 32, Math.PI), dark)
       arc.position.copy(e.p).add(e.n.clone().multiplyScalar(0.04))
       faceTo(arc, e.n)
-      g.add(arc)
+      H.add(arc)
     } else {
-      const eye = sphere(g, 0.17, gloss('#1d120b'), e.p, [0.86, mood === 'sad' ? 1.0 : 1.12, 0.6])
+      const eye = sphere(H, 0.17, gloss('#1d120b'), e.p, [0.86, mood === 'sad' ? 1.0 : 1.12, 0.6])
       faceTo(eye, e.n)
       const hl = e.p.clone().add(e.n.clone().multiplyScalar(0.1))
-      sphere(g, 0.055, white, hl.clone().add(new THREE.Vector3(-0.05, 0.07, 0)), [1, 1, 0.5], 16)
-      sphere(g, 0.026, white, hl.clone().add(new THREE.Vector3(0.05, -0.06, 0)), [1, 1, 0.5], 12)
+      sphere(H, 0.055, white, hl.clone().add(new THREE.Vector3(-0.05, 0.07, 0)), [1, 1, 0.5], 16)
+      sphere(H, 0.026, white, hl.clone().add(new THREE.Vector3(0.05, -0.06, 0)), [1, 1, 0.5], 12)
     }
     if (mood === 'sad') {
       const br = onHead(s * 0.54, 3.27, 0.02)
       const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.22, 4, 8), dark)
       brow.position.copy(br.p)
       brow.rotation.z = Math.PI / 2 + s * 0.35
-      g.add(brow)
+      H.add(brow)
     }
   }
   // 입
@@ -162,16 +203,16 @@ export function otter(mood = 'normal') {
     open.position.copy(m.p)
     open.scale.set(1.2, 1, 0.5)
     open.rotation.x = -0.25
-    g.add(open)
-    sphere(g, 0.07, new THREE.MeshPhysicalMaterial({ color: '#ff7b86', roughness: 0.5 }), m.p.clone().add(new THREE.Vector3(0, -0.07, 0.03)), [1.3, 0.7, 0.6], 16)
+    H.add(open)
+    sphere(H, 0.07, new THREE.MeshPhysicalMaterial({ color: '#ff7b86', roughness: 0.5 }), m.p.clone().add(new THREE.Vector3(0, -0.07, 0.03)), [1.3, 0.7, 0.6], 16)
   } else if (mood === 'sad') {
     const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 12, 24, Math.PI), dark)
     arc.position.copy(m.p).add(new THREE.Vector3(0, -0.08, 0))
     faceTo(arc, m.n)
-    g.add(arc)
+    H.add(arc)
     // 눈물
     const t = onHead(-0.56, 2.8, 0.06)
-    sphere(g, 0.07, gloss('#7cc8ff', { transparent: true, opacity: 0.9 }), t.p, [0.9, 1.4, 0.7], 16)
+    sphere(H, 0.07, gloss('#7cc8ff', { transparent: true, opacity: 0.9 }), t.p, [0.9, 1.4, 0.7], 16)
   } else {
     for (const s of [-1, 1]) {
       const arc = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.028, 12, 24, Math.PI), dark)
@@ -179,22 +220,53 @@ export function otter(mood = 'normal') {
       arc.rotation.z = Math.PI
       faceTo(arc, m.n)
       arc.rotateZ(Math.PI)
-      g.add(arc)
+      H.add(arc)
     }
   }
-  // 팔 + 조개
-  for (const s of [-1, 1]) {
+  // 팔 + 조개 (자세에 따라 다르게)
+  const arms = mood === 'sad' && pose.arms === 'point' ? 'hold' : pose.arms
+  const holdArm = (side) => {
     const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.42, 8, 24), F)
-    arm.position.set(s * 0.5, 1.6, 0.72)
-    arm.rotation.set(1.0, 0, s * 0.85)
+    arm.position.set(side * 0.5, 1.6, 0.72)
+    arm.rotation.set(1.0, 0, side * 0.85)
     arm.castShadow = true
     g.add(arm)
-    sphere(g, 0.2, FL, [s * 0.27, 1.5, 1.05], [1, 0.85, 0.9])
+    sphere(g, 0.2, FL, [side * 0.27, 1.5, 1.05], [1, 0.85, 0.9])
+  }
+  const raisedArm = (side, paw) => {
+    const sh = [side * 0.68, 1.9, 0.32]
+    limb(g, F, sh, paw, 0.2)
+    const pw = sphere(g, 0.22, FL, paw, [1, 1, 1])
+    pw.scale.set(1, 1.05, 0.9)
   }
   const sh = scallop()
-  sh.position.set(0, 1.62, 1.08)
-  sh.rotation.x = -0.35
+  if (arms === 'hold') {
+    holdArm(-1)
+    holdArm(1)
+    sh.position.set(0, 1.62, 1.08)
+    sh.rotation.x = -0.35
+  } else if (arms === 'point') {
+    // 오른쪽(보는 사람 기준)을 가리키며 설명하는 손 + 다른 손은 조개
+    holdArm(-1)
+    raisedArm(1, [1.72, 2.3, 0.82])
+    sh.position.set(-0.1, 1.62, 1.08)
+    sh.rotation.set(-0.35, 0, 0.12)
+  } else if (arms === 'wave') {
+    // 한 손 흔들기 + 다른 손은 조개
+    holdArm(1)
+    raisedArm(-1, [-1.62, 2.55, 0.85])
+    sh.position.set(0.1, 1.62, 1.08)
+    sh.rotation.set(-0.35, 0, -0.12)
+  } else {
+    // 만세! 조개를 높이 든다
+    raisedArm(-1, [-1.62, 2.78, 0.55])
+    raisedArm(1, [1.62, 2.78, 0.55])
+    sh.position.set(1.86, 3.02, 0.78)
+    sh.rotation.set(-0.1, -0.3, -0.55)
+  }
   g.add(sh)
+  g.add(headPivot(H, pose))
+  g.rotation.y = faceYaw + pose.yaw
   return g
 }
 

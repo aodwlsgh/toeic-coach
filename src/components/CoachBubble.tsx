@@ -8,7 +8,7 @@ type Props = { mood: Mood; children: ReactNode }
 export default function CoachBubble({ mood, children }: Props) {
   return (
     <div className="coach">
-      <Dalkong size={84} mood={mood} className={`coach-face mood-${mood}`} />
+      <Dalkong size={84} mood={mood} pose="point" className={`coach-face mood-${mood}`} />
       <div className="coach-bubble" aria-live="polite">
         {children}
       </div>

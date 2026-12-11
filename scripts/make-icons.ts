@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
-const otter = `data:image/webp;base64,${readFileSync('src/assets/sky/otter-happy.webp').toString('base64')}`
+const otter = `data:image/webp;base64,${readFileSync('src/assets/sky/otter-front-happy.webp').toString('base64')}`
 
 // scale: 그림이 바탕에서 차지하는 비율, round: 모서리 둥글기(%)
 const html = (px: number, scale: number, round = 0) => `<style>html,body{margin:0}
