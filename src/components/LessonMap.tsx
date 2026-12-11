@@ -181,7 +181,6 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
                 <SkyImg name={tab} />
               </button>
             </IslandWithTop>
-            {i === 0 && <SkyImg name="start" className="sky-start" />}
             <div className="sky-card" style={{ marginTop: (CARD_BELOW - (1 - isl.ay)) * isl.h }}>
               {unitStart && (
                 <span className="sky-unit">
@@ -192,7 +191,7 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
               <span className="map-node-label">{lesson.title}</span>
               {done && <Stars n={starsFor(save.lessons[id])} />}
               {skippable && <span className="map-node-skip">✅ 건너뛰기 가능</span>}
-              {!open && <span className="sky-locked">🔒 앞 레슨을 끝내면 열려요</span>}
+              {!open && <span className="sky-locked" title="앞 레슨을 끝내면 열려요">🔒 잠김</span>}
               {bm && (
                 <span className="map-node-resume">
                   <span className="sky-bar">
@@ -207,6 +206,7 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
                 </button>
               )}
             </div>
+            {i === 0 && <SkyImg name="start" className="sky-start" />}
           </div>
         )
       })}

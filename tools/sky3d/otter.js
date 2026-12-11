@@ -212,9 +212,12 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   // 머리 (목을 중심으로 돌릴 수 있게 따로 묶음)
   const H = new THREE.Group()
   sphere(H, 1, F, HEAD.c, [HEAD.r.x, HEAD.r.y, HEAD.r.z], 64)
-  // 정수리 털 뭉치
-  sphere(H, 0.16, F, [0.05, TOPY - 0.02, 0.2], [1, 1.3, 1])
-  sphere(H, 0.12, F, [-0.12, TOPY - 0.04, 0.25], [1, 1.2, 1])
+  // 정수리 털: 부채처럼 퍼진 세 가닥 (가운데가 제일 길다)
+  for (const [x, tilt, len] of [[0, 0, 1], [-0.11, 0.55, 0.78], [0.11, -0.55, 0.78]]) {
+    const strand = sphere(H, 0.085, F, [x, TOPY + 0.06 * len, 0.18], [0.75, 2.1 * len, 0.7], 24)
+    strand.rotation.z = tilt
+    strand.rotation.x = -0.25
+  }
   // 귀
   for (const s of [-1, 1]) {
     const e = onHead(s * 1.02, 3.62, -0.1)
@@ -272,7 +275,8 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
       const br = onHead(s * 0.54, 3.27, 0.02)
       const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.22, 4, 8), dark)
       brow.position.copy(br.p)
-      brow.rotation.z = Math.PI / 2 + s * 0.35
+      // 슬픈 눈썹: 가운데 쪽(코 쪽) 끝이 올라간 八자 모양
+      brow.rotation.z = Math.PI / 2 - s * 0.35
       H.add(brow)
     }
   }
