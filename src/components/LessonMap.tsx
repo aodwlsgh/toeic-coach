@@ -20,6 +20,8 @@ type Props = {
   onStartLesson: (lesson: Lesson) => void
   /** 끝낸 레슨의 설명 카드만 다시 보기 */
   onOpenCards: (lesson: Lesson) => void
+  /** 처음 열 때 이 레슨 자리로 화면을 옮긴다 (홈 로드맵에서 유닛을 눌렀을 때) */
+  focusLesson?: string | null
 }
 
 /** 한 줄(층)의 높이. 섬은 왼쪽·오른쪽을 번갈아 가며 놓인다 */
@@ -79,7 +81,7 @@ function decorations(n: number) {
 }
 
 /** 학습 지도: 한 단계를 하늘 섬 길로 보여 준다. 아래 START에서 위 선물 섬·성까지 올라간다 */
-export default function LessonMap({ stage, lessons, save, unlocked, placed, currentId, onStartLesson, onOpenCards }: Props) {
+export default function LessonMap({ stage, lessons, save, unlocked, placed, currentId, onStartLesson, onOpenCards, focusLesson }: Props) {
   const ref = useRef<HTMLElement>(null)
 
   // 섬 목록 (아래 → 위 순서): 유닛 순서대로 레슨
@@ -104,14 +106,16 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
     const frame = requestAnimationFrame(() => {
       const root = ref.current
       if (!root) return
+      const focus = focusLesson ? root.querySelector(`[data-lesson="${focusLesson}"]`) : null
       const target =
+        focus ??
         root.querySelector('.map-node.is-current') ??
         (allDone ? root.querySelector('.sky-goal') : root.querySelector('.sky-start'))
       target?.scrollIntoView({ block: 'center' })
     })
     return () => cancelAnimationFrame(frame)
     // 단계가 바뀔 때만
-  }, [stage.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [stage.id, focusLesson]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // 섬과 섬을 잇는 빛나는 길 (아래 섬 → 위 섬). 끝낸 레슨에서 나가는 길은 금색
   const curve = (x1: number, y1: number, x2: number, y2: number) => {
@@ -168,6 +172,7 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
         return (
           <div
             key={id}
+            data-lesson={id}
             className={`map-node-wrap sky-node ${state} ${x < 50 ? 'on-left' : 'on-right'}`}
             style={{ left: `${x}%`, top: yOf(i) }}
           >

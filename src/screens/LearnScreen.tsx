@@ -45,6 +45,10 @@ type Props = {
   onStartPlacement: () => void
   /** 수준 진단 테스트 문제 수 */
   placementSize: number
+  /** 처음 보여 줄 단계 (홈 로드맵에서 단계를 골랐을 때) */
+  openStage?: string | null
+  /** 처음 열 때 화면을 옮길 레슨 */
+  focusLesson?: string | null
 }
 
 /** 수준 진단 테스트 카드: 아직 안 봤으면 크게, 봤으면 결과와 "다시 보기" */
@@ -107,13 +111,13 @@ function splitTitle(title: string): { step: string; name: string } {
 }
 
 /** 학습 탭: 하늘 섬 학습 지도 (한 번에 한 단계, "전체 보기"로 다른 단계) */
-export default function LearnScreen({ onStartPlacement, placementSize, curriculum, ...props }: Props) {
+export default function LearnScreen({ onStartPlacement, placementSize, curriculum, openStage, ...props }: Props) {
   const { save, lessons, unlocked, currentId } = props
   // 처음에는 "지금 할 레슨"이 있는 단계를 보여 준다 (다 끝냈으면 마지막 단계)
   const homeStage =
     curriculum.stages.find((s) => s.units.some((u) => currentId !== null && u.lessons.includes(currentId))) ??
     curriculum.stages[curriculum.stages.length - 1]
-  const [stageId, setStageId] = useState(homeStage.id)
+  const [stageId, setStageId] = useState(openStage ?? homeStage.id)
   const [picking, setPicking] = useState(false)
   const stage = curriculum.stages.find((s) => s.id === stageId) ?? homeStage
   const { step, name } = splitTitle(stage.title)

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Dalkong from '../components/Dalkong'
 import Icon, { type IconName } from '../components/Icon'
 import type { Tab } from '../components/TabBar'
@@ -28,6 +28,8 @@ type Props = {
   onStartRecovery: () => void
   onStartLesson: (lesson: Lesson) => void
   onGo: (tab: Tab) => void
+  /** 학습 탭을 이 단계로 열기 (lesson을 주면 그 레슨 자리로) */
+  onOpenStage: (stage: string, lesson?: string | null) => void
   wordCount: number
   shells: number
   onOpenShop: () => void
@@ -185,31 +187,47 @@ function Steps({ total, done }: { total: number; done: number }) {
   )
 }
 
-function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
+function RoadmapCard({ stages, nextLesson, onStartLesson, onOpenStage }: Props) {
   const current = stages.find((s) => s.state === 'current') ?? stages[stages.length - 1]
+  // 고른 단계 (처음에는 지금 단계). 동그라미를 누르면 그 단계의 유닛들이 아래에 나온다
+  const [selId, setSelId] = useState<string | null>(null)
+  const sel = stages.find((s) => s.id === selId) ?? current
   // 다음 레슨 번호: 학습 지도의 "레슨 N"과 같은 번호
   const nextStage = nextLesson ? stages.find((s) => s.lessonIds.includes(nextLesson.id)) : undefined
   const nextNo = nextStage && nextLesson ? nextStage.lessonIds.indexOf(nextLesson.id) + 1 : null
-  const pct = current && current.totalLessons ? (current.doneLessons / current.totalLessons) * 100 : 0
+  const pct = sel && sel.totalLessons ? (sel.doneLessons / sel.totalLessons) * 100 : 0
+  // 단계를 고르면 유닛 줄을 "지금 여기" 카드로 (없으면 맨 앞으로) 옮긴다. 화면 위아래는 움직이지 않게 가로로만
+  const unitsRef = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const list = unitsRef.current
+    if (!list) return
+    const now = list.querySelector<HTMLElement>('.road-unit.is-now')
+    list.scrollLeft = now ? Math.max(0, (now.parentElement?.offsetLeft ?? 0) - list.offsetLeft - 14) : 0
+  }, [sel?.id])
   return (
     <section className="roadmap-card">
       <div className="roadmap-head">
         <h2>토익 600 로드맵</h2>
-        <button className="roadmap-all" onClick={() => onGo('learn')}>
-          전체 보기 <Icon name="chevron" size={0.85} />
-        </button>
+        {sel && (
+          <button className="roadmap-all" onClick={() => onOpenStage(sel.id)}>
+            {sel.step} 지도 <Icon name="chevron" size={0.85} />
+          </button>
+        )}
       </div>
       <div className="roadmap-body">
         <ol className="road">
           {stages.map((s, i) => {
             const icon: IconName = s.state === 'done' ? 'check' : s.state === 'current' ? 'flag' : i === stages.length - 1 ? 'trophy' : 'lock'
+            const on = s.id === sel?.id
             return (
-              <li key={s.id} className={`road-stop is-${s.state}`}>
-                <span className="road-dot" aria-hidden="true">
-                  <Icon name={icon} size={0.95} />
-                </span>
-                <span className="road-step">{s.step}</span>
-                <span className="road-name">{s.name}</span>
+              <li key={s.id} className={`road-stop is-${s.state} ${on ? 'is-selected' : ''}`}>
+                <button className="road-stop-button" aria-pressed={on} onClick={() => setSelId(s.id)}>
+                  <span className="road-dot" aria-hidden="true">
+                    <Icon name={icon} size={0.95} />
+                  </span>
+                  <span className="road-step">{s.step}</span>
+                  <span className="road-name">{s.name}</span>
+                </button>
               </li>
             )
           })}
@@ -228,16 +246,43 @@ function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
           )}
         </div>
       </div>
-      {current && (
-        <div className="road-progress">
-          <span>{current.step} 레슨</span>
-          <div className="road-bar">
-            <div className="road-fill" style={{ width: `${pct}%` }} />
+      {sel && (
+        <>
+          <div className="road-progress">
+            <span>{sel.step} 레슨</span>
+            <div className="road-bar">
+              <div className="road-fill" style={{ width: `${pct}%` }} />
+            </div>
+            <b>
+              {sel.doneLessons} / {sel.totalLessons}
+            </b>
           </div>
-          <b>
-            {current.doneLessons} / {current.totalLessons}
-          </b>
-        </div>
+          {sel.state === 'locked' && <p className="road-locked-note">앞 단계를 끝내면 열려요. 눌러서 미리 볼 수 있어요.</p>}
+          <ul ref={unitsRef} className="road-units" aria-label={`${sel.step} 유닛`}>
+            {sel.units.map((u, k) => {
+              const done = u.total > 0 && u.done === u.total
+              const now = nextLesson ? u.lessons.includes(nextLesson.id) : false
+              const state = done ? 'is-done' : sel.state === 'locked' ? 'is-locked' : now ? 'is-now' : 'is-open'
+              return (
+                <li key={u.id}>
+                  <button className={`road-unit ${state}`} onClick={() => onOpenStage(sel.id, now && nextLesson ? nextLesson.id : u.firstLesson)}>
+                    <span className="road-unit-top">
+                      <small>{now ? '지금 여기' : `유닛 ${k + 1}`}</small>
+                      {done ? <Icon name="check" size={0.8} /> : sel.state === 'locked' ? <Icon name="lock" size={0.8} /> : null}
+                    </span>
+                    <b>{u.title}</b>
+                    <span className="road-unit-bar">
+                      <span style={{ width: `${u.total ? (u.done / u.total) * 100 : 0}%` }} />
+                    </span>
+                    <small>
+                      레슨 {u.done}/{u.total}
+                    </small>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </>
       )}
     </section>
   )

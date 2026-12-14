@@ -4930,3 +4930,121 @@ select {
   color: var(--muted);
   text-align: left;
 }
+
+/* ── 홈 로드맵: 단계 동그라미 누르기 + 유닛 카드 옆으로 넘기기 ── */
+.road-stop-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 4px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.road-stop-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.road-stop.is-selected .road-dot {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.road-stop.is-selected .road-name {
+  color: #fff;
+  font-weight: 700;
+}
+.road-stop.is-selected:not(.is-current) .road-step {
+  color: #fff;
+}
+.road-locked-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--navy-ink);
+}
+.road-units {
+  display: flex;
+  gap: 8px;
+  margin: 12px -14px -4px;
+  padding: 0 14px 6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 14px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.road-units::-webkit-scrollbar {
+  display: none;
+}
+.road-units li {
+  flex: 0 0 auto;
+  display: flex;
+  scroll-snap-align: start;
+}
+.road-unit {
+  width: 138px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--navy-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.road-unit small {
+  font-size: 0.72rem;
+  color: var(--navy-ink);
+}
+.road-unit b {
+  flex: 1;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.road-unit-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.road-unit-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--navy-line);
+  overflow: hidden;
+}
+.road-unit-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffb547;
+}
+.road-unit.is-done {
+  border-color: rgba(255, 216, 77, 0.5);
+}
+.road-unit.is-done .road-unit-top {
+  color: #ffd84d;
+}
+.road-unit.is-now {
+  border-color: #ff9a3c;
+  background: rgba(255, 154, 60, 0.14);
+}
+.road-unit.is-now .road-unit-top small {
+  color: #ffb547;
+  font-weight: 800;
+}
+.road-unit.is-locked {
+  opacity: 0.6;
+}

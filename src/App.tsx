@@ -186,6 +186,8 @@ export default function App() {
   const [save, setSave] = useState<SaveData>(initial.save)
   const [coachMessage, setCoachMessage] = useState(() => greeting(initial.save, initial.events))
   const [screen, setScreen] = useState<Screen>({ name: 'home', tab: 'home' })
+  // 홈 로드맵에서 고른 단계 (학습 탭을 그 단계로 연다)
+  const [learnJump, setLearnJump] = useState<{ stage: string; lesson: string | null } | null>(null)
   const [saveFailed, setSaveFailed] = useState(!initial.saved)
   // 망가진 기록을 발견해서 새로 시작했다는 안내 (닫으면 이번에는 다시 안 보임)
   const [recoveredClosed, setRecoveredClosed] = useState(false)
@@ -381,7 +383,14 @@ export default function App() {
     lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id) && !placed.has(l.id)) ??
     lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ??
     null
+  // 홈 로드맵에서 단계·유닛을 누르면: 학습 탭을 그 단계로 열고 그 자리로 옮긴다
+  const openStageMap = (stage: string, lesson: string | null = null) => {
+    goHome('learn')
+    setLearnJump({ stage, lesson })
+  }
+  // 다른 길로 화면을 옮기면 고른 단계는 잊는다 (학습 탭은 다시 '지금 할 레슨' 단계로)
   const goHome = (tab: Tab = 'home') => {
+    setLearnJump(null)
     setNow(new Date())
     setScreen({ name: 'home', tab })
   }
@@ -561,6 +570,7 @@ export default function App() {
                 onStartRecovery={startRecovery}
                 onStartLesson={startLesson}
                 onGo={goHome}
+                onOpenStage={openStageMap}
                 shells={shellBalance(save)}
                 onOpenShop={() => openShop('home')}
                 wordCount={savedWords(save).length}
@@ -580,6 +590,8 @@ export default function App() {
             )}
             {screen.tab === 'learn' && (
               <LearnScreen
+                openStage={learnJump?.stage}
+                focusLesson={learnJump?.lesson}
                 save={save}
                 curriculum={curriculum}
                 lessons={lessonsInOrder}

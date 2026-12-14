@@ -80,6 +80,8 @@ export type StageSummary = {
   totalLessons: number
   /** 이 단계의 레슨 id (순서대로. 학습 지도의 "레슨 N" 번호와 같다) */
   lessonIds: string[]
+  /** 유닛마다: 이름, 끝낸 레슨 수, 레슨 수, 첫 레슨 (홈 로드맵에서 유닛을 누르면 그 자리로 간다) */
+  units: { id: string; title: string; done: number; total: number; firstLesson: string | null; lessons: string[] }[]
 }
 
 /**
@@ -102,7 +104,16 @@ export function stageSummaries(curriculum: Curriculum, completed: Set<string>): 
       currentFound = true
     }
     const [step, ...rest] = stage.title.split(' ')
-    return { id: stage.id, step, name: rest.join(' '), state, doneUnits, totalUnits, doneLessons, totalLessons, lessonIds: ids }
+    return { id: stage.id, step, name: rest.join(' '), state, doneUnits, totalUnits, doneLessons, totalLessons, lessonIds: ids,
+      units: stage.units.map((u) => ({
+        id: u.id,
+        title: u.title,
+        done: u.lessons.filter((id) => completed.has(id)).length,
+        total: u.lessons.length,
+        firstLesson: u.lessons[0] ?? null,
+        lessons: u.lessons,
+      })),
+    }
   })
 }
 
