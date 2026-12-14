@@ -6,6 +6,7 @@ import type { SaveData } from '../storage/save.ts'
 import { createClient, SyncError, type RemoteSave } from './client.ts'
 import { ID_EMAIL_DOMAIN, SUPABASE_KEY, SUPABASE_URL, syncConfigured } from './config.ts'
 import { mergeSaves } from './merge.ts'
+import { disableReminder } from './push.ts'
 import { loadSyncState, resolveChoice, syncNow, writeSyncState, type SyncOutcome, type SyncState } from './sync.ts'
 
 export type SyncStatus = 'off' | 'syncing' | 'ok' | 'offline' | 'error'
@@ -145,6 +146,8 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
 
   const logout = useCallback(async () => {
     const st = stateRef.current
+    // 로그아웃하면 이 폰의 공부 알림도 끈다 (다른 사람이 이 폰을 쓸 수 있으니까)
+    await disableReminder(client, st?.session ?? null, window.localStorage).catch(() => undefined)
     if (client && st) await client.signOut(st.session)
     keep(null)
     setChoice(null)
@@ -172,8 +175,19 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     [choice, client, fail, keep, replace, saveRef],
   )
 
+  /** 알림 등에 쓸 로그인 표 (곧 끝나면 새로 받아 저장) */
+  const freshSession = useCallback(async () => {
+    const st = stateRef.current
+    if (!client || !st) return null
+    const session = await client.fresh(st.session)
+    if (session !== st.session) keep({ ...st, session })
+    return session
+  }, [client, keep])
+
   return {
     configured,
+    client,
+    freshSession,
     loginId: state?.session.loginId ?? null,
     lastSyncedAt: state?.lastSyncedAt ?? null,
     status,

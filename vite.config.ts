@@ -54,6 +54,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}'],
+        // 공부 알림을 받는 코드 (public/push-sw.js)
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

@@ -5,6 +5,7 @@ import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
 import ResetPanel from '../components/ResetPanel'
 import AccountPanel from '../components/AccountPanel'
+import ReminderPanel from '../components/ReminderPanel'
 import type { SyncApi } from '../sync/useSync'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
@@ -84,6 +85,8 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
       <MicTest installed={installed} />
 
       <AccountPanel sync={sync} />
+
+      <ReminderPanel key={sync.loginId ?? "none"} sync={sync} installed={installed} />
 
       <BackupPanel save={save} onBackedUp={onBackedUp} onRestore={onRestore} canUndo={canUndoRestore} onUndo={onUndoRestore} />
 

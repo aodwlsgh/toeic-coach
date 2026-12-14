@@ -4291,3 +4291,19 @@ select {
   font-size: 15px;
   color: var(--ink-soft);
 }
+
+/* ── 공부 알림 ── */
+.reminder-body {
+  display: grid;
+  gap: 12px;
+}
+.field select {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+}

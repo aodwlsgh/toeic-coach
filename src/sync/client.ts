@@ -191,7 +191,27 @@ export function createClient(opts: ClientOptions) {
     return toRemote(rows[0]) as RemoteSave
   }
 
-  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave }
+  /** 표에 바로 부탁하기 (알림 주소 등) */
+  async function rest(session: Session, method: string, path: string, body?: unknown, prefer?: string): Promise<Response> {
+    const res = await call(`/rest/v1/${path}`, {
+      method,
+      token: session.accessToken,
+      headers: prefer ? { Prefer: prefer } : undefined,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+    if (res.status === 401) throw new SyncError('auth', '로그인이 끝났어요. 다시 로그인해 주세요.')
+    return res
+  }
+
+  /** 창고의 작은 프로그램(Edge Function) 부르기 */
+  async function invoke(session: Session, name: string, body: unknown): Promise<Record<string, unknown>> {
+    const res = await call(`/functions/v1/${name}`, { method: 'POST', token: session.accessToken, body: JSON.stringify(body) })
+    const out = await readJson(res)
+    if (!res.ok) throw new SyncError('server', `창고 프로그램이 대답하지 않았어요. (${res.status})`)
+    return out
+  }
+
+  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave, rest, invoke }
 }
 
 export type SyncClient = ReturnType<typeof createClient>

@@ -346,3 +346,20 @@
   - 설정(목소리, 소리)은 기기마다 따로.
 - 점검: src/sync/*.test.ts (가짜 창고), 로봇 p27(가짜 창고 폰 3대), p28(진짜 창고 폰 2대, 끝나면 시험 계정 삭제).
 - 관리용 열쇠(Personal Access Token)는 작업 환경의 비밀 칸에만 있다. 코드·저장소에는 없다.
+
+## Phase 9-2 공부 알림 (2026-12-14, v0.24.0)
+
+- 사용자 선택 없음 → 추천안 A: 그날(새벽 4시 기준) 공부를 안 했을 때만, 정한 시간에 하루 한 번. 기본 저녁 9시, 7시~23시 중 고르기.
+- 로그인한 사람만 켤 수 있다 (창고가 "오늘 공부했는지"를 saves.data.streak.lastDay 로 확인해야 하므로).
+- 아이폰은 홈 화면 아이콘으로 연 앱에서만 알림을 켤 수 있다 (Apple 규칙).
+- 창고 쪽
+  - 표 public.push_subs (endpoint, user_id, p256dh, auth, notify_hour 7~23, last_sent_day). 자물쇠: 자기 줄만 읽기/넣기/바꾸기/지우기.
+  - 프로그램 supabase/functions/send-reminders (Edge Function, 로그인 표 검사는 프로그램이 직접 함, verify_jwt 끔)
+    - 매시 정각 pg_cron 작업 `dalkong-reminders` 가 x-cron-secret 을 들고 부른다.
+    - 앱의 "테스트 알림" 버튼은 로그인 표로 불러서 자기 폰에만 보낸다.
+    - 404/410 으로 돌아오는 주소(앱 지움·알림 끔)는 지운다.
+  - 비밀 칸(Edge Function secrets): VAPID_PUBLIC, VAPID_PRIVATE, CRON_SECRET. 코드·저장소에는 없다.
+  - 프로그램용 권한: service_role 에 push_subs 읽기/바꾸기/지우기, saves 읽기만.
+- 앱 쪽: public/push-sw.js (오프라인 도우미에 importScripts 로 붙임), src/sync/push.ts, ReminderPanel. 로그아웃하면 이 폰 알림도 끈다.
+- 점검: 진짜 창고에서 시험 계정으로 "남의 이름으로 주소 넣기 막힘, 테스트 알림, 오늘 공부함 → 건너뛰기, 같은 날 두 번 안 보냄, 없어진 주소 지우기" 확인 후 시험 계정 삭제. 로봇 p29(가짜 창고·가짜 알림 주소).
+- 확인 못 한 것: 진짜 아이폰에 알림이 도착하는지 (사용자 확인 필요).
