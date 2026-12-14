@@ -34,6 +34,9 @@ export function usesHearts(kind: SessionKind): boolean {
   return !isReviewKind(kind) && !isTestKind(kind)
 }
 
+/** 레슨을 끝까지 풀면 돌려주는 하트 (최대 개수는 넘지 않음) */
+export const LESSON_HEART_BONUS = 1
+
 /** 단계를 처음 다 끝냈을 때 선물 */
 export const STAGE_CLEAR_XP = 200
 export const STAGE_CLEAR_SHELLS = 50
@@ -146,6 +149,8 @@ type Completion = {
   streakEvents: StreakEvent[]
   questCompletedNow: boolean
   stagesCleared: StageClear[]
+  /** 끝낸 보상으로 돌려준 하트 (레슨) */
+  heartsBonus?: number
   placement?: PlacementOutcome
   mock?: MockOutcome
 }
@@ -200,11 +205,18 @@ export function applyCompletion(
     daily = { ...daily, questDone: true }
     questCompletedNow = true
   }
+  // 레슨을 끝까지 풀면 하트 +1 (끝까지 버틴 노력 보상)
+  let heartsBonus = 0
+  if (kind === 'lesson') {
+    const hearts = Math.min(MAX_HEARTS, next.hearts + LESSON_HEART_BONUS)
+    heartsBonus = hearts - next.hearts
+    next = { ...next, hearts }
+  }
   const { streak, events } = recordStudyDay(next.streak, today)
   // 단계 선물 XP는 grantStageRewards가 이미 xp에 더했다. 오늘 기록과 결과 화면에는 함께 보여 준다
   const stageXp = stagesCleared.reduce((sum, c) => sum + c.xp, 0)
   next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp + stageXp }, xpLog: logXp(next, today, bonusXp + stageXp) }
-  return { save: next, bonusXp: bonusXp + stageXp, streakEvents: events, questCompletedNow, stagesCleared }
+  return { save: next, bonusXp: bonusXp + stageXp, streakEvents: events, questCompletedNow, stagesCleared, heartsBonus }
 }
 
 /** 새로 시작할 때 책갈피 만들기 */
@@ -260,7 +272,7 @@ export function finishBookmark(save: SaveData, key: string, now: Date, ctx: Fini
       xp: bm.xpEarned + done.bonusXp,
       levelBefore: levelInfo(bm.xpAtStart).level,
       levelAfter: levelInfo(next.xp).level,
-      heartsGained: bm.heartsGained,
+      heartsGained: bm.heartsGained + (done.heartsBonus ?? 0),
       streakEvents: done.streakEvents,
       questCompletedNow: done.questCompletedNow,
       shells: shellsGained(bm.xpAtStart, next.xp) + done.stagesCleared.reduce((sum, c) => sum + c.shells, 0),

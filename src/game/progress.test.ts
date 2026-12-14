@@ -32,6 +32,20 @@ describe('보상 계산', () => {
     expect(save.lessons.L.timesCompleted).toBe(1)
     expect(save.bookmarks).toEqual({})
   })
+  it('레슨을 끝내면 하트 +1 (틀려서 줄어든 만큼 일부 돌려줌), 최대 10개는 넘지 않음', () => {
+    const start = { ...createEmptySave(now), hearts: 6 }
+    const { save, reward } = applyWholeSession(start, 'lesson', 'L', play(['a', 'b'], [false, true, true]), now)
+    expect(save.hearts).toBe(6 - 1 + 1)
+    expect(reward.heartsGained).toBe(1)
+    const full = applyWholeSession(createEmptySave(now), 'lesson', 'L', play(['a'], [true]), now)
+    expect(full.save.hearts).toBe(MAX_HEARTS)
+    expect(full.reward.heartsGained).toBe(0)
+  })
+  it('오늘의 퀘스트는 끝내도 하트를 돌려주지 않음 (레슨만)', () => {
+    const { save, reward } = applyWholeSession({ ...createEmptySave(now), hearts: 6 }, 'quest', undefined, play(['a'], [true]), now)
+    expect(save.hearts).toBe(6)
+    expect(reward.heartsGained).toBe(0)
+  })
   it('틀렸다가 다시 맞히면 5 XP, 만점 보너스 없음', () => {
     const { reward } = applyWholeSession(createEmptySave(now), 'lesson', 'L', play(['a', 'b'], [false, true, true]), now)
     expect(reward.xp).toBe(10 + 5 + 20)
