@@ -211,7 +211,20 @@ export function createClient(opts: ClientOptions) {
     return out
   }
 
-  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave, rest, invoke }
+  /** 계정 도우미 프로그램 (비밀번호 바꾸기, 복구 코드, 계정 지우기). 로그인 없이 부르는 건 reset-password 하나뿐 */
+  async function account(session: Session | null, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const res = await call('/functions/v1/account', { method: 'POST', token: session?.accessToken, body: JSON.stringify(body) })
+    const out = await readJson(res)
+    if (res.ok) return out
+    const message = typeof out.message === 'string' ? out.message : `창고 프로그램이 대답하지 않았어요. (${res.status})`
+    const code = String(out.code ?? '')
+    if (code === 'wrong-password' || code === 'wrong-code') throw new SyncError('wrong-login', message)
+    if (code === 'weak-password') throw new SyncError('weak-password', message)
+    if (code === 'auth') throw new SyncError('auth', message)
+    throw new SyncError('server', message)
+  }
+
+  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave, rest, invoke, account }
 }
 
 export type SyncClient = ReturnType<typeof createClient>

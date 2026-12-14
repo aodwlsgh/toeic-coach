@@ -27,7 +27,22 @@ export default function AccountPanel({ sync }: { sync: SyncApi }) {
 }
 
 export function LoginForm({ sync, initialMode = 'login', onDone }: { sync: SyncApi; initialMode?: 'login' | 'signup'; onDone?: () => void }) {
-  const [mode, setMode] = useState<'login' | 'signup'>(initialMode)
+  const [mode, setMode] = useState<'login' | 'signup' | 'reset'>(initialMode)
+  if (mode === 'reset') return <ResetForm sync={sync} onBack={() => setMode('login')} />
+  return <IdForm sync={sync} mode={mode} setMode={setMode} onDone={onDone} />
+}
+
+function IdForm({
+  sync,
+  mode,
+  setMode,
+  onDone,
+}: {
+  sync: SyncApi
+  mode: 'login' | 'signup'
+  setMode: (m: 'login' | 'signup' | 'reset') => void
+  onDone?: () => void
+}) {
   const [id, setId] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
@@ -56,7 +71,7 @@ export function LoginForm({ sync, initialMode = 'login', onDone }: { sync: SyncA
     <form className="account-form" onSubmit={submit}>
       <p className="small-note">
         {mode === 'login'
-          ? '로그인하면 폰을 바꿔도, 다른 기기에서도 같은 기록으로 공부해요. 로그인하지 않아도 지금처럼 쓸 수 있어요.'
+          ? '로그인하면 폰을 바꿔도, 다른 기기에서도 같은 기록으로 공부해요.'
           : '아이디는 영어 소문자·숫자·_ 로 4~20자, 비밀번호는 8자 이상이에요. 메일 주소는 필요 없어요.'}
       </p>
       <label className="field">
@@ -109,6 +124,72 @@ export function LoginForm({ sync, initialMode = 'login', onDone }: { sync: SyncA
       >
         {mode === 'login' ? '처음이에요. 아이디 만들기' : '이미 아이디가 있어요. 로그인하기'}
       </button>
+      {mode === 'login' && (
+        <button type="button" className="text-button" onClick={() => setMode('reset')}>
+          비밀번호를 잊었어요
+        </button>
+      )}
+    </form>
+  )
+}
+
+/** 비밀번호를 잊었을 때: 아이디 + 복구 코드 + 새 비밀번호 */
+function ResetForm({ sync, onBack }: { sync: SyncApi; onBack: () => void }) {
+  const [id, setId] = useState('')
+  const [code, setCode] = useState('')
+  const [password, setPassword] = useState('')
+  const [password2, setPassword2] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    if (password !== password2) {
+      setError('새 비밀번호 두 칸이 서로 달라요.')
+      return
+    }
+    setBusy(true)
+    try {
+      await sync.resetPassword(id, code, password)
+    } catch (err) {
+      setError(err instanceof SyncError ? err.message : '비밀번호를 바꾸지 못했어요.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form className="account-form" onSubmit={submit}>
+      <p className="small-note">가입할 때 받은 복구 코드(예: 7KQ4-M2XH-9RTB)로 새 비밀번호를 정해요.</p>
+      <label className="field">
+        <span>아이디</span>
+        <input value={id} onChange={(e) => setId(e.target.value)} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
+      </label>
+      <label className="field">
+        <span>복구 코드</span>
+        <input value={code} onChange={(e) => setCode(e.target.value)} autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" required />
+      </label>
+      <label className="field">
+        <span>새 비밀번호</span>
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
+      </label>
+      <label className="field">
+        <span>새 비밀번호 한 번 더</span>
+        <input type="password" value={password2} onChange={(e) => setPassword2(e.target.value)} autoComplete="new-password" required />
+      </label>
+      {error && (
+        <p className="backup-error" role="alert">
+          {error}
+        </p>
+      )}
+      <button className="big-button" type="submit" disabled={busy}>
+        {busy ? '잠깐만요…' : '새 비밀번호로 로그인'}
+      </button>
+      <button type="button" className="text-button" onClick={onBack}>
+        로그인으로 돌아가기
+      </button>
+      <p className="small-note">복구 코드도 없으면 비밀번호를 찾을 수 없어요. 새 아이디를 만들어 주세요.</p>
     </form>
   )
 }
@@ -185,6 +266,37 @@ export function ChoiceBox({ sync }: { sync: SyncApi }) {
       <p className="small-note">계정에 있던 기록은 이 폰 기록으로 바뀌어요.</p>
       <button className="text-button" onClick={() => void sync.logout()}>
         고르지 않고 로그아웃
+      </button>
+    </div>
+  )
+}
+
+/** 방금 만든 복구 코드를 한 번만 보여 주는 창 (앱 어디서나) */
+export function RecoveryCodeBox({ sync }: { sync: SyncApi }) {
+  const [copied, setCopied] = useState(false)
+  const code = sync.recoveryCode
+  if (!code) return null
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+  return (
+    <div className="recovery-box" role="dialog" aria-modal="true" aria-labelledby="recovery-title">
+      <h2 id="recovery-title">복구 코드를 적어 두세요</h2>
+      <p>비밀번호를 잊었을 때 이 코드로 새 비밀번호를 정할 수 있어요. 지금 한 번만 보여 줘요.</p>
+      <p className="recovery-code" aria-label={`복구 코드 ${code.split('').join(' ')}`}>
+        {code}
+      </p>
+      <button className="big-button soft" onClick={() => void copy()}>
+        {copied ? '복사했어요' : '코드 복사하기'}
+      </button>
+      <p className="small-note">메모 앱이나 사진으로 남겨 두세요. 다른 사람에게는 보여 주지 마세요.</p>
+      <button className="big-button" onClick={sync.clearRecoveryCode}>
+        적어 뒀어요
       </button>
     </div>
   )

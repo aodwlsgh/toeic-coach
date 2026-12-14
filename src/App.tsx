@@ -61,7 +61,7 @@ import { setSpeechPrefs, unlockSpeech } from './sound/speech'
 import { needsBackup } from './storage/backup'
 import { useSync } from './sync/useSync'
 import WelcomeScreen from './screens/WelcomeScreen'
-import { ChoiceBox } from './components/AccountPanel'
+import { ChoiceBox, RecoveryCodeBox } from './components/AccountPanel'
 
 /** 첫 화면(아이디 만들기)을 이미 지나갔는지 */
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
@@ -469,6 +469,13 @@ export default function App() {
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="어느 기록으로 이어 갈지 고르기">
           <div className="modal-card setting-card">
             <ChoiceBox sync={sync} />
+          </div>
+        </div>
+      )}
+      {!sync.choice && sync.recoveryCode && (
+        <div className="modal-backdrop">
+          <div className="modal-card setting-card">
+            <RecoveryCodeBox sync={sync} />
           </div>
         </div>
       )}

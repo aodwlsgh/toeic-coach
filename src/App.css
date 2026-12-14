@@ -4368,3 +4368,77 @@ select {
   width: 100%;
   margin: 0 auto;
 }
+
+/* ── 비밀번호와 계정 (마이 탭) ── */
+.security-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line, #e3e7ee);
+}
+.security-row:first-of-type {
+  border-top: none;
+}
+.security-row > div {
+  min-width: 0;
+}
+.security-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.security-row .small-note {
+  margin: 2px 0 0;
+}
+.small-button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line, #d5dbe5);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.small-button.danger {
+  color: #c0362c;
+  border-color: #f0c4bf;
+}
+.security-form {
+  padding: 4px 0 12px;
+}
+
+/* ── 복구 코드 창 ── */
+.recovery-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+.recovery-box h2 {
+  margin: 0;
+}
+.recovery-box p {
+  margin: 0;
+}
+.recovery-code {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: var(--bg, #f3f5f8);
+  user-select: all;
+  -webkit-user-select: all;
+}

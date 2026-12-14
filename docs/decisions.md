@@ -384,3 +384,19 @@
   - 처음 가입/로그인은 인터넷이 필요하다. 이미 로그인한 폰은 인터넷이 없어도 열린다.
 - 로그인을 끈 빌드(VITE_SUPABASE_URL= )에서는 로그인 화면이 없다 (옛 레슨 로봇용).
 - 로봇: p30 다시 씀 (건너뛰기 버튼 없음, 다시 열어도 로그인 화면, 옛 건너뛰기 기록이 있어도 로그인 화면, 인터넷 없이 가입 시 안내, 로그아웃 → 로그인 화면). p27, p29는 로그인 화면에서 로그인하도록 바꿈.
+
+## 10-A 계정 정리 (2026-12-14, v0.27.0)
+
+- 창고 프로그램 `account` (supabase/functions/account/index.ts, --no-verify-jwt). action:
+  - recovery-status / make-recovery / change-password / delete-account: 로그인 표 필요, 마지막 셋은 지금 비밀번호도 확인 (서버가 token 창구로 확인).
+  - reset-password: 로그인 없이 아이디 + 복구 코드 + 새 비밀번호. 쓴 코드는 버리고 새 코드를 돌려준다.
+- 복구 코드: 12글자(헷갈리는 0 O 1 I L 뺌, XXXX-XXXX-XXXX, 약 59비트). 표 `recovery_codes`에 SHA-256(pepper:user_id:코드)만 저장.
+  - 표는 service_role만 읽고 쓴다 (앱 사용자 권한 없음, RLS 켬, 정책 없음). pepper는 함수 비밀 RECOVERY_PEPPER.
+  - 5번 틀리면 1시간 잠금. 없는 아이디도 같은 안내("아이디나 복구 코드가 맞지 않아요").
+- 가입하면 바로 복구 코드를 만들어 앱 전체 창으로 한 번 보여 준다. 실패하면 마이 탭에서 만들 수 있다.
+- 계정 지우기: 알림 주소를 먼저 지우고 관리자 창구로 아이디 삭제 (saves, recovery_codes는 on delete cascade).
+  이 폰의 'toeic-coach:' 기록도 모두 지우고 새로 연다. "계정 지우기"라고 써야 버튼이 켜지고 한 번 더 묻는다.
+- 창고 잠듦 막기: .github/workflows/keep-awake.yml 이 매일 로그인 창구(auth health)와 기록 창구를 부른다. 실패하면 GitHub이 메일을 보낸다.
+  - 이것이 Supabase의 "활동"으로 쳐지는지는 확인 필요. 저장소에 60일 동안 변경이 없으면 GitHub이 예약 작업을 멈출 수 있다.
+- 앱 색 정보(theme_color, background_color, meta theme-color)를 새 바탕색 #f3f5f8로.
+- 점검: 진짜 창고에서 시험 계정으로 모든 action 확인 후 시험 계정 삭제(사용자 1명만 남음). 로봇 p31(가짜 창고).

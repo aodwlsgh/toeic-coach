@@ -34,6 +34,8 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
   const [status, setStatus] = useState<SyncStatus>(state ? 'ok' : 'off')
   const [message, setMessage] = useState<string | null>(null)
   const [choice, setChoice] = useState<PendingChoice | null>(null)
+  /** 방금 만든 복구 코드 (적어 두라고 한 번만 보여 준다) */
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null)
   const running = useRef(false)
   const again = useRef(false)
   // 맞추는 중에 또 부탁이 오면, 끝난 뒤 최신 run을 한 번 더 부른다
@@ -136,6 +138,15 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
         const session = mode === 'signup' ? await client.signUp(id, password) : await client.signIn(id, password)
         keep({ session, rev: null, base: null, lastSyncedAt: null })
         await run()
+        if (mode === 'signup') {
+          // 가입하자마자 복구 코드를 만들어 보여 준다 (실패하면 마이 탭에서 다시 만들 수 있다)
+          try {
+            const out = await client.account(session, { action: 'make-recovery', password })
+            if (typeof out.code === 'string') setRecoveryCode(out.code)
+          } catch {
+            // 마이 탭의 "복구 코드가 아직 없어요"가 알려 준다
+          }
+        }
       } catch (e) {
         if (e instanceof SyncError) throw e
         throw new SyncError('server', '로그인하지 못했어요. 잠시 뒤 다시 해 주세요.')
@@ -184,6 +195,63 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     return session
   }, [client, keep])
 
+  /** 로그인한 사람의 계정 도우미 부르기 */
+  const account = useCallback(
+    async (body: Record<string, unknown>) => {
+      if (!client) throw new SyncError('server', '창고가 연결되어 있지 않아요.')
+      const session = await freshSession()
+      if (!session) throw new SyncError('auth', '로그인이 필요해요.')
+      return client.account(session, body)
+    },
+    [client, freshSession],
+  )
+
+  const recoveryStatus = useCallback(async () => {
+    const out = await account({ action: 'recovery-status' })
+    return { has: out.has === true, createdAt: typeof out.createdAt === 'string' ? out.createdAt : null }
+  }, [account])
+
+  const makeRecovery = useCallback(
+    async (password: string) => {
+      const out = await account({ action: 'make-recovery', password })
+      if (typeof out.code !== 'string') throw new SyncError('server', '복구 코드를 받지 못했어요.')
+      setRecoveryCode(out.code)
+    },
+    [account],
+  )
+
+  const changePassword = useCallback(
+    async (password: string, newPassword: string) => {
+      await account({ action: 'change-password', password, newPassword })
+    },
+    [account],
+  )
+
+  /** 비밀번호를 잊었을 때: 아이디 + 복구 코드로 새 비밀번호를 정하고 바로 로그인 */
+  const resetPassword = useCallback(
+    async (id: string, code: string, newPassword: string) => {
+      if (!client) return
+      const out = await client.account(null, { action: 'reset-password', loginId: id, code, newPassword })
+      await login('login', id, newPassword)
+      if (typeof out.code === 'string') setRecoveryCode(out.code)
+    },
+    [client, login],
+  )
+
+  /** 계정 지우기: 창고의 아이디와 기록을 지우고, 이 폰 기록도 모두 지운 뒤 처음 화면으로 */
+  const deleteAccount = useCallback(
+    async (password: string) => {
+      const session = await freshSession()
+      await account({ action: 'delete-account', password })
+      await disableReminder(client, session, window.localStorage).catch(() => undefined)
+      for (const key of Object.keys(window.localStorage)) {
+        if (key.startsWith('toeic-coach:')) window.localStorage.removeItem(key)
+      }
+      window.location.reload()
+    },
+    [account, client, freshSession],
+  )
+
   return {
     configured,
     client,
@@ -197,6 +265,13 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     logout,
     choose,
     syncNow: run,
+    recoveryCode,
+    clearRecoveryCode: () => setRecoveryCode(null),
+    recoveryStatus,
+    makeRecovery,
+    changePassword,
+    resetPassword,
+    deleteAccount,
   }
 }
 
