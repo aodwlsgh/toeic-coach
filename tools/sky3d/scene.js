@@ -702,6 +702,7 @@ function portrait(layer, { shadow = false, occluder = null } = {}) {
     const o = otter('normal', occluder, P.az)
     const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false })
     o.traverse((m) => {
+      if (m.userData.shell) m.visible = false // 털 껍질은 가림막에서 뺀다 (모자가 털에 묻히지 않게)
       if (m.isMesh) {
         m.material = depthOnly
         m.castShadow = false

@@ -3,11 +3,11 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 const C = {
-  fur: '#b78659',
-  furDark: '#a37349',
-  furLight: '#c4946a',
-  cream: '#f9e8d6',
-  dark: '#3a2418',
+  fur: '#80583b',
+  furDark: '#6b472f',
+  furLight: '#6e4a31',
+  cream: '#f1e1cf',
+  dark: '#2a1a12',
   pink: '#ff9a8b',
   shell: '#f58fab',
 }
@@ -38,10 +38,74 @@ function furBump() {
   FUR_BUMP.repeat.set(5, 5)
   return FUR_BUMP
 }
-const fur = (color) =>
-  new THREE.MeshPhysicalMaterial({ color, roughness: 0.74, sheen: 0.55, sheenColor: new THREE.Color('#e2b48c'), sheenRoughness: 0.5, bumpMap: furBump(), bumpScale: 0.55 })
-const creamM = () =>
-  new THREE.MeshPhysicalMaterial({ color: C.cream, roughness: 0.78, sheen: 1, sheenColor: new THREE.Color('#fff4e6'), sheenRoughness: 0.5, bumpMap: furBump(), bumpScale: 0.3 })
+const fur = (color, len = 0.075) => {
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.8, sheen: 0.7, sheenColor: new THREE.Color('#cfa27c'), sheenRoughness: 0.45, bumpMap: furBump(), bumpScale: 0.4 })
+  m.userData.fur = len
+  return m
+}
+const creamM = () => {
+  const m = new THREE.MeshPhysicalMaterial({ color: C.cream, roughness: 0.82, sheen: 1, sheenColor: new THREE.Color('#fff4e6'), sheenRoughness: 0.45, bumpMap: furBump(), bumpScale: 0.25 })
+  m.userData.fur = 0.04
+  return m
+}
+
+/* ---------- 복슬복슬 털: 얇은 껍질 여러 겹을 겹쳐 털 가닥을 만든다 (shell fur) ---------- */
+const FUR_LAYERS = 18
+const FUR_DENSITY = 70 // 1칸(월드 단위)에 털 가닥 수
+function shellMat(base, h, len, den, face) {
+  const m = base.clone()
+  m.bumpMap = null
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uH = { value: h }
+    sh.uniforms.uLen = { value: len }
+    sh.uniforms.uDen = { value: den }
+    sh.uniforms.uFace = { value: face }
+    sh.vertexShader = 'uniform float uH; uniform float uLen; uniform float uFace; varying vec3 vBase; varying vec3 vONrm;\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vBase = position;
+        vONrm = normalize(objectNormal);
+        float fl = uLen * mix(1.0, 0.1, uFace * smoothstep(0.25, 0.6, vONrm.z) * (1.0 - smoothstep(0.3, 0.55, vONrm.y)));
+        transformed += vONrm * fl * uH;
+        transformed.y -= fl * uH * uH * 0.35;`)
+    sh.fragmentShader = `uniform float uH; uniform float uDen; varying vec3 vBase; varying vec3 vONrm;
+      float furHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+` + sh.fragmentShader.replace('void main() {', `void main() {
+        vec3 q = vBase * uDen;
+        vec3 cell = floor(q);
+        vec3 jit = vec3(furHash(cell + 17.1), furHash(cell + 31.7), furHash(cell + 5.3)) - 0.5;
+        vec3 f = fract(q) - 0.5 - jit * 0.5;
+        vec3 n = normalize(vONrm);
+        vec3 t = f - n * dot(f, n);
+        float L = 0.45 + 0.55 * furHash(cell);
+        if (uH > L) discard;
+        if (length(t) > 0.62 * (1.0 - uH / L)) discard;`).replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb *= mix(0.7, 1.1, uH);`)
+  }
+  m.customProgramCacheKey = () => 'fur-shell'
+  return m
+}
+/** 털 재질을 쓴 모든 덩어리에 털 껍질을 씌운다 */
+function addFur(root) {
+  const list = []
+  root.traverse((m) => m.isMesh && m.material.userData && m.material.userData.fur && !m.userData.shell && list.push(m))
+  for (const m of list) {
+    m.geometry.computeBoundingSphere()
+    const sc = (Math.abs(m.scale.x) + Math.abs(m.scale.y) + Math.abs(m.scale.z)) / 3
+    if (m.geometry.boundingSphere.radius * sc < 0.1) continue // 아주 작은 점에는 털을 안 씌운다
+    const base = m.material
+    const len = (m.userData.furLen ?? base.userData.fur) / sc
+    const root0 = base.clone()
+    root0.color = base.color.clone().multiplyScalar(0.7) // 털 뿌리 쪽은 그늘져서 어둡다
+    m.material = root0
+    for (let i = 1; i <= FUR_LAYERS; i++) {
+      const sh = new THREE.Mesh(m.geometry, shellMat(base, i / FUR_LAYERS, len, FUR_DENSITY * sc, m.userData.face ? 1 : 0))
+      sh.userData.shell = true
+      sh.castShadow = false
+      sh.receiveShadow = true
+      m.add(sh)
+    }
+  }
+}
 const gloss = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ...extra })
 
 const HEAD = { c: new THREE.Vector3(0, 2.86, 0.05), r: new THREE.Vector3(1.38, 1.2, 1.24) }
@@ -114,9 +178,13 @@ export const POSES = {
   cheer: { yaw: 0, head: [-0.1, 0, 0], arms: 'cheer' }, // 결과: 만세
 }
 const NECK = new THREE.Vector3(0, 2.05, 0.05)
+const HEAD_SCALE = 0.88 // 머리를 조금 작게 (몸이 길쭉한 수달 비율)
+const NECK_LIFT = 0.55
 function headPivot(inner, pose) {
   const pivot = new THREE.Group()
   pivot.position.copy(NECK)
+  pivot.position.y += NECK_LIFT
+  pivot.scale.setScalar(HEAD_SCALE)
   inner.position.copy(NECK).negate()
   pivot.add(inner)
   pivot.rotation.set(pose.head[0], pose.head[1], pose.head[2], 'YXZ')
@@ -153,11 +221,11 @@ function pearBody(g, mat) {
   const brown = new THREE.Color(C.fur), cream = new THREE.Color(C.cream), c = new THREE.Color()
   for (let i = 0; i < P.count; i++) {
     const ux = P.getX(i), uy = P.getY(i), uz = P.getZ(i)
-    const widen = 1 + 0.1 * (1 - smooth(-0.85, 0.35, uy)) // 아래쪽이 더 통통
-    const x = ux * 1.02 * widen, y = 1.26 + uy * 1.16, z = uz * 0.95 * widen
+    const widen = 1 + 0.2 * (1 - smooth(-0.9, 0.45, uy)) // 아래쪽이 더 통통
+    const x = ux * 1.02 * widen, y = 1.38 + uy * 1.34, z = uz * 0.95 * widen
     P.setXYZ(i, x, y, z)
-    const rx = 0.6 + 0.1 * smooth(2.1, 0.9, y)
-    const d = Math.pow(x / rx, 2) + Math.pow((y - 1.42) / 1.2, 2)
+    const rx = 0.6 + 0.12 * smooth(2.6, 1.2, y)
+    const d = Math.pow(x / rx, 2) + Math.pow((y - 1.6) / 1.45, 2)
     const w = (1 - smooth(0.82, 0.98, d)) * smooth(0.25, 0.5, uz)
     c.copy(brown).lerp(cream, w)
     cols.push(c.r, c.g, c.b)
@@ -166,6 +234,7 @@ function pearBody(g, mat) {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3))
   const m = new THREE.Mesh(geo, mat)
   m.castShadow = m.receiveShadow = true
+  m.userData.furLen = 0.09
   g.add(m)
   return m
 }
@@ -217,8 +286,8 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     for (let i = 0; i < P.count; i++) {
       const ux = P.getX(i), uy = P.getY(i), uz = P.getZ(i)
       // 경계선: 눈 바로 밑을 지나고, 옆으로 갈수록 살짝 올라간다
-      const edge = -0.08 + 0.22 * ux * ux
-      const w = (1 - smooth(edge - 0.1, edge + 0.06, uy)) * smooth(-0.45, 0.05, uz)
+      const edge = -0.1 + 0.12 * ux * ux
+      const w = (1 - smooth(edge - 0.1, edge + 0.06, uy)) * smooth(-0.15, 0.3, uz)
       c.copy(brown).lerp(cream, w)
       cols.push(c.r, c.g, c.b)
     }
@@ -229,6 +298,8 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     head.position.copy(HEAD.c)
     head.scale.set(HEAD.r.x, HEAD.r.y, HEAD.r.z)
     head.castShadow = head.receiveShadow = true
+    head.userData.face = true
+    head.userData.furLen = 0.085
     H.add(head)
   }
   // 귀
@@ -246,13 +317,13 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     // 수염 점
     for (let k = 0; k < 3; k++) {
       const w = onHead(s * (0.38 + k * 0.1), 2.58 - (k % 2) * 0.08, 0.16)
-      sphere(H, 0.02, fur('#9a7560'), w.p, [1, 1, 1], 12)
+      sphere(H, 0.022, gloss('#5a3c2c'), w.p, [1, 1, 1], 12)
     }
     // 수염: 볼에서 바깥으로 뻗은 가는 털 3가닥
-    const whiskerM = new THREE.MeshPhysicalMaterial({ color: '#7a5848', roughness: 0.6 })
-    for (let k = 0; k < 4; k++) {
-      const from = onHead(s * 0.6, 2.66 - k * 0.07, 0.12).p
-      const to = from.clone().add(new THREE.Vector3(s * (0.95 - k * 0.08), 0.16 - k * 0.15, -0.06 + k * 0.02))
+    const whiskerM = new THREE.MeshPhysicalMaterial({ color: '#e9ddd0', roughness: 0.6 })
+    for (let k = 0; k < 3; k++) {
+      const from = onHead(s * 0.6, 2.64 - k * 0.08, 0.14).p
+      const to = from.clone().add(new THREE.Vector3(s * (0.62 - k * 0.06), 0.1 - k * 0.13, -0.04 + k * 0.02))
       limb(H, whiskerM, from.toArray(), to.toArray(), 0.009)
       H.children[H.children.length - 1].castShadow = false // 가는 수염 그림자가 가슴에 줄무늬로 생기지 않게
     }
@@ -260,41 +331,26 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   sphere(H, 0.36, CR, onHead(0, 2.34, -0.2).p, [1.1, 0.8, 0.85])
   // 코 (반짝이는 둥근 세모)
   const nz = onHead(0, 2.7, 0.08)
-  const nose = sphere(H, 0.16, gloss('#6e4332'), nz.p, [1.3, 0.9, 0.85])
+  const nose = sphere(H, 0.17, gloss('#3a2219'), nz.p, [1.35, 0.92, 0.85])
   faceTo(nose, nz.n)
   sphere(H, 0.04, white, nz.p.clone().add(new THREE.Vector3(-0.07, 0.05, 0.13)), [1.4, 0.8, 0.5], 12)
   // 볼 터치
-  const blushM = new THREE.MeshPhysicalMaterial({ color: C.pink, roughness: 0.8, transparent: true, opacity: mood === 'sad' ? 0.3 : 0.4 })
+  const blushM = new THREE.MeshPhysicalMaterial({ color: '#f59a9a', roughness: 0.8, transparent: true, opacity: mood === 'sad' ? 0.4 : 0.62 })
   for (const s of [-1, 1]) {
-    const b = onHead(s * 0.84, 2.7, 0.0)
+    const b = onHead(s * 0.86, 2.7, 0.06)
     const bl = sphere(H, 0.2, blushM, b.p, [1.1, 0.62, 0.22])
     faceTo(bl, b.n)
   }
   // 눈
   for (const s of [-1, 1]) {
-    const e = onHead(s * 0.5, 3.0, -0.02)
+    const e = onHead(s * 0.54, 3.0, 0.02)
     {
       const tall = mood === 'sad' ? 1.0 : 1.1
-      const eye = sphere(H, 0.21, gloss('#3b2013'), e.p, [0.9, tall, 0.55])
+      const eye = sphere(H, 0.2, gloss('#170d08'), e.p, [0.9, tall, 0.6])
       faceTo(eye, e.n)
-      // 갈색 눈동자 (아래쪽이 밝게 비친다)
-      const iris = sphere(H, 0.15, gloss('#9b6038'), e.p.clone().add(e.n.clone().multiplyScalar(0.07)).add(new THREE.Vector3(0, -0.05, 0)), [1, 0.85, 0.35], 24)
-      faceTo(iris, e.n)
-      const pupil = sphere(H, 0.085, gloss('#24120a'), e.p.clone().add(e.n.clone().multiplyScalar(0.1)).add(new THREE.Vector3(0, 0.01, 0)), [1, 1.1, 0.3], 20)
-      faceTo(pupil, e.n)
       const hl = e.p.clone().add(e.n.clone().multiplyScalar(0.12))
       sphere(H, 0.07, white, hl.clone().add(new THREE.Vector3(-0.06, 0.08, 0)), [1, 1, 0.5], 16)
       sphere(H, 0.032, white, hl.clone().add(new THREE.Vector3(0.07, -0.07, 0)), [1, 1, 0.5], 12)
-    }
-    if (mood !== 'sad') {
-      // 눈 위 짧은 털 두 가닥 (옅은 눈썹)
-      for (const k of [0, 1]) {
-        const b = onHead(s * (0.5 + k * 0.08), 3.36 + k * 0.03, 0.01)
-        const hair = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.1, 4, 8), fur(C.furDark))
-        hair.position.copy(b.p)
-        hair.rotation.z = s * 0.35
-        H.add(hair)
-      }
     }
     if (mood === 'sad') {
       const br = onHead(s * 0.54, 3.27, 0.02)
@@ -310,16 +366,11 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   if (mood === 'happy') {
     const open = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), gloss('#7a2c25'))
     open.position.copy(m.p).add(new THREE.Vector3(0, 0.03, 0))
-    open.scale.set(1.45, 1.05, 0.5)
+    open.scale.set(1.15, 0.95, 0.5)
     open.rotation.x = -0.25
     H.add(open)
-    sphere(H, 0.12, new THREE.MeshPhysicalMaterial({ color: '#f08a92', roughness: 0.5 }), m.p.clone().add(new THREE.Vector3(0, -0.11, 0.04)), [1.45, 0.65, 0.6], 20)
-    for (const s of [-1, 1]) {
-      const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.06, 12), gloss('#ffffff'))
-      tooth.position.copy(m.p).add(new THREE.Vector3(s * 0.15, 0.0, 0.07))
-      tooth.rotation.x = Math.PI
-      H.add(tooth)
-    }
+    sphere(H, 0.12, new THREE.MeshPhysicalMaterial({ color: '#f08a92', roughness: 0.5 }), m.p.clone().add(new THREE.Vector3(0, -0.11, 0.04)), [1.15, 0.6, 0.6], 20)
+
   } else if (mood === 'sad') {
     const arc = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 12, 24, Math.PI), dark)
     arc.position.copy(m.p).add(new THREE.Vector3(0, -0.08, 0))
@@ -338,23 +389,26 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
       H.add(arc)
     }
   }
-  // 팔 + 조개 (자세에 따라 다르게)
+  // 팔 + 조개 (자세에 따라 다르게). 몸이 길어져서 팔 높이를 함께 올린다
+  const A = new THREE.Group()
+  A.position.y = 0.42
+  g.add(A)
   const arms = mood === 'sad' && pose.arms === 'point' ? 'hold' : pose.arms
   const holdArm = (side) => {
     const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.42, 8, 24), F)
     arm.position.set(side * 0.5, 1.6, 0.72)
     arm.rotation.set(1.0, 0, side * 0.85)
     arm.castShadow = true
-    g.add(arm)
-    sphere(g, 0.2, FL, [side * 0.27, 1.5, 1.05], [1, 0.85, 0.9])
+    A.add(arm)
+    sphere(A, 0.2, FL, [side * 0.27, 1.5, 1.05], [1, 0.85, 0.9])
   }
   const raisedArm = (side, paw) => {
     const sh = [side * 0.68, 1.9, 0.32]
-    limb(g, F, sh, paw, 0.2)
-    const pw = sphere(g, 0.22, FL, paw, [1, 1, 1])
+    limb(A, F, sh, paw, 0.2)
+    const pw = sphere(A, 0.22, FL, paw, [1, 1, 1])
     pw.scale.set(1, 1.05, 0.9)
     // 손바닥 젤리 (분홍빛)
-    sphere(g, 0.09, new THREE.MeshPhysicalMaterial({ color: '#d98b7a', roughness: 0.6 }), new THREE.Vector3(...paw).add(new THREE.Vector3(0, 0, 0.18)), [1, 1, 0.5], 16)
+    sphere(A, 0.09, new THREE.MeshPhysicalMaterial({ color: '#d98b7a', roughness: 0.6 }), new THREE.Vector3(...paw).add(new THREE.Vector3(0, 0, 0.18)), [1, 1, 0.5], 16)
   }
   const sh = scallop()
   if (arms === 'hold') {
@@ -381,8 +435,9 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     sh.position.set(1.86, 3.02, 0.78)
     sh.rotation.set(-0.1, -0.3, -0.55)
   }
-  g.add(sh)
+  A.add(sh)
   g.add(headPivot(H, pose))
+  addFur(g)
   g.rotation.y = faceYaw + pose.yaw
   return g
 }
