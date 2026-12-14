@@ -122,6 +122,14 @@ function mergeCourse(local: SaveData['course'], remote: SaveData['course']): Sav
   return { seen }
 }
 
+/** 미니 모의고사: 두 기기의 결과를 모두 모아 시간 순서로 (같은 결과는 한 번만) */
+function mergeMock(local: SaveData['mock'], remote: SaveData['mock']): SaveData['mock'] {
+  if (!local && !remote) return undefined
+  const all = new Map<string, NonNullable<SaveData['mock']>['results'][number]>()
+  for (const r of [...(remote?.results ?? []), ...(local?.results ?? [])]) all.set(`${r.id}@${r.at}`, r)
+  return { results: [...all.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-30) }
+}
+
 /**
  * 3방향 합치기. base가 없으면(처음 연결) 합치지 않는다 — 그때는 사용자에게 고르게 한다.
  */
@@ -147,6 +155,9 @@ export function mergeSaves(base: SaveData, local: SaveData, remote: SaveData): S
   if (words) merged.words = words
   else delete merged.words
   const course = mergeCourse(local.course, remote.course)
+  const mock = mergeMock(local.mock, remote.mock)
+  if (mock) merged.mock = mock
+  else delete merged.mock
   if (course) merged.course = course
   else delete merged.course
   if (shop) merged.shop = shop

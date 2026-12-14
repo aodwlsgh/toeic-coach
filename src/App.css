@@ -4653,3 +4653,109 @@ select {
     font-size: 1rem;
   }
 }
+
+/* ── 미니 모의고사 ── */
+.mock-card .big-button {
+  margin-top: 12px;
+}
+.mock-history {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.mock-history li {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+.mock-history-bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--accent-line);
+}
+.mock-history li:last-child .mock-history-bar {
+  background: var(--accent);
+}
+.mock-history-num {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mock-band {
+  width: 100%;
+  padding: 16px 16px 14px;
+  background: var(--surface);
+  border: 2px solid var(--accent-line);
+  border-radius: 20px;
+}
+.mock-band-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.mock-band-value {
+  margin: 2px 0 12px;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.mock-scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.mock-scale li {
+  display: grid;
+  gap: 4px;
+}
+.mock-scale-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--track);
+}
+.mock-scale li.is-goal .mock-scale-bar {
+  background: var(--ok-line);
+}
+.mock-scale li.is-here .mock-scale-bar {
+  background: var(--accent);
+}
+.mock-scale-text {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mock-scale li.is-here .mock-scale-text {
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+.mock-band-note {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.mock-diff {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mock-diff.is-up {
+  color: var(--ok);
+}
+.mock-diff.is-down {
+  color: var(--bad-ink);
+}

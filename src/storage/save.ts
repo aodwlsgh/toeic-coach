@@ -56,10 +56,24 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   stageRewards?: string[]
   /** 단어 코스: 배운 단어 → 처음 배운 날 (없으면 아직 시작 안 함) */
   course?: { seen: Record<string, string> }
+  /** 미니 모의고사 결과 (오래된 것부터, 최근 30번까지) */
+  mock?: { results: MockResult[] }
+}
+
+/** 미니 모의고사 한 번의 결과 */
+export type MockResult = {
+  /** 회차 id (mock1 …) */
+  id: string
+  /** 끝낸 때 */
+  at: string
+  correct: number
+  total: number
+  listening: { correct: number; total: number }
+  reading: { correct: number; total: number }
 }
 
 export type SavedBookmark = Bookmark & {
-  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course'
+  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course' | 'mock'
   lessonId?: string
   /** 수준 진단 테스트: 문제 id → 처음 시도에 맞혔는지 */
   results?: Record<string, boolean>

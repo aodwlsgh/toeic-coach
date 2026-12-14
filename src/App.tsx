@@ -7,6 +7,7 @@ import {
   lessonOfQuestion,
   lessons,
   lessonsInOrder,
+  mockTests,
   placementUnits,
   questionPool,
   unlockedLessonIds,
@@ -17,6 +18,8 @@ import type { CourseWord } from './content/course'
 import { buildCourseQuiz, courseProgress, dueCourseWords, markSeen, newWordsToday } from './game/course'
 import CourseCard from './components/CourseCard'
 import CourseLearnScreen from './screens/CourseLearnScreen'
+import MockCard from './components/MockCard'
+import { mockResults, nextMockTest, bandFor } from './game/mock'
 import { buildPlacementTest } from './game/placement'
 import { isWordId, lookupWord, splitWords, wordQuestionById } from './content/words'
 import type { Lesson, Question } from './content/types'
@@ -89,7 +92,10 @@ type Screen =
   | { name: 'course-learn'; words: CourseWord[] }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
-const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
+const questionById = new Map<string, Question>([
+  ...lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)),
+  ...mockTests.flatMap((t) => t.questions.map((q) => [q.id, q as Question] as const)),
+])
 /** 문제 찾기: 레슨 문제 + 단어장 퀴즈 문제(word:apple) */
 function findQuestion(id: string): Question | undefined {
   if (isWordId(id)) return wordQuestionById(wordDict, id) ?? undefined
@@ -101,7 +107,19 @@ function returnTab(kind: SessionKind): Tab {
   if (kind === 'words') return 'wrong'
   if (kind === 'weak' || kind === 'course') return 'review'
   if (kind === 'placement') return 'learn'
+  if (kind === 'mock') return 'review'
   return 'home'
+}
+
+/** 모의고사를 끝냈을 때 달콩이 한마디 */
+function mockMessage(reward: Reward): string {
+  const m = reward.mock
+  if (!m) return '끝까지 풀었어요! 수고했어요'
+  const { listening, reading } = m.result
+  const weak = listening.correct / listening.total < reading.correct / reading.total ? '듣기' : reading.correct / reading.total < listening.correct / listening.total ? '읽기' : null
+  if (m.previous && m.result.correct > m.previous.correct) return `지난번보다 ${m.result.correct - m.previous.correct}문제 더 맞혔어요! 실력이 늘고 있어요`
+  if (weak) return `${weak} 쪽을 조금 더 연습하면 점수가 쑥 올라요!`
+  return '끝까지 풀었어요! 틀린 문제는 설명을 다시 읽어 봐요'
 }
 
 /** 수준 진단 테스트를 끝냈을 때 달콩이 한마디 */
@@ -429,6 +447,11 @@ export default function App() {
   }
   const startLesson = (lesson: Lesson) => play('lesson', () => lesson.questions, lesson.id)
   const startPlacement = () => play('placement', () => buildPlacementTest(placementUnits), undefined, { noRetry: true })
+  const startMock = () => {
+    unlockSpeech()
+    const test = nextMockTest(mockTests, saveRef.current)
+    play('mock', () => test.questions, test.id, { noRetry: true })
+  }
 
   /** 문제 하나 풀 때마다 바로 저장 */
   const answered = (key: string, record: AnswerRecord, session: SessionState) => {
@@ -450,6 +473,8 @@ export default function App() {
         ? '하트가 돌아왔어요. 다시 힘내서 가 봐요'
         : kind === 'placement'
           ? placementMessage(reward)
+          : kind === 'mock'
+            ? mockMessage(reward)
           : pick(good ? coach.finishGood : coach.finishOkay, Math.random)
     setCoachMessage(greeting(next, []))
     setScreen({ name: 'result', kind, reward, correct: session.firstTryCorrect, total: session.total, message })
@@ -591,6 +616,15 @@ export default function App() {
                     progress={courseLevels}
                     onLearn={startCourseLearn}
                     onQuiz={() => startCourseQuiz()}
+                  />
+                }
+                mock={
+                  <MockCard
+                    paused={save.bookmarks.mock ? { answered: save.bookmarks.mock.answeredCount, total: save.bookmarks.mock.total } : null}
+                    results={mockResults(save)}
+                    bandOf={(r) => bandFor(r.correct, r.total).label}
+                    nextTitle={nextMockTest(mockTests, save).title}
+                    onStart={startMock}
                   />
                 }
                 report={

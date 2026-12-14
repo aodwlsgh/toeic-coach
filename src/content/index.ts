@@ -4,6 +4,8 @@ import coachJson from '../../content/coach.json'
 import curriculumJson from '../../content/curriculum.json'
 import wordsJson from '../../content/words.json'
 import courseJson from '../../content/word-course.json'
+import mockJson from '../../content/mock-tests.json'
+import { mockParts, type MockTest, type MockTests } from './mock.ts'
 import { mergeCourseIntoDict, type CourseWord, type WordCourse } from './course.ts'
 import type { FinishContext, StageInfo } from '../game/progress.ts'
 import type { PlacementUnit } from '../game/placement.ts'
@@ -43,8 +45,15 @@ export const placementUnits: PlacementUnit[] = curriculum.stages[0].units
   .map((u) => ({ id: u.id, title: u.title, lessons: u.lessons.map((id) => lessons.find((l) => l.id === id)!) }))
 const warmupLessons = curriculum.stages[0].units.find((u) => u.id === WARMUP_UNIT)?.lessons ?? []
 
+/** 미니 모의고사 회차들 */
+export const mockTests: MockTest[] = (mockJson as MockTests).tests
+
 /** 끝낼 때 넘겨줄 학습 지도 정보 */
-export const finishContext: FinishContext = { stages: stageInfos, placement: { units: placementUnits, warmup: warmupLessons } }
+export const finishContext: FinishContext = {
+  stages: stageInfos,
+  placement: { units: placementUnits, warmup: warmupLessons },
+  mock: { parts: mockParts(mockTests) },
+}
 
 /** 레슨 id로 그 레슨 찾기 + 문제 id로 그 문제가 들어 있는 레슨 찾기 */
 export const lessonOfQuestion = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, l] as const)))

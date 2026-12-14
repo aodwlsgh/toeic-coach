@@ -109,3 +109,13 @@ describe('단어 코스', () => {
     expect(course.levels.reduce((n, l) => n + l.words.length, 0)).toBeGreaterThanOrEqual(700)
   })
 })
+
+describe('미니 모의고사', () => {
+  it('회차마다 20문제(듣기 10 + 읽기 10), 문제 검사 통과', async () => {
+    const { checkMockTests, mockAsLessons } = await import('./mock.ts')
+    const { mock } = loadContentFromDisk(root)
+    expect(mock.tests.length).toBeGreaterThanOrEqual(3)
+    expect(checkMockTests(mock.tests)).toEqual([])
+    expect(validateLessons(mockAsLessons(mock.tests), dictionary)).toEqual([])
+  })
+})

@@ -108,6 +108,10 @@ export default function LessonScreen(props: Props) {
           <span className="lesson-hearts recovery" aria-label="수준 진단 테스트: 하트가 줄지 않아요">
             진단
           </span>
+        ) : kind === 'mock' ? (
+          <span className="lesson-hearts recovery" aria-label="미니 모의고사: 하트가 줄지 않아요">
+            {session.answeredCount + (session.phase === 'feedback' ? 0 : 1)}/{session.total}
+          </span>
         ) : kind === 'recovery' ? (
           <span className="lesson-hearts recovery" aria-label="하트 충전 중">
             <Icon name="heart" /> +{session.records.filter((r) => r.ok).length}

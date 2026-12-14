@@ -5,6 +5,9 @@ import { addAnswers, completeLesson, MAX_HEARTS, type SaveData, type SavedBookma
 import { dayKey } from './day.ts'
 import { levelInfo, XP } from './level.ts'
 import { placementOutcome, type PlacementOutcome, type PlacementUnit } from './placement.ts'
+import type { MockPart } from '../content/mock.ts'
+import type { MockResult } from '../storage/save.ts'
+import { addMockResult, bandFor, mockResults, scoreMock, type MockBand } from './mock.ts'
 import { MAX_FREEZES, recordStudyDay, settleStreak, type StreakEvent } from './streak.ts'
 import { addBonusShells, shellsGained } from './shop.ts'
 
@@ -12,17 +15,23 @@ import { addBonusShells, shellsGained } from './shop.ts'
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
  * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기 / words: 단어장 뜻 맞히기
  * weak: 약점 리포트의 레슨별 약점 연습 / placement: 수준 진단 테스트 / course: 단어 코스 확인 퀴즈
+ * mock: 미니 모의고사
  */
-export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course'
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course' | 'mock'
 
 /** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
 export function isReviewKind(kind: SessionKind): boolean {
   return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words' || kind === 'weak' || kind === 'course'
 }
 
-/** 하트를 쓰는 판인지: 복습 계열과 수준 진단 테스트는 하트가 줄지 않는다 (0개여도 시작 가능) */
+/** 시험 계열: 수준 진단 테스트와 미니 모의고사. 하트·풀이 기록·문제 XP 없이 결과만 모은다 */
+export function isTestKind(kind: SessionKind): boolean {
+  return kind === 'placement' || kind === 'mock'
+}
+
+/** 하트를 쓰는 판인지: 복습 계열과 시험 계열은 하트가 줄지 않는다 (0개여도 시작 가능) */
 export function usesHearts(kind: SessionKind): boolean {
-  return !isReviewKind(kind) && kind !== 'placement'
+  return !isReviewKind(kind) && !isTestKind(kind)
 }
 
 /** 단계를 처음 다 끝냈을 때 선물 */
@@ -36,7 +45,12 @@ export type StageClear = { id: string; title: string; xp: number; shells: number
 export type FinishContext = {
   stages?: StageInfo[]
   placement?: { units: PlacementUnit[]; warmup: string[] }
+  /** 미니 모의고사: 문제 id → 파트 */
+  mock?: { parts: Record<string, MockPart> }
 }
+
+/** 미니 모의고사 결과 (결과 화면용) */
+export type MockOutcome = { result: MockResult; band: MockBand; previous?: MockResult }
 
 export type Reward = {
   xp: number
@@ -52,6 +66,8 @@ export type Reward = {
   stagesCleared: StageClear[]
   /** 수준 진단 테스트 결과 */
   placement?: PlacementOutcome
+  /** 미니 모의고사 결과 */
+  mock?: MockOutcome
 }
 
 /**
@@ -96,8 +112,8 @@ export function applyAnswer(
   kind: SessionKind,
   now: Date,
 ): { save: SaveData; xp: number; heartsChange: number } {
-  // 수준 진단 테스트: 기록·XP·하트 모두 그대로 (결과는 책갈피에만 모은다)
-  if (kind === 'placement') return { save, xp: 0, heartsChange: 0 }
+  // 시험(수준 진단, 모의고사): 기록·XP·하트 모두 그대로 (결과는 책갈피에만 모은다)
+  if (isTestKind(kind)) return { save, xp: 0, heartsChange: 0 }
   const xp = !record.ok ? 0 : kind === 'recovery' ? XP.recoveryCorrect : record.retry ? XP.retryCorrect : XP.correct
   let hearts = save.hearts
   if (isReviewKind(kind) && record.ok) hearts = Math.min(MAX_HEARTS, hearts + 1)
@@ -121,6 +137,7 @@ type Completion = {
   questCompletedNow: boolean
   stagesCleared: StageClear[]
   placement?: PlacementOutcome
+  mock?: MockOutcome
 }
 
 export function applyCompletion(
@@ -136,6 +153,23 @@ export function applyCompletion(
     const outcome = placementOutcome(ctx.placement?.units ?? [], params.results ?? {}, ctx.placement?.warmup ?? [])
     const lessons = [...new Set([...(save.placement?.lessons ?? []), ...outcome.lessons])]
     return { save: { ...save, placement: { doneAt: now.toISOString(), lessons, units: outcome.units } }, ...none, placement: outcome }
+  }
+  if (kind === 'mock') {
+    // 모의고사: 맞힌 문제마다 XP + 완료 보너스, 연속 학습일 인정, 결과를 모아 둔다
+    const result = scoreMock(lessonId ?? '', ctx.mock?.parts ?? {}, params.results ?? {}, now)
+    const previous = mockResults(save).at(-1)
+    const today = dayKey(now)
+    const daily = freshDaily(save, today)
+    const bonusXp = XP.lessonComplete + result.correct * XP.correct
+    const { streak, events } = recordStudyDay(save.streak, today)
+    const next = addMockResult({ ...save, streak, xp: save.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp } }, result)
+    return {
+      save: next,
+      ...none,
+      bonusXp,
+      streakEvents: events,
+      mock: { result, band: bandFor(result.correct, result.total), ...(previous ? { previous } : {}) },
+    }
   }
 
   const today = dayKey(now)
@@ -186,7 +220,7 @@ export function answerAndBookmark(
   const current = save.bookmarks[key]
   if (!current) return save
   const { save: next, xp, heartsChange } = applyAnswer(save, record, current.kind, now)
-  const results = current.kind === 'placement' && !record.retry ? { ...current.results, [record.q]: record.ok } : current.results
+  const results = isTestKind(current.kind) && !record.retry ? { ...current.results, [record.q]: record.ok } : current.results
   const updated: SavedBookmark = {
     ...current,
     ...(results ? { results } : {}),
@@ -222,6 +256,7 @@ export function finishBookmark(save: SaveData, key: string, now: Date, ctx: Fini
       shells: shellsGained(bm.xpAtStart, next.xp) + done.stagesCleared.reduce((sum, c) => sum + c.shells, 0),
       stagesCleared: done.stagesCleared,
       ...(done.placement ? { placement: done.placement } : {}),
+      ...(done.mock ? { mock: done.mock } : {}),
     },
   }
 }

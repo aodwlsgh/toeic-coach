@@ -17,12 +17,14 @@ type Props = {
   report?: ReactNode
   /** 단어 코스 카드 (맨 위) */
   course?: ReactNode
+  /** 미니 모의고사 카드 (오늘의 복습 아래) */
+  mock?: ReactNode
 }
 
 const BOX_LABELS = ['1일', '3일', '7일', '14일', '30일']
 
 /** 리뷰 테스트: 복습 날이 된 문제 풀기 + 기억 상자 */
-export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, speakCount, onStartSpeak, report, course }: Props) {
+export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, speakCount, onStartSpeak, report, course, mock }: Props) {
   const bm = save.bookmarks.review
   const counts = boxCounts(cards)
   const upcoming = [...cards.values()].filter((c) => c.due !== null && c.due > today).map((c) => c.due!)
@@ -60,6 +62,8 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
           </p>
         </div>
       )}
+
+      {mock}
 
       <section className="mission-card speak-entry">
         <p className="mission-label">따라 말하기</p>

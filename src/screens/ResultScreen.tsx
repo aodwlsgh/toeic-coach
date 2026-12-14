@@ -22,7 +22,17 @@ const TITLES: Record<SessionKind, string> = {
   weak: '약점 연습 완료',
   placement: '진단 테스트 결과',
   course: '오늘의 단어 완료',
+  mock: '미니 모의고사 결과',
 }
+
+/** 점수대 눈금 (낮은 쪽부터) */
+const BAND_STEPS = [
+  { low: 0, label: '~300' },
+  { low: 300, label: '300' },
+  { low: 400, label: '400' },
+  { low: 500, label: '500' },
+  { low: 600, label: '600+' },
+]
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {
   const levelUp = reward.levelAfter > reward.levelBefore
@@ -52,6 +62,69 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
         </div>
         <button className="big-button" onClick={onHome}>
           학습 지도 보기
+        </button>
+      </main>
+    )
+  }
+
+  if (kind === 'mock' && reward.mock) {
+    const { result, band, previous } = reward.mock
+    const diff = previous ? result.correct - previous.correct : null
+    return (
+      <main className="screen result mock-result">
+        {levelUp && (
+          <div className="levelup" role="status">
+            레벨 업 <strong>Lv.{reward.levelAfter}</strong>
+          </div>
+        )}
+        <h1 className="title">{TITLES.mock}</h1>
+        <section className="mock-band" aria-label={`예상 점수대 ${band.label}`}>
+          <p className="mock-band-label">예상 점수대</p>
+          <p className="mock-band-value">{band.label}</p>
+          <ol className="mock-scale" aria-hidden="true">
+            {BAND_STEPS.map((s) => (
+              <li key={s.low} className={`${s.low === band.low ? 'is-here' : ''} ${s.low >= 600 ? 'is-goal' : ''}`}>
+                <span className="mock-scale-bar" />
+                <span className="mock-scale-text">{s.label}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mock-band-note">{band.note}</p>
+        </section>
+        <ul className="reward-list">
+          <li>
+            <span><Icon name="check" /> 맞힌 문제</span>
+            <strong>
+              {result.correct} / {result.total}
+              {diff !== null && <small className={`mock-diff ${diff > 0 ? 'is-up' : diff < 0 ? 'is-down' : ''}`}>{diff > 0 ? `지난번보다 +${diff}` : diff < 0 ? `지난번보다 ${diff}` : '지난번과 같아요'}</small>}
+            </strong>
+          </li>
+          <li>
+            <span><Icon name="speaker" /> 듣기 (Part 1, 2)</span>
+            <strong>{result.listening.correct} / {result.listening.total}</strong>
+          </li>
+          <li>
+            <span><Icon name="book" /> 읽기 (Part 5, 7)</span>
+            <strong>{result.reading.correct} / {result.reading.total}</strong>
+          </li>
+          <li>
+            <span><Icon name="bolt" /> 얻은 경험치</span>
+            <strong>+{reward.xp} XP</strong>
+          </li>
+          {extended && (
+            <li>
+              <span><Icon name="flame" /> 연속 학습</span>
+              <strong>{extended.count}일째</strong>
+            </li>
+          )}
+        </ul>
+        <p className="placement-note">쉬운 20문제로 잰 대략적인 눈금이에요. 진짜 토익은 200문제, 약 2시간이라 점수가 다를 수 있어요.</p>
+        <div className="result-coach">
+          <Dalkong size={90} mood="happy" pose="point" className="mascot" />
+          <div className="coach-bubble">{message}</div>
+        </div>
+        <button className="big-button" onClick={onHome}>
+          계속
         </button>
       </main>
     )
