@@ -159,6 +159,37 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stage5",
+      "title": "5단계 토익 문법 더하기",
+      "units": [
+        {
+          "id": "s5-u1",
+          "title": "수동태: ~되다",
+          "lessons": [
+            "s5-pass",
+            "s5-pass2"
+          ]
+        },
+        {
+          "id": "s5-u2",
+          "title": "줄임말과 바뀌는 모양",
+          "lessons": [
+            "s5-short",
+            "s5-better",
+            "s5-spell"
+          ]
+        },
+        {
+          "id": "s5-u3",
+          "title": "5단계 정리",
+          "lessons": [
+            "s5-p5",
+            "s5-story-office"
+          ]
+        }
+      ]
     }
   ]
 }

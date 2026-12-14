@@ -1,0 +1,375 @@
+{
+  "id": "s5-short",
+  "title": "줄임말: isn't, don't, I'm",
+  "intro": "is not을 isn't처럼 두 단어를 하나로 줄여 쓰는 모양을 배워요. 듣기에 정말 많이 나와요!",
+  "cards": [
+    {
+      "title": "not 줄이기",
+      "picture": "✂️",
+      "body": [
+        "not을 줄일 때는 o를 빼고 그 자리에 '(아포스트로피 = 위쪽 쉼표)를 넣어요.",
+        "뜻은 똑같아요. 말할 때 더 빠르고 자연스러워요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "줄임말"
+        ],
+        "rows": [
+          [
+            "is not",
+            "isn't"
+          ],
+          [
+            "are not",
+            "aren't"
+          ],
+          [
+            "do not",
+            "don't"
+          ],
+          [
+            "does not",
+            "doesn't"
+          ],
+          [
+            "did not",
+            "didn't"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "He isn't busy.",
+          "ko": "그는 바쁘지 않아요.",
+          "marks": [
+            {
+              "word": "isn't",
+              "tag": "be"
+            },
+            {
+              "word": "busy",
+              "tag": "adj"
+            }
+          ]
+        },
+        {
+          "en": "I don't like coffee.",
+          "ko": "나는 커피를 좋아하지 않아요.",
+          "marks": [
+            {
+              "word": "don't",
+              "tag": "verb"
+            },
+            {
+              "word": "like",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모양이 많이 바뀌는 친구",
+      "picture": "⚠️",
+      "body": [
+        "cannot은 can't, will not은 won't예요.",
+        "won't(원트)와 want(원트)는 소리가 비슷해요. won't는 \"안 할 거다\", want는 \"원하다\"예요!"
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "줄임말"
+        ],
+        "rows": [
+          [
+            "cannot",
+            "can't"
+          ],
+          [
+            "will not",
+            "won't"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I can't swim.",
+          "ko": "나는 수영을 못 해요.",
+          "marks": [
+            {
+              "word": "can't",
+              "tag": "verb"
+            },
+            {
+              "word": "swim",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "She won't come today.",
+          "ko": "그녀는 오늘 안 올 거예요.",
+          "marks": [
+            {
+              "word": "won't",
+              "tag": "verb"
+            },
+            {
+              "word": "come",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "I'm, it's, let's",
+      "picture": "🙂",
+      "body": [
+        "not이 아니어도 줄여 쓰는 말이 있어요.",
+        "let's는 \"~하자\"라는 뜻이에요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "줄임말"
+        ],
+        "rows": [
+          [
+            "I am",
+            "I'm"
+          ],
+          [
+            "you are",
+            "you're"
+          ],
+          [
+            "it is",
+            "it's"
+          ],
+          [
+            "let us",
+            "let's"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "I'm a student.",
+          "ko": "나는 학생이에요.",
+          "marks": [
+            {
+              "word": "I'm",
+              "tag": "be"
+            },
+            {
+              "word": "student",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "It's cold today.",
+          "ko": "오늘은 추워요.",
+          "marks": [
+            {
+              "word": "It's",
+              "tag": "be"
+            },
+            {
+              "word": "cold",
+              "tag": "adj"
+            }
+          ]
+        }
+      ],
+      "tip": "'가 보이면 두 단어가 합쳐진 거예요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s5-short-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "같은 뜻을 골라 보세요.",
+      "question": "isn't",
+      "choices": [
+        "is not",
+        "is now",
+        "it is"
+      ],
+      "answer": 0,
+      "hint": "n't는 not이에요.",
+      "explanation": "isn't = is not"
+    },
+    {
+      "id": "s5-short-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "같은 뜻을 골라 보세요.",
+      "question": "don't",
+      "choices": [
+        "do not",
+        "does not",
+        "did not"
+      ],
+      "answer": 0,
+      "hint": "do + n't",
+      "explanation": "don't = do not"
+    },
+    {
+      "id": "s5-short-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ busy today.",
+      "translation": "그는 오늘 바쁘지 않아요.",
+      "choices": [
+        "isn't",
+        "don't"
+      ],
+      "answer": 0,
+      "hint": "busy(바쁜) 앞에는 be동사 is가 와요.",
+      "explanation": "He isn't busy today. isn't = is not"
+    },
+    {
+      "id": "s5-short-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ like coffee.",
+      "translation": "나는 커피를 좋아하지 않아요.",
+      "choices": [
+        "don't",
+        "isn't"
+      ],
+      "answer": 0,
+      "hint": "like(좋아하다)는 일반동사예요.",
+      "explanation": "I don't like coffee. 일반동사 앞에는 don't"
+    },
+    {
+      "id": "s5-short-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "같은 뜻을 골라 보세요.",
+      "question": "won't",
+      "choices": [
+        "will not",
+        "want",
+        "was not"
+      ],
+      "answer": 0,
+      "hint": "모양이 많이 바뀌는 친구예요.",
+      "explanation": "won't = will not. want(원하다)와 헷갈리지 마세요!"
+    },
+    {
+      "id": "s5-short-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ have a car.",
+      "translation": "그녀는 차가 없어요.",
+      "choices": [
+        "don't",
+        "doesn't"
+      ],
+      "answer": 1,
+      "hint": "She와 짝꿍은 does예요.",
+      "explanation": "She doesn't have a car. She + doesn't"
+    },
+    {
+      "id": "s5-short-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "It's cold today.",
+      "translation": "오늘은 추워요.",
+      "choices": [
+        "It's cold today.",
+        "It's hot today."
+      ],
+      "answer": 0,
+      "hint": "\"콜드\"였나요, \"핫\"이었나요?",
+      "explanation": "It's cold today. it's = it is"
+    },
+    {
+      "id": "s5-short-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We ___ go to school yesterday.",
+      "translation": "우리는 어제 학교에 안 갔어요.",
+      "choices": [
+        "didn't",
+        "don't"
+      ],
+      "answer": 0,
+      "hint": "단서: yesterday(어제) = 지난 일",
+      "explanation": "We didn't go to school yesterday. 지난 일은 didn't"
+    },
+    {
+      "id": "s5-short-009",
+      "type": "choice",
+      "level": 2,
+      "prompt": "줄임말을 골라 보세요.",
+      "question": "\"I am\"을 줄이면?",
+      "choices": [
+        "I'm",
+        "it's",
+        "let's"
+      ],
+      "answer": 0,
+      "hint": "I + 'm",
+      "explanation": "I am = I'm"
+    },
+    {
+      "id": "s5-short-010",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리 같이 점심 먹자.",
+      "words": [
+        "Let's",
+        "have",
+        "lunch",
+        "together"
+      ],
+      "ending": ".",
+      "hint": "Let's → 먹다 → 점심 → 같이",
+      "explanation": "Let's have lunch together. let's = ~하자"
+    },
+    {
+      "id": "s5-short-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This printer ___ work today.",
+      "translation": "이 프린터는 오늘 작동하지 않아요.",
+      "choices": [
+        "doesn't",
+        "isn't",
+        "don't"
+      ],
+      "answer": 0,
+      "hint": "printer(프린터)는 하나(It)이고, work는 일반동사예요.",
+      "explanation": "This printer doesn't work today. 하나 + 일반동사 = doesn't"
+    },
+    {
+      "id": "s5-short-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I ___ come to the meeting tomorrow.",
+      "translation": "나는 내일 회의에 안 갈 거예요.",
+      "choices": [
+        "won't",
+        "want",
+        "doesn't"
+      ],
+      "answer": 0,
+      "hint": "단서: tomorrow(내일) → will not",
+      "explanation": "I won't come to the meeting tomorrow. won't = will not"
+    }
+  ]
+}

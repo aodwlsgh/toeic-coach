@@ -1,0 +1,357 @@
+{
+  "id": "s5-spell",
+  "title": "s 붙이기 예외: goes, studies, has",
+  "intro": "He·She·It 뒤에서 동사 끝에 s를 붙였죠? 그런데 es, ies처럼 모양이 조금 다른 친구들이 있어요.",
+  "cards": [
+    {
+      "title": "es를 붙이는 동사",
+      "picture": "🐝",
+      "body": [
+        "s, sh, ch, x, o로 끝나는 동사는 s 대신 es를 붙여요.",
+        "그래야 소리 내기 쉬워요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "He·She·It 뒤에서"
+        ],
+        "rows": [
+          [
+            "go (가다)",
+            "goes"
+          ],
+          [
+            "do (하다)",
+            "does"
+          ],
+          [
+            "watch (보다)",
+            "watches"
+          ],
+          [
+            "wash (씻다)",
+            "washes"
+          ],
+          [
+            "fix (고치다)",
+            "fixes"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She watches TV every night.",
+          "ko": "그녀는 매일 밤 TV를 봐요.",
+          "marks": [
+            {
+              "word": "watches",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He goes to school by bus.",
+          "ko": "그는 버스로 학교에 가요.",
+          "marks": [
+            {
+              "word": "goes",
+              "tag": "verb"
+            },
+            {
+              "word": "bus",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "y로 끝나는 동사",
+      "picture": "🔤",
+      "body": [
+        "a, e, i, o, u가 아닌 글자 + y로 끝나면, y를 i로 바꾸고 es를 붙여요.",
+        "a, e, o + y로 끝나면 그냥 s만 붙여요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "He·She·It 뒤에서"
+        ],
+        "rows": [
+          [
+            "study (공부하다)",
+            "studies"
+          ],
+          [
+            "try (해 보다)",
+            "tries"
+          ],
+          [
+            "cry (울다)",
+            "cries"
+          ],
+          [
+            "play (놀다)",
+            "plays"
+          ],
+          [
+            "buy (사다)",
+            "buys"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "Sujin studies English every day.",
+          "ko": "수진이는 매일 영어를 공부해요.",
+          "marks": [
+            {
+              "word": "studies",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "He plays soccer on Sunday.",
+          "ko": "그는 일요일에 축구를 해요.",
+          "marks": [
+            {
+              "word": "plays",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "통째로 바뀌는 have, 여러 개 이름",
+      "picture": "🏠",
+      "body": [
+        "have는 He·She·It 뒤에서 has로 바뀌어요.",
+        "이름(명사)을 여러 개로 만들 때도 같은 규칙이에요: box → boxes, city → cities"
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "바뀐 모양"
+        ],
+        "rows": [
+          [
+            "I have",
+            "He has"
+          ],
+          [
+            "box (상자)",
+            "boxes"
+          ],
+          [
+            "city (도시)",
+            "cities"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "She has two brothers.",
+          "ko": "그녀는 남자 형제가 두 명 있어요.",
+          "marks": [
+            {
+              "word": "has",
+              "tag": "verb"
+            },
+            {
+              "word": "brothers",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "es냐 s냐는 끝 글자를 보면 알 수 있어요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s5-spell-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "'go'를 He 뒤에 쓸 때 모양은?",
+      "choices": [
+        "goes",
+        "go",
+        "going"
+      ],
+      "answer": 0,
+      "hint": "o로 끝나면 es를 붙여요.",
+      "explanation": "He goes. go + es"
+    },
+    {
+      "id": "s5-spell-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ TV every night.",
+      "translation": "그녀는 매일 밤 TV를 봐요.",
+      "choices": [
+        "watch",
+        "watches"
+      ],
+      "answer": 1,
+      "hint": "She 뒤 + ch로 끝나는 동사",
+      "explanation": "She watches TV every night. watch + es"
+    },
+    {
+      "id": "s5-spell-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ a car.",
+      "translation": "그는 차가 있어요.",
+      "choices": [
+        "have",
+        "has"
+      ],
+      "answer": 1,
+      "hint": "He 뒤에서 have는 모양이 바뀌어요.",
+      "explanation": "He has a car. have → has"
+    },
+    {
+      "id": "s5-spell-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Sujin ___ English every day.",
+      "translation": "수진이는 매일 영어를 공부해요.",
+      "choices": [
+        "study",
+        "studies"
+      ],
+      "answer": 1,
+      "hint": "Sujin은 한 사람(She)이에요.",
+      "explanation": "Sujin studies English every day. study → studies (y를 i로 + es)"
+    },
+    {
+      "id": "s5-spell-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "'play'를 She 뒤에 쓸 때 모양은?",
+      "choices": [
+        "plays",
+        "play",
+        "playing"
+      ],
+      "answer": 0,
+      "hint": "a + y로 끝나면 s만 붙여요.",
+      "explanation": "She plays. a + y는 그냥 s!"
+    },
+    {
+      "id": "s5-spell-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "My father ___ the dishes after dinner.",
+      "translation": "우리 아빠는 저녁을 먹고 설거지를 해요.",
+      "choices": [
+        "wash",
+        "washes"
+      ],
+      "answer": 1,
+      "hint": "My father는 한 사람(He) + sh로 끝나는 동사",
+      "explanation": "My father washes the dishes after dinner. wash + es"
+    },
+    {
+      "id": "s5-spell-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "She has two brothers.",
+      "translation": "그녀는 남자 형제가 두 명 있어요.",
+      "choices": [
+        "She has two brothers.",
+        "She has two sisters."
+      ],
+      "answer": 0,
+      "hint": "\"브라더스\"였나요, \"시스터스\"였나요?",
+      "explanation": "She has two brothers. has = 가지고 있다"
+    },
+    {
+      "id": "s5-spell-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The baby ___ at night.",
+      "translation": "그 아기는 밤에 울어요.",
+      "choices": [
+        "cry",
+        "cries"
+      ],
+      "answer": 1,
+      "hint": "baby는 하나(It) + r + y로 끝나는 동사",
+      "explanation": "The baby cries at night. cry → cries"
+    },
+    {
+      "id": "s5-spell-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그는 버스로 학교에 가요.",
+      "words": [
+        "He",
+        "goes",
+        "to",
+        "school",
+        "by",
+        "bus"
+      ],
+      "ending": ".",
+      "hint": "그는 → 가요 → 학교에 → 버스로",
+      "explanation": "He goes to school by bus. go + es"
+    },
+    {
+      "id": "s5-spell-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He ___ his best every day.",
+      "translation": "그는 매일 최선을 다해요.",
+      "choices": [
+        "try",
+        "tries"
+      ],
+      "answer": 1,
+      "hint": "He 뒤 + r + y로 끝나는 동사",
+      "explanation": "He tries his best every day. try → tries"
+    },
+    {
+      "id": "s5-spell-011",
+      "type": "choice",
+      "level": 3,
+      "prompt": "여러 개를 나타내는 모양을 골라 보세요.",
+      "question": "'box(상자)' 여러 개는?",
+      "choices": [
+        "boxes",
+        "box",
+        "boxing"
+      ],
+      "answer": 0,
+      "hint": "x로 끝나면 es를 붙여요.",
+      "explanation": "one box → two boxes"
+    },
+    {
+      "id": "s5-spell-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Seoul and Busan are big ___.",
+      "translation": "서울과 부산은 큰 도시들이에요.",
+      "choices": [
+        "city",
+        "cities"
+      ],
+      "answer": 1,
+      "hint": "도시가 둘이에요. y로 끝나는 이름이에요.",
+      "explanation": "Seoul and Busan are big cities. city → cities"
+    }
+  ]
+}

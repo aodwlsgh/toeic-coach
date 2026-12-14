@@ -9,6 +9,7 @@ import {
   lessonsInOrder,
   mockTests,
   placementUnits,
+  placementSize,
   questionPool,
   unlockedLessonIds,
   wordCourse,
@@ -127,7 +128,7 @@ function placementMessage(reward: Reward): string {
   const passed = reward.placement?.units.filter((u) => u.passed).length ?? 0
   if (passed === 0) return '처음부터 차근차근 가면 돼요! 달콩이가 하나씩 알려 줄게요'
   const total = reward.placement?.units.length ?? 0
-  if (passed === total) return '와! 1단계를 거의 다 알고 있네요. 모르는 것만 골라서 복습해 봐요'
+  if (passed === total) return '와! 1~4단계를 다 알고 있네요. 5단계 문법부터 같이 공부해 봐요'
   return `${passed}개 유닛은 건너뛸 수 있어요! 나머지를 같이 공부해 봐요`
 }
 
@@ -573,6 +574,7 @@ export default function App() {
                 onStartLesson={startLesson}
                 onOpenCards={(lesson) => setScreen({ name: 'cards', lessonId: lesson.id })}
                 onStartPlacement={startPlacement}
+                placementSize={placementSize}
               />
             )}
             {screen.tab === 'wrong' && (

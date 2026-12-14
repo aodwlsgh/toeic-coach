@@ -8,7 +8,7 @@ import mockJson from '../../content/mock-tests.json'
 import { mockParts, type MockTest, type MockTests } from './mock.ts'
 import { mergeCourseIntoDict, type CourseWord, type WordCourse } from './course.ts'
 import type { FinishContext, StageInfo } from '../game/progress.ts'
-import type { PlacementUnit } from '../game/placement.ts'
+import { buildPlacementTest, type PlacementUnit } from '../game/placement.ts'
 import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
 import { openLessons, questLessons } from './unlock.ts'
 import type { WordDict } from './words.ts'
@@ -38,11 +38,17 @@ export const stageInfos: StageInfo[] = curriculum.stages.map((s) => ({
   lessons: s.units.flatMap((u) => u.lessons),
 }))
 
-/** 수준 진단 테스트로 볼 유닛: 1단계의 유닛 (맛보기 유닛은 빼고, 유닛을 하나라도 통과하면 맛보기도 연다) */
+/** 수준 진단 테스트로 볼 유닛: 1~4단계의 유닛 (맛보기 유닛은 빼고, 유닛을 하나라도 통과하면 맛보기도 연다).
+ *  5단계는 처음 배우는 문법이라 진단하지 않는다 */
 const WARMUP_UNIT = 's1-u0'
-export const placementUnits: PlacementUnit[] = curriculum.stages[0].units
-  .filter((u) => u.id !== WARMUP_UNIT && u.lessons.length > 0)
-  .map((u) => ({ id: u.id, title: u.title, lessons: u.lessons.map((id) => lessons.find((l) => l.id === id)!) }))
+const PLACEMENT_STAGES = 4
+export const placementUnits: PlacementUnit[] = curriculum.stages.slice(0, PLACEMENT_STAGES).flatMap((s) =>
+  s.units
+    .filter((u) => u.id !== WARMUP_UNIT && u.lessons.length > 0)
+    .map((u) => ({ id: u.id, title: u.title, stage: s.id, lessons: u.lessons.map((id) => lessons.find((l) => l.id === id)!) })),
+)
+/** 진단 테스트 문제 수 */
+export const placementSize = buildPlacementTest(placementUnits).length
 const warmupLessons = curriculum.stages[0].units.find((u) => u.id === WARMUP_UNIT)?.lessons ?? []
 
 /** 미니 모의고사 회차들 */

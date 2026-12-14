@@ -1,0 +1,159 @@
+{
+  "id": "s5-story-office",
+  "title": "이야기: 새 사무실",
+  "intro": "민수의 새 사무실 이야기예요. 5단계에서 배운 모양을 찾아보세요!",
+  "story": {
+    "title": "새 사무실",
+    "picture": "🏢",
+    "lines": [
+      {
+        "en": "Our new office was built last year.",
+        "ko": "우리 새 사무실은 작년에 지어졌어요."
+      },
+      {
+        "en": "It's bigger than the old office.",
+        "ko": "예전 사무실보다 더 커요."
+      },
+      {
+        "en": "My manager has a big desk.",
+        "ko": "우리 매니저는 큰 책상이 있어요."
+      },
+      {
+        "en": "She watches the news every morning.",
+        "ko": "그녀는 매일 아침 뉴스를 봐요."
+      },
+      {
+        "en": "The coffee here isn't good.",
+        "ko": "여기 커피는 맛이 없어요."
+      },
+      {
+        "en": "But the people are the best!",
+        "ko": "하지만 사람들은 최고예요!"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "s5-story-office-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "새 사무실은 언제 지어졌나요?",
+      "choices": [
+        "작년",
+        "올해",
+        "내년"
+      ],
+      "answer": 0,
+      "hint": "첫 줄의 last year를 떠올려 보세요.",
+      "explanation": "Our new office was built last year. last year = 작년"
+    },
+    {
+      "id": "s5-story-office-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "새 사무실은 예전 사무실보다 어떤가요?",
+      "choices": [
+        "더 커요.",
+        "더 작아요.",
+        "똑같아요."
+      ],
+      "answer": 0,
+      "hint": "두 번째 줄의 bigger를 떠올려 보세요.",
+      "explanation": "It's bigger than the old office. bigger = 더 큰"
+    },
+    {
+      "id": "s5-story-office-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "매니저는 매일 아침 무엇을 하나요?",
+      "choices": [
+        "뉴스를 봐요.",
+        "커피를 만들어요.",
+        "청소를 해요."
+      ],
+      "answer": 0,
+      "hint": "네 번째 줄을 떠올려 보세요.",
+      "explanation": "She watches the news every morning. 뉴스를 봐요."
+    },
+    {
+      "id": "s5-story-office-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "이야기를 떠올리며 답을 골라 보세요.",
+      "question": "여기 커피는 어떤가요?",
+      "choices": [
+        "맛이 없어요.",
+        "최고예요.",
+        "비싸요."
+      ],
+      "answer": 0,
+      "hint": "다섯 번째 줄의 isn't good을 떠올려 보세요.",
+      "explanation": "The coffee here isn't good. 좋지 않아요 = 맛이 없어요"
+    },
+    {
+      "id": "s5-story-office-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Our new office ___ built last year.",
+      "translation": "우리 새 사무실은 작년에 지어졌어요.",
+      "choices": [
+        "was",
+        "is",
+        "were"
+      ],
+      "answer": 0,
+      "hint": "사무실은 하나 + last year(작년)",
+      "explanation": "Our new office was built last year. 하나 + 지난 일 = was"
+    },
+    {
+      "id": "s5-story-office-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "It's ___ than the old office.",
+      "translation": "예전 사무실보다 더 커요.",
+      "choices": [
+        "big",
+        "bigger",
+        "biggest"
+      ],
+      "answer": 1,
+      "hint": "단서: than",
+      "explanation": "It's bigger than the old office. big → bigger"
+    },
+    {
+      "id": "s5-story-office-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She ___ the news every morning.",
+      "translation": "그녀는 매일 아침 뉴스를 봐요.",
+      "choices": [
+        "watch",
+        "watches"
+      ],
+      "answer": 1,
+      "hint": "She 뒤 + ch로 끝나는 동사",
+      "explanation": "She watches the news every morning. watch + es"
+    },
+    {
+      "id": "s5-story-office-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "But the people are the ___!",
+      "translation": "하지만 사람들은 최고예요!",
+      "choices": [
+        "better",
+        "best"
+      ],
+      "answer": 1,
+      "hint": "단서: the = \"가장, 최고\"",
+      "explanation": "But the people are the best! good → better → the best"
+    }
+  ]
+}

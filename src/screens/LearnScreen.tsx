@@ -43,10 +43,12 @@ type Props = {
   onStartLesson: (lesson: Lesson) => void
   onOpenCards: (lesson: Lesson) => void
   onStartPlacement: () => void
+  /** 수준 진단 테스트 문제 수 */
+  placementSize: number
 }
 
 /** 수준 진단 테스트 카드: 아직 안 봤으면 크게, 봤으면 결과와 "다시 보기" */
-function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void }) {
+function PlacementCard({ save, size, onStart }: { save: SaveData; size: number; onStart: () => void }) {
   const bm = save.bookmarks.placement
   const result = save.placement
   if (bm) {
@@ -72,7 +74,7 @@ function PlacementCard({ save, onStart }: { save: SaveData; onStart: () => void 
           <span className="placement-card-icon"><Icon name="compass" /></span>
           <div>
             <strong>수준 진단 테스트</strong>
-            <span>12문제 · 5분. 아는 유닛은 건너뛰어요!</span>
+            <span>{size}문제, 약 {Math.max(5, Math.round(size * 0.4))}분. 1~4단계에서 아는 유닛은 건너뛰어요!</span>
           </div>
         </div>
         <button className="big-button" onClick={onStart}>
@@ -105,7 +107,7 @@ function splitTitle(title: string): { step: string; name: string } {
 }
 
 /** 학습 탭: 하늘 섬 학습 지도 (한 번에 한 단계, "전체 보기"로 다른 단계) */
-export default function LearnScreen({ onStartPlacement, curriculum, ...props }: Props) {
+export default function LearnScreen({ onStartPlacement, placementSize, curriculum, ...props }: Props) {
   const { save, lessons, unlocked, currentId } = props
   // 처음에는 "지금 할 레슨"이 있는 단계를 보여 준다 (다 끝냈으면 마지막 단계)
   const homeStage =
@@ -155,7 +157,7 @@ export default function LearnScreen({ onStartPlacement, curriculum, ...props }: 
         전체 보기 ›
       </button>
 
-      {stage.id === curriculum.stages[0].id && <PlacementCard save={save} onStart={onStartPlacement} />}
+      {stage.id === curriculum.stages[0].id && <PlacementCard save={save} size={placementSize} onStart={onStartPlacement} />}
 
       <LessonMap {...props} stage={stage} />
 

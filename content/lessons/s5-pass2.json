@@ -1,0 +1,313 @@
+{
+  "id": "s5-pass2",
+  "title": "수동태 ②: ~됐다, ~될 거다",
+  "intro": "\"만들어졌다\", \"보내질 거다\"처럼 지난 일과 앞으로의 일도 말해 봐요.",
+  "cards": [
+    {
+      "title": "지난 일: was / were",
+      "picture": "⏪",
+      "body": [
+        "지난 일은 is 대신 was, are 대신 were를 써요.",
+        "뒤에 오는 \"~된\" 모양은 그대로예요."
+      ],
+      "table": {
+        "head": [
+          "지금",
+          "지난 일"
+        ],
+        "rows": [
+          [
+            "is made (만들어진다)",
+            "was made (만들어졌다)"
+          ],
+          [
+            "are sent (보내진다)",
+            "were sent (보내졌다)"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This house was built in 1990.",
+          "ko": "이 집은 1990년에 지어졌어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "built",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "The letters were sent yesterday.",
+          "ko": "그 편지들은 어제 보내졌어요.",
+          "marks": [
+            {
+              "word": "were",
+              "tag": "be"
+            },
+            {
+              "word": "sent",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "앞으로: will be",
+      "picture": "⏩",
+      "body": [
+        "앞으로 \"~될 거다\"는 will be + \"~된\" 모양이에요.",
+        "will 뒤에는 언제나 be예요. (will is는 틀려요!)"
+      ],
+      "examples": [
+        {
+          "en": "The room will be cleaned tomorrow.",
+          "ko": "그 방은 내일 청소될 거예요.",
+          "marks": [
+            {
+              "word": "be",
+              "tag": "be"
+            },
+            {
+              "word": "cleaned",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "토익 빈칸 꿀팁",
+      "picture": "💡",
+      "body": [
+        "누가 직접 했으면: 하는 모양 (sent). 뒤에 \"무엇을\"이 와요.",
+        "무엇이 \"~됐으면\": was + \"~된\" 모양 (was sent). 뒤에 by가 자주 와요."
+      ],
+      "examples": [
+        {
+          "en": "Sujin sent the letter.",
+          "ko": "수진이가 그 편지를 보냈어요.",
+          "marks": [
+            {
+              "word": "sent",
+              "tag": "verb"
+            },
+            {
+              "word": "letter",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "The letter was sent by Sujin.",
+          "ko": "그 편지는 수진이가 보냈어요. (수진이에 의해 보내졌어요)",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "sent",
+              "tag": "verb"
+            }
+          ]
+        }
+      ],
+      "tip": "빈칸 뒤에 \"무엇을\"이 있으면 하는 모양, 없으면 \"~된\" 모양!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s5-pass2-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "was made",
+      "choices": [
+        "만들어졌다",
+        "만든다",
+        "만들어질 것이다"
+      ],
+      "answer": 0,
+      "hint": "was는 지난 일이에요.",
+      "explanation": "was made = 만들어졌다 (지난 일)"
+    },
+    {
+      "id": "s5-pass2-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This house ___ built in 1990.",
+      "translation": "이 집은 1990년에 지어졌어요.",
+      "choices": [
+        "was",
+        "were"
+      ],
+      "answer": 0,
+      "hint": "house(집)는 하나예요.",
+      "explanation": "This house was built in 1990. 하나 + 지난 일 = was"
+    },
+    {
+      "id": "s5-pass2-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The letters ___ sent yesterday.",
+      "translation": "그 편지들은 어제 보내졌어요.",
+      "choices": [
+        "was",
+        "were"
+      ],
+      "answer": 1,
+      "hint": "letters(편지들)는 여럿이에요.",
+      "explanation": "The letters were sent yesterday. 여럿 + 지난 일 = were"
+    },
+    {
+      "id": "s5-pass2-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The cake will be ___ by Sujin.",
+      "translation": "그 케이크는 수진이가 만들 거예요. (수진이에 의해 만들어질 거예요)",
+      "choices": [
+        "make",
+        "made"
+      ],
+      "answer": 1,
+      "hint": "단서: will be + by",
+      "explanation": "The cake will be made by Sujin. will be 뒤에는 \"~된\" 모양!"
+    },
+    {
+      "id": "s5-pass2-005",
+      "type": "choice",
+      "level": 2,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "'build(짓다)'의 \"~된\" 모양은?",
+      "choices": [
+        "built",
+        "build",
+        "builds"
+      ],
+      "answer": 0,
+      "hint": "make → made처럼 모양이 바뀌어요.",
+      "explanation": "build → built (지어진)"
+    },
+    {
+      "id": "s5-pass2-006",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The meeting was moved to Friday.",
+      "translation": "회의가 금요일로 옮겨졌어요.",
+      "choices": [
+        "The meeting was moved to Friday.",
+        "The meeting was moved to Monday."
+      ],
+      "answer": 0,
+      "hint": "\"프라이데이\"였나요, \"먼데이\"였나요?",
+      "explanation": "The meeting was moved to Friday. was moved = 옮겨졌다"
+    },
+    {
+      "id": "s5-pass2-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Sujin ___ the letter yesterday.",
+      "translation": "수진이가 어제 그 편지를 보냈어요.",
+      "choices": [
+        "sent",
+        "was sent"
+      ],
+      "answer": 0,
+      "hint": "수진이가 직접 보냈어요. 뒤에 the letter(무엇을)가 있어요.",
+      "explanation": "Sujin sent the letter yesterday. 직접 했으면 하는 모양!"
+    },
+    {
+      "id": "s5-pass2-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The letter ___ by Sujin yesterday.",
+      "translation": "그 편지는 어제 수진이가 보냈어요. (수진이에 의해 보내졌어요)",
+      "choices": [
+        "sent",
+        "was sent"
+      ],
+      "answer": 1,
+      "hint": "편지가 스스로 보내지 않아요. 뒤에 by가 있어요.",
+      "explanation": "The letter was sent by Sujin yesterday. 편지는 보내\"진\" 것!"
+    },
+    {
+      "id": "s5-pass2-009",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 상자는 내일 보내질 거예요.",
+      "words": [
+        "The",
+        "box",
+        "will",
+        "be",
+        "sent",
+        "tomorrow"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → will be → 보내진 → 언제",
+      "explanation": "The box will be sent tomorrow. will be + sent"
+    },
+    {
+      "id": "s5-pass2-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The new office ___ next year.",
+      "translation": "새 사무실은 내년에 지어질 거예요.",
+      "choices": [
+        "will build",
+        "will be built",
+        "built"
+      ],
+      "answer": 1,
+      "hint": "사무실이 스스로 짓지 않아요. 단서: next year(내년)",
+      "explanation": "The new office will be built next year. 앞으로 + \"~될\" = will be built"
+    },
+    {
+      "id": "s5-pass2-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All the emails ___ to customers last week.",
+      "translation": "모든 이메일은 지난주에 고객들에게 보내졌어요.",
+      "choices": [
+        "were sent",
+        "sent",
+        "send",
+        "sending"
+      ],
+      "answer": 0,
+      "hint": "이메일이 스스로 보내지 않아요. 단서: last week(지난주)",
+      "explanation": "All the emails were sent to customers last week. 여럿 + 지난 일 + 보내진 = were sent"
+    },
+    {
+      "id": "s5-pass2-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Our team ___ the report last Friday.",
+      "translation": "우리 팀은 지난 금요일에 그 보고서를 썼어요.",
+      "choices": [
+        "wrote",
+        "was written",
+        "written"
+      ],
+      "answer": 0,
+      "hint": "팀이 직접 썼어요. 뒤에 the report(무엇을)가 있어요.",
+      "explanation": "Our team wrote the report last Friday. 직접 했으면 하는 모양 wrote!"
+    }
+  ]
+}

@@ -37,3 +37,28 @@ describe('수준 진단 테스트와 이야기 레슨', () => {
     expect(placementOutcome(u, { a1: true }).lessons).toEqual(['a', 's'])
   })
 })
+
+describe('1~4단계 진단 테스트', () => {
+  const three = (p: string): Lesson[] => [lesson(`${p}a`, [q(`${p}a1`, 2)]), lesson(`${p}b`, [q(`${p}b1`, 2)]), lesson(`${p}c`, [q(`${p}c1`, 2)])]
+  const unit = (id: string, stage: string): PlacementUnit => ({ id, title: id, stage, lessons: three(id) })
+
+  it('레슨이 3개인 유닛은 첫 레슨과 마지막 레슨에서 한 문제씩', () => {
+    expect(buildPlacementTest([unit('u', 's1')]).map((x) => x.id)).toEqual(['ua1', 'uc1'])
+  })
+
+  it('한 단계에서 2개 이상 유닛을 통과 못 하면, 다음 단계는 다 맞혀도 건너뛰지 않음', () => {
+    const units = [unit('a', 's1'), unit('b', 's1'), unit('c', 's1'), unit('d', 's2')]
+    const all = Object.fromEntries(buildPlacementTest(units).map((x) => [x.id, true]))
+    const r = placementOutcome(units, { ...all, aa1: false, ba1: false })
+    expect(r.units.map((u) => u.passed)).toEqual([false, false, true, false])
+    expect(r.units.map((u) => u.blocked ?? false)).toEqual([false, false, false, true])
+    expect(r.lessons).toEqual(['ca', 'cb', 'cc'])
+  })
+
+  it('한 유닛만 틀리면 다음 단계도 건너뛸 수 있음', () => {
+    const units = [unit('a', 's1'), unit('b', 's1'), unit('d', 's2')]
+    const all = Object.fromEntries(buildPlacementTest(units).map((x) => [x.id, true]))
+    const r = placementOutcome(units, { ...all, aa1: false })
+    expect(r.units.map((u) => u.passed)).toEqual([false, true, true])
+  })
+})

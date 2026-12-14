@@ -71,7 +71,7 @@ const CAPITALIZED = new Set([
   'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
   'english', 'korean', 'korea', 'japanese', 'japan', 'chinese', 'china', 'america', 'american', 'seoul', 'busan', 'jeju',
 ])
-const ALL_CAPS: Record<string, string> = { i: 'I', tv: 'TV', toeic: 'TOEIC', ok: 'OK', id: 'ID' }
+const ALL_CAPS: Record<string, string> = { i: 'I', "i'm": "I'm", tv: 'TV', toeic: 'TOEIC', ok: 'OK', id: 'ID' }
 
 /** 화면에 보여 줄 단어 모양 (i → I, monday → Monday, tv → TV) */
 export function displayWord(head: string): string {

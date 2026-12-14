@@ -51,10 +51,11 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
           {units.map((u) => (
             <li key={u.id} className={u.passed ? 'is-passed' : ''}>
               <span>{u.title}</span>
-              <strong>{u.passed ? '건너뛰기 가능' : '배워요'}</strong>
+              <strong>{u.passed ? '건너뛰기 가능' : u.blocked ? '앞 단계부터' : '배워요'}</strong>
             </li>
           ))}
         </ul>
+        {units.some((u) => u.blocked) && <p className="placement-note">앞 단계에서 배울 유닛이 2개 이상이면, 그 뒤 단계는 앞 단계를 배운 다음에 차근차근 가요.</p>}
         <p className="placement-note">건너뛸 수 있는 레슨도 열려만 있어요. 직접 끝내야 별과 단계 완료 선물을 받아요.</p>
         <div className="result-coach">
           <Dalkong size={90} mood="happy" pose="point" className="mascot" />

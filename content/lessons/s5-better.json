@@ -1,0 +1,309 @@
+{
+  "id": "s5-better",
+  "title": "특별한 비교: better, more",
+  "intro": "good은 gooder가 아니라 better예요! 모양이 통째로 바뀌는 비교와, 긴 단어 앞에 more를 쓰는 비교를 배워요.",
+  "cards": [
+    {
+      "title": "통째로 바뀌는 단어",
+      "picture": "⭐",
+      "body": [
+        "몇몇 단어는 er, est를 붙이지 않고 모양이 완전히 바뀌어요.",
+        "처음에는 표를 통째로 눈에 익혀요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "더 ~한 / 가장 ~한"
+        ],
+        "rows": [
+          [
+            "good (좋은)",
+            "better / the best"
+          ],
+          [
+            "bad (나쁜)",
+            "worse / the worst"
+          ],
+          [
+            "many, much (많은)",
+            "more / the most"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This phone is better than my old phone.",
+          "ko": "이 폰은 내 예전 폰보다 더 좋아요.",
+          "marks": [
+            {
+              "word": "better",
+              "tag": "adj"
+            },
+            {
+              "word": "phone",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "Today is the best day!",
+          "ko": "오늘은 최고의 날이에요!",
+          "marks": [
+            {
+              "word": "best",
+              "tag": "adj"
+            },
+            {
+              "word": "day",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "긴 단어는 more, most",
+      "picture": "📏",
+      "body": [
+        "expensive(비싼)처럼 긴 단어는 끝에 er을 붙이지 않아요.",
+        "대신 앞에 more(더), the most(가장)를 써요."
+      ],
+      "table": {
+        "head": [
+          "원래 모양",
+          "더 ~한 / 가장 ~한"
+        ],
+        "rows": [
+          [
+            "expensive (비싼)",
+            "more expensive / the most expensive"
+          ],
+          [
+            "important (중요한)",
+            "more important / the most important"
+          ],
+          [
+            "difficult (어려운)",
+            "more difficult / the most difficult"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This bag is more expensive than that bag.",
+          "ko": "이 가방은 저 가방보다 더 비싸요.",
+          "marks": [
+            {
+              "word": "expensive",
+              "tag": "adj"
+            },
+            {
+              "word": "bag",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "세 가지 정리",
+      "picture": "💡",
+      "body": [
+        "짧은 단어: cheap → cheaper (er 붙이기)",
+        "긴 단어: expensive → more expensive (앞에 more)",
+        "특별한 단어: good → better (통째로 외우기)"
+      ],
+      "tip": "than이 보이면 \"더\", 앞에 the가 있으면 \"가장\"!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s5-better-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "better",
+      "choices": [
+        "더 좋은",
+        "가장 좋은",
+        "좋은"
+      ],
+      "answer": 0,
+      "hint": "good의 \"더\" 모양이에요.",
+      "explanation": "better = 더 좋은. good → better → the best"
+    },
+    {
+      "id": "s5-better-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This phone is ___ than my old phone.",
+      "translation": "이 폰은 내 예전 폰보다 더 좋아요.",
+      "choices": [
+        "good",
+        "better"
+      ],
+      "answer": 1,
+      "hint": "단서: than(~보다)",
+      "explanation": "This phone is better than my old phone. good의 \"더\" 모양은 better!"
+    },
+    {
+      "id": "s5-better-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "'bad(나쁜)'의 \"더 나쁜\" 모양은?",
+      "choices": [
+        "worse",
+        "worst",
+        "bad"
+      ],
+      "answer": 0,
+      "hint": "\"더\"는 통째로 바뀌는 모양이에요.",
+      "explanation": "bad → worse(더 나쁜) → the worst(가장 나쁜)"
+    },
+    {
+      "id": "s5-better-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Today is the ___ day!",
+      "translation": "오늘은 최고의 날이에요!",
+      "choices": [
+        "better",
+        "best"
+      ],
+      "answer": 1,
+      "hint": "단서: the + \"최고(가장 좋은)\"",
+      "explanation": "Today is the best day! 가장 좋은 = the best"
+    },
+    {
+      "id": "s5-better-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This bag is ___ expensive than that bag.",
+      "translation": "이 가방은 저 가방보다 더 비싸요.",
+      "choices": [
+        "more",
+        "most"
+      ],
+      "answer": 0,
+      "hint": "단서: than(~보다) = \"더\"",
+      "explanation": "This bag is more expensive than that bag. 긴 단어 + than = more"
+    },
+    {
+      "id": "s5-better-006",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The weather is better than yesterday.",
+      "translation": "날씨가 어제보다 더 좋아요.",
+      "choices": [
+        "The weather is better than yesterday.",
+        "The weather is worse than yesterday."
+      ],
+      "answer": 0,
+      "hint": "\"베터\"였나요, \"워스\"였나요?",
+      "explanation": "The weather is better than yesterday. better = 더 좋은"
+    },
+    {
+      "id": "s5-better-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is the ___ important meeting this month.",
+      "translation": "이것이 이번 달 가장 중요한 회의예요.",
+      "choices": [
+        "more",
+        "most"
+      ],
+      "answer": 1,
+      "hint": "단서: the = \"가장\"",
+      "explanation": "This is the most important meeting this month. 긴 단어 + 가장 = the most"
+    },
+    {
+      "id": "s5-better-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I have ___ books than my brother.",
+      "translation": "나는 형보다 책이 더 많아요.",
+      "choices": [
+        "many",
+        "more",
+        "most"
+      ],
+      "answer": 1,
+      "hint": "단서: than(~보다)",
+      "explanation": "I have more books than my brother. many의 \"더\" 모양은 more!"
+    },
+    {
+      "id": "s5-better-009",
+      "type": "order",
+      "level": 3,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "이번 시험은 지난 시험보다 더 어려워요.",
+      "words": [
+        "This",
+        "test",
+        "is",
+        "more",
+        "difficult",
+        "than",
+        "the",
+        "last",
+        "test"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → is → 더 어려운 → ~보다 → 지난 시험",
+      "explanation": "This test is more difficult than the last test. difficult는 긴 단어라서 more!"
+    },
+    {
+      "id": "s5-better-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is the ___ restaurant in our city.",
+      "translation": "이곳은 우리 도시에서 가장 좋은 식당이에요.",
+      "choices": [
+        "better",
+        "best"
+      ],
+      "answer": 1,
+      "hint": "단서: the + 도시에서 \"가장\"",
+      "explanation": "This is the best restaurant in our city. 가장 좋은 = the best"
+    },
+    {
+      "id": "s5-better-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The new laptop is ___ than the old laptop.",
+      "translation": "새 노트북은 예전 노트북보다 더 비싸요.",
+      "choices": [
+        "expensive",
+        "more expensive",
+        "most expensive"
+      ],
+      "answer": 1,
+      "hint": "단서: than + 긴 단어",
+      "explanation": "The new laptop is more expensive than the old laptop. than이 있으면 more!"
+    },
+    {
+      "id": "s5-better-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Monday is the ___ day for our team.",
+      "translation": "월요일은 우리 팀에게 가장 힘든(나쁜) 날이에요.",
+      "choices": [
+        "worse",
+        "worst"
+      ],
+      "answer": 1,
+      "hint": "단서: the = \"가장\"",
+      "explanation": "Monday is the worst day for our team. bad → worse → the worst"
+    }
+  ]
+}

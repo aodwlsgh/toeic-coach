@@ -119,3 +119,20 @@ describe('미니 모의고사', () => {
     expect(validateLessons(mockAsLessons(mock.tests), dictionary)).toEqual([])
   })
 })
+
+describe('진짜 학습 지도로 만든 수준 진단 테스트', () => {
+  it('1~4단계 유닛마다 두 문제, 5단계와 맛보기는 빼고, 같은 문제 없음', async () => {
+    const { buildPlacementTest } = await import('../game/placement.ts')
+    const { lessons, curriculum } = loadContentFromDisk(root)
+    const units = curriculum.stages.slice(0, 4).flatMap((s) =>
+      s.units
+        .filter((u) => u.id !== 's1-u0')
+        .map((u) => ({ id: u.id, title: u.title, stage: s.id, lessons: u.lessons.map((id) => lessons.find((l) => l.id === id)!) })),
+    )
+    const test = buildPlacementTest(units)
+    expect(test.length).toBe(units.length * 2)
+    expect(new Set(test.map((q) => q.id)).size).toBe(test.length)
+    expect(test.some((q) => q.id.startsWith('s5-'))).toBe(false)
+    expect(curriculum.stages.map((s) => s.id)).toContain('stage5')
+  })
+})
