@@ -60,6 +60,11 @@ import { playSfx } from './sound/sfx'
 import { setSpeechPrefs, unlockSpeech } from './sound/speech'
 import { needsBackup } from './storage/backup'
 import { useSync } from './sync/useSync'
+import WelcomeScreen from './screens/WelcomeScreen'
+import { ChoiceBox } from './components/AccountPanel'
+
+/** 첫 화면(아이디 만들기)을 이미 지나갔는지 */
+const WELCOME_KEY = 'toeic-coach:welcome-done'
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
@@ -228,6 +233,25 @@ export default function App() {
     [commit],
   )
   const sync = useSync({ saveRef, save, apply: applySynced, replace: restoreBackup })
+
+  // ── 처음 열 때 아이디 화면 (로그인하거나 "로그인 없이 시작"을 누르면 다시 안 나온다) ──
+  const [welcomeDone, setWelcomeDone] = useState(() => {
+    try {
+      return window.localStorage.getItem(WELCOME_KEY) === '1'
+    } catch {
+      return true
+    }
+  })
+  const finishWelcome = useCallback(() => {
+    try {
+      window.localStorage.setItem(WELCOME_KEY, '1')
+    } catch {
+      // 저장 못 하면 다음에 한 번 더 보여 준다
+    }
+    setWelcomeDone(true)
+  }, [])
+  // 이미 로그인해 있는 사람(이전 버전에서 연결)에게는 보여 주지 않는다
+  const showWelcome = sync.configured && !welcomeDone && sync.loginId === null
   /** 기록 지우기: 지우기 직전 기록을 되돌리기용으로 보관하고, 설정만 남기고 새로 시작 */
   const resetAll = () => {
     try {
@@ -447,9 +471,24 @@ export default function App() {
     setScreen(next)
   }
 
+  if (showWelcome) {
+    return (
+      <DalkongLookContext.Provider value={look}>
+        <WelcomeScreen sync={sync} onSkip={finishWelcome} />
+      </DalkongLookContext.Provider>
+    )
+  }
+
   return (
     <DalkongLookContext.Provider value={look}>
     <WordBankContext.Provider value={wordBank}>
+      {sync.choice && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="어느 기록으로 이어 갈지 고르기">
+          <div className="modal-card setting-card">
+            <ChoiceBox sync={sync} />
+          </div>
+        </div>
+      )}
       {saveFailed && <p className="warning">기록 저장에 실패했어요. 저장 공간을 확인해 주세요.</p>}
       {initial.recovered && !recoveredClosed && (
         <p className="warning" role="alert">

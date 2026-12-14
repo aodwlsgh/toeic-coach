@@ -21,13 +21,13 @@ export default function AccountPanel({ sync }: { sync: SyncApi }) {
   return (
     <section className="setting-card account-card" aria-labelledby="account-title">
       <h2 id="account-title">기기 연결</h2>
-      {sync.choice ? <ChoiceBox sync={sync} /> : sync.loginId ? <LoggedIn sync={sync} /> : <LoginForm sync={sync} />}
+      {sync.loginId ? <LoggedIn sync={sync} /> : <LoginForm sync={sync} />}
     </section>
   )
 }
 
-function LoginForm({ sync }: { sync: SyncApi }) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login')
+export function LoginForm({ sync, initialMode = 'login', onDone }: { sync: SyncApi; initialMode?: 'login' | 'signup'; onDone?: () => void }) {
+  const [mode, setMode] = useState<'login' | 'signup'>(initialMode)
   const [id, setId] = useState('')
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
@@ -44,6 +44,7 @@ function LoginForm({ sync }: { sync: SyncApi }) {
     setBusy(true)
     try {
       await sync.login(mode, id, password)
+      onDone?.()
     } catch (err) {
       setError(err instanceof SyncError ? err.message : '로그인하지 못했어요.')
     } finally {
@@ -164,7 +165,7 @@ function SummaryCol({ title, data }: { title: string; data: SaveData }) {
   )
 }
 
-function ChoiceBox({ sync }: { sync: SyncApi }) {
+export function ChoiceBox({ sync }: { sync: SyncApi }) {
   const c = sync.choice
   if (!c) return null
   return (

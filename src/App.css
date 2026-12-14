@@ -4224,6 +4224,7 @@ select {
 /* ── 기기 연결 (로그인) ── */
 .account-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 .field {
@@ -4232,6 +4233,9 @@ select {
   font-weight: 700;
 }
 .field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   font: inherit;
   font-size: 17px;
   font-weight: 500;
@@ -4298,6 +4302,8 @@ select {
   gap: 12px;
 }
 .field select {
+  width: 100%;
+  box-sizing: border-box;
   font: inherit;
   font-size: 17px;
   font-weight: 600;
@@ -4306,4 +4312,61 @@ select {
   border-radius: 12px;
   background: #ffffff;
   color: var(--ink);
+}
+
+/* ── 첫 화면: 아이디로 시작하기 ── */
+.welcome-screen {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px);
+}
+.welcome-hero {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.welcome-hero h1 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.welcome-hero p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+.welcome-card {
+  text-align: left;
+}
+.welcome-card h2 {
+  margin-bottom: 4px;
+}
+.welcome-skip {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+/* ── 기록 고르기 창 (앱 어디서나) ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  align-items: center;
+  padding: 20px;
+  background: rgba(24, 32, 46, 0.45);
+  overflow-y: auto;
+}
+.modal-card {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
 }
