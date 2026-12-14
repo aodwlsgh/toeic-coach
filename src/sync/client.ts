@@ -2,6 +2,7 @@
 // - 로그인: 아이디 + 비밀번호 (아이디 → 가짜 메일 주소)
 // - 기록: saves 표에서 내 줄 하나 (data = 일기장 전체, rev = 바뀐 횟수)
 import type { SaveData } from '../storage/save.ts'
+import type { LeagueRow } from '../game/league.ts'
 
 export type Session = {
   accessToken: string
@@ -224,7 +225,16 @@ export function createClient(opts: ClientOptions) {
     throw new SyncError('server', message)
   }
 
-  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave, rest, invoke, account }
+  /** 주간 친구 랭킹 (아이디와 이번 주 경험치만) */
+  async function league(session: Session, weekStart: string): Promise<LeagueRow[]> {
+    const res = await call('/rest/v1/rpc/league_week', { method: 'POST', token: session.accessToken, body: JSON.stringify({ week_start: weekStart }) })
+    if (res.status === 401) throw new SyncError('auth', '로그인이 끝났어요. 다시 로그인해 주세요.')
+    if (!res.ok) throw new SyncError('server', `랭킹을 받아 오지 못했어요. (${res.status})`)
+    const rows = (await res.json()) as Record<string, unknown>[]
+    return rows.map((r) => ({ loginId: String(r.login_id), xp: Number(r.xp) || 0, me: r.me === true }))
+  }
+
+  return { signUp, signIn, signOut, fresh, getSave, insertSave, updateSave, rest, invoke, account, league }
 }
 
 export type SyncClient = ReturnType<typeof createClient>

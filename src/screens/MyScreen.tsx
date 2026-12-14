@@ -22,6 +22,8 @@ type Props = {
   onToggle: (key: SettingKey) => void
   /** 영어 목소리 직접 고르기 (undefined = 자동) */
   onChooseVoice: (voice: string | undefined) => void
+  /** 친구 랭킹 참여 켜기/끄기 */
+  onToggleLeague: () => void
   onBackedUp: (next: SaveData) => void
   onRestore: (data: SaveData) => void
   canUndoRestore: boolean
@@ -32,7 +34,7 @@ type Props = {
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onToggleLeague, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -81,6 +83,12 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
         <Switch label="정답 영어 자동으로 읽기" on={save.settings.autoSpeak ?? false} onClick={() => onToggle('autoSpeak')} />
         <Switch label="천천히 읽기" on={save.settings.slowSpeak ?? false} onClick={() => onToggle('slowSpeak')} />
         <VoiceCheck chosen={save.settings.voice} onChoose={onChooseVoice} />
+        {sync.loginId && (
+          <>
+            <Switch label="친구 랭킹에 참여" on={save.settings.leagueOff !== true} onClick={onToggleLeague} />
+            <p className="setting-help">홈의 주간 랭킹에 내 아이디와 이번 주 경험치가 보여요. 끄면 랭킹에서 빠져요.</p>
+          </>
+        )}
       </section>
 
       <MicTest installed={installed} />

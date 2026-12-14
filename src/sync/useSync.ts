@@ -238,6 +238,17 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     [client, login],
   )
 
+  /** 주간 친구 랭킹 받아 오기 */
+  const league = useCallback(
+    async (weekStart: string) => {
+      if (!client) throw new SyncError('server', '창고가 연결되어 있지 않아요.')
+      const session = await freshSession()
+      if (!session) throw new SyncError('auth', '로그인이 필요해요.')
+      return client.league(session, weekStart)
+    },
+    [client, freshSession],
+  )
+
   /** 계정 지우기: 창고의 아이디와 기록을 지우고, 이 폰 기록도 모두 지운 뒤 처음 화면으로 */
   const deleteAccount = useCallback(
     async (password: string) => {
@@ -272,6 +283,7 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     changePassword,
     resetPassword,
     deleteAccount,
+    league,
   }
 }
 

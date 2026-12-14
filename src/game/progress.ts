@@ -100,6 +100,16 @@ export function bookmarkKey(kind: SessionKind, lessonId?: string): string {
   return kind
 }
 
+/** 날짜별 경험치 기록을 남기는 날 수 (주간 랭킹은 최근 7일까지만 본다) */
+export const XP_LOG_DAYS = 14
+
+/** 날짜별 경험치 기록에 더하기 (주간 친구 랭킹용). 오래된 날은 지운다 */
+export function logXp(save: SaveData, day: string, amount: number): SaveData['xpLog'] {
+  if (amount <= 0) return save.xpLog
+  const log: Record<string, number> = { ...(save.xpLog ?? {}), [day]: (save.xpLog?.[day] ?? 0) + amount }
+  return Object.fromEntries(Object.keys(log).sort().slice(-XP_LOG_DAYS).map((k) => [k, log[k]]))
+}
+
 /** 오늘 날짜가 아니면 오늘 기록을 새로 시작 */
 function freshDaily(save: SaveData, today: string): SaveData['daily'] {
   return save.daily.day === today ? save.daily : { day: today, questDone: false, xp: 0 }
@@ -120,7 +130,7 @@ export function applyAnswer(
   if (!isReviewKind(kind) && !record.ok) hearts = Math.max(0, hearts - 1)
   const daily = freshDaily(save, dayKey(now))
   return {
-    save: { ...addAnswers(save, [record]), xp: save.xp + xp, hearts, daily: { ...daily, xp: daily.xp + xp } },
+    save: { ...addAnswers(save, [record]), xp: save.xp + xp, hearts, daily: { ...daily, xp: daily.xp + xp }, xpLog: logXp(save, daily.day ?? dayKey(now), xp) },
     xp,
     heartsChange: hearts - save.hearts,
   }
@@ -162,7 +172,7 @@ export function applyCompletion(
     const daily = freshDaily(save, today)
     const bonusXp = XP.lessonComplete + result.correct * XP.correct
     const { streak, events } = recordStudyDay(save.streak, today)
-    const next = addMockResult({ ...save, streak, xp: save.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp } }, result)
+    const next = addMockResult({ ...save, streak, xp: save.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp }, xpLog: logXp(save, today, bonusXp) }, result)
     return {
       save: next,
       ...none,
@@ -193,7 +203,7 @@ export function applyCompletion(
   const { streak, events } = recordStudyDay(next.streak, today)
   // 단계 선물 XP는 grantStageRewards가 이미 xp에 더했다. 오늘 기록과 결과 화면에는 함께 보여 준다
   const stageXp = stagesCleared.reduce((sum, c) => sum + c.xp, 0)
-  next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp + stageXp } }
+  next = { ...next, streak, xp: next.xp + bonusXp, daily: { ...daily, xp: daily.xp + bonusXp + stageXp }, xpLog: logXp(next, today, bonusXp + stageXp) }
   return { save: next, bonusXp: bonusXp + stageXp, streakEvents: events, questCompletedNow, stagesCleared }
 }
 
@@ -326,7 +336,7 @@ export function applySpeakCompletion(save: SaveData, tried: number, now: Date): 
   const first = !daily.speakDone
   const xp = first ? XP.speakFirst : XP.speakAgain
   const { streak, events } = recordStudyDay(save.streak, today)
-  const next: SaveData = { ...save, streak, xp: save.xp + xp, daily: { ...daily, xp: daily.xp + xp, speakDone: true } }
+  const next: SaveData = { ...save, streak, xp: save.xp + xp, daily: { ...daily, xp: daily.xp + xp, speakDone: true }, xpLog: logXp(save, today, xp) }
   return {
     save: next,
     reward: {

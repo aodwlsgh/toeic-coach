@@ -22,6 +22,7 @@ import CourseLearnScreen from './screens/CourseLearnScreen'
 import MockCard from './components/MockCard'
 import { mockResults, nextMockTest, bandFor } from './game/mock'
 import { buildPlacementTest } from './game/placement'
+import LeagueCard from './components/LeagueCard'
 import { isWordId, lookupWord, splitWords, wordQuestionById } from './content/words'
 import type { Lesson, Question } from './content/types'
 import { answerSpeech, pick } from './engine/grade'
@@ -392,6 +393,10 @@ export default function App() {
     else delete settings.voice
     commit({ ...cur, settings })
   }
+  const toggleLeague = () => {
+    const cur = saveRef.current
+    commit({ ...cur, settings: { ...cur.settings, leagueOff: cur.settings.leagueOff !== true } })
+  }
   const toggleSetting = (key: 'sound' | 'autoSpeak' | 'slowSpeak') => {
     const cur = saveRef.current
     const now = cur.settings[key] ?? DEFAULTS[key]
@@ -561,6 +566,16 @@ export default function App() {
                 wordCount={savedWords(save).length}
                 wordDue={wordDue}
                 onOpenWords={openWords}
+                league={
+                  <LeagueCard
+                    save={save}
+                    today={today}
+                    loginId={sync.configured ? sync.loginId : null}
+                    load={sync.league}
+                    refreshKey={sync.lastSyncedAt}
+                    onOpenSettings={() => goHome('my')}
+                  />
+                }
               />
             )}
             {screen.tab === 'learn' && (
@@ -654,6 +669,7 @@ export default function App() {
                 onOpenShop={() => openShop('my')}
                 onReset={resetAll}
                 sync={sync}
+                onToggleLeague={toggleLeague}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />

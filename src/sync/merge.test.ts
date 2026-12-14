@@ -77,3 +77,16 @@ describe('두 기기 기록 합치기', () => {
     expect(isFreshSave(base())).toBe(false)
   })
 })
+
+describe('날짜별 경험치 합치기 (주간 랭킹)', () => {
+  it('같은 날 두 기기에서 얻은 경험치를 모두 더함', () => {
+    const b = { ...base(), xpLog: { '2026-12-10': 30 } }
+    const local = { ...b, xpLog: { '2026-12-10': 50 } }
+    const remote = { ...b, xpLog: { '2026-12-10': 40, '2026-12-11': 10 } }
+    expect(mergeSaves(b, local, remote).xpLog).toEqual({ '2026-12-10': 60, '2026-12-11': 10 })
+  })
+  it('둘 다 없으면 칸을 만들지 않음', () => {
+    expect('xpLog' in mergeSaves(base(), base(), base())).toBe(false)
+  })
+})
+

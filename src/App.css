@@ -4759,3 +4759,151 @@ select {
 .mock-diff.is-down {
   color: var(--bad-ink);
 }
+
+/* ── 이번 주 친구 랭킹 (홈) ── */
+.league-card {
+  width: 100%;
+  padding: 14px 14px 12px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: calc(22px * var(--round));
+  box-shadow: 0 4px 14px rgba(170, 95, 20, 0.07);
+  text-align: left;
+}
+
+.league-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.league-head h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.league-left {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.league-summary {
+  margin: 8px 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.league-note {
+  margin: 10px 0 4px;
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.league-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.league-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 0.98rem;
+}
+
+.league-row.is-me {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-line);
+  font-weight: 800;
+}
+
+.league-rank {
+  text-align: center;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.league-row.is-top1 .league-rank {
+  color: #c98a00;
+}
+
+.league-row.is-top2 .league-rank {
+  color: #7c8796;
+}
+
+.league-row.is-top3 .league-rank {
+  color: #b5653a;
+}
+
+.league-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.league-id small {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.league-xp {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.league-gap {
+  text-align: center;
+  color: var(--faint);
+  line-height: 1;
+}
+
+.league-more {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.league-foot {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.setting-help {
+  margin: -2px 4px 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: left;
+}

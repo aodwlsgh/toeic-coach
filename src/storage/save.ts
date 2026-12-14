@@ -41,7 +41,7 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   /** 오늘 하루 기록 (날이 바뀌면 새로 시작) */
   daily: { day: string | null; questDone: boolean; xp: number; /** 오늘 따라 말하기를 끝냈는지 */ speakDone?: boolean }
   /** autoSpeak: 답을 확인하면 영어 자동으로 읽기(없으면 꺼짐) / slowSpeak: 천천히 읽기(없으면 꺼짐) / voice: 직접 고른 영어 목소리(없으면 자동) */
-  settings: { sound: boolean; autoSpeak?: boolean; slowSpeak?: boolean; voice?: string }
+  settings: { sound: boolean; autoSpeak?: boolean; slowSpeak?: boolean; voice?: string; /** true면 친구 랭킹에서 빠짐 (없으면 참여) */ leagueOff?: boolean }
   /** 책갈피: 중간에 멈춘 레슨/퀘스트를 이어 풀기 위한 정보 (이름표 → 책갈피) */
   bookmarks: Record<string, SavedBookmark>
   /** 백업 기록 (없으면 아직 백업 안 함) */
@@ -58,6 +58,8 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   course?: { seen: Record<string, string> }
   /** 미니 모의고사 결과 (오래된 것부터, 최근 30번까지) */
   mock?: { results: MockResult[] }
+  /** 날짜별로 얻은 경험치 (주간 친구 랭킹용, 최근 14일) */
+  xpLog?: Record<string, number>
 }
 
 /** 미니 모의고사 한 번의 결과 */

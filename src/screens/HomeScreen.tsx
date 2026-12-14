@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Dalkong from '../components/Dalkong'
 import Icon, { type IconName } from '../components/Icon'
 import type { Tab } from '../components/TabBar'
@@ -32,6 +33,8 @@ type Props = {
   onOpenShop: () => void
   wordDue: number
   onOpenWords: () => void
+  /** 이번 주 친구 랭킹 (로그인했을 때만) */
+  league?: ReactNode
 }
 
 const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
@@ -65,6 +68,7 @@ export default function HomeScreen(props: Props) {
 
       <MissionCard {...props} />
       <RoadmapCard {...props} />
+      {props.league}
 
       <div className="two-cards">
         <WeekCard save={save} now={props.now} onGo={props.onGo} />

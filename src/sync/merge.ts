@@ -133,6 +133,13 @@ function mergeMock(local: SaveData['mock'], remote: SaveData['mock']): SaveData[
 /**
  * 3방향 합치기. base가 없으면(처음 연결) 합치지 않는다 — 그때는 사용자에게 고르게 한다.
  */
+/** 날짜별 경험치: 날짜마다 양쪽에서 늘어난 만큼 더한다 (최근 14일만) */
+function mergeXpLog(base?: Record<string, number>, local?: Record<string, number>, remote?: Record<string, number>): Record<string, number> | undefined {
+  const keys = [...new Set([...Object.keys(local ?? {}), ...Object.keys(remote ?? {})])].sort().slice(-14)
+  if (keys.length === 0) return undefined
+  return Object.fromEntries(keys.map((k) => [k, addDelta(base?.[k] ?? 0, local?.[k] ?? 0, remote?.[k] ?? 0)]))
+}
+
 export function mergeSaves(base: SaveData, local: SaveData, remote: SaveData): SaveData {
   const stageRewards = [...new Set([...(local.stageRewards ?? []), ...(remote.stageRewards ?? [])])]
   const placement =
@@ -156,6 +163,9 @@ export function mergeSaves(base: SaveData, local: SaveData, remote: SaveData): S
   else delete merged.words
   const course = mergeCourse(local.course, remote.course)
   const mock = mergeMock(local.mock, remote.mock)
+  const xpLog = mergeXpLog(base.xpLog, local.xpLog, remote.xpLog)
+  if (xpLog) merged.xpLog = xpLog
+  else delete merged.xpLog
   if (mock) merged.mock = mock
   else delete merged.mock
   if (course) merged.course = course

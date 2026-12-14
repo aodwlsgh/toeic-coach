@@ -44,6 +44,11 @@ describe('보상 계산', () => {
     expect(second.reward.questCompletedNow).toBe(false)
     expect(second.reward.xp).toBe(10 + 20 + 10)
   })
+  it('얻은 경험치는 날짜별 기록(xpLog)에도 쌓임 (주간 랭킹용)', () => {
+    const first = applyWholeSession(createEmptySave(now), 'quest', undefined, play(['a'], [true]), now)
+    expect(Object.values(first.save.xpLog ?? {})).toEqual([first.reward.xp])
+    expect(first.save.xpLog?.[first.save.daily.day ?? '']).toBe(first.save.daily.xp)
+  })
   it('틀리면 하트 -1, 0 아래로는 안 내려감', () => {
     let save: SaveData = { ...createEmptySave(now), hearts: 1 }
     const rec = { q: 'a', ok: false, at: '', retry: false }
