@@ -59,6 +59,7 @@ import ResultScreen from './screens/ResultScreen'
 import { playSfx } from './sound/sfx'
 import { setSpeechPrefs, unlockSpeech } from './sound/speech'
 import { needsBackup } from './storage/backup'
+import { useSync } from './sync/useSync'
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
@@ -203,17 +204,30 @@ export default function App() {
 
   // ── 백업 ──
   const [canUndoRestore, setCanUndoRestore] = useState(() => readBeforeRestore() !== null)
-  const restoreBackup = (data: SaveData) => {
-    try {
-      window.localStorage.setItem(BEFORE_RESTORE_KEY, JSON.stringify(saveRef.current))
-      setCanUndoRestore(true)
-    } catch {
-      // 되돌리기용 보관에 실패해도 불러오기는 한다
-    }
-    const { save: settled, events } = settleOnOpen(data, new Date(), finishContext)
-    commit(settled)
-    setCoachMessage(greeting(settled, events))
-  }
+  const restoreBackup = useCallback(
+    (data: SaveData) => {
+      try {
+        window.localStorage.setItem(BEFORE_RESTORE_KEY, JSON.stringify(saveRef.current))
+        setCanUndoRestore(true)
+      } catch {
+        // 되돌리기용 보관에 실패해도 불러오기는 한다
+      }
+      const { save: settled, events } = settleOnOpen(data, new Date(), finishContext)
+      commit(settled)
+      setCoachMessage(greeting(settled, events))
+    },
+    [commit],
+  )
+
+  // ── 기기 연결(동기화): 창고에서 받은 기록을 날짜 처리해서 넣는다 ──
+  const applySynced = useCallback(
+    (data: SaveData) => {
+      const { save: settled } = settleOnOpen(data, new Date(), finishContext)
+      commit(settled)
+    },
+    [commit],
+  )
+  const sync = useSync({ saveRef, save, apply: applySynced, replace: restoreBackup })
   /** 기록 지우기: 지우기 직전 기록을 되돌리기용으로 보관하고, 설정만 남기고 새로 시작 */
   const resetAll = () => {
     try {
@@ -547,6 +561,7 @@ export default function App() {
                 onUndoRestore={undoRestore}
                 onOpenShop={() => openShop('my')}
                 onReset={resetAll}
+                sync={sync}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />

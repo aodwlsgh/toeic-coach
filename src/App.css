@@ -4220,3 +4220,74 @@ select {
 .story-line {
   background: #f2f4f7;
 }
+
+/* ── 기기 연결 (로그인) ── */
+.account-form {
+  display: grid;
+  gap: 12px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.field input {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.account-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 15px;
+}
+.account-in {
+  display: grid;
+  gap: 8px;
+}
+.account-id {
+  margin: 0;
+  font-size: 17px;
+}
+.account-status.is-offline {
+  color: var(--accent-ink);
+}
+.account-choice {
+  display: grid;
+  gap: 10px;
+}
+.account-choice > p {
+  margin: 0;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.choice-col {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f2f4f7;
+}
+.choice-col h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.choice-col p {
+  margin: 2px 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}

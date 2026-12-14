@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import BackupPanel from '../components/BackupPanel'
 import Dalkong from '../components/Dalkong'
 import ResetPanel from '../components/ResetPanel'
+import AccountPanel from '../components/AccountPanel'
+import type { SyncApi } from '../sync/useSync'
 import UpdatePanel from '../components/UpdatePanel'
 import { levelInfo } from '../game/level'
 import { shellBalance } from '../game/shop'
@@ -23,11 +25,12 @@ type Props = {
   canUndoRestore: boolean
   onUndoRestore: () => void
   onOpenShop: () => void
+  sync: SyncApi
   onReset: () => void
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -79,6 +82,8 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onB
       </section>
 
       <MicTest installed={installed} />
+
+      <AccountPanel sync={sync} />
 
       <BackupPanel save={save} onBackedUp={onBackedUp} onRestore={onRestore} canUndo={canUndoRestore} onUndo={onUndoRestore} />
 
