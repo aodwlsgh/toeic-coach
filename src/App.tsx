@@ -64,7 +64,6 @@ import WelcomeScreen from './screens/WelcomeScreen'
 import { ChoiceBox } from './components/AccountPanel'
 
 /** 첫 화면(아이디 만들기)을 이미 지나갔는지 */
-const WELCOME_KEY = 'toeic-coach:welcome-done'
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
@@ -234,24 +233,8 @@ export default function App() {
   )
   const sync = useSync({ saveRef, save, apply: applySynced, replace: restoreBackup })
 
-  // ── 처음 열 때 아이디 화면 (로그인하거나 "로그인 없이 시작"을 누르면 다시 안 나온다) ──
-  const [welcomeDone, setWelcomeDone] = useState(() => {
-    try {
-      return window.localStorage.getItem(WELCOME_KEY) === '1'
-    } catch {
-      return true
-    }
-  })
-  const finishWelcome = useCallback(() => {
-    try {
-      window.localStorage.setItem(WELCOME_KEY, '1')
-    } catch {
-      // 저장 못 하면 다음에 한 번 더 보여 준다
-    }
-    setWelcomeDone(true)
-  }, [])
-  // 이미 로그인해 있는 사람(이전 버전에서 연결)에게는 보여 주지 않는다
-  const showWelcome = sync.configured && !welcomeDone && sync.loginId === null
+  // ── 로그인 화면: 로그인해야 앱을 쓸 수 있다 (로그아웃하거나 로그인이 끝나도 다시 나온다) ──
+  const showWelcome = sync.configured && sync.loginId === null
   /** 기록 지우기: 지우기 직전 기록을 되돌리기용으로 보관하고, 설정만 남기고 새로 시작 */
   const resetAll = () => {
     try {
@@ -474,7 +457,7 @@ export default function App() {
   if (showWelcome) {
     return (
       <DalkongLookContext.Provider value={look}>
-        <WelcomeScreen sync={sync} onSkip={finishWelcome} />
+        <WelcomeScreen sync={sync} />
       </DalkongLookContext.Provider>
     )
   }

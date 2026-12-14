@@ -4347,11 +4347,9 @@ select {
 .welcome-card h2 {
   margin-bottom: 4px;
 }
-.welcome-skip {
-  display: grid;
-  justify-items: center;
+.welcome-note {
+  margin: 0;
   text-align: center;
-  gap: 4px;
 }
 
 /* ── 기록 고르기 창 (앱 어디서나) ── */

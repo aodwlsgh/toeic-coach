@@ -140,7 +140,7 @@ function LoggedIn({ sync }: { sync: SyncApi }) {
         <button
           className="big-button soft"
           onClick={() => {
-            if (window.confirm('로그아웃할까요? 이 폰 기록은 그대로 남아요.')) void sync.logout()
+            if (window.confirm('로그아웃할까요? 이 폰 기록은 그대로 남고, 다시 로그인하면 이어서 공부할 수 있어요.')) void sync.logout()
           }}
         >
           로그아웃
