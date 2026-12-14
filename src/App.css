@@ -2722,6 +2722,9 @@ button.hero-art {
 .segment-3 {
   grid-template-columns: 1fr 1fr 1fr;
 }
+.segment-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 
 .segment-3 button {
   font-size: 0.9rem;
@@ -3773,6 +3776,11 @@ select {
 .dalkong3d.shop-thumb-zoom img {
   transform: scale(1.55);
   transform-origin: 50% 18%;
+}
+/* 목 아이템은 목·가슴 쪽을 확대해서 보여 준다 */
+.dalkong3d.shop-thumb-zoom.is-neck img {
+  transform: scale(1.45);
+  transform-origin: 50% 46%;
 }
 /* 모자는 머리 위로 높이 솟아서, 덜 확대하고 기준점을 낮춰 테두리에 안 잘리게 한다 */
 .dalkong3d.shop-thumb-zoom.is-hat img {

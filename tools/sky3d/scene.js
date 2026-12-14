@@ -720,6 +720,7 @@ function portrait(layer, { shadow = false, occluder = null, noEars = false, cont
       if (m.isMesh) {
         m.material = depthOnly
         m.castShadow = false
+        m.renderOrder = -1 // 가림막을 아이템보다 먼저 그려야 머리 뒤로 넘어간 부분이 가려진다
       }
     })
     scene.add(o)
@@ -780,11 +781,11 @@ export const assets = {
   start: () => shoot(startSign(), { ppu: 84, az: 0.3, el: 0.15 }),
   trophy: () => shoot(trophy(), { ppu: 79, az: 0.2, el: 0.2 }),
 }
-// 자세마다 쓰는 표정: front(홈·마이·하트) / point(학습·코치) / shop(상점) / cheer(결과)
-const POSE_MOODS = { front: ['normal', 'happy', 'sad'], point: ['normal', 'happy', 'sad'], shop: ['happy'], cheer: ['happy'] }
+// 자세마다 쓰는 표정: front(홈·마이·하트) / point(학습·코치) / shop(상점) / cheer(결과) / read(리뷰)
+const POSE_MOODS = { front: ['normal', 'happy', 'sad'], point: ['normal', 'happy', 'sad'], shop: ['happy'], cheer: ['happy'], read: ['normal', 'happy'] }
 for (const [pose, moods] of Object.entries(POSE_MOODS)) {
   for (const mood of moods) assets[`otter-${pose}-${mood}`] = () => portrait(otter(mood, pose, P.az), { shadow: true })
-  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose, noEars: id === 'hat-phones', contact: id.startsWith('hat-') })
+  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose, noEars: id === 'hat-phones', contact: id.startsWith('hat-') || id.startsWith('neck-') })
 }
 for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets

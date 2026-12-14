@@ -49,7 +49,7 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   /** 나만의 단어장 (기본형 단어 → 담은 때). 없으면 빈 단어장 */
   words?: Record<string, { addedAt: string }>
   /** 조개 상점: 쓴 조개 수, 산 물건, 입은 물건 (없으면 아무것도 안 삼) */
-  shop?: { spent: number; owned: string[]; equipped: { hat?: string; glasses?: string; bg?: string }; bonus?: number }
+  shop?: { spent: number; owned: string[]; equipped: { hat?: string; glasses?: string; neck?: string; bg?: string }; bonus?: number }
   /** 수준 진단 테스트 결과: 건너뛸 수 있게 열린 레슨, 유닛별 통과 여부 (없으면 아직 안 봄) */
   placement?: { doneAt: string; lessons: string[]; units: { id: string; title: string; passed: boolean }[] }
   /** 완료 선물을 이미 받은 단계 id (같은 선물을 두 번 받지 않게) */

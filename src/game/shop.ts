@@ -5,12 +5,13 @@ import type { SaveData } from '../storage/save.ts'
 
 export const XP_PER_SHELL = 10
 
-export type ItemSlot = 'hat' | 'glasses' | 'bg'
+export type ItemSlot = 'hat' | 'glasses' | 'neck' | 'bg'
 export type ShopItem = { id: string; slot: ItemSlot; name: string; icon: string; price: number }
 
 export const SLOT_LABEL: Record<ItemSlot, string> = {
   hat: '머리',
   glasses: '얼굴',
+  neck: '목',
   bg: '배경',
 }
 
@@ -18,12 +19,17 @@ export const SLOT_LABEL: Record<ItemSlot, string> = {
 export const SHOP_ITEMS: ShopItem[] = [
   { id: 'hat-flower', slot: 'hat', name: '노란 꽃핀', icon: '🌼', price: 30 },
   { id: 'hat-ribbon', slot: 'hat', name: '분홍 리본', icon: '🎀', price: 40 },
+  { id: 'hat-pass', slot: 'hat', name: '합격 머리띠', icon: '💪', price: 60 },
   { id: 'hat-phones', slot: 'hat', name: '듣기 헤드폰', icon: '🎧', price: 80 },
+  { id: 'hat-beanie', slot: 'hat', name: '빨간 털모자', icon: '🧶', price: 120 },
   { id: 'hat-grad', slot: 'hat', name: '토익 합격 학사모', icon: '🎓', price: 150 },
   { id: 'hat-crown', slot: 'hat', name: '반짝 왕관', icon: '👑', price: 250 },
   { id: 'glasses-round', slot: 'glasses', name: '동그란 안경', icon: '👓', price: 50 },
   { id: 'glasses-heart', slot: 'glasses', name: '하트 안경', icon: '💗', price: 90 },
   { id: 'glasses-sun', slot: 'glasses', name: '멋쟁이 선글라스', icon: '🕶️', price: 120 },
+  { id: 'neck-bow', slot: 'neck', name: '빨간 나비넥타이', icon: '🎀', price: 60 },
+  { id: 'neck-tie', slot: 'neck', name: '면접 넥타이', icon: '👔', price: 100 },
+  { id: 'neck-scarf', slot: 'neck', name: '초록 목도리', icon: '🧣', price: 130 },
   { id: 'bg-sea', slot: 'bg', name: '파란 바다', icon: '🌊', price: 40 },
   { id: 'bg-sunset', slot: 'bg', name: '노을 하늘', icon: '🌅', price: 70 },
   { id: 'bg-sakura', slot: 'bg', name: '벚꽃 길', icon: '🌸', price: 110 },

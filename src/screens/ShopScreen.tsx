@@ -11,7 +11,7 @@ type Props = {
   onClose: () => void
 }
 
-const SLOTS: ItemSlot[] = ['hat', 'glasses', 'bg']
+const SLOTS: ItemSlot[] = ['hat', 'glasses', 'neck', 'bg']
 
 /** 조개 상점: 달콩이 꾸미기 */
 export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
@@ -41,7 +41,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
 
       {item && <ItemAction item={item} save={save} balance={balance} onBuy={onBuy} onToggle={onToggle} />}
 
-      <div className="segment segment-3" role="tablist" aria-label="물건 종류">
+      <div className="segment segment-4" role="tablist" aria-label="물건 종류">
         {SLOTS.map((s) => (
           <button
             key={s}
@@ -65,7 +65,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
           return (
             <li key={i.id}>
               <button className={`shop-item ${picked === i.id ? 'is-picked' : ''} ${on ? 'is-on' : ''}`} onClick={() => setPicked(i.id)}>
-                <Dalkong size={84} withBg={i.slot === 'bg'} look={{ [i.slot]: i.id }} className={i.slot === 'bg' ? '' : i.slot === 'hat' ? 'shop-thumb-zoom is-hat' : 'shop-thumb-zoom'} />
+                <Dalkong size={84} withBg={i.slot === 'bg'} look={{ [i.slot]: i.id }} className={i.slot === 'bg' ? '' : i.slot === 'hat' ? 'shop-thumb-zoom is-hat' : i.slot === 'neck' ? 'shop-thumb-zoom is-neck' : 'shop-thumb-zoom'} />
                 <span className="shop-item-name">
                   {i.name}
                 </span>

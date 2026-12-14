@@ -39,6 +39,14 @@
    0.9475
   ]
  },
+ "acc-cheer-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-cheer-hat-crown": {
   "w": 480,
   "h": 480,
@@ -63,6 +71,14 @@
    0.9475
   ]
  },
+ "acc-cheer-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-cheer-hat-phones": {
   "w": 480,
   "h": 480,
@@ -72,6 +88,30 @@
   ]
  },
  "acc-cheer-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-cheer-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-cheer-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-cheer-neck-tie": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -103,6 +143,14 @@
    0.9475
   ]
  },
+ "acc-front-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-front-hat-crown": {
   "w": 480,
   "h": 480,
@@ -127,6 +175,14 @@
    0.9475
   ]
  },
+ "acc-front-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-front-hat-phones": {
   "w": 480,
   "h": 480,
@@ -136,6 +192,30 @@
   ]
  },
  "acc-front-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-front-neck-tie": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -167,6 +247,14 @@
    0.9475
   ]
  },
+ "acc-point-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-point-hat-crown": {
   "w": 480,
   "h": 480,
@@ -191,6 +279,14 @@
    0.9475
   ]
  },
+ "acc-point-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-point-hat-phones": {
   "w": 480,
   "h": 480,
@@ -200,6 +296,134 @@
   ]
  },
  "acc-point-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-point-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-read-neck-tie": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -231,6 +455,14 @@
    0.9475
   ]
  },
+ "acc-shop-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-shop-hat-crown": {
   "w": 480,
   "h": 480,
@@ -255,6 +487,14 @@
    0.9475
   ]
  },
+ "acc-shop-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
  "acc-shop-hat-phones": {
   "w": 480,
   "h": 480,
@@ -264,6 +504,30 @@
   ]
  },
  "acc-shop-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-shop-neck-tie": {
   "w": 480,
   "h": 480,
   "anchor": [
@@ -428,6 +692,22 @@
   ]
  },
  "otter-point-sad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-read-happy": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "otter-read-normal": {
   "w": 480,
   "h": 480,
   "anchor": [
