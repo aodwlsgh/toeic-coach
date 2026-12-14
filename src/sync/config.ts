@@ -3,8 +3,8 @@
 // 창고의 "각자 자기 기록만" 자물쇠 규칙(RLS)이 기록을 지킨다.
 // 비어 있으면 로그인 기능이 "준비 중"으로 보인다.
 // (점검 로봇은 VITE_SUPABASE_URL / VITE_SUPABASE_KEY 로 가짜 창고를 넣을 수 있다)
-const PROJECT_URL = ''
-const PROJECT_KEY = ''
+const PROJECT_URL = 'https://dqzuxnyplmjhkvarmexg.supabase.co'
+const PROJECT_KEY = 'sb_publishable_C2CwzJ4FKGHQ32FBBlWNtw_iB-BkGiJ'
 export const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? PROJECT_URL
 export const SUPABASE_KEY: string = import.meta.env.VITE_SUPABASE_KEY ?? PROJECT_KEY
 
