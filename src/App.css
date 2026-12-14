@@ -4442,3 +4442,214 @@ select {
   user-select: all;
   -webkit-user-select: all;
 }
+
+/* 듣기 큰 버튼 아이콘 색 */
+.listen-main {
+  color: #fff;
+}
+.listen-slow {
+  color: var(--ok);
+}
+
+/* ── 단어 코스 (리뷰 탭 카드) ── */
+.course-card .big-button {
+  margin-top: 12px;
+}
+.course-progress {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.course-total {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.course-total b {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.course-levels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.course-levels li {
+  display: grid;
+  grid-template-columns: 6.6em 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.course-level-name {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.course-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+}
+.course-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+.course-bar-seen {
+  background: var(--accent-line);
+}
+.course-bar-mastered {
+  background: var(--accent);
+}
+.course-level-count {
+  min-width: 4.6em;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.course-legend {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.legend-dot.is-seen {
+  background: var(--accent-line);
+}
+.legend-dot.is-mastered {
+  margin-left: 6px;
+  background: var(--accent);
+}
+
+/* ── 단어 코스 (새 단어 카드) ── */
+.course-learn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.course-word-card {
+  padding: 20px 18px 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: 22px;
+}
+.course-pos {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.course-word-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+.course-word {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.course-meaning {
+  margin: 6px 0 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.course-example {
+  margin-top: 16px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--bg);
+  text-align: center;
+}
+.course-example-en {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.course-example-en b {
+  color: var(--accent-ink);
+}
+.course-example-ko {
+  margin: 4px 0 12px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.course-example .listen-buttons {
+  justify-content: center;
+}
+.course-example .listen-main {
+  width: 64px;
+  height: 64px;
+  font-size: 1.7rem;
+}
+.course-example .listen-slow {
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+}
+.course-learn {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 110px);
+}
+.course-word-card {
+  width: 100%;
+  text-align: left;
+}
+.course-actions .big-button {
+  width: 100%;
+  max-width: 480px;
+}
+@media (max-height: 700px) {
+  .course-learn {
+    gap: 10px;
+  }
+  .course-word-card {
+    padding: 14px 16px 14px;
+  }
+  .course-word {
+    font-size: 2.1rem;
+  }
+  .course-meaning {
+    font-size: 1.1rem;
+  }
+  .course-example {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+  .course-example-en {
+    font-size: 1.1rem;
+  }
+  .course-example-ko {
+    margin-bottom: 8px;
+  }
+  .course-example .listen-main {
+    width: 50px;
+    height: 50px;
+    font-size: 1.35rem;
+  }
+  .course-example .listen-slow {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}

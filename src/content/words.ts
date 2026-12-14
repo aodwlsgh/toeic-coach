@@ -65,9 +65,35 @@ export function lookupWord(dict: WordDict, word: string): LookupResult | null {
   return isHead(head) ? { surface, head: e.of, entry: head, note: e.note } : null
 }
 
-/** 화면에 보여 줄 단어 모양 (i → I) */
+/** 언제나 대문자로 쓰는 단어 (요일, 달, 나라·언어 이름 등) */
+const CAPITALIZED = new Set([
+  'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+  'english', 'korean', 'korea', 'japanese', 'japan', 'chinese', 'china', 'america', 'american', 'seoul', 'busan', 'jeju',
+])
+const ALL_CAPS: Record<string, string> = { i: 'I', tv: 'TV', toeic: 'TOEIC', ok: 'OK', id: 'ID' }
+
+/** 화면에 보여 줄 단어 모양 (i → I, monday → Monday, tv → TV) */
 export function displayWord(head: string): string {
-  return head === 'i' ? 'I' : head
+  if (ALL_CAPS[head]) return ALL_CAPS[head]
+  return CAPITALIZED.has(head) ? head[0].toUpperCase() + head.slice(1) : head
+}
+
+/** 뜻 조각 나누기: "할인 (가격을 깎음), 세일" → ["할인", "세일"] */
+export function meaningParts(ko: string): string[] {
+  return ko
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/~/g, ' ')
+    .split(/[,·/;]/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0)
+}
+
+/** 두 뜻이 헷갈릴 만큼 겹치는지 (한쪽 뜻 조각이 다른 쪽 조각을 품고 있으면 겹친다) */
+export function meaningsOverlap(a: string, b: string): boolean {
+  const pa = meaningParts(a)
+  const pb = meaningParts(b)
+  return pa.some((x) => pb.some((y) => x === y || (Math.min(x.length, y.length) >= 2 && (x.includes(y) || y.includes(x)))))
 }
 
 export type Segment = { text: string; word: boolean }
@@ -108,7 +134,7 @@ export function makeWordQuestion(dict: WordDict, head: string, reverse = false):
   if (!isHead(entry)) return null
   const random = seeded(head + (reverse ? REVERSE_SUFFIX : ''))
   const others = Object.entries(dict).filter(
-    (e): e is [string, HeadEntry] => e[0] !== head && isHead(e[1]) && e[1].ko !== entry.ko,
+    (e): e is [string, HeadEntry] => e[0] !== head && isHead(e[1]) && e[1].ko !== entry.ko && !meaningsOverlap(e[1].ko, entry.ko),
   )
   // 같은 품사를 먼저 섞어서 고르고, 모자라면 다른 품사에서 채운다 (너무 쉽지 않게)
   const shuffle = <T,>(list: T[]) => {

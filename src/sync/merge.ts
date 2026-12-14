@@ -112,6 +112,16 @@ function mergeWords(base: SaveData['words'], local: SaveData['words'], remote: S
   return out
 }
 
+/** 단어 코스: 두 기기에서 배운 단어를 모두 합친다 (먼저 배운 날을 남긴다) */
+function mergeCourse(local: SaveData['course'], remote: SaveData['course']): SaveData['course'] {
+  if (!local && !remote) return undefined
+  const seen: Record<string, string> = { ...remote?.seen }
+  for (const [w, day] of Object.entries(local?.seen ?? {})) {
+    if (!seen[w] || day < seen[w]) seen[w] = day
+  }
+  return { seen }
+}
+
 /**
  * 3방향 합치기. base가 없으면(처음 연결) 합치지 않는다 — 그때는 사용자에게 고르게 한다.
  */
@@ -136,6 +146,9 @@ export function mergeSaves(base: SaveData, local: SaveData, remote: SaveData): S
   const shop = mergeShop(base.shop, local.shop, remote.shop)
   if (words) merged.words = words
   else delete merged.words
+  const course = mergeCourse(local.course, remote.course)
+  if (course) merged.course = course
+  else delete merged.course
   if (shop) merged.shop = shop
   else delete merged.shop
   if (placement) merged.placement = placement

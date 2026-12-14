@@ -21,6 +21,7 @@ const TITLES: Record<SessionKind, string> = {
   words: '단어 퀴즈 완료',
   weak: '약점 연습 완료',
   placement: '진단 테스트 결과',
+  course: '오늘의 단어 완료',
 }
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {

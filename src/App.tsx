@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   coach,
+  courseWords,
   curriculum,
   finishContext,
   lessonOfQuestion,
@@ -9,8 +10,13 @@ import {
   placementUnits,
   questionPool,
   unlockedLessonIds,
+  wordCourse,
   wordDict,
 } from './content'
+import type { CourseWord } from './content/course'
+import { buildCourseQuiz, courseProgress, dueCourseWords, markSeen, newWordsToday } from './game/course'
+import CourseCard from './components/CourseCard'
+import CourseLearnScreen from './screens/CourseLearnScreen'
 import { buildPlacementTest } from './game/placement'
 import { isWordId, lookupWord, splitWords, wordQuestionById } from './content/words'
 import type { Lesson, Question } from './content/types'
@@ -63,7 +69,6 @@ import { useSync } from './sync/useSync'
 import WelcomeScreen from './screens/WelcomeScreen'
 import { ChoiceBox, RecoveryCodeBox } from './components/AccountPanel'
 
-/** 첫 화면(아이디 만들기)을 이미 지나갔는지 */
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
@@ -81,6 +86,7 @@ type Screen =
   | { name: 'cards'; lessonId: string; from?: Tab }
   | { name: 'shop'; from: Tab }
   | { name: 'speak'; sentences: string[]; from: Tab }
+  | { name: 'course-learn'; words: CourseWord[] }
 
 /** 모든 레슨의 문제를 id로 찾기 (책갈피 이어 풀기용) */
 const questionById = new Map(lessons.flatMap((l) => l.questions.map((q) => [q.id, q] as const)))
@@ -93,7 +99,7 @@ function findQuestion(id: string): Question | undefined {
 /** 판을 끝내거나 멈췄을 때 돌아갈 탭 */
 function returnTab(kind: SessionKind): Tab {
   if (kind === 'words') return 'wrong'
-  if (kind === 'weak') return 'review'
+  if (kind === 'weak' || kind === 'course') return 'review'
   if (kind === 'placement') return 'learn'
   return 'home'
 }
@@ -323,6 +329,10 @@ export default function App() {
   const cards = useMemo(() => reviewCards(qHistory), [qHistory])
   const dueCount = useMemo(() => dueQuestions(pool, qHistory, today).length, [pool, qHistory, today])
   const difficulty = useMemo(() => difficultyFor(save.history), [save.history])
+  // 단어 코스: 오늘 새 단어, 다시 풀 단어, 단계별 진도
+  const courseNew = useMemo(() => newWordsToday(courseWords, save, today), [save, today])
+  const courseDue = useMemo(() => dueCourseWords(courseWords, save, today), [save, today])
+  const courseLevels = useMemo(() => courseProgress(wordCourse.levels, save), [save])
   // 지금까지 배운 단어(시작한 레슨의 정답 문장 속 단어) 중 아직 안 담은 것
   const unsavedLearned = useMemo(() => {
     const heads = new Set<string>()
@@ -405,6 +415,13 @@ export default function App() {
   const startRetry = () => play('retry', () => buildWrongRetryQuest(pool, saveRef.current.history))
   const startWeak = (lesson: Lesson) => play('weak', () => buildWeakPractice(lesson.questions, saveRef.current.history), lesson.id)
   const startWords = () => play('words', () => buildWordQuiz(wordDict, saveRef.current, todayKey()))
+  const startCourseQuiz = (fresh: string[] = []) =>
+    play('course', () => buildCourseQuiz(wordDict, saveRef.current, todayKey(), fresh, courseWords))
+  const startCourseLearn = () => {
+    unlockSpeech()
+    const words = newWordsToday(courseWords, saveRef.current, todayKey())
+    if (words.length > 0) setScreen({ name: 'course-learn', words })
+  }
   const addAllLearned = () => {
     let next = saveRef.current
     for (const w of unsavedLearned) next = addWord(next, w, new Date())
@@ -566,6 +583,16 @@ export default function App() {
                 onStartReview={startReview}
                 speakCount={speakSentences.length}
                 onStartSpeak={startSpeak}
+                course={
+                  <CourseCard
+                    newCount={courseNew.length}
+                    dueCount={courseDue.length}
+                    paused={save.bookmarks.course ? { answered: save.bookmarks.course.answeredCount, total: save.bookmarks.course.total } : null}
+                    progress={courseLevels}
+                    onLearn={startCourseLearn}
+                    onQuiz={() => startCourseQuiz()}
+                  />
+                }
                 report={
                   <WeakReport
                     save={save}
@@ -624,6 +651,15 @@ export default function App() {
             <ConceptCards lesson={lesson} mode="browse" onDone={back} onQuit={back} />
           )
         })()}
+      {screen.name === 'course-learn' && (
+        <CourseLearnScreen
+          words={screen.words}
+          autoSpeak={!!save.settings.autoSpeak}
+          onSeen={(w) => commit(markSeen(saveRef.current, [w], todayKey()))}
+          onClose={() => goHome('review')}
+          onDone={(words) => startCourseQuiz(words)}
+        />
+      )}
       {screen.name === 'speak' && <SpeakScreen sentences={screen.sentences} onClose={() => goHome(screen.from)} onComplete={completeSpeak} />}
 
       {screen.name === 'shop' && (

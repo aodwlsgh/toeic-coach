@@ -43,7 +43,7 @@ export function wordCards(history: AnswerRecord[]): Map<string, ReviewCard> {
 }
 
 /** 이 단어를 지금까지 퀴즈에서 몇 번 풀었는지 */
-function timesQuizzed(history: AnswerRecord[], head: string): number {
+export function timesQuizzed(history: AnswerRecord[], head: string): number {
   let n = 0
   for (const r of history) if (!r.retry && isWordId(r.q) && wordOfId(r.q) === head) n++
   return n

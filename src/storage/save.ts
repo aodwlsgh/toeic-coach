@@ -54,10 +54,12 @@ export type SaveDataV2 = Omit<SaveDataV1, 'version'> & {
   placement?: { doneAt: string; lessons: string[]; units: { id: string; title: string; passed: boolean }[] }
   /** 완료 선물을 이미 받은 단계 id (같은 선물을 두 번 받지 않게) */
   stageRewards?: string[]
+  /** 단어 코스: 배운 단어 → 처음 배운 날 (없으면 아직 시작 안 함) */
+  course?: { seen: Record<string, string> }
 }
 
 export type SavedBookmark = Bookmark & {
-  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement'
+  kind: 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course'
   lessonId?: string
   /** 수준 진단 테스트: 문제 id → 처음 시도에 맞혔는지 */
   results?: Record<string, boolean>

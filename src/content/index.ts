@@ -3,6 +3,8 @@
 import coachJson from '../../content/coach.json'
 import curriculumJson from '../../content/curriculum.json'
 import wordsJson from '../../content/words.json'
+import courseJson from '../../content/word-course.json'
+import { mergeCourseIntoDict, type CourseWord, type WordCourse } from './course.ts'
 import type { FinishContext, StageInfo } from '../game/progress.ts'
 import type { PlacementUnit } from '../game/placement.ts'
 import type { CoachLines, Curriculum, Lesson, Question } from './types.ts'
@@ -60,4 +62,10 @@ export function findLesson(id: string): Lesson | undefined {
 }
 
 /** 단어 사전 (단어를 누르면 뜻 보여 주기, 단어장 퀴즈) */
-export const wordDict: WordDict = wordsJson as WordDict
+export const wordCourse: WordCourse = courseJson as WordCourse
+
+/** 단어 코스 순서대로 늘어놓은 단어 (초등 → 중학 → 토익) */
+export const courseWords: CourseWord[] = wordCourse.levels.flatMap((l) => l.words)
+
+/** 단어 사전 + 코스 단어 */
+export const wordDict: WordDict = mergeCourseIntoDict(wordsJson as WordDict, wordCourse)

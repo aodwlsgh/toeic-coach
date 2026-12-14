@@ -323,10 +323,10 @@ function ListenBox({ audio, reveal }: { audio: string; reveal: boolean }) {
       {supported ? (
         <div className="listen-buttons">
           <button type="button" className="listen-main" onClick={() => speak(audio)} aria-label="다시 듣기">
-           
+            <Icon name="speaker" />
           </button>
           <button type="button" className="listen-slow" onClick={() => speak(audio, { slow: true })} aria-label="천천히 듣기">
-           
+            <Icon name="slow" />
           </button>
         </div>
       ) : (

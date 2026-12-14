@@ -162,10 +162,10 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
         {speechSupported() && (
           <div className="listen-buttons">
             <button type="button" className="listen-main" onClick={() => speak(sentence)} aria-label="듣기">
-             
+              <Icon name="speaker" />
             </button>
             <button type="button" className="listen-slow" onClick={() => speak(sentence, { slow: true })} aria-label="천천히 듣기">
-             
+              <Icon name="slow" />
             </button>
           </div>
         )}

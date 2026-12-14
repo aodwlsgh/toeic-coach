@@ -11,13 +11,13 @@ import { addBonusShells, shellsGained } from './shop.ts'
 /**
  * lesson: 학습 지도의 레슨 / quest: 오늘의 퀘스트 / recovery: 하트 충전 퀘스트
  * review: 리뷰 테스트(복습 날이 된 문제) / retry: 오답노트 다시 풀기 / words: 단어장 뜻 맞히기
- * weak: 약점 리포트의 레슨별 약점 연습 / placement: 수준 진단 테스트
+ * weak: 약점 리포트의 레슨별 약점 연습 / placement: 수준 진단 테스트 / course: 단어 코스 확인 퀴즈
  */
-export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement'
+export type SessionKind = 'lesson' | 'quest' | 'recovery' | 'review' | 'retry' | 'words' | 'weak' | 'placement' | 'course'
 
 /** 복습 계열: 틀려도 하트가 줄지 않고, 맞히면 하트 +1 (최대 5개) */
 export function isReviewKind(kind: SessionKind): boolean {
-  return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words' || kind === 'weak'
+  return kind === 'recovery' || kind === 'review' || kind === 'retry' || kind === 'words' || kind === 'weak' || kind === 'course'
 }
 
 /** 하트를 쓰는 판인지: 복습 계열과 수준 진단 테스트는 하트가 줄지 않는다 (0개여도 시작 가능) */

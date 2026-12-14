@@ -99,3 +99,13 @@ describe('검사기가 실수를 진짜로 잡아내는지', () => {
   })
 })
 
+
+describe('단어 코스', () => {
+  it('코스 검사에 걸리는 곳이 없다', async () => {
+    const { checkCourse, mergeCourseIntoDict } = await import('./course.ts')
+    const { course, words } = loadContentFromDisk(root)
+    const merged = mergeCourseIntoDict(words, course)
+    expect(checkCourse(course, merged, loadDictionary(root))).toEqual([])
+    expect(course.levels.reduce((n, l) => n + l.words.length, 0)).toBeGreaterThanOrEqual(700)
+  })
+})
