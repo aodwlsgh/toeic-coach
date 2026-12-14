@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ChoiceQuestion } from '../content/types.ts'
 import { goNext, startSession, submitAnswer, toBookmark, type AnswerRecord, type SessionState } from '../engine/session.ts'
-import { createEmptySave, type SaveData } from '../storage/save.ts'
+import { createEmptySave, MAX_HEARTS, type SaveData } from '../storage/save.ts'
 import {
   answerAndBookmark, applyAnswer, applyCompletion, applyWholeSession, bookmarkKey, createBookmark, finishBookmark, settleOnOpen,
 } from './progress.ts'
@@ -148,8 +148,10 @@ describe('복습 계열 (리뷰 테스트 · 오답 다시 풀기)', () => {
       expect(r.save.daily.questDone).toBe(false)
     })
   }
-  it('하트는 5개를 넘지 않음', () => {
-    expect(applyAnswer({ ...createEmptySave(now), hearts: 5 }, rightRec, 'review', now).save.hearts).toBe(5)
+  it('하트는 최대 개수(10개)를 넘지 않음', () => {
+    expect(MAX_HEARTS).toBe(10)
+    expect(applyAnswer({ ...createEmptySave(now), hearts: MAX_HEARTS }, rightRec, 'review', now).save.hearts).toBe(MAX_HEARTS)
+    expect(applyAnswer({ ...createEmptySave(now), hearts: 9 }, rightRec, 'review', now).save.hearts).toBe(10)
   })
   it('책갈피 이름이 따로따로', () => {
     expect(bookmarkKey('review')).toBe('review')

@@ -74,7 +74,7 @@ import { useSync } from './sync/useSync'
 import WelcomeScreen from './screens/WelcomeScreen'
 import { ChoiceBox, RecoveryCodeBox } from './components/AccountPanel'
 
-import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, migrate, writeSave, type SaveData } from './storage/save'
+import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, MAX_HEARTS, migrate, writeSave, type SaveData } from './storage/save'
 import './App.css'
 
 /** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
@@ -202,6 +202,19 @@ export default function App() {
     setSave(next)
     setSaveFailed(!writeSave(window.localStorage, next))
   }, [])
+
+  // 하트 최대 개수가 5개 → 10개로 늘어난 기념: 이 폰에서 한 번만 하트를 가득 채워 준다
+  useEffect(() => {
+    const GIFT = 'toeic-coach:gift-hearts10'
+    try {
+      if (window.localStorage.getItem(GIFT)) return
+      window.localStorage.setItem(GIFT, '1')
+    } catch {
+      return
+    }
+    const cur = saveRef.current
+    if (cur.hearts < MAX_HEARTS) commit({ ...cur, hearts: MAX_HEARTS })
+  }, [commit])
 
   // 아이폰: 첫 터치 때 영어 읽기 기능을 깨워 둔다
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  CORRUPT_PREFIX, MAX_HISTORY, STORAGE_KEY, addAnswers, completeLesson, createEmptySave, loadSave, migrate, writeSave,
+  CORRUPT_PREFIX, MAX_HEARTS, MAX_HISTORY, STORAGE_KEY, addAnswers, completeLesson, createEmptySave, loadSave, migrate, writeSave,
   type KeyValueStore,
 } from './save.ts'
 
@@ -59,7 +59,7 @@ describe('저장과 불러오기', () => {
     expect(data.history).toEqual(v1.history)
     expect(data.lessons).toEqual(v1.lessons)
     expect(data.xp).toBe(15)
-    expect(data.hearts).toBe(5)
+    expect(data.hearts).toBe(MAX_HEARTS)
     expect(data.streak.freezes).toBe(1)
     expect(data.settings.sound).toBe(true)
   })

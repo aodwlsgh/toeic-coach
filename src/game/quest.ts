@@ -8,7 +8,7 @@ import { wrongNotes } from './stats.ts'
 export const DAILY_QUEST_SIZE = 15
 export const REVIEW_IN_QUEST = 5
 export const REVIEW_QUEST_SIZE = 15
-export const RECOVERY_QUEST_SIZE = 5
+export const RECOVERY_QUEST_SIZE = 10
 /** 오늘의 퀘스트에 꼭 넣을 듣기 문제 수 (있는 만큼) */
 export const LISTEN_IN_QUEST = 3
 

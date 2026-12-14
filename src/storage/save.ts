@@ -10,7 +10,7 @@ export const STORAGE_KEY = 'toeic-coach:save'
 export const BEFORE_RESTORE_KEY = 'toeic-coach:before-restore'
 export const CORRUPT_PREFIX = 'toeic-coach:corrupt:'
 export const CURRENT_VERSION = 2
-export const MAX_HEARTS = 5
+export const MAX_HEARTS = 10
 /** 문제 풀이 기록은 최근 것만 남긴다 (서랍이 넘치지 않게) */
 export const MAX_HISTORY = 5000
 

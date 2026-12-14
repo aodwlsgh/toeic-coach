@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { ChoiceQuestion, Level, ListenQuestion } from '../content/types.ts'
 import type { AnswerRecord } from '../engine/session.ts'
-import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, difficultyLabel } from './quest.ts'
+import { buildDailyQuest, buildRecoveryQuest, buildReviewQuest, buildWrongRetryQuest, difficultyFor, difficultyLabel, RECOVERY_QUEST_SIZE } from './quest.ts'
+import { MAX_HEARTS } from '../storage/save.ts'
 
 const q = (id: string, level: Level = 1): ChoiceQuestion => ({
   id, type: 'choice', level, prompt: 'p', hint: 'h', explanation: 'e', question: id, choices: ['O', 'X'], answer: 0,
@@ -77,10 +78,11 @@ describe('복습 퀘스트와 오답노트 다시 풀기', () => {
 })
 
 describe('하트 충전 퀘스트', () => {
-  it('복습 날이 된 문제 → 약한 문제 순서로 5개', () => {
+  it('복습 날이 된 문제 → 약한 문제 순서로, 하트를 가득 채울 만큼(10개)', () => {
     const history = [rec('q10', false, '2026-12-08'), rec('q20', false, TODAY), rec('q05', true, TODAY)]
     const ids = buildRecoveryQuest(pool, history, TODAY).map((x) => x.id)
-    expect(ids).toHaveLength(5)
+    expect(ids).toHaveLength(RECOVERY_QUEST_SIZE)
+    expect(RECOVERY_QUEST_SIZE).toBe(MAX_HEARTS)
     // q10: 복습 날 지남 / q20: 0번 칸(약함) / q05: 1번 칸
     expect(ids.slice(0, 3)).toEqual(['q10', 'q20', 'q05'])
   })
