@@ -75,6 +75,11 @@ export type StageSummary = {
   state: StageState
   doneUnits: number
   totalUnits: number
+  /** 이 단계에서 끝낸 레슨 수 (홈 진행률은 레슨으로 센다: 레슨 하나만 끝내도 막대가 움직이게) */
+  doneLessons: number
+  totalLessons: number
+  /** 이 단계의 레슨 id (순서대로. 학습 지도의 "레슨 N" 번호와 같다) */
+  lessonIds: string[]
 }
 
 /**
@@ -86,6 +91,9 @@ export function stageSummaries(curriculum: Curriculum, completed: Set<string>): 
   return curriculum.stages.map((stage) => {
     const doneUnits = stage.units.filter((u) => u.lessons.length > 0 && u.lessons.every((id) => completed.has(id))).length
     const totalUnits = stage.units.length
+    const ids = stage.units.flatMap((u) => u.lessons)
+    const doneLessons = ids.filter((id) => completed.has(id)).length
+    const totalLessons = ids.length
     let state: StageState
     if (currentFound) state = 'locked'
     else if (doneUnits === totalUnits) state = 'done'
@@ -94,7 +102,7 @@ export function stageSummaries(curriculum: Curriculum, completed: Set<string>): 
       currentFound = true
     }
     const [step, ...rest] = stage.title.split(' ')
-    return { id: stage.id, step, name: rest.join(' '), state, doneUnits, totalUnits }
+    return { id: stage.id, step, name: rest.join(' '), state, doneUnits, totalUnits, doneLessons, totalLessons, lessonIds: ids }
   })
 }
 

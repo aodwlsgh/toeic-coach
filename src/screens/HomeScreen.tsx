@@ -187,7 +187,10 @@ function Steps({ total, done }: { total: number; done: number }) {
 
 function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
   const current = stages.find((s) => s.state === 'current') ?? stages[stages.length - 1]
-  const pct = current ? (current.doneUnits / current.totalUnits) * 100 : 0
+  // 다음 레슨 번호: 학습 지도의 "레슨 N"과 같은 번호
+  const nextStage = nextLesson ? stages.find((s) => s.lessonIds.includes(nextLesson.id)) : undefined
+  const nextNo = nextStage && nextLesson ? nextStage.lessonIds.indexOf(nextLesson.id) + 1 : null
+  const pct = current && current.totalLessons ? (current.doneLessons / current.totalLessons) * 100 : 0
   return (
     <section className="roadmap-card">
       <div className="roadmap-head">
@@ -212,7 +215,10 @@ function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
           })}
         </ol>
         <div className="road-next">
-          <span className="road-next-label">다음 레슨</span>
+          <span className="road-next-label">
+            다음 레슨
+            {nextNo && <b className="road-next-no">레슨 {nextNo}</b>}
+          </span>
           {nextLesson ? (
             <button className="road-next-button" onClick={() => onStartLesson(nextLesson)}>
               {nextLesson.title} <Icon name="chevron" size={0.85} />
@@ -224,12 +230,12 @@ function RoadmapCard({ stages, nextLesson, onStartLesson, onGo }: Props) {
       </div>
       {current && (
         <div className="road-progress">
-          <span>{current.step} 진행률</span>
+          <span>{current.step} 레슨</span>
           <div className="road-bar">
             <div className="road-fill" style={{ width: `${pct}%` }} />
           </div>
           <b>
-            {current.doneUnits} / {current.totalUnits}
+            {current.doneLessons} / {current.totalLessons}
           </b>
         </div>
       )}

@@ -4120,6 +4120,16 @@ select {
 }
 .road-next-label {
   flex: none;
+  display: grid;
+  gap: 2px;
+  line-height: 1.2;
+}
+.road-next-no {
+  color: #fff;
+  font-weight: 800;
+}
+.road-next-button {
+  text-wrap: balance;
 }
 .road-next-button {
   width: auto;
