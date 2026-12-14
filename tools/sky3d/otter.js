@@ -214,6 +214,13 @@ function smooth(e0, e1, x) {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
   return t * t * (3 - 2 * t)
 }
+/** 몸통 겉면에서 (x, y) 위치의 앞쪽 z 값 (pearBody와 같은 식) */
+function bodyZ(x, y) {
+  const uy = Math.max(-1, Math.min(1, (y - 1.38) / 1.34))
+  const widen = 1 + 0.2 * (1 - smooth(-0.9, 0.45, uy))
+  const ux = x / (1.02 * widen)
+  return 0.95 * widen * Math.sqrt(Math.max(0, 1 - uy * uy - ux * ux))
+}
 /** 몸통: 공 하나를 아래가 통통한 서양배 모양으로 빚는다 (공 두 개를 겹치면 이음매 줄이 보여서) */
 function pearBody(g, mat) {
   const geo = new THREE.SphereGeometry(1, 192, 140)
@@ -310,9 +317,11 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
     const ear = sphere(H, 0.27, FD, e.p, [1, 0.92, 0.5], 40)
     faceTo(ear, look)
     ear.userData.furLen = 0.03
+    ear.userData.ear = true
     // 귓속: 짙은 갈색 (털 없이 매끈하게)
     const inner = sphere(H, 0.15, new THREE.MeshPhysicalMaterial({ color: '#3f271c', roughness: 0.7 }), e.p.clone().add(look.clone().multiplyScalar(0.15)).add(new THREE.Vector3(s * -0.02, -0.03, 0)), [1, 0.85, 0.3], 32)
     faceTo(inner, look)
+    inner.userData.ear = true
   }
   // 얼굴 아래 크림색: 볼 두 개 + 턱
   for (const s of [-1, 1]) {
@@ -399,12 +408,16 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   g.add(A)
   const arms = mood === 'sad' && pose.arms === 'point' ? 'hold' : pose.arms
   const holdArm = (side) => {
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.42, 8, 24), F)
-    arm.position.set(side * 0.5, 1.6, 0.72)
-    arm.rotation.set(1.0, 0, side * 0.85)
-    arm.castShadow = true
-    A.add(arm)
-    sphere(A, 0.2, FL, [side * 0.27, 1.5, 1.05], [1, 0.85, 0.9])
+    // 좌표는 몸 기준(월드)으로 계산하고, 팔 묶음(A)이 올라간 만큼 빼서 넣는다
+    const up = A.position.y
+    const sy = 2.36, py = 1.98
+    // 털(약 0.09) 위로 올라오게 몸 겉면보다 조금 앞에 둔다
+    const shoulder = [side * 0.52, sy - up, bodyZ(0.52, sy) + 0.04]
+    const elbow = [side * 0.5, 2.12 - up, bodyZ(0.5, 2.12) + 0.12]
+    const paw = [side * 0.24, py - up, bodyZ(0.24, py) + 0.24]
+    limb(A, F, shoulder, elbow, 0.16)
+    limb(A, F, elbow, paw, 0.15)
+    sphere(A, 0.17, FL, [paw[0], paw[1] - 0.01, paw[2] + 0.04], [1, 0.85, 0.85])
   }
   const raisedArm = (side, paw) => {
     const sh = [side * 0.68, 1.9, 0.32]
@@ -418,19 +431,19 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   if (arms === 'hold') {
     holdArm(-1)
     holdArm(1)
-    sh.position.set(0, 1.62, 1.08)
-    sh.rotation.x = -0.35
+    sh.position.set(0, 1.6, bodyZ(0, 2.02) + 0.2)
+    sh.rotation.x = -0.3
   } else if (arms === 'point') {
     // 오른쪽(보는 사람 기준)을 가리키며 설명하는 손 + 다른 손은 조개
     holdArm(-1)
     raisedArm(1, [1.72, 2.3, 0.82])
-    sh.position.set(-0.1, 1.62, 1.08)
+    sh.position.set(-0.1, 1.6, bodyZ(0.1, 2.02) + 0.2)
     sh.rotation.set(-0.35, 0, 0.12)
   } else if (arms === 'wave') {
     // 한 손 흔들기 + 다른 손은 조개
     holdArm(1)
     raisedArm(-1, [-1.62, 2.55, 0.85])
-    sh.position.set(0.1, 1.62, 1.08)
+    sh.position.set(0.1, 1.6, bodyZ(0.1, 2.02) + 0.2)
     sh.rotation.set(-0.35, 0, -0.12)
   } else {
     // 만세! 조개를 높이 든다
@@ -496,51 +509,79 @@ function skullEdge(a, out = 0) {
   v.applyAxisAngle(new THREE.Vector3(1, 0, 0), SKULL.tilt)
   return v.add(HEAD.c)
 }
-/** 듣기 헤드폰 (토익 듣기 공부용!) */
+/** 머리(타원 공) 겉면의 바깥 방향 */
+function headNormal(v) {
+  return new THREE.Vector3((v.x) / HEAD.r.x ** 2, (v.y - HEAD.c.y) / HEAD.r.y ** 2, (v.z - HEAD.c.z) / HEAD.r.z ** 2).normalize()
+}
+/** 듣기 헤드폰 (토익 듣기 공부용!) — 진짜로 쓴 것처럼 머리에 얹히고 귀를 덮는다 */
 function headphones() {
   const g = new THREE.Group()
-  const shellM = gloss('#7fd6c2', { roughness: 0.32, clearcoat: 0.8 })
-  const whiteM = gloss('#fffaf2', { roughness: 0.35, clearcoat: 0.6 })
-  const cushionM = new THREE.MeshPhysicalMaterial({ color: '#ffe3c8', roughness: 0.8, sheen: 0.6, sheenColor: new THREE.Color('#fff4e6') })
-  // 머리띠: 머리 위를 넘어가는 둥근 띠 (귀 뒤쪽으로)
-  const a = 1.52, b = 1.36, zc = -0.22
-  const pts = []
-  for (let i = 0; i <= 40; i++) {
-    const t = 0.06 * Math.PI + (i / 40) * 0.88 * Math.PI
-    pts.push(new THREE.Vector3(Math.cos(t) * a, HEAD.c.y + Math.sin(t) * b, zc))
-  }
-  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.085, 16), whiteM)
-  band.scale.set(1, 1, 1.5)
-  band.position.z = zc * -0.5
-  g.add(band)
-  // 귀덮개 두 개
+  const FUR = 0.07 // 머리 털 두께만큼 띄운다 (털을 살짝 누르며 얹힘)
+  const shellM = new THREE.MeshPhysicalMaterial({ color: '#7fcfbd', roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.25 })
+  const bandM = new THREE.MeshPhysicalMaterial({ color: '#f3eee6', roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.3 })
+  const padM = new THREE.MeshPhysicalMaterial({ color: '#e9dccb', roughness: 0.9, sheen: 0.6, sheenColor: new THREE.Color('#fff6ea') })
+  const metalM = new THREE.MeshPhysicalMaterial({ color: '#d9dde2', roughness: 0.25, metalness: 0.8 })
+  // 귀덮개: 귀가 있는 자리(머리 옆 위쪽) 겉면에 붙여, 머리 바깥쪽을 보게 세운다
+  const tops = []
   for (const s of [-1, 1]) {
+    const e = onHead(s * 1.16, 3.36, 0)
+    // 귀덮개는 옆을 보게 세운다 (진짜 헤드폰처럼 머리띠가 위에서 곧게 내려온다)
+    const n = headNormal(e.p)
+    n.y *= 0.3
+    n.z *= 0.6
+    n.normalize()
+    e.p.add(headNormal(e.p).multiplyScalar(0.04))
     const cup = new THREE.Group()
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.4, 0.26, 48), shellM)
-    body.rotation.z = Math.PI / 2
+    // 귀에 닿는 쿠션 (털을 살짝 누른다)
+    const pad = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.1, 20, 48), padM)
+    pad.position.z = FUR + 0.06
+    cup.add(pad)
+    const padFace = new THREE.Mesh(new THREE.CircleGeometry(0.3, 40), padM)
+    padFace.position.z = FUR + 0.05
+    cup.add(padFace)
+    // 바깥 껍데기
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.4, 0.2, 48), shellM)
+    body.rotation.x = Math.PI / 2
+    body.position.z = FUR + 0.24
     cup.add(body)
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shellM)
-    cap.scale.set(1, 0.35, 1)
-    cap.rotation.z = -s * Math.PI / 2
-    cap.position.x = s * 0.13
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.38, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), shellM)
+    cap.scale.set(1, 0.28, 1)
+    cap.rotation.x = Math.PI / 2
+    cap.position.z = FUR + 0.33
     cup.add(cap)
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.1, 16, 48), cushionM)
-    ring.rotation.y = Math.PI / 2
-    ring.position.x = -s * 0.15
-    cup.add(ring)
-    const cloth = new THREE.Mesh(new THREE.CircleGeometry(0.34, 40), new THREE.MeshPhysicalMaterial({ color: '#e7c9ab', roughness: 0.9, side: THREE.DoubleSide }))
-    cloth.rotation.y = Math.PI / 2
-    cloth.position.x = -s * 0.12
-    cup.add(cloth)
-    // 가운데 작은 음표 장식
-    sphere(cup, 0.1, whiteM, [s * 0.27, 0, 0], [0.5, 1, 1], 20)
-    cup.position.set(s * 1.5, 2.92, -0.08)
-    cup.rotation.y = s * 0.12
+    sphere(cup, 0.11, bandM, [0, 0, FUR + 0.42], [1, 1, 0.35], 24)
+    cup.position.copy(e.p)
+    cup.scale.setScalar(0.88)
+    faceTo(cup, n)
     g.add(cup)
-    // 띠와 귀덮개를 잇는 연결 고리
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.3, 4, 12), whiteM)
-    arm.position.set(s * 1.52, 3.3, -0.14)
-    g.add(arm)
+    // 귀덮개 위쪽 끝 (머리띠가 내려와 이어지는 곳)
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(cup.quaternion)
+    tops.push({ s, top: e.p.clone().add(n.clone().multiplyScalar((FUR + 0.22) * 0.88)).add(up.multiplyScalar(0.32)) })
+  }
+  // 머리띠: 머리 꼭대기를 따라 털 위에 딱 붙어 넘어간다 (정수리 조금 뒤쪽)
+  const zb = HEAD.c.z - 0.12
+  const k = Math.sqrt(1 - ((zb - HEAD.c.z) / HEAD.r.z) ** 2)
+  const ax = HEAD.r.x * k, ay = HEAD.r.y * k
+  const pts = []
+  const phi0 = 0.78
+  for (let i = 0; i <= 40; i++) {
+    const ph = -phi0 + (2 * phi0 * i) / 40
+    const v = new THREE.Vector3(ax * Math.sin(ph), HEAD.c.y + ay * Math.cos(ph), zb)
+    pts.push(v.add(headNormal(v).multiplyScalar(FUR + 0.07)))
+  }
+  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.07, 16), bandM)
+  g.add(band)
+  // 머리띠 안쪽 쿠션 (머리에 닿는 부분)
+  const padPts = pts.slice(8, 33).map((v) => v.clone().add(headNormal(v).multiplyScalar(-0.07)))
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(padPts), 40, 0.05, 12), padM))
+  // 머리띠 끝 → 귀덮개 위쪽을 잇는 금속 고리
+  for (const { s, top } of tops) {
+    const end = s < 0 ? pts[0] : pts[pts.length - 1]
+    const d = top.clone().sub(end)
+    const yoke = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, Math.max(0.01, d.length()), 6, 12), metalM)
+    yoke.position.copy(end).add(top).multiplyScalar(0.5)
+    yoke.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())
+    g.add(yoke)
   }
   g.traverse((m) => m.isMesh && (m.castShadow = true))
   return g

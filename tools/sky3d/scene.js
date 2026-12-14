@@ -687,7 +687,7 @@ function renderSquare(scene, cam, size) {
   x.drawImage(renderer.domElement, 0, 0, size, size)
   return out
 }
-function portrait(layer, { shadow = false, occluder = null } = {}) {
+function portrait(layer, { shadow = false, occluder = null, noEars = false, contact = false } = {}) {
   const scene = new THREE.Scene()
   scene.environment = ENV
   scene.environmentIntensity = 0.3
@@ -698,11 +698,25 @@ function portrait(layer, { shadow = false, occluder = null } = {}) {
     ground.receiveShadow = true
     scene.add(ground)
   }
+  if (occluder && contact) {
+    // 아이템이 털 위에 드리우는 옅은 그림자 (모자·헤드폰을 진짜로 쓴 것처럼 보이게)
+    const recv = otter('normal', occluder, P.az)
+    const shadowM = new THREE.ShadowMaterial({ opacity: 0.16 })
+    recv.traverse((m) => {
+      if (m.userData.shell || (noEars && m.userData.ear)) m.visible = false
+      if (m.isMesh) {
+        m.material = shadowM
+        m.castShadow = false
+        m.receiveShadow = true
+      }
+    })
+    scene.add(recv)
+  }
   if (occluder) {
     const o = otter('normal', occluder, P.az)
     const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false })
     o.traverse((m) => {
-      if (m.userData.shell) m.visible = false // 털 껍질은 가림막에서 뺀다 (모자가 털에 묻히지 않게)
+      if (m.userData.shell || (noEars && m.userData.ear)) m.visible = false // 털 껍질은 가림막에서 뺀다 (모자가 털에 묻히지 않게). 헤드폰은 귀를 덮으니 귀도 뺀다
       if (m.isMesh) {
         m.material = depthOnly
         m.castShadow = false
@@ -770,7 +784,7 @@ export const assets = {
 const POSE_MOODS = { front: ['normal', 'happy', 'sad'], point: ['normal', 'happy', 'sad'], shop: ['happy'], cheer: ['happy'] }
 for (const [pose, moods] of Object.entries(POSE_MOODS)) {
   for (const mood of moods) assets[`otter-${pose}-${mood}`] = () => portrait(otter(mood, pose, P.az), { shadow: true })
-  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose })
+  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose, noEars: id === 'hat-phones', contact: id.startsWith('hat-') })
 }
 for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets
