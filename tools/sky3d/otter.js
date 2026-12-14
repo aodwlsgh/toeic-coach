@@ -304,11 +304,15 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
   }
   // 귀
   for (const s of [-1, 1]) {
-    const e = onHead(s * 1.14, 3.5, -0.08)
-    const ear = sphere(H, 0.3, FD, e.p, [1, 0.92, 0.55])
-    faceTo(ear, e.n)
-    const inner = sphere(H, 0.15, fur('#d79a7c'), e.p.clone().add(e.n.clone().multiplyScalar(0.09)), [1, 0.9, 0.4])
-    faceTo(inner, e.n)
+    // 머리 옆 위쪽에서 밖으로 톡 튀어나온 동그란 귀 (앞을 보고 서 있어서 정면에서도 잘 보인다)
+    const e = onHead(s * 1.14, 3.44, 0.06)
+    const look = new THREE.Vector3(s * 0.45, 0.2, 0.87).normalize()
+    const ear = sphere(H, 0.27, FD, e.p, [1, 0.92, 0.5], 40)
+    faceTo(ear, look)
+    ear.userData.furLen = 0.03
+    // 귓속: 짙은 갈색 (털 없이 매끈하게)
+    const inner = sphere(H, 0.15, new THREE.MeshPhysicalMaterial({ color: '#3f271c', roughness: 0.7 }), e.p.clone().add(look.clone().multiplyScalar(0.15)).add(new THREE.Vector3(s * -0.02, -0.03, 0)), [1, 0.85, 0.3], 32)
+    faceTo(inner, look)
   }
   // 얼굴 아래 크림색: 볼 두 개 + 턱
   for (const s of [-1, 1]) {
