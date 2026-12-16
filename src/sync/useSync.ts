@@ -263,11 +263,11 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
 
   /** 주간 친구 랭킹 받아 오기 */
   const league = useCallback(
-    async (weekStart: string) => {
+    async () => {
       if (!client) throw new SyncError('server', '창고가 연결되어 있지 않아요.')
       const session = await freshSession()
       if (!session) throw new SyncError('auth', '로그인이 필요해요.')
-      return client.league(session, weekStart)
+      return client.league(session)
     },
     [client, freshSession],
   )

@@ -86,7 +86,7 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onT
         {sync.loginId && (
           <>
             <Switch label="친구 랭킹에 참여" on={save.settings.leagueOff !== true} onClick={onToggleLeague} />
-            <p className="setting-help">홈의 주간 랭킹에 내 아이디와 이번 주 경험치가 보여요. 끄면 랭킹에서 빠져요.</p>
+            <p className="setting-help">홈의 친구 랭킹에 내 아이디와 지금까지 모은 경험치가 보여요. 끄면 랭킹에서 빠져요.</p>
           </>
         )}
       </section>

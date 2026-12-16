@@ -246,9 +246,9 @@ export function createClient(opts: ClientOptions) {
     throw new SyncError('server', message)
   }
 
-  /** 주간 친구 랭킹 (아이디와 이번 주 경험치만) */
-  async function league(session: Session, weekStart: string): Promise<LeagueRow[]> {
-    const res = await call('/rest/v1/rpc/league_week', { method: 'POST', token: session.accessToken, body: JSON.stringify({ week_start: weekStart }) })
+  /** 친구 랭킹 (지금까지 모은 경험치 전체로 줄 세움) */
+  async function league(session: Session): Promise<LeagueRow[]> {
+    const res = await call('/rest/v1/rpc/league_total', { method: 'POST', token: session.accessToken, body: '{}' })
     if (res.status === 401) throw new SyncError('auth', '로그인이 끝났어요. 다시 로그인해 주세요.')
     if (!res.ok) throw new SyncError('server', `랭킹을 받아 오지 못했어요. (${res.status})`)
     const rows = (await res.json()) as Record<string, unknown>[]

@@ -1,29 +1,7 @@
-// 주간 친구 랭킹: 이번 주(월요일 새벽 4시 ~ 다음 월요일 새벽 4시)에 얻은 경험치로 순위를 매긴다.
-// 순위표는 창고(Supabase)가 각자 올린 기록의 "날짜별 경험치(xpLog)"를 더해서 만든다.
+// 친구 랭킹: 지금까지 모은 경험치 전체로 순위를 매긴다. 월요일에도 0으로 돌아가지 않는다.
+// (예전에는 주간 랭킹이었는데, 2026-12-16 친구 요청으로 누적으로 바꿈)
+// 순위표는 창고(Supabase)가 각자 올린 기록의 전체 경험치(xp)로 만든다 (supabase/sql/league-total.sql).
 import type { SaveData } from '../storage/save.ts'
-import { daysBetween } from './day.ts'
-
-/** 이번 주가 시작한 월요일의 날짜 이름표 ('YYYY-MM-DD') */
-export function weekStart(day: string): string {
-  const [y, m, d] = day.split('-').map(Number)
-  const date = new Date(Date.UTC(y, m - 1, d))
-  const back = (date.getUTCDay() + 6) % 7 // 월요일이면 0, 일요일이면 6
-  date.setUTCDate(date.getUTCDate() - back)
-  return date.toISOString().slice(0, 10)
-}
-
-/** 이번 주에 얻은 경험치 */
-export function weekXp(save: SaveData, day: string): number {
-  const start = weekStart(day)
-  return Object.entries(save.xpLog ?? {})
-    .filter(([k]) => k >= start && daysBetween(start, k) < 7)
-    .reduce((sum, [, xp]) => sum + xp, 0)
-}
-
-/** 이번 주가 끝날 때까지 남은 날 (월요일이면 7, 일요일이면 1) */
-export function daysLeftInWeek(day: string): number {
-  return 7 - daysBetween(weekStart(day), day)
-}
 
 /** 랭킹에 참여하는지 (B: 기본은 참여, 마이 탭에서 끌 수 있음) */
 export function inLeague(save: SaveData): boolean {

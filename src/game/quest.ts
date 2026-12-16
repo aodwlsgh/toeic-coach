@@ -72,24 +72,29 @@ export function dueQuestions(pool: Question[], history: AnswerRecord[], today: s
   return toQuestions(dueCards(reviewCards(history), today).map((c) => c.q), pool)
 }
 
-export type Difficulty = 'easier' | 'normal' | 'harder'
+export type Difficulty = 'easier' | 'normal' | 'harder' | 'top'
+
+/** '최고' 난이도가 되는 정답률 (최근 20문제를 다 채웠을 때만) */
+export const TOP_RATE = 0.95
 
 /**
  * 난이도 자동 조절: 최근 20문제(처음 푼 것만)의 정답률을 본다.
  * 85% 이상이면 어려운 문제 먼저, 60% 미만이면 쉬운 문제 먼저. 5문제 미만이면 보통.
+ * 20문제를 다 채우고 95% 이상(20개 중 19개 이상)이면 최고: 쉬운 문제(1단계)는 거의 빼고 어려운 문제만.
  */
 export function difficultyFor(history: AnswerRecord[]): { level: Difficulty; rate: number | null } {
   // 단어장 퀴즈(word:…)는 빼고 일반 문제만으로 잰다
   const recent = history.filter((r) => !r.retry && !r.q.startsWith('word:')).slice(-RECENT_FOR_LEVEL)
   if (recent.length < 5) return { level: 'normal', rate: null }
   const rate = recent.filter((r) => r.ok).length / recent.length
+  if (recent.length >= RECENT_FOR_LEVEL && rate >= TOP_RATE) return { level: 'top', rate }
   return { level: rate >= 0.85 ? 'harder' : rate < 0.6 ? 'easier' : 'normal', rate }
 }
 
 /** 새 문제 순서를 난이도에 맞게 바꾼다 (같은 난이도끼리는 원래 순서 유지) */
 function orderByDifficulty(questions: Question[], level: Difficulty): Question[] {
   if (level === 'normal') return questions
-  const dir = level === 'harder' ? -1 : 1
+  const dir = level === 'easier' ? 1 : -1
   return questions
     .map((q, i) => ({ q, i }))
     .sort((a, b) => dir * (a.q.level - b.q.level) || a.i - b.i)
@@ -108,27 +113,36 @@ export function buildDailyQuest(
   size = DAILY_QUEST_SIZE,
 ): Question[] {
   const seen = lastSeen(history)
+  const level = difficultyFor(history).level
   const review = dueQuestions(pool, history, today).slice(0, REVIEW_IN_QUEST)
   const reviewIds = new Set(review.map((q) => q.id))
   const unseen = orderByDifficulty(
     pool.filter((q) => !seen.has(q.id)),
-    difficultyFor(history).level,
+    level,
   )
   const old = oldestSeenFirst(pool, seen).filter((q) => !reviewIds.has(q.id))
-  const fresh = takeUnique([unseen, old], size - review.length)
-  return ensureListening(interleave(fresh, review, random), pool, seen, reviewIds)
+  // 최고 난이도: 어려운 문제(2·3단계)를 먼저 다 쓰고, 쉬운 문제(1단계)는 모자랄 때만 넣는다.
+  // 이미 푼 문제도 어려운 것부터 다시 낸다.
+  const groups = level === 'top' ? [unseen.filter(isHard), orderByDifficulty(old.filter(isHard), 'top'), unseen, old] : [unseen, old]
+  const fresh = takeUnique(groups, size - review.length)
+  return ensureListening(interleave(fresh, review, random), pool, seen, reviewIds, level === 'top')
 }
+
+/** 2·3단계 문제인지 (1단계는 기초 문제) */
+const isHard = (q: Question) => q.level >= 2
 
 /**
  * 듣기 문제가 LISTEN_IN_QUEST개보다 적으면, 듣기 문제로 몇 개를 바꿔 넣는다.
  * 안 풀어 본 듣기 문제 → 오래전에 푼 듣기 문제 순서로 고르고,
  * 복습 문제는 빼지 않으며, 바꿀 자리는 퀘스트 전체에 고르게 퍼뜨린다.
  */
-function ensureListening(quest: Question[], pool: Question[], seen: Map<string, Seen>, keep: Set<string>): Question[] {
+function ensureListening(quest: Question[], pool: Question[], seen: Map<string, Seen>, keep: Set<string>, hardFirst = false): Question[] {
   const need = LISTEN_IN_QUEST - quest.filter((q) => q.type === 'listen').length
   if (need <= 0) return quest
   const inQuest = new Set(quest.map((q) => q.id))
-  const listens = pool.filter((q) => q.type === 'listen' && !inQuest.has(q.id))
+  const listens0 = pool.filter((q) => q.type === 'listen' && !inQuest.has(q.id))
+  // 최고 난이도면 어려운 듣기 문제부터
+  const listens = hardFirst ? orderByDifficulty(listens0, 'top') : listens0
   const candidates = takeUnique(
     [listens.filter((q) => !seen.has(q.id)), oldestSeenFirst(listens, seen)],
     need,
@@ -180,10 +194,10 @@ export function difficultyLabel(d: { level: Difficulty; rate: number | null }): 
   name: string
   note: string
 } {
-  const names = { easier: ['🌱', '쉽게'], normal: ['🙂', '보통'], harder: ['🔥', '어렵게'] } as const
+  const names = { easier: ['🌱', '쉽게'], normal: ['🙂', '보통'], harder: ['🔥', '어렵게'], top: ['👑', '최고'] } as const
   const [icon, name] = names[d.level]
   if (d.rate === null) return { icon, name, note: '5문제를 풀면 난이도가 맞춰져요' }
   const pct = `최근 정답률 ${Math.round(d.rate * 100)}%`
-  const cheer = { easier: '기초부터 탄탄하게!', normal: '딱 좋은 속도예요', harder: '실력이 쑥쑥!' }[d.level]
+  const cheer = { easier: '기초부터 탄탄하게!', normal: '딱 좋은 속도예요', harder: '실력이 쑥쑥!', top: '어려운 문제만 골라 내요' }[d.level]
   return { icon, name, note: `${pct} · ${cheer}` }
 }

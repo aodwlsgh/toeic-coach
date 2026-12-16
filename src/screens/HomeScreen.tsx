@@ -35,7 +35,7 @@ type Props = {
   onOpenShop: () => void
   wordDue: number
   onOpenWords: () => void
-  /** 이번 주 친구 랭킹 (로그인했을 때만) */
+  /** 친구 랭킹 (로그인했을 때만) */
   league?: ReactNode
 }
 

@@ -588,7 +588,6 @@ export default function App() {
                 league={
                   <LeagueCard
                     save={save}
-                    today={today}
                     loginId={sync.configured ? sync.loginId : null}
                     load={sync.league}
                     refreshKey={sync.lastSyncedAt}

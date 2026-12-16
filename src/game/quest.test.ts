@@ -56,6 +56,23 @@ describe('난이도 자동 조절', () => {
     expect(difficultyFor(answers(10, 20)).level).toBe('easier')
     expect(buildDailyQuest(mixed, answers(10, 20), first, TODAY).map((x) => x.id)).toEqual(['e1', 'e2', 'm1', 'h1', 'h2'])
   })
+  it('20문제를 다 채우고 95% 이상이면 최고: 어려운 문제를 먼저 다 쓰고, 쉬운 문제는 모자랄 때만', () => {
+    expect(difficultyFor(answers(19, 20))).toEqual({ level: 'top', rate: 0.95 })
+    expect(difficultyFor(answers(18, 20)).level).toBe('harder')
+    // 5문제만 다 맞혀서는 최고가 되지 않는다 (20문제를 채워야)
+    expect(difficultyFor(answers(5, 5)).level).toBe('harder')
+    expect(buildDailyQuest(mixed, answers(20, 20), first, TODAY).map((x) => x.id)).toEqual(['h1', 'h2', 'm1', 'e1', 'e2'])
+  })
+  it('최고: 이미 푼 문제도 어려운 것부터, 쉬운 새 문제보다 먼저', () => {
+    const solved = ['e1', 'h1', 'm1'].map((id) => rec(id, true, TODAY)) // 오늘 맞혀서 아직 복습 날이 아님
+    const history = [...answers(20, 20), ...solved]
+    // 안 푼 문제는 e2(쉬움), h2(어려움). 푼 문제는 e1, h1, m1
+    const ids = buildDailyQuest(mixed, history, first, TODAY, 4).map((x) => x.id)
+    expect(ids).toEqual(['h2', 'h1', 'm1', 'e2'])
+  })
+  it('최고 이름표', () => {
+    expect(difficultyLabel({ level: 'top', rate: 1 })).toEqual({ icon: '👑', name: '최고', note: '최근 정답률 100% · 어려운 문제만 골라 내요' })
+  })
   it('다시 도전(retry) 기록은 정답률에 넣지 않음', () => {
     const history = [...answers(5, 5), ...Array.from({ length: 10 }, () => rec('x', false, '2026-12-01', true))]
     expect(difficultyFor(history)).toEqual({ level: 'harder', rate: 1 })

@@ -1656,6 +1656,10 @@
   background: #ffe6d6;
   color: #a33f00;
 }
+.difficulty.is-top .difficulty-name {
+  background: var(--ink);
+  color: #ffd66b;
+}
 .difficulty-note {
   color: var(--ink-soft);
 }
