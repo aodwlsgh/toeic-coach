@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { otter, posedAccessory, ACCESSORIES, BACKGROUNDS } from './otter.js'
-import { dog, dogBow } from './dog.js'
+import { dog, dogBow, dogPosedAccessory } from './dog.js'
 
 const SS = 3 // 크게 찍어서 줄이기 (계단 현상 없애기)
 
@@ -790,6 +790,8 @@ for (const [pose, moods] of Object.entries(POSE_MOODS)) {
   // 쮸리 (강아지): 몸·표정 + 목의 빨간 리본 (목 아이템을 안 했을 때만 앱이 겹쳐 그린다)
   for (const mood of moods) assets[`dog-${pose}-${mood}`] = () => portrait(dog(mood, pose, P.az), { shadow: true })
   assets[`dog-bow-${pose}`] = () => portrait(posedAccessory(dogBow(), pose, P.az), { occluder: pose, contact: true, maker: dog })
+  // 쮸리용 꾸미기 아이템: 머리가 작고 목이 길어서 따로 찍는다 (acc-dog-<자세>-<id>)
+  for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-dog-${pose}-${id}`] = () => portrait(dogPosedAccessory(make(), pose, P.az), { occluder: pose, noEars: id === 'hat-phones', contact: id.startsWith('hat-') || id.startsWith('neck-'), maker: dog })
 }
 for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets

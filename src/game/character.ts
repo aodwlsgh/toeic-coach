@@ -7,7 +7,7 @@ export type Character = 'otter' | 'dog'
 
 export const CHARACTERS: Record<Character, { name: string; emoji: string; desc: string }> = {
   otter: { name: '달콩이', emoji: '🦦', desc: '조개를 꼭 쥔 아기 수달' },
-  dog: { name: '쮸리', emoji: '🐶', desc: '빨간 리본을 단 곱슬 강아지' },
+  dog: { name: '쮸리', emoji: '🐶', desc: '빨간 리본을 단 스탠다드 푸들' },
 }
 
 export const CHARACTER_IDS = Object.keys(CHARACTERS) as Character[]

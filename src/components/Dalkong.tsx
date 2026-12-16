@@ -25,7 +25,7 @@ function Layer({ name, className }: { name: SkyName; className?: string }) {
 
 /**
  * 코치 캐릭터 – "달콩이"(조개를 꼭 쥔 통통한 아기 수달, tools/sky3d/otter.js) 또는
- * "쮸리"(빨간 리본을 단 곱슬 강아지, tools/sky3d/dog.js). 둘 다 3D로 만든 오리지널 그림.
+ * "쮸리"(빨간 리본을 단 스탠다드 푸들, tools/sky3d/dog.js). 둘 다 3D로 만든 오리지널 그림.
  * 배경 → 몸(표정) → 목(쮸리는 목 아이템이 없으면 빨간 리본) → 안경 → 모자 순서로 같은 자리에 겹쳐 그린다.
  */
 export default function Dalkong({ size = 160, mood = 'normal', pose = 'front', className = '', withBg = false, look, character, style }: Props) {
@@ -34,9 +34,9 @@ export default function Dalkong({ size = 160, mood = 'normal', pose = 'front', c
   const who = character ?? coach.id
   const l = look ?? worn
   const bg = withBg ? accessoryArt(l.bg) : undefined
-  const neck = accessoryArt(l.neck, pose) ?? (who === 'dog' ? dogBowArt(pose) : undefined)
-  const glasses = accessoryArt(l.glasses, pose)
-  const hat = accessoryArt(l.hat, pose)
+  const neck = accessoryArt(l.neck, pose, who) ?? (who === 'dog' ? dogBowArt(pose) : undefined)
+  const glasses = accessoryArt(l.glasses, pose, who)
+  const hat = accessoryArt(l.hat, pose, who)
   return (
     <span className={`dalkong3d ${bg ? 'has-bg' : ''} ${className}`} style={{ width: size, height: size, ...style }} role="img" aria-label={`코치 ${CHARACTERS[who].name}`}>
       {bg && <Layer name={bg} className="dk-bg" />}

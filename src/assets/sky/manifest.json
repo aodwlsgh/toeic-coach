@@ -882,5 +882,525 @@
    0.4923,
    0.9475
   ]
+ },
+ "acc-dog-front-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-front-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-point-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-shop-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-cheer-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-flower": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-ribbon": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-phones": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-grad": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-crown": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-glasses-round": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-glasses-heart": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-glasses-sun": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-beanie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-hat-pass": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-neck-bow": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-neck-tie": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
+ },
+ "acc-dog-read-neck-scarf": {
+  "w": 480,
+  "h": 480,
+  "anchor": [
+   0.4923,
+   0.9475
+  ]
  }
 }

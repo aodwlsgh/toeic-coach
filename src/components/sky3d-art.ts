@@ -54,9 +54,13 @@ export function dogBowArt(pose: Pose): SkyName | undefined {
   return name in table ? (name as SkyName) : undefined
 }
 
-/** 꾸미기 아이템의 3D 그림 이름. 모자·안경·목은 자세마다 따로, 배경은 하나. 그림이 없는 id면 undefined */
-export function accessoryArt(id: string | undefined, pose: Pose = 'front'): SkyName | undefined {
+/**
+ * 꾸미기 아이템의 3D 그림 이름. 모자·안경·목은 자세마다 따로, 배경은 하나. 그림이 없는 id면 undefined.
+ * 쮸리(dog)는 머리가 작고 목이 길어서 쮸리용으로 따로 찍은 그림(acc-dog-…)을 먼저 쓴다.
+ */
+export function accessoryArt(id: string | undefined, pose: Pose = 'front', character: 'otter' | 'dog' = 'otter'): SkyName | undefined {
   if (!id) return undefined
-  for (const name of [`acc-${pose}-${id}`, `acc-${id}`]) if (name in table) return name as SkyName
+  const names = character === 'dog' ? [`acc-dog-${pose}-${id}`, `acc-${id}`] : [`acc-${pose}-${id}`, `acc-${id}`]
+  for (const name of names) if (name in table) return name as SkyName
   return undefined
 }
