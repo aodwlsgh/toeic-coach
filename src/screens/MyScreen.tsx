@@ -79,7 +79,7 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onT
             </button>
           ))}
         </div>
-        <p className="setting-help">800~900을 고르면 학습 지도에 6단계(고급 문법)가 생기고, 모의고사는 어려운 도전 회차부터 봐요. 언제든 바꿀 수 있어요.</p>
+        <p className="setting-help">800~900을 고르면 학습 지도에 6~7단계(고급 문법, 어휘, 긴 독해)가 생기고, 모의고사는 어려운 도전 회차부터 봐요. 언제든 바꿀 수 있어요.</p>
       </section>
 
       <section className="setting-card character-card" aria-label="코치 캐릭터 고르기">

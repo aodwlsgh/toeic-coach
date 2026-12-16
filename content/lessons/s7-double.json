@@ -1,0 +1,499 @@
+{
+  "id": "s7-double",
+  "title": "긴 글 읽기 ③: 두 글 이어 읽기",
+  "intro": "7단계 마지막 레슨! 공지와 이메일, 문자 대화를 이어서 읽고 숨은 뜻까지 찾아봐요.",
+  "cards": [
+    {
+      "title": "두 글을 이어서 읽기",
+      "picture": "🔗",
+      "body": [
+        "토익에는 글 두 개를 함께 읽고 푸는 문제도 나와요.",
+        "첫 글의 날짜와 두 번째 글의 \"내일, 오늘\" 같은 말을 이어 보면 답이 보여요.",
+        "문자 대화는 누가 한 말인지 이름을 꼭 확인해요."
+      ],
+      "tip": "\"most likely(아마도)\" 문제는 글에 딱 쓰여 있지 않아요. 두 문장을 이어서 생각해요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-double-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What will happen on Wednesday afternoon?",
+      "choices": [
+        "The kitchen will be cleaned.",
+        "A birthday party will be held.",
+        "The refrigerator will be replaced.",
+        "The office will close."
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 보세요.",
+      "explanation": "The office kitchen will be cleaned on Wednesday afternoon. 탕비실 청소가 있어요.",
+      "passage": {
+        "title": "공지와 이메일",
+        "picture": "📋",
+        "lines": [
+          {
+            "en": "Notice: The office kitchen will be cleaned on Wednesday afternoon.",
+            "ko": "공지: 사무실 탕비실을 수요일 오후에 청소해요."
+          },
+          {
+            "en": "Please take all food out of the refrigerator by Tuesday evening.",
+            "ko": "화요일 저녁까지 냉장고에서 음식을 모두 꺼내 주세요."
+          },
+          {
+            "en": "Any food left inside will be thrown away.",
+            "ko": "안에 남은 음식은 버려져요."
+          },
+          {
+            "en": "Email from Mina to Tom: Did you see the notice about the kitchen?",
+            "ko": "미나가 톰에게 보낸 이메일: 탕비실 공지 봤어?"
+          },
+          {
+            "en": "The cleaning is tomorrow, and your birthday cake is still in the refrigerator.",
+            "ko": "청소가 내일인데, 네 생일 케이크가 아직 냉장고에 있어."
+          },
+          {
+            "en": "I'm leaving work early today, so I can't move it for you.",
+            "ko": "나는 오늘 일찍 퇴근해서 대신 옮겨 줄 수가 없어."
+          },
+          {
+            "en": "Please take it out before tonight.",
+            "ko": "오늘 밤 전에 꺼내 줘."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-002",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What are employees asked to do?",
+      "choices": [
+        "Bring food on Wednesday.",
+        "Take their food out of the refrigerator.",
+        "Clean the kitchen themselves.",
+        "Buy a new refrigerator."
+      ],
+      "answer": 1,
+      "hint": "Please ~ 문장을 보세요.",
+      "explanation": "Please take all food out of the refrigerator. 음식을 꺼내 달래요.",
+      "passage": {
+        "title": "공지와 이메일",
+        "picture": "📋",
+        "lines": [
+          {
+            "en": "Notice: The office kitchen will be cleaned on Wednesday afternoon.",
+            "ko": "공지: 사무실 탕비실을 수요일 오후에 청소해요."
+          },
+          {
+            "en": "Please take all food out of the refrigerator by Tuesday evening.",
+            "ko": "화요일 저녁까지 냉장고에서 음식을 모두 꺼내 주세요."
+          },
+          {
+            "en": "Any food left inside will be thrown away.",
+            "ko": "안에 남은 음식은 버려져요."
+          },
+          {
+            "en": "Email from Mina to Tom: Did you see the notice about the kitchen?",
+            "ko": "미나가 톰에게 보낸 이메일: 탕비실 공지 봤어?"
+          },
+          {
+            "en": "The cleaning is tomorrow, and your birthday cake is still in the refrigerator.",
+            "ko": "청소가 내일인데, 네 생일 케이크가 아직 냉장고에 있어."
+          },
+          {
+            "en": "I'm leaving work early today, so I can't move it for you.",
+            "ko": "나는 오늘 일찍 퇴근해서 대신 옮겨 줄 수가 없어."
+          },
+          {
+            "en": "Please take it out before tonight.",
+            "ko": "오늘 밤 전에 꺼내 줘."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-003",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What will happen to food left in the refrigerator?",
+      "choices": [
+        "It will be given to Tom.",
+        "It will be thrown away.",
+        "It will be moved to another room.",
+        "It will be sold."
+      ],
+      "answer": 1,
+      "hint": "Any food left inside 문장을 보세요.",
+      "explanation": "Any food left inside will be thrown away. 남은 음식은 버려져요.",
+      "passage": {
+        "title": "공지와 이메일",
+        "picture": "📋",
+        "lines": [
+          {
+            "en": "Notice: The office kitchen will be cleaned on Wednesday afternoon.",
+            "ko": "공지: 사무실 탕비실을 수요일 오후에 청소해요."
+          },
+          {
+            "en": "Please take all food out of the refrigerator by Tuesday evening.",
+            "ko": "화요일 저녁까지 냉장고에서 음식을 모두 꺼내 주세요."
+          },
+          {
+            "en": "Any food left inside will be thrown away.",
+            "ko": "안에 남은 음식은 버려져요."
+          },
+          {
+            "en": "Email from Mina to Tom: Did you see the notice about the kitchen?",
+            "ko": "미나가 톰에게 보낸 이메일: 탕비실 공지 봤어?"
+          },
+          {
+            "en": "The cleaning is tomorrow, and your birthday cake is still in the refrigerator.",
+            "ko": "청소가 내일인데, 네 생일 케이크가 아직 냉장고에 있어."
+          },
+          {
+            "en": "I'm leaving work early today, so I can't move it for you.",
+            "ko": "나는 오늘 일찍 퇴근해서 대신 옮겨 줄 수가 없어."
+          },
+          {
+            "en": "Please take it out before tonight.",
+            "ko": "오늘 밤 전에 꺼내 줘."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Why can't Mina move the cake?",
+      "choices": [
+        "She doesn't like cake.",
+        "She is leaving work early.",
+        "She is on vacation.",
+        "She is in a meeting."
+      ],
+      "answer": 1,
+      "hint": "so I can't move it 앞부분을 보세요.",
+      "explanation": "I'm leaving work early today, so I can't move it. 일찍 퇴근해서 못 옮겨요.",
+      "passage": {
+        "title": "공지와 이메일",
+        "picture": "📋",
+        "lines": [
+          {
+            "en": "Notice: The office kitchen will be cleaned on Wednesday afternoon.",
+            "ko": "공지: 사무실 탕비실을 수요일 오후에 청소해요."
+          },
+          {
+            "en": "Please take all food out of the refrigerator by Tuesday evening.",
+            "ko": "화요일 저녁까지 냉장고에서 음식을 모두 꺼내 주세요."
+          },
+          {
+            "en": "Any food left inside will be thrown away.",
+            "ko": "안에 남은 음식은 버려져요."
+          },
+          {
+            "en": "Email from Mina to Tom: Did you see the notice about the kitchen?",
+            "ko": "미나가 톰에게 보낸 이메일: 탕비실 공지 봤어?"
+          },
+          {
+            "en": "The cleaning is tomorrow, and your birthday cake is still in the refrigerator.",
+            "ko": "청소가 내일인데, 네 생일 케이크가 아직 냉장고에 있어."
+          },
+          {
+            "en": "I'm leaving work early today, so I can't move it for you.",
+            "ko": "나는 오늘 일찍 퇴근해서 대신 옮겨 줄 수가 없어."
+          },
+          {
+            "en": "Please take it out before tonight.",
+            "ko": "오늘 밤 전에 꺼내 줘."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "On what day was Mina's email written?",
+      "choices": [
+        "On Monday.",
+        "On Tuesday.",
+        "On Wednesday.",
+        "On Thursday."
+      ],
+      "answer": 1,
+      "hint": "청소는 수요일이에요. 미나는 청소가 \"내일\"이라고 했어요.",
+      "explanation": "The cleaning is tomorrow → 청소(수요일)가 내일이니까 오늘은 화요일이에요.",
+      "passage": {
+        "title": "공지와 이메일",
+        "picture": "📋",
+        "lines": [
+          {
+            "en": "Notice: The office kitchen will be cleaned on Wednesday afternoon.",
+            "ko": "공지: 사무실 탕비실을 수요일 오후에 청소해요."
+          },
+          {
+            "en": "Please take all food out of the refrigerator by Tuesday evening.",
+            "ko": "화요일 저녁까지 냉장고에서 음식을 모두 꺼내 주세요."
+          },
+          {
+            "en": "Any food left inside will be thrown away.",
+            "ko": "안에 남은 음식은 버려져요."
+          },
+          {
+            "en": "Email from Mina to Tom: Did you see the notice about the kitchen?",
+            "ko": "미나가 톰에게 보낸 이메일: 탕비실 공지 봤어?"
+          },
+          {
+            "en": "The cleaning is tomorrow, and your birthday cake is still in the refrigerator.",
+            "ko": "청소가 내일인데, 네 생일 케이크가 아직 냉장고에 있어."
+          },
+          {
+            "en": "I'm leaving work early today, so I can't move it for you.",
+            "ko": "나는 오늘 일찍 퇴근해서 대신 옮겨 줄 수가 없어."
+          },
+          {
+            "en": "Please take it out before tonight.",
+            "ko": "오늘 밤 전에 꺼내 줘."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-006",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Why will Sara be late?",
+      "choices": [
+        "Her bus is stuck in traffic.",
+        "She missed her train.",
+        "She is sick.",
+        "She forgot the meeting."
+      ],
+      "answer": 0,
+      "hint": "사라의 첫 말을 보세요.",
+      "explanation": "my bus is stuck in traffic = 버스가 길이 막혀 못 가요",
+      "passage": {
+        "title": "문자 대화: 준 ↔ 사라",
+        "picture": "📱",
+        "lines": [
+          {
+            "en": "Jun: Are you on your way to the client meeting?",
+            "ko": "준: 고객 회의에 오는 중이에요?"
+          },
+          {
+            "en": "Sara: Yes, but my bus is stuck in traffic.",
+            "ko": "사라: 네, 근데 버스가 길이 막혀서 꼼짝 못 해요."
+          },
+          {
+            "en": "Sara: I'll be about twenty minutes late.",
+            "ko": "사라: 20분쯤 늦을 것 같아요."
+          },
+          {
+            "en": "Jun: No problem. I'll start with the sales results.",
+            "ko": "준: 괜찮아요. 제가 매출 결과부터 시작할게요."
+          },
+          {
+            "en": "Jun: Can you present the new product when you arrive?",
+            "ko": "준: 도착하면 신제품 발표를 해 줄래요?"
+          },
+          {
+            "en": "Sara: Sure. The slides are already on the shared drive.",
+            "ko": "사라: 물론이죠. 슬라이드는 이미 공유 폴더에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "How late will Sara be?",
+      "choices": [
+        "About ten minutes.",
+        "About twenty minutes.",
+        "About one hour.",
+        "She will not come."
+      ],
+      "answer": 1,
+      "hint": "I'll be about ~ late 를 보세요.",
+      "explanation": "I'll be about twenty minutes late. 20분쯤 늦어요.",
+      "passage": {
+        "title": "문자 대화: 준 ↔ 사라",
+        "picture": "📱",
+        "lines": [
+          {
+            "en": "Jun: Are you on your way to the client meeting?",
+            "ko": "준: 고객 회의에 오는 중이에요?"
+          },
+          {
+            "en": "Sara: Yes, but my bus is stuck in traffic.",
+            "ko": "사라: 네, 근데 버스가 길이 막혀서 꼼짝 못 해요."
+          },
+          {
+            "en": "Sara: I'll be about twenty minutes late.",
+            "ko": "사라: 20분쯤 늦을 것 같아요."
+          },
+          {
+            "en": "Jun: No problem. I'll start with the sales results.",
+            "ko": "준: 괜찮아요. 제가 매출 결과부터 시작할게요."
+          },
+          {
+            "en": "Jun: Can you present the new product when you arrive?",
+            "ko": "준: 도착하면 신제품 발표를 해 줄래요?"
+          },
+          {
+            "en": "Sara: Sure. The slides are already on the shared drive.",
+            "ko": "사라: 물론이죠. 슬라이드는 이미 공유 폴더에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What will Jun talk about first?",
+      "choices": [
+        "The new product.",
+        "The sales results.",
+        "The traffic.",
+        "The shared drive."
+      ],
+      "answer": 1,
+      "hint": "I'll start with ~ 를 보세요.",
+      "explanation": "I'll start with the sales results. 매출 결과부터 시작해요.",
+      "passage": {
+        "title": "문자 대화: 준 ↔ 사라",
+        "picture": "📱",
+        "lines": [
+          {
+            "en": "Jun: Are you on your way to the client meeting?",
+            "ko": "준: 고객 회의에 오는 중이에요?"
+          },
+          {
+            "en": "Sara: Yes, but my bus is stuck in traffic.",
+            "ko": "사라: 네, 근데 버스가 길이 막혀서 꼼짝 못 해요."
+          },
+          {
+            "en": "Sara: I'll be about twenty minutes late.",
+            "ko": "사라: 20분쯤 늦을 것 같아요."
+          },
+          {
+            "en": "Jun: No problem. I'll start with the sales results.",
+            "ko": "준: 괜찮아요. 제가 매출 결과부터 시작할게요."
+          },
+          {
+            "en": "Jun: Can you present the new product when you arrive?",
+            "ko": "준: 도착하면 신제품 발표를 해 줄래요?"
+          },
+          {
+            "en": "Sara: Sure. The slides are already on the shared drive.",
+            "ko": "사라: 물론이죠. 슬라이드는 이미 공유 폴더에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What will Sara do when she arrives?",
+      "choices": [
+        "Present the new product.",
+        "Buy coffee for the client.",
+        "Check the sales results.",
+        "Make new slides."
+      ],
+      "answer": 0,
+      "hint": "when you arrive가 나오는 줄을 보세요.",
+      "explanation": "Can you present the new product when you arrive? Sure. 신제품을 발표해요.",
+      "passage": {
+        "title": "문자 대화: 준 ↔ 사라",
+        "picture": "📱",
+        "lines": [
+          {
+            "en": "Jun: Are you on your way to the client meeting?",
+            "ko": "준: 고객 회의에 오는 중이에요?"
+          },
+          {
+            "en": "Sara: Yes, but my bus is stuck in traffic.",
+            "ko": "사라: 네, 근데 버스가 길이 막혀서 꼼짝 못 해요."
+          },
+          {
+            "en": "Sara: I'll be about twenty minutes late.",
+            "ko": "사라: 20분쯤 늦을 것 같아요."
+          },
+          {
+            "en": "Jun: No problem. I'll start with the sales results.",
+            "ko": "준: 괜찮아요. 제가 매출 결과부터 시작할게요."
+          },
+          {
+            "en": "Jun: Can you present the new product when you arrive?",
+            "ko": "준: 도착하면 신제품 발표를 해 줄래요?"
+          },
+          {
+            "en": "Sara: Sure. The slides are already on the shared drive.",
+            "ko": "사라: 물론이죠. 슬라이드는 이미 공유 폴더에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-double-010",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What does Sara say about the slides?",
+      "choices": [
+        "They are not finished.",
+        "They are on the shared drive.",
+        "Jun has to make them.",
+        "They were sent to the client."
+      ],
+      "answer": 1,
+      "hint": "사라의 마지막 말을 보세요.",
+      "explanation": "The slides are already on the shared drive. 이미 공유 폴더에 있어요.",
+      "passage": {
+        "title": "문자 대화: 준 ↔ 사라",
+        "picture": "📱",
+        "lines": [
+          {
+            "en": "Jun: Are you on your way to the client meeting?",
+            "ko": "준: 고객 회의에 오는 중이에요?"
+          },
+          {
+            "en": "Sara: Yes, but my bus is stuck in traffic.",
+            "ko": "사라: 네, 근데 버스가 길이 막혀서 꼼짝 못 해요."
+          },
+          {
+            "en": "Sara: I'll be about twenty minutes late.",
+            "ko": "사라: 20분쯤 늦을 것 같아요."
+          },
+          {
+            "en": "Jun: No problem. I'll start with the sales results.",
+            "ko": "준: 괜찮아요. 제가 매출 결과부터 시작할게요."
+          },
+          {
+            "en": "Jun: Can you present the new product when you arrive?",
+            "ko": "준: 도착하면 신제품 발표를 해 줄래요?"
+          },
+          {
+            "en": "Sara: Sure. The slides are already on the shared drive.",
+            "ko": "사라: 물론이죠. 슬라이드는 이미 공유 폴더에 있어요."
+          }
+        ]
+      }
+    }
+  ]
+}

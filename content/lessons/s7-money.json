@@ -1,0 +1,277 @@
+{
+  "id": "s7-money",
+  "title": "돈과 거래 어휘: refund, receipt",
+  "intro": "쇼핑, 환불, 청구서 이야기도 토익 단골이에요. 돈과 관련된 단어를 익혀 봐요.",
+  "cards": [
+    {
+      "title": "돈·거래 단어",
+      "picture": "💳",
+      "body": [
+        "가게와 회사에서 돈이 오갈 때 쓰는 단어들이에요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "purchase",
+            "구입, 구입하다"
+          ],
+          [
+            "receipt",
+            "영수증"
+          ],
+          [
+            "refund",
+            "환불, 환불하다"
+          ],
+          [
+            "invoice",
+            "청구서"
+          ],
+          [
+            "budget",
+            "예산"
+          ],
+          [
+            "payment",
+            "지불, 결제"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "문장으로 익히기",
+      "picture": "📝",
+      "body": [
+        "within = ~ 이내에 (그 기간 안에)"
+      ],
+      "examples": [
+        {
+          "en": "You can get a full refund within 30 days.",
+          "ko": "30일 이내에는 전액 환불받을 수 있어요.",
+          "marks": [
+            {
+              "word": "refund",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "Please keep your receipt.",
+          "ko": "영수증을 잘 보관하세요.",
+          "marks": [
+            {
+              "word": "receipt",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "발음 주의: receipt",
+      "picture": "🔇",
+      "body": [
+        "receipt의 p는 소리가 나지 않아요. \"리씻\"처럼 읽어요.",
+        "pay for + 물건 = ~의 값을 내다: pay for the bag"
+      ],
+      "tip": "refund = 돈을 돌려받기, invoice = 돈을 내라는 종이, receipt = 돈을 냈다는 종이!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-money-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "receipt",
+      "choices": [
+        "영수증",
+        "상품권",
+        "지갑"
+      ],
+      "answer": 0,
+      "hint": "돈을 냈다는 종이",
+      "explanation": "receipt = 영수증"
+    },
+    {
+      "id": "s7-money-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "budget",
+      "choices": [
+        "예산",
+        "이익",
+        "세금"
+      ],
+      "answer": 0,
+      "hint": "쓸 수 있게 정해 둔 돈",
+      "explanation": "budget = 예산"
+    },
+    {
+      "id": "s7-money-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please keep your ___.",
+      "translation": "영수증을 잘 보관하세요.",
+      "choices": [
+        "receipt",
+        "budget"
+      ],
+      "answer": 0,
+      "hint": "보관하는 종이 = 영수증",
+      "explanation": "Please keep your receipt. receipt = 영수증"
+    },
+    {
+      "id": "s7-money-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Can I get a ___ for this shirt?",
+      "translation": "이 셔츠 환불받을 수 있나요?",
+      "choices": [
+        "refund",
+        "budget"
+      ],
+      "answer": 0,
+      "hint": "돈을 돌려받기 = 환불",
+      "explanation": "Can I get a refund for this shirt? refund = 환불"
+    },
+    {
+      "id": "s7-money-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We need a bigger ___ for the new project.",
+      "translation": "새 프로젝트에는 더 큰 예산이 필요해요.",
+      "choices": [
+        "budget",
+        "receipt",
+        "refund"
+      ],
+      "answer": 0,
+      "hint": "쓸 수 있게 정해 둔 돈 = 예산",
+      "explanation": "We need a bigger budget for the new project. budget = 예산"
+    },
+    {
+      "id": "s7-money-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The ___ is due at the end of the month.",
+      "translation": "대금 지불 기한은 이달 말이에요.",
+      "choices": [
+        "payment",
+        "receipt",
+        "refund"
+      ],
+      "answer": 0,
+      "hint": "돈을 \"내는 것\"",
+      "explanation": "The payment is due at the end of the month. payment = 지불, due = ~하기로 되어 있는"
+    },
+    {
+      "id": "s7-money-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "You can get a full refund within thirty days.",
+      "translation": "30일 이내에는 전액 환불받을 수 있어요.",
+      "choices": [
+        "You can get a full refund within thirty days.",
+        "You can get a full refund within thirteen days."
+      ],
+      "answer": 0,
+      "hint": "\"써티\"였나요, \"써틴\"이었나요? 끝소리를 잘 들어요.",
+      "explanation": "You can get a full refund within thirty days. thirty = 30, thirteen = 13"
+    },
+    {
+      "id": "s7-money-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 청구서를 이메일로 보내 주세요.",
+      "words": [
+        "Please",
+        "send",
+        "the",
+        "invoice",
+        "by",
+        "email"
+      ],
+      "ending": ".",
+      "hint": "Please → 보내다 → 청구서 → by → 이메일",
+      "explanation": "Please send the invoice by email. invoice = 청구서"
+    },
+    {
+      "id": "s7-money-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Customers can return items ___ 30 days of purchase.",
+      "translation": "손님은 구입 후 30일 이내에 물건을 반품할 수 있어요.",
+      "choices": [
+        "within",
+        "during",
+        "while",
+        "until"
+      ],
+      "answer": 0,
+      "hint": "\"~ 이내에\" = 그 기간 안에",
+      "explanation": "Customers can return items within 30 days of purchase. within = ~ 이내에"
+    },
+    {
+      "id": "s7-money-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All ___ must be approved by the manager.",
+      "translation": "모든 구매는 매니저의 승인을 받아야 해요.",
+      "choices": [
+        "purchases",
+        "purchase",
+        "purchased",
+        "purchaser"
+      ],
+      "answer": 0,
+      "hint": "All 뒤에 여럿을 나타내는 이름이 와요.",
+      "explanation": "All purchases must be approved by the manager. All + 여럿(purchases)"
+    },
+    {
+      "id": "s7-money-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please pay the ___ by Friday.",
+      "translation": "금요일까지 청구서 금액을 내 주세요.",
+      "choices": [
+        "invoice",
+        "receipt",
+        "refund",
+        "budget"
+      ],
+      "answer": 0,
+      "hint": "돈을 내라는 종이 = 청구서",
+      "explanation": "Please pay the invoice by Friday. invoice = 청구서"
+    },
+    {
+      "id": "s7-money-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"이 가방 값을 신용카드로 낼 수 있나요?\"",
+      "choices": [
+        "Can I pay for this bag by credit card?",
+        "Can I refund for this bag by credit card?",
+        "Can I budget for this bag by credit card?"
+      ],
+      "answer": 0,
+      "hint": "pay for + 물건 = ~의 값을 내다",
+      "explanation": "Can I pay for this bag by credit card? pay for = ~의 값을 내다"
+    }
+  ]
+}

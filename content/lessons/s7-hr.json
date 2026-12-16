@@ -1,0 +1,289 @@
+{
+  "id": "s7-hr",
+  "title": "채용과 회사 어휘: apply, candidate",
+  "intro": "일자리 광고와 면접 이야기는 토익 독해 단골이에요. 회사 생활 단어를 익혀 봐요.",
+  "cards": [
+    {
+      "title": "일자리 단어",
+      "picture": "💼",
+      "body": [
+        "구인 광고에 꼭 나오는 단어들이에요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "apply for",
+            "~에 지원하다"
+          ],
+          [
+            "position",
+            "일자리, 직책"
+          ],
+          [
+            "candidate",
+            "후보자, 지원자"
+          ],
+          [
+            "interview",
+            "면접"
+          ],
+          [
+            "experience",
+            "경력, 경험"
+          ],
+          [
+            "qualified",
+            "자격을 갖춘"
+          ],
+          [
+            "promote",
+            "승진시키다"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "문장으로 익히기",
+      "picture": "📝",
+      "body": [
+        "be promoted는 \"승진되다\" = 승진하다예요."
+      ],
+      "examples": [
+        {
+          "en": "She applied for the sales position.",
+          "ko": "그녀는 영업직에 지원했어요.",
+          "marks": [
+            {
+              "word": "applied",
+              "tag": "verb"
+            },
+            {
+              "word": "position",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "He was promoted to manager last month.",
+          "ko": "그는 지난달에 매니저로 승진했어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "promoted",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "apply for와 qualified for",
+      "picture": "💡",
+      "body": [
+        "apply for + 일자리: apply for the job",
+        "be qualified for + 일자리: She is qualified for the job. (그 일에 자격이 있어요)"
+      ],
+      "tip": "일자리 앞에는 for가 짝꿍!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-hr-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "candidate",
+      "choices": [
+        "후보자, 지원자",
+        "손님",
+        "사장"
+      ],
+      "answer": 0,
+      "hint": "면접을 보러 온 사람",
+      "explanation": "candidate = 후보자, 지원자"
+    },
+    {
+      "id": "s7-hr-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "position",
+      "choices": [
+        "일자리, 직책",
+        "월급",
+        "휴가"
+      ],
+      "answer": 0,
+      "hint": "sales position = 영업 자리",
+      "explanation": "position = 일자리, 직책"
+    },
+    {
+      "id": "s7-hr-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I want to ___ for this job.",
+      "translation": "나는 이 일자리에 지원하고 싶어요.",
+      "choices": [
+        "apply",
+        "promote"
+      ],
+      "answer": 0,
+      "hint": "일자리에 \"지원하다\"",
+      "explanation": "I want to apply for this job. apply for = ~에 지원하다"
+    },
+    {
+      "id": "s7-hr-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Do you have any ___ in sales?",
+      "translation": "영업 경력이 있나요?",
+      "choices": [
+        "experience",
+        "position"
+      ],
+      "answer": 0,
+      "hint": "해 본 적이 있는지 = 경력",
+      "explanation": "Do you have any experience in sales? experience = 경력, 경험"
+    },
+    {
+      "id": "s7-hr-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He was ___ to manager last month.",
+      "translation": "그는 지난달에 매니저로 승진했어요.",
+      "choices": [
+        "promoted",
+        "applied",
+        "interviewed"
+      ],
+      "answer": 0,
+      "hint": "매니저로 \"올라갔어요\".",
+      "explanation": "He was promoted to manager last month. be promoted = 승진하다"
+    },
+    {
+      "id": "s7-hr-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We are looking for a ___ person for this job.",
+      "translation": "이 일에 자격을 갖춘 사람을 찾고 있어요.",
+      "choices": [
+        "qualified",
+        "qualify",
+        "qualification"
+      ],
+      "answer": 0,
+      "hint": "person(사람) 앞에서 꾸미는 말!",
+      "explanation": "We are looking for a qualified person. 명사 앞에는 형용사 qualified!"
+    },
+    {
+      "id": "s7-hr-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The interview will start at ten.",
+      "translation": "면접은 10시에 시작해요.",
+      "choices": [
+        "The interview will start at ten.",
+        "The interview will start at two."
+      ],
+      "answer": 0,
+      "hint": "\"텐\"이었나요, \"투\"였나요?",
+      "explanation": "The interview will start at ten. ten = 10"
+    },
+    {
+      "id": "s7-hr-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그녀는 영업직에 지원했어요.",
+      "words": [
+        "She",
+        "applied",
+        "for",
+        "the",
+        "sales",
+        "position"
+      ],
+      "ending": ".",
+      "hint": "그녀는 → 지원했다 → for → 영업직",
+      "explanation": "She applied for the sales position. apply for + 일자리"
+    },
+    {
+      "id": "s7-hr-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All ___ must submit an application by June 1.",
+      "translation": "모든 지원자는 6월 1일까지 지원서를 내야 해요.",
+      "choices": [
+        "candidates",
+        "positions",
+        "experiences",
+        "promotions"
+      ],
+      "answer": 0,
+      "hint": "지원서를 내는 \"사람들\"",
+      "explanation": "All candidates must submit an application by June 1. candidates = 지원자들"
+    },
+    {
+      "id": "s7-hr-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Park is ___ for the position because she speaks three languages.",
+      "translation": "박 씨는 세 언어를 할 줄 알아서 그 직책에 자격이 있어요.",
+      "choices": [
+        "qualified",
+        "qualifying",
+        "qualify",
+        "qualification"
+      ],
+      "answer": 0,
+      "hint": "be ___ for = ~에 자격이 있다",
+      "explanation": "Ms. Park is qualified for the position. be qualified for = ~에 자격이 있다"
+    },
+    {
+      "id": "s7-hr-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The company plans to ___ ten new workers this year.",
+      "translation": "회사는 올해 새 직원 10명을 뽑을 계획이에요.",
+      "choices": [
+        "hire",
+        "apply",
+        "promote",
+        "attend"
+      ],
+      "answer": 0,
+      "hint": "새 직원을 \"뽑다\"",
+      "explanation": "The company plans to hire ten new workers. hire = 뽑다, 고용하다"
+    },
+    {
+      "id": "s7-hr-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"그는 매니저 직책에 지원했어요.\"",
+      "choices": [
+        "He applied for the manager position.",
+        "He applied the manager position.",
+        "He promoted for the manager position."
+      ],
+      "answer": 0,
+      "hint": "일자리 앞에는 for!",
+      "explanation": "He applied for the manager position. apply for + 일자리"
+    }
+  ]
+}

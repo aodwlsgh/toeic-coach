@@ -1,0 +1,479 @@
+{
+  "id": "s7-ad",
+  "title": "긴 글 읽기 ②: 광고와 안내문",
+  "intro": "구인 광고와 가게 안내문을 읽어 봐요. \"꼭 필요한 것(must)\"과 \"있으면 좋은 것(preferred)\"을 구별하는 게 핵심이에요!",
+  "cards": [
+    {
+      "title": "광고·안내문 읽기",
+      "picture": "📰",
+      "body": [
+        "광고는 첫 줄에 \"누구를 찾는지, 무엇을 파는지\"가 나와요.",
+        "자격과 마감일은 문제로 자주 나와요.",
+        "must = 꼭 있어야 해요, preferred = 있으면 더 좋아요 (없어도 지원 가능)"
+      ],
+      "tip": "\"무료(free)\" 조건, 날짜, 시간은 꼭 밑줄 친다는 느낌으로 읽어요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-ad-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What position is the cafe hiring for?",
+      "choices": [
+        "A store manager.",
+        "A cook.",
+        "A delivery driver.",
+        "A cleaner."
+      ],
+      "answer": 0,
+      "hint": "첫 줄을 보세요.",
+      "explanation": "is hiring a store manager = 매장 매니저를 뽑아요",
+      "passage": {
+        "title": "구인 광고: 카페 매니저",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "Bright Bean Cafe is hiring a store manager.",
+            "ko": "브라이트 빈 카페에서 매장 매니저를 뽑아요."
+          },
+          {
+            "en": "The manager will train new staff and order supplies.",
+            "ko": "매니저는 새 직원을 가르치고 물품을 주문하게 돼요."
+          },
+          {
+            "en": "Applicants must have at least two years of experience in a cafe.",
+            "ko": "지원자는 카페 경력이 적어도 2년 있어야 해요."
+          },
+          {
+            "en": "Experience with online orders is preferred.",
+            "ko": "온라인 주문 경험이 있으면 우대해요."
+          },
+          {
+            "en": "To apply, please send a short letter and your work history by July 10.",
+            "ko": "지원하려면 7월 10일까지 짧은 편지와 경력을 보내 주세요."
+          },
+          {
+            "en": "Only selected candidates will be contacted for an interview.",
+            "ko": "뽑힌 지원자에게만 면접 연락을 드려요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-002",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What will the manager do?",
+      "choices": [
+        "Deliver coffee.",
+        "Train new staff.",
+        "Design the website.",
+        "Fix machines."
+      ],
+      "answer": 1,
+      "hint": "The manager will ~ 문장을 보세요.",
+      "explanation": "The manager will train new staff and order supplies. 새 직원을 가르쳐요.",
+      "passage": {
+        "title": "구인 광고: 카페 매니저",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "Bright Bean Cafe is hiring a store manager.",
+            "ko": "브라이트 빈 카페에서 매장 매니저를 뽑아요."
+          },
+          {
+            "en": "The manager will train new staff and order supplies.",
+            "ko": "매니저는 새 직원을 가르치고 물품을 주문하게 돼요."
+          },
+          {
+            "en": "Applicants must have at least two years of experience in a cafe.",
+            "ko": "지원자는 카페 경력이 적어도 2년 있어야 해요."
+          },
+          {
+            "en": "Experience with online orders is preferred.",
+            "ko": "온라인 주문 경험이 있으면 우대해요."
+          },
+          {
+            "en": "To apply, please send a short letter and your work history by July 10.",
+            "ko": "지원하려면 7월 10일까지 짧은 편지와 경력을 보내 주세요."
+          },
+          {
+            "en": "Only selected candidates will be contacted for an interview.",
+            "ko": "뽑힌 지원자에게만 면접 연락을 드려요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-003",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What must applicants have?",
+      "choices": [
+        "A driver's license.",
+        "Two years of cafe experience.",
+        "Experience with online orders.",
+        "A university degree."
+      ],
+      "answer": 1,
+      "hint": "must가 나오는 줄을 보세요. preferred와 헷갈리지 마세요!",
+      "explanation": "Applicants must have at least two years of experience in a cafe. 꼭 필요한 건 카페 경력 2년이에요.",
+      "passage": {
+        "title": "구인 광고: 카페 매니저",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "Bright Bean Cafe is hiring a store manager.",
+            "ko": "브라이트 빈 카페에서 매장 매니저를 뽑아요."
+          },
+          {
+            "en": "The manager will train new staff and order supplies.",
+            "ko": "매니저는 새 직원을 가르치고 물품을 주문하게 돼요."
+          },
+          {
+            "en": "Applicants must have at least two years of experience in a cafe.",
+            "ko": "지원자는 카페 경력이 적어도 2년 있어야 해요."
+          },
+          {
+            "en": "Experience with online orders is preferred.",
+            "ko": "온라인 주문 경험이 있으면 우대해요."
+          },
+          {
+            "en": "To apply, please send a short letter and your work history by July 10.",
+            "ko": "지원하려면 7월 10일까지 짧은 편지와 경력을 보내 주세요."
+          },
+          {
+            "en": "Only selected candidates will be contacted for an interview.",
+            "ko": "뽑힌 지원자에게만 면접 연락을 드려요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What is true about experience with online orders?",
+      "choices": [
+        "It is required.",
+        "It is not needed at all.",
+        "It is helpful but not required.",
+        "It must be over two years."
+      ],
+      "answer": 2,
+      "hint": "preferred = 있으면 우대(더 좋음)",
+      "explanation": "Experience with online orders is preferred. 있으면 좋지만 꼭 필요하진 않아요.",
+      "passage": {
+        "title": "구인 광고: 카페 매니저",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "Bright Bean Cafe is hiring a store manager.",
+            "ko": "브라이트 빈 카페에서 매장 매니저를 뽑아요."
+          },
+          {
+            "en": "The manager will train new staff and order supplies.",
+            "ko": "매니저는 새 직원을 가르치고 물품을 주문하게 돼요."
+          },
+          {
+            "en": "Applicants must have at least two years of experience in a cafe.",
+            "ko": "지원자는 카페 경력이 적어도 2년 있어야 해요."
+          },
+          {
+            "en": "Experience with online orders is preferred.",
+            "ko": "온라인 주문 경험이 있으면 우대해요."
+          },
+          {
+            "en": "To apply, please send a short letter and your work history by July 10.",
+            "ko": "지원하려면 7월 10일까지 짧은 편지와 경력을 보내 주세요."
+          },
+          {
+            "en": "Only selected candidates will be contacted for an interview.",
+            "ko": "뽑힌 지원자에게만 면접 연락을 드려요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Who will be contacted for an interview?",
+      "choices": [
+        "All applicants.",
+        "Only selected candidates.",
+        "Current staff.",
+        "Online customers."
+      ],
+      "answer": 1,
+      "hint": "마지막 줄을 보세요.",
+      "explanation": "Only selected candidates will be contacted. 뽑힌 사람에게만 연락해요.",
+      "passage": {
+        "title": "구인 광고: 카페 매니저",
+        "picture": "☕",
+        "lines": [
+          {
+            "en": "Bright Bean Cafe is hiring a store manager.",
+            "ko": "브라이트 빈 카페에서 매장 매니저를 뽑아요."
+          },
+          {
+            "en": "The manager will train new staff and order supplies.",
+            "ko": "매니저는 새 직원을 가르치고 물품을 주문하게 돼요."
+          },
+          {
+            "en": "Applicants must have at least two years of experience in a cafe.",
+            "ko": "지원자는 카페 경력이 적어도 2년 있어야 해요."
+          },
+          {
+            "en": "Experience with online orders is preferred.",
+            "ko": "온라인 주문 경험이 있으면 우대해요."
+          },
+          {
+            "en": "To apply, please send a short letter and your work history by July 10.",
+            "ko": "지원하려면 7월 10일까지 짧은 편지와 경력을 보내 주세요."
+          },
+          {
+            "en": "Only selected candidates will be contacted for an interview.",
+            "ko": "뽑힌 지원자에게만 면접 연락을 드려요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-006",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What is being advertised?",
+      "choices": [
+        "A fitness center.",
+        "A swimming shop.",
+        "A yoga book.",
+        "A restaurant."
+      ],
+      "answer": 0,
+      "hint": "첫 줄의 이름을 보세요.",
+      "explanation": "City Fitness Center is offering a special deal. 체육관 광고예요.",
+      "passage": {
+        "title": "안내: 체육관 회원 혜택",
+        "picture": "🏋️",
+        "lines": [
+          {
+            "en": "City Fitness Center is offering a special deal this month.",
+            "ko": "시티 피트니스 센터가 이번 달 특별 혜택을 드려요."
+          },
+          {
+            "en": "New members who sign up before March 31 will get their first month free.",
+            "ko": "3월 31일 전에 가입하는 새 회원은 첫 달이 무료예요."
+          },
+          {
+            "en": "Members can use the pool and all exercise rooms.",
+            "ko": "회원은 수영장과 모든 운동실을 쓸 수 있어요."
+          },
+          {
+            "en": "Yoga classes cost ten dollars each but are free for members who join for a full year.",
+            "ko": "요가 수업은 한 번에 10달러지만, 1년 회원은 무료예요."
+          },
+          {
+            "en": "The center is open every day from six in the morning to ten at night.",
+            "ko": "센터는 매일 아침 6시부터 밤 10시까지 열어요."
+          },
+          {
+            "en": "Visit our front desk to sign up.",
+            "ko": "가입은 안내 데스크에서 해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What do new members get if they sign up before March 31?",
+      "choices": [
+        "A free yoga mat.",
+        "A free first month.",
+        "A lower price for one year.",
+        "A free water bottle."
+      ],
+      "answer": 1,
+      "hint": "before March 31이 나오는 줄을 보세요.",
+      "explanation": "will get their first month free = 첫 달 무료",
+      "passage": {
+        "title": "안내: 체육관 회원 혜택",
+        "picture": "🏋️",
+        "lines": [
+          {
+            "en": "City Fitness Center is offering a special deal this month.",
+            "ko": "시티 피트니스 센터가 이번 달 특별 혜택을 드려요."
+          },
+          {
+            "en": "New members who sign up before March 31 will get their first month free.",
+            "ko": "3월 31일 전에 가입하는 새 회원은 첫 달이 무료예요."
+          },
+          {
+            "en": "Members can use the pool and all exercise rooms.",
+            "ko": "회원은 수영장과 모든 운동실을 쓸 수 있어요."
+          },
+          {
+            "en": "Yoga classes cost ten dollars each but are free for members who join for a full year.",
+            "ko": "요가 수업은 한 번에 10달러지만, 1년 회원은 무료예요."
+          },
+          {
+            "en": "The center is open every day from six in the morning to ten at night.",
+            "ko": "센터는 매일 아침 6시부터 밤 10시까지 열어요."
+          },
+          {
+            "en": "Visit our front desk to sign up.",
+            "ko": "가입은 안내 데스크에서 해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "When does the center close?",
+      "choices": [
+        "At six in the evening.",
+        "At eight at night.",
+        "At ten at night.",
+        "At midnight."
+      ],
+      "answer": 2,
+      "hint": "from ~ to ~ 를 보세요. to 뒤가 닫는 시간이에요.",
+      "explanation": "open every day from six in the morning to ten at night. 밤 10시에 닫아요.",
+      "passage": {
+        "title": "안내: 체육관 회원 혜택",
+        "picture": "🏋️",
+        "lines": [
+          {
+            "en": "City Fitness Center is offering a special deal this month.",
+            "ko": "시티 피트니스 센터가 이번 달 특별 혜택을 드려요."
+          },
+          {
+            "en": "New members who sign up before March 31 will get their first month free.",
+            "ko": "3월 31일 전에 가입하는 새 회원은 첫 달이 무료예요."
+          },
+          {
+            "en": "Members can use the pool and all exercise rooms.",
+            "ko": "회원은 수영장과 모든 운동실을 쓸 수 있어요."
+          },
+          {
+            "en": "Yoga classes cost ten dollars each but are free for members who join for a full year.",
+            "ko": "요가 수업은 한 번에 10달러지만, 1년 회원은 무료예요."
+          },
+          {
+            "en": "The center is open every day from six in the morning to ten at night.",
+            "ko": "센터는 매일 아침 6시부터 밤 10시까지 열어요."
+          },
+          {
+            "en": "Visit our front desk to sign up.",
+            "ko": "가입은 안내 데스크에서 해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Who can take yoga classes for free?",
+      "choices": [
+        "All new members.",
+        "Members who join for a full year.",
+        "People who visit the front desk.",
+        "Members who sign up in March."
+      ],
+      "answer": 1,
+      "hint": "Yoga classes ~ but are free for ~ 를 보세요.",
+      "explanation": "free for members who join for a full year = 1년 회원은 무료",
+      "passage": {
+        "title": "안내: 체육관 회원 혜택",
+        "picture": "🏋️",
+        "lines": [
+          {
+            "en": "City Fitness Center is offering a special deal this month.",
+            "ko": "시티 피트니스 센터가 이번 달 특별 혜택을 드려요."
+          },
+          {
+            "en": "New members who sign up before March 31 will get their first month free.",
+            "ko": "3월 31일 전에 가입하는 새 회원은 첫 달이 무료예요."
+          },
+          {
+            "en": "Members can use the pool and all exercise rooms.",
+            "ko": "회원은 수영장과 모든 운동실을 쓸 수 있어요."
+          },
+          {
+            "en": "Yoga classes cost ten dollars each but are free for members who join for a full year.",
+            "ko": "요가 수업은 한 번에 10달러지만, 1년 회원은 무료예요."
+          },
+          {
+            "en": "The center is open every day from six in the morning to ten at night.",
+            "ko": "센터는 매일 아침 6시부터 밤 10시까지 열어요."
+          },
+          {
+            "en": "Visit our front desk to sign up.",
+            "ko": "가입은 안내 데스크에서 해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-ad-010",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "How can people sign up?",
+      "choices": [
+        "Online.",
+        "By phone.",
+        "At the front desk.",
+        "By email."
+      ],
+      "answer": 2,
+      "hint": "마지막 줄을 보세요.",
+      "explanation": "Visit our front desk to sign up. 안내 데스크에서 가입해요.",
+      "passage": {
+        "title": "안내: 체육관 회원 혜택",
+        "picture": "🏋️",
+        "lines": [
+          {
+            "en": "City Fitness Center is offering a special deal this month.",
+            "ko": "시티 피트니스 센터가 이번 달 특별 혜택을 드려요."
+          },
+          {
+            "en": "New members who sign up before March 31 will get their first month free.",
+            "ko": "3월 31일 전에 가입하는 새 회원은 첫 달이 무료예요."
+          },
+          {
+            "en": "Members can use the pool and all exercise rooms.",
+            "ko": "회원은 수영장과 모든 운동실을 쓸 수 있어요."
+          },
+          {
+            "en": "Yoga classes cost ten dollars each but are free for members who join for a full year.",
+            "ko": "요가 수업은 한 번에 10달러지만, 1년 회원은 무료예요."
+          },
+          {
+            "en": "The center is open every day from six in the morning to ten at night.",
+            "ko": "센터는 매일 아침 6시부터 밤 10시까지 열어요."
+          },
+          {
+            "en": "Visit our front desk to sign up.",
+            "ko": "가입은 안내 데스크에서 해 주세요."
+          }
+        ]
+      }
+    }
+  ]
+}

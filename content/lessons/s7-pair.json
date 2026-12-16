@@ -1,0 +1,285 @@
+{
+  "id": "s7-pair",
+  "title": "짝꿍 표현: take place, in advance",
+  "intro": "영어에는 늘 함께 다니는 짝꿍 단어가 있어요. 통째로 외우면 토익 빈칸이 쉬워져요!",
+  "cards": [
+    {
+      "title": "토익 짝꿍 표현",
+      "picture": "🤝",
+      "body": [
+        "하나씩 따로 외우지 말고 덩어리로 외워요."
+      ],
+      "table": {
+        "head": [
+          "짝꿍 표현",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "take place",
+            "열리다, 일어나다"
+          ],
+          [
+            "in advance",
+            "미리"
+          ],
+          [
+            "be responsible for",
+            "~을 책임지다, 맡다"
+          ],
+          [
+            "pay attention to",
+            "~에 주의를 기울이다"
+          ],
+          [
+            "make an appointment",
+            "예약(약속)을 잡다"
+          ],
+          [
+            "on time",
+            "제시간에"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "문장으로 익히기",
+      "picture": "📝",
+      "body": [
+        "행사나 회의가 \"열린다\"고 할 때 take place를 자주 써요."
+      ],
+      "examples": [
+        {
+          "en": "The festival will take place in May.",
+          "ko": "그 축제는 5월에 열릴 거예요.",
+          "marks": [
+            {
+              "word": "festival",
+              "tag": "noun"
+            },
+            {
+              "word": "take",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Please buy your tickets in advance.",
+          "ko": "표는 미리 사 주세요.",
+          "marks": [
+            {
+              "word": "buy",
+              "tag": "verb"
+            },
+            {
+              "word": "tickets",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "짝꿍을 바꾸면 틀려요",
+      "picture": "⚠️",
+      "body": [
+        "pay attention (O) / make attention (X)",
+        "make an appointment (O) / pay an appointment (X)"
+      ],
+      "tip": "짝꿍 표현은 통째로! take place, pay attention, make an appointment"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-pair-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "in advance",
+      "choices": [
+        "미리",
+        "나중에",
+        "같이"
+      ],
+      "answer": 0,
+      "hint": "advance = 앞으로 나아가기",
+      "explanation": "in advance = 미리"
+    },
+    {
+      "id": "s7-pair-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "take place",
+      "choices": [
+        "열리다, 일어나다",
+        "자리를 맡다",
+        "쉬다"
+      ],
+      "answer": 0,
+      "hint": "행사가 \"열리다\"",
+      "explanation": "take place = 열리다, 일어나다"
+    },
+    {
+      "id": "s7-pair-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ attention to the safety rules.",
+      "translation": "안전 규칙에 주의를 기울여 주세요.",
+      "choices": [
+        "pay",
+        "make"
+      ],
+      "answer": 0,
+      "hint": "짝꿍: ___ attention to",
+      "explanation": "Please pay attention to the safety rules. pay attention to = ~에 주의를 기울이다"
+    },
+    {
+      "id": "s7-pair-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I'd like to ___ an appointment for Monday.",
+      "translation": "월요일로 예약을 잡고 싶어요.",
+      "choices": [
+        "make",
+        "pay"
+      ],
+      "answer": 0,
+      "hint": "짝꿍: ___ an appointment",
+      "explanation": "I'd like to make an appointment for Monday. make an appointment = 예약을 잡다"
+    },
+    {
+      "id": "s7-pair-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The concert will ___ place in the park.",
+      "translation": "콘서트는 공원에서 열릴 거예요.",
+      "choices": [
+        "take",
+        "make",
+        "pay"
+      ],
+      "answer": 0,
+      "hint": "짝꿍: ___ place = 열리다",
+      "explanation": "The concert will take place in the park. take place = 열리다"
+    },
+    {
+      "id": "s7-pair-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Han is responsible ___ the new project.",
+      "translation": "한 씨가 새 프로젝트를 맡고 있어요.",
+      "choices": [
+        "for",
+        "to",
+        "at"
+      ],
+      "answer": 0,
+      "hint": "짝꿍: be responsible ___",
+      "explanation": "Ms. Han is responsible for the new project. be responsible for = ~을 책임지다"
+    },
+    {
+      "id": "s7-pair-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Please buy your tickets in advance.",
+      "translation": "표는 미리 사 주세요.",
+      "choices": [
+        "Please buy your tickets in advance.",
+        "Please buy your tickets at the door."
+      ],
+      "answer": 0,
+      "hint": "\"인 어드밴스\"였나요, \"앳 더 도어\"였나요?",
+      "explanation": "Please buy your tickets in advance. in advance = 미리"
+    },
+    {
+      "id": "s7-pair-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 행사는 다음 주에 열려요.",
+      "words": [
+        "The",
+        "event",
+        "takes",
+        "place",
+        "next",
+        "week"
+      ],
+      "ending": ".",
+      "hint": "그 행사는 → takes place → 다음 주",
+      "explanation": "The event takes place next week. 하나(event)라서 takes!"
+    },
+    {
+      "id": "s7-pair-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The training session will ___ in Room 5.",
+      "translation": "연수는 5호실에서 열릴 거예요.",
+      "choices": [
+        "take place",
+        "be taken place",
+        "take part",
+        "pay attention"
+      ],
+      "answer": 0,
+      "hint": "\"열리다\" 짝꿍. take place는 \"~된\" 모양으로 쓰지 않아요.",
+      "explanation": "The training session will take place in Room 5. take place = 열리다"
+    },
+    {
+      "id": "s7-pair-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The train left ___ time.",
+      "translation": "기차는 제시간에 떠났어요.",
+      "choices": [
+        "on",
+        "at",
+        "by",
+        "for"
+      ],
+      "answer": 0,
+      "hint": "짝꿍: ___ time = 제시간에",
+      "explanation": "The train left on time. on time = 제시간에"
+    },
+    {
+      "id": "s7-pair-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Who is ___ for ordering office supplies?",
+      "translation": "사무용품 주문은 누가 맡고 있나요?",
+      "choices": [
+        "responsible",
+        "responsibility",
+        "responsibly",
+        "response"
+      ],
+      "answer": 0,
+      "hint": "is ___ for = ~을 책임지다",
+      "explanation": "Who is responsible for ordering office supplies? be responsible for = ~을 맡다"
+    },
+    {
+      "id": "s7-pair-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"자료를 미리 읽어 주세요.\"",
+      "choices": [
+        "Please read the materials in advance.",
+        "Please read the materials on advance.",
+        "Please read the materials at advance."
+      ],
+      "answer": 0,
+      "hint": "\"미리\" 짝꿍은 in!",
+      "explanation": "Please read the materials in advance. in advance = 미리"
+    }
+  ]
+}

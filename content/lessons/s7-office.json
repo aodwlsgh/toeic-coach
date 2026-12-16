@@ -1,0 +1,301 @@
+{
+  "id": "s7-office",
+  "title": "회의와 일정 어휘: deadline, postpone",
+  "intro": "토익에는 회의, 일정, 마감 이야기가 정말 많이 나와요. 꼭 아는 단어로 만들어 봐요!",
+  "cards": [
+    {
+      "title": "회의·일정 단어",
+      "picture": "📅",
+      "body": [
+        "회사 이메일과 공지에 매일 나오는 단어들이에요."
+      ],
+      "table": {
+        "head": [
+          "영어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "schedule",
+            "일정"
+          ],
+          [
+            "deadline",
+            "마감일"
+          ],
+          [
+            "agenda",
+            "(회의) 안건"
+          ],
+          [
+            "attend",
+            "참석하다"
+          ],
+          [
+            "postpone",
+            "미루다, 연기하다"
+          ],
+          [
+            "submit",
+            "제출하다, 내다"
+          ],
+          [
+            "confirm",
+            "확인하다, 확정하다"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "문장으로 익히기",
+      "picture": "📝",
+      "body": [
+        "단어는 문장 속에서 외워야 오래 남아요."
+      ],
+      "examples": [
+        {
+          "en": "The meeting was postponed until Friday.",
+          "ko": "회의가 금요일로 미뤄졌어요.",
+          "marks": [
+            {
+              "word": "meeting",
+              "tag": "noun"
+            },
+            {
+              "word": "postponed",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "Please submit the report by the deadline.",
+          "ko": "마감일까지 보고서를 내 주세요.",
+          "marks": [
+            {
+              "word": "submit",
+              "tag": "verb"
+            },
+            {
+              "word": "deadline",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "attend에는 to를 붙이지 않아요",
+      "picture": "💡",
+      "body": [
+        "attend the meeting (회의에 참석하다) ← \"~에\"라는 말이 이미 들어 있어요.",
+        "attend to the meeting(X)"
+      ],
+      "examples": [
+        {
+          "en": "All staff must attend the meeting.",
+          "ko": "모든 직원은 회의에 참석해야 해요.",
+          "marks": [
+            {
+              "word": "attend",
+              "tag": "verb"
+            }
+          ]
+        }
+      ],
+      "tip": "postpone = 뒤로 미루기, confirm = 확실히 하기, submit = 내기!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-office-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "deadline",
+      "choices": [
+        "마감일",
+        "휴일",
+        "점심시간"
+      ],
+      "answer": 0,
+      "hint": "dead(끝) + line(선) = 넘으면 안 되는 선",
+      "explanation": "deadline = 마감일"
+    },
+    {
+      "id": "s7-office-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "postpone",
+      "choices": [
+        "미루다, 연기하다",
+        "시작하다",
+        "끝내다"
+      ],
+      "answer": 0,
+      "hint": "post(뒤에) + pone(두다)",
+      "explanation": "postpone = 미루다. 예) The meeting was postponed. (회의가 미뤄졌어요)"
+    },
+    {
+      "id": "s7-office-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ the report by Friday.",
+      "translation": "금요일까지 보고서를 내 주세요.",
+      "choices": [
+        "submit",
+        "attend"
+      ],
+      "answer": 0,
+      "hint": "보고서를 \"내다\"",
+      "explanation": "Please submit the report by Friday. submit = 제출하다"
+    },
+    {
+      "id": "s7-office-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All staff must ___ the meeting.",
+      "translation": "모든 직원은 회의에 참석해야 해요.",
+      "choices": [
+        "attend",
+        "submit"
+      ],
+      "answer": 0,
+      "hint": "회의에 \"참석하다\"",
+      "explanation": "All staff must attend the meeting. attend = 참석하다 (to 없이!)"
+    },
+    {
+      "id": "s7-office-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The meeting was ___ until next week because the manager is sick.",
+      "translation": "매니저가 아파서 회의가 다음 주로 미뤄졌어요.",
+      "choices": [
+        "postponed",
+        "attended",
+        "submitted"
+      ],
+      "answer": 0,
+      "hint": "회의가 다음 주로 \"미뤄졌어요\".",
+      "explanation": "The meeting was postponed until next week. postpone = 미루다"
+    },
+    {
+      "id": "s7-office-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Let's check the ___ before the meeting starts.",
+      "translation": "회의 시작 전에 안건을 확인해요.",
+      "choices": [
+        "agenda",
+        "deadline",
+        "receipt"
+      ],
+      "answer": 0,
+      "hint": "회의에서 이야기할 것들 = 안건",
+      "explanation": "Let's check the agenda before the meeting starts. agenda = 안건"
+    },
+    {
+      "id": "s7-office-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "Could you confirm the time of the meeting?",
+      "translation": "회의 시간을 확인해 주시겠어요?",
+      "choices": [
+        "Could you confirm the time of the meeting?",
+        "Could you change the time of the meeting?"
+      ],
+      "answer": 0,
+      "hint": "\"컨펌\"이었나요, \"체인지\"였나요?",
+      "explanation": "Could you confirm the time of the meeting? confirm = 확인하다"
+    },
+    {
+      "id": "s7-office-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "우리는 회의를 금요일로 미뤘어요.",
+      "words": [
+        "We",
+        "postponed",
+        "the",
+        "meeting",
+        "until",
+        "Friday"
+      ],
+      "ending": ".",
+      "hint": "우리는 → 미뤘다 → 회의를 → until → 금요일",
+      "explanation": "We postponed the meeting until Friday. until = ~까지"
+    },
+    {
+      "id": "s7-office-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The ___ for the project is March 3.",
+      "translation": "그 프로젝트의 마감일은 3월 3일이에요.",
+      "choices": [
+        "deadline",
+        "agenda",
+        "location",
+        "speaker"
+      ],
+      "answer": 0,
+      "hint": "날짜가 나와요. 언제까지 끝내야 하나요?",
+      "explanation": "The deadline for the project is March 3. deadline = 마감일"
+    },
+    {
+      "id": "s7-office-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ your attendance by email.",
+      "translation": "참석 여부를 이메일로 확정해 주세요.",
+      "choices": [
+        "confirm",
+        "postpone",
+        "attend",
+        "submit"
+      ],
+      "answer": 0,
+      "hint": "참석할지 \"확실히 알려 주다\"",
+      "explanation": "Please confirm your attendance by email. confirm = 확인하다, 확정하다"
+    },
+    {
+      "id": "s7-office-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Lee will ___ the training session tomorrow.",
+      "translation": "이 씨는 내일 연수에 참석할 거예요.",
+      "choices": [
+        "attend",
+        "attends",
+        "attending",
+        "attendance"
+      ],
+      "answer": 0,
+      "hint": "will 뒤에는 동사 원래 모양!",
+      "explanation": "Ms. Lee will attend the training session tomorrow. will + 원래 모양"
+    },
+    {
+      "id": "s7-office-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"마감일이 금요일에서 월요일로 미뤄졌어요.\"",
+      "choices": [
+        "The deadline was postponed from Friday to Monday.",
+        "The deadline was attended from Friday to Monday.",
+        "The deadline postponed from Friday to Monday."
+      ],
+      "answer": 0,
+      "hint": "마감일은 스스로 미루지 않아요. \"미뤄졌다\"예요.",
+      "explanation": "The deadline was postponed from Friday to Monday. was + postponed"
+    }
+  ]
+}

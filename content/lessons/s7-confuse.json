@@ -1,0 +1,298 @@
+{
+  "id": "s7-confuse",
+  "title": "헷갈리는 단어: rise / raise, lend / borrow",
+  "intro": "모양이나 뜻이 비슷해서 토익이 함정으로 내는 단어들이에요. 확실히 구별해 봐요.",
+  "cards": [
+    {
+      "title": "rise와 raise",
+      "picture": "📈",
+      "body": [
+        "rise = (스스로) 오르다. 뒤에 \"무엇을\"이 없어요: Prices rose.",
+        "raise = (무엇을) 올리다. 뒤에 \"무엇을\"이 와요: They raised prices."
+      ],
+      "table": {
+        "head": [
+          "오르다 (스스로)",
+          "올리다 (무엇을)"
+        ],
+        "rows": [
+          [
+            "rise",
+            "raise"
+          ],
+          [
+            "rose (올랐다)",
+            "raised (올렸다)"
+          ],
+          [
+            "risen (오른)",
+            "raised (올린)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "lend와 borrow",
+      "picture": "🖊️",
+      "body": [
+        "lend = 빌려주다 (나 → 남에게): Can you lend me your pen?",
+        "borrow = 빌리다 (남에게서 → 나): Can I borrow your pen?"
+      ],
+      "examples": [
+        {
+          "en": "Can I borrow your pen?",
+          "ko": "펜 좀 빌려도 돼요?",
+          "marks": [
+            {
+              "word": "borrow",
+              "tag": "verb"
+            },
+            {
+              "word": "pen",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "Can you lend me your pen?",
+          "ko": "펜 좀 빌려줄래요?",
+          "marks": [
+            {
+              "word": "lend",
+              "tag": "verb"
+            },
+            {
+              "word": "pen",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ly를 붙이면 뜻이 바뀌는 단어",
+      "picture": "🔀",
+      "body": [
+        "hard = 열심히, hardly = 거의 ~않다",
+        "late = 늦게, lately = 최근에"
+      ],
+      "table": {
+        "head": [
+          "단어",
+          "뜻"
+        ],
+        "rows": [
+          [
+            "hard",
+            "열심히"
+          ],
+          [
+            "hardly",
+            "거의 ~않다"
+          ],
+          [
+            "late",
+            "늦게"
+          ],
+          [
+            "lately",
+            "최근에"
+          ]
+        ]
+      },
+      "tip": "뒤에 \"무엇을\"이 있으면 raise, 없으면 rise! 내가 받으면 borrow, 내가 주면 lend!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-confuse-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "borrow",
+      "choices": [
+        "빌리다",
+        "빌려주다",
+        "갚다"
+      ],
+      "answer": 0,
+      "hint": "남에게서 → 나에게",
+      "explanation": "borrow = 빌리다. lend = 빌려주다"
+    },
+    {
+      "id": "s7-confuse-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "hardly",
+      "choices": [
+        "거의 ~않다",
+        "열심히",
+        "단단하게"
+      ],
+      "answer": 0,
+      "hint": "hard와 뜻이 전혀 달라요!",
+      "explanation": "hardly = 거의 ~않다. hard = 열심히"
+    },
+    {
+      "id": "s7-confuse-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Can I ___ your pen?",
+      "translation": "펜 좀 빌려도 돼요?",
+      "choices": [
+        "borrow",
+        "lend"
+      ],
+      "answer": 0,
+      "hint": "내가 받는 거예요.",
+      "explanation": "Can I borrow your pen? 내가 받으면 borrow!"
+    },
+    {
+      "id": "s7-confuse-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Can you ___ me your pen?",
+      "translation": "펜 좀 빌려줄래요?",
+      "choices": [
+        "borrow",
+        "lend"
+      ],
+      "answer": 1,
+      "hint": "상대가 나에게 주는 거예요.",
+      "explanation": "Can you lend me your pen? 주는 쪽은 lend!"
+    },
+    {
+      "id": "s7-confuse-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Prices ___ again last month.",
+      "translation": "지난달 물가가 또 올랐어요.",
+      "choices": [
+        "rose",
+        "raised"
+      ],
+      "answer": 0,
+      "hint": "뒤에 \"무엇을\"이 없어요. 스스로 올랐어요.",
+      "explanation": "Prices rose again last month. 스스로 오르면 rise → rose"
+    },
+    {
+      "id": "s7-confuse-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The store ___ its prices last month.",
+      "translation": "그 가게는 지난달에 가격을 올렸어요.",
+      "choices": [
+        "rose",
+        "raised"
+      ],
+      "answer": 1,
+      "hint": "뒤에 its prices(무엇을)가 있어요.",
+      "explanation": "The store raised its prices last month. 무엇을 올리면 raise → raised"
+    },
+    {
+      "id": "s7-confuse-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "He works very hard.",
+      "translation": "그는 아주 열심히 일해요.",
+      "choices": [
+        "He works very hard.",
+        "He hardly works."
+      ],
+      "answer": 0,
+      "hint": "\"하드\"였나요, \"하들리\"였나요? 뜻이 정반대예요!",
+      "explanation": "He works very hard. hard = 열심히 (He hardly works = 그는 거의 일을 안 해요)"
+    },
+    {
+      "id": "s7-confuse-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 최근에 그를 못 봤어요.",
+      "words": [
+        "I",
+        "haven't",
+        "seen",
+        "him",
+        "lately"
+      ],
+      "ending": ".",
+      "hint": "나는 → 못 봤다 → 그를 → 최근에",
+      "explanation": "I haven't seen him lately. lately = 최근에"
+    },
+    {
+      "id": "s7-confuse-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please ___ your hand if you have a question.",
+      "translation": "질문이 있으면 손을 드세요.",
+      "choices": [
+        "rise",
+        "raise",
+        "rose",
+        "risen"
+      ],
+      "answer": 1,
+      "hint": "뒤에 your hand(무엇을)가 있어요.",
+      "explanation": "Please raise your hand. 무엇을 올리면 raise!"
+    },
+    {
+      "id": "s7-confuse-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I could ___ hear the speaker because of the noise.",
+      "translation": "소음 때문에 발표자 말이 거의 안 들렸어요.",
+      "choices": [
+        "hard",
+        "hardly",
+        "harder",
+        "hardest"
+      ],
+      "answer": 1,
+      "hint": "\"거의 안\" 들렸어요.",
+      "explanation": "I could hardly hear the speaker. hardly = 거의 ~않다"
+    },
+    {
+      "id": "s7-confuse-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Sales have ___ by 10 percent this year.",
+      "translation": "올해 매출이 10% 올랐어요.",
+      "choices": [
+        "risen",
+        "raised",
+        "rose",
+        "raise"
+      ],
+      "answer": 0,
+      "hint": "have 뒤 + \"무엇을\"이 없어요. 스스로 올랐어요.",
+      "explanation": "Sales have risen by 10 percent. have + risen (rise의 \"~한\" 모양)"
+    },
+    {
+      "id": "s7-confuse-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The bank agreed to ___ us the money.",
+      "translation": "은행이 우리에게 돈을 빌려주기로 했어요.",
+      "choices": [
+        "lend",
+        "borrow",
+        "lent",
+        "borrowed"
+      ],
+      "answer": 0,
+      "hint": "to 뒤 원래 모양 + 은행이 \"주는\" 거예요.",
+      "explanation": "The bank agreed to lend us the money. to + lend (빌려주다)"
+    }
+  ]
+}

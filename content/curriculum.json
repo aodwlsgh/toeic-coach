@@ -229,6 +229,39 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stage7",
+      "title": "7단계 고급 어휘·독해 (800+)",
+      "goal": 900,
+      "units": [
+        {
+          "id": "s7-u1",
+          "title": "토익 비즈니스 어휘",
+          "lessons": [
+            "s7-office",
+            "s7-hr",
+            "s7-money"
+          ]
+        },
+        {
+          "id": "s7-u2",
+          "title": "짝꿍 표현과 헷갈리는 말",
+          "lessons": [
+            "s7-pair",
+            "s7-confuse"
+          ]
+        },
+        {
+          "id": "s7-u3",
+          "title": "긴 글 읽기 (Part 7)",
+          "lessons": [
+            "s7-email",
+            "s7-ad",
+            "s7-double"
+          ]
+        }
+      ]
     }
   ]
 }

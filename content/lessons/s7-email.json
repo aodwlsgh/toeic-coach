@@ -1,0 +1,459 @@
+{
+  "id": "s7-email",
+  "title": "긴 글 읽기 ①: 이메일",
+  "intro": "토익 Part 7에 가장 많이 나오는 글은 이메일이에요. 왜 쓴 글인지부터 찾아봐요!",
+  "cards": [
+    {
+      "title": "Part 7 읽는 순서",
+      "picture": "📖",
+      "body": [
+        "1) 질문을 먼저 읽고, 글에서 무엇을 찾을지 정해요.",
+        "2) 첫 줄에서 \"왜 쓴 글인지\" 찾아요.",
+        "3) 이름, 날짜, 숫자는 글에서 그대로 찾아 맞춰 봐요."
+      ],
+      "tip": "보기에 글과 똑같은 단어가 있다고 정답은 아니에요. 뜻이 같은지 꼭 확인해요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-email-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Why was this email sent?",
+      "choices": [
+        "To confirm a hotel reservation.",
+        "To advertise a new hotel.",
+        "To ask Mr. Choi for a payment.",
+        "To announce a price change."
+      ],
+      "answer": 0,
+      "hint": "confirms your reservation을 찾아보세요.",
+      "explanation": "This email confirms your reservation ~. 예약을 확정해 주려고 보낸 메일이에요.",
+      "passage": {
+        "title": "이메일: 호텔 예약 확인",
+        "picture": "🏨",
+        "lines": [
+          {
+            "en": "Dear Mr. Choi, thank you for choosing the Seaside Hotel.",
+            "ko": "최 선생님, 씨사이드 호텔을 골라 주셔서 감사해요."
+          },
+          {
+            "en": "This email confirms your reservation for two nights, from June 12 to June 14.",
+            "ko": "6월 12일부터 14일까지 2박 예약을 확정해 드려요."
+          },
+          {
+            "en": "Your room has an ocean view and includes breakfast.",
+            "ko": "객실은 바다가 보이고 아침 식사가 포함돼요."
+          },
+          {
+            "en": "Check-in starts at three in the afternoon.",
+            "ko": "체크인은 오후 3시부터예요."
+          },
+          {
+            "en": "If you need to cancel, please let us know at least two days in advance.",
+            "ko": "취소하려면 적어도 이틀 전에 미리 알려 주세요."
+          },
+          {
+            "en": "We look forward to welcoming you.",
+            "ko": "뵙기를 기다릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-002",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "How many nights will Mr. Choi stay?",
+      "choices": [
+        "One night.",
+        "Two nights.",
+        "Three nights.",
+        "Four nights."
+      ],
+      "answer": 1,
+      "hint": "for two nights를 찾아보세요.",
+      "explanation": "your reservation for two nights = 2박 예약",
+      "passage": {
+        "title": "이메일: 호텔 예약 확인",
+        "picture": "🏨",
+        "lines": [
+          {
+            "en": "Dear Mr. Choi, thank you for choosing the Seaside Hotel.",
+            "ko": "최 선생님, 씨사이드 호텔을 골라 주셔서 감사해요."
+          },
+          {
+            "en": "This email confirms your reservation for two nights, from June 12 to June 14.",
+            "ko": "6월 12일부터 14일까지 2박 예약을 확정해 드려요."
+          },
+          {
+            "en": "Your room has an ocean view and includes breakfast.",
+            "ko": "객실은 바다가 보이고 아침 식사가 포함돼요."
+          },
+          {
+            "en": "Check-in starts at three in the afternoon.",
+            "ko": "체크인은 오후 3시부터예요."
+          },
+          {
+            "en": "If you need to cancel, please let us know at least two days in advance.",
+            "ko": "취소하려면 적어도 이틀 전에 미리 알려 주세요."
+          },
+          {
+            "en": "We look forward to welcoming you.",
+            "ko": "뵙기를 기다릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-003",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What is included with the room?",
+      "choices": [
+        "Dinner.",
+        "Breakfast.",
+        "A free taxi.",
+        "A city tour."
+      ],
+      "answer": 1,
+      "hint": "includes 뒤를 보세요.",
+      "explanation": "Your room ~ includes breakfast. 아침 식사가 포함돼요.",
+      "passage": {
+        "title": "이메일: 호텔 예약 확인",
+        "picture": "🏨",
+        "lines": [
+          {
+            "en": "Dear Mr. Choi, thank you for choosing the Seaside Hotel.",
+            "ko": "최 선생님, 씨사이드 호텔을 골라 주셔서 감사해요."
+          },
+          {
+            "en": "This email confirms your reservation for two nights, from June 12 to June 14.",
+            "ko": "6월 12일부터 14일까지 2박 예약을 확정해 드려요."
+          },
+          {
+            "en": "Your room has an ocean view and includes breakfast.",
+            "ko": "객실은 바다가 보이고 아침 식사가 포함돼요."
+          },
+          {
+            "en": "Check-in starts at three in the afternoon.",
+            "ko": "체크인은 오후 3시부터예요."
+          },
+          {
+            "en": "If you need to cancel, please let us know at least two days in advance.",
+            "ko": "취소하려면 적어도 이틀 전에 미리 알려 주세요."
+          },
+          {
+            "en": "We look forward to welcoming you.",
+            "ko": "뵙기를 기다릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-004",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "When can Mr. Choi check in?",
+      "choices": [
+        "From noon.",
+        "From two in the afternoon.",
+        "From three in the afternoon.",
+        "From ten in the morning."
+      ],
+      "answer": 2,
+      "hint": "Check-in starts at ~ 를 찾아보세요.",
+      "explanation": "Check-in starts at three in the afternoon. 오후 3시부터예요.",
+      "passage": {
+        "title": "이메일: 호텔 예약 확인",
+        "picture": "🏨",
+        "lines": [
+          {
+            "en": "Dear Mr. Choi, thank you for choosing the Seaside Hotel.",
+            "ko": "최 선생님, 씨사이드 호텔을 골라 주셔서 감사해요."
+          },
+          {
+            "en": "This email confirms your reservation for two nights, from June 12 to June 14.",
+            "ko": "6월 12일부터 14일까지 2박 예약을 확정해 드려요."
+          },
+          {
+            "en": "Your room has an ocean view and includes breakfast.",
+            "ko": "객실은 바다가 보이고 아침 식사가 포함돼요."
+          },
+          {
+            "en": "Check-in starts at three in the afternoon.",
+            "ko": "체크인은 오후 3시부터예요."
+          },
+          {
+            "en": "If you need to cancel, please let us know at least two days in advance.",
+            "ko": "취소하려면 적어도 이틀 전에 미리 알려 주세요."
+          },
+          {
+            "en": "We look forward to welcoming you.",
+            "ko": "뵙기를 기다릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What should Mr. Choi do if he needs to cancel?",
+      "choices": [
+        "Call the hotel on June 12.",
+        "Tell the hotel at least two days before.",
+        "Pay for one night.",
+        "Send a letter by mail."
+      ],
+      "answer": 1,
+      "hint": "If you need to cancel 문장을 보세요.",
+      "explanation": "please let us know at least two days in advance = 적어도 이틀 전에 미리 알려 주세요",
+      "passage": {
+        "title": "이메일: 호텔 예약 확인",
+        "picture": "🏨",
+        "lines": [
+          {
+            "en": "Dear Mr. Choi, thank you for choosing the Seaside Hotel.",
+            "ko": "최 선생님, 씨사이드 호텔을 골라 주셔서 감사해요."
+          },
+          {
+            "en": "This email confirms your reservation for two nights, from June 12 to June 14.",
+            "ko": "6월 12일부터 14일까지 2박 예약을 확정해 드려요."
+          },
+          {
+            "en": "Your room has an ocean view and includes breakfast.",
+            "ko": "객실은 바다가 보이고 아침 식사가 포함돼요."
+          },
+          {
+            "en": "Check-in starts at three in the afternoon.",
+            "ko": "체크인은 오후 3시부터예요."
+          },
+          {
+            "en": "If you need to cancel, please let us know at least two days in advance.",
+            "ko": "취소하려면 적어도 이틀 전에 미리 알려 주세요."
+          },
+          {
+            "en": "We look forward to welcoming you.",
+            "ko": "뵙기를 기다릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-006",
+      "type": "choice",
+      "level": 1,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What does Daniel want?",
+      "choices": [
+        "A day off.",
+        "A new phone.",
+        "A higher salary.",
+        "A meeting with Jiho."
+      ],
+      "answer": 0,
+      "hint": "첫 줄의 take a day off를 보세요.",
+      "explanation": "I'm writing to ask if I can take a day off ~. 하루 쉬고 싶어요.",
+      "passage": {
+        "title": "이메일: 다니엘 → 송 매니저",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Hi Ms. Song, I'm writing to ask if I can take a day off next Friday.",
+            "ko": "송 매니저님, 다음 주 금요일에 하루 쉴 수 있는지 여쭤보려고 메일 드려요."
+          },
+          {
+            "en": "My sister is getting married that day.",
+            "ko": "그날 제 여동생이 결혼해요."
+          },
+          {
+            "en": "I have already finished the sales report, so it will be ready before the deadline.",
+            "ko": "영업 보고서는 이미 끝내서 마감일 전에 준비될 거예요."
+          },
+          {
+            "en": "Jiho has agreed to answer my calls while I'm away.",
+            "ko": "제가 없는 동안 지호 씨가 제 전화를 받아 주기로 했어요."
+          },
+          {
+            "en": "Please let me know if this is okay.",
+            "ko": "괜찮은지 알려 주세요. (다니엘 드림)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-007",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Why does Daniel need the day?",
+      "choices": [
+        "He is moving.",
+        "He is sick.",
+        "His sister is getting married.",
+        "He has a job interview."
+      ],
+      "answer": 2,
+      "hint": "My sister ~ 줄을 보세요.",
+      "explanation": "My sister is getting married that day. 여동생 결혼식이에요.",
+      "passage": {
+        "title": "이메일: 다니엘 → 송 매니저",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Hi Ms. Song, I'm writing to ask if I can take a day off next Friday.",
+            "ko": "송 매니저님, 다음 주 금요일에 하루 쉴 수 있는지 여쭤보려고 메일 드려요."
+          },
+          {
+            "en": "My sister is getting married that day.",
+            "ko": "그날 제 여동생이 결혼해요."
+          },
+          {
+            "en": "I have already finished the sales report, so it will be ready before the deadline.",
+            "ko": "영업 보고서는 이미 끝내서 마감일 전에 준비될 거예요."
+          },
+          {
+            "en": "Jiho has agreed to answer my calls while I'm away.",
+            "ko": "제가 없는 동안 지호 씨가 제 전화를 받아 주기로 했어요."
+          },
+          {
+            "en": "Please let me know if this is okay.",
+            "ko": "괜찮은지 알려 주세요. (다니엘 드림)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-008",
+      "type": "choice",
+      "level": 2,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "What has Daniel already done?",
+      "choices": [
+        "He has finished a report.",
+        "He has booked a flight.",
+        "He has called a customer.",
+        "He has met Ms. Song."
+      ],
+      "answer": 0,
+      "hint": "already(이미)가 나오는 줄을 보세요.",
+      "explanation": "I have already finished the sales report. 보고서를 이미 끝냈어요.",
+      "passage": {
+        "title": "이메일: 다니엘 → 송 매니저",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Hi Ms. Song, I'm writing to ask if I can take a day off next Friday.",
+            "ko": "송 매니저님, 다음 주 금요일에 하루 쉴 수 있는지 여쭤보려고 메일 드려요."
+          },
+          {
+            "en": "My sister is getting married that day.",
+            "ko": "그날 제 여동생이 결혼해요."
+          },
+          {
+            "en": "I have already finished the sales report, so it will be ready before the deadline.",
+            "ko": "영업 보고서는 이미 끝내서 마감일 전에 준비될 거예요."
+          },
+          {
+            "en": "Jiho has agreed to answer my calls while I'm away.",
+            "ko": "제가 없는 동안 지호 씨가 제 전화를 받아 주기로 했어요."
+          },
+          {
+            "en": "Please let me know if this is okay.",
+            "ko": "괜찮은지 알려 주세요. (다니엘 드림)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "Who will help Daniel while he is away?",
+      "choices": [
+        "Ms. Song.",
+        "His sister.",
+        "Jiho.",
+        "A customer."
+      ],
+      "answer": 2,
+      "hint": "while I'm away(없는 동안)가 나오는 줄을 보세요.",
+      "explanation": "Jiho has agreed to answer my calls while I'm away. 지호 씨가 도와줘요.",
+      "passage": {
+        "title": "이메일: 다니엘 → 송 매니저",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Hi Ms. Song, I'm writing to ask if I can take a day off next Friday.",
+            "ko": "송 매니저님, 다음 주 금요일에 하루 쉴 수 있는지 여쭤보려고 메일 드려요."
+          },
+          {
+            "en": "My sister is getting married that day.",
+            "ko": "그날 제 여동생이 결혼해요."
+          },
+          {
+            "en": "I have already finished the sales report, so it will be ready before the deadline.",
+            "ko": "영업 보고서는 이미 끝내서 마감일 전에 준비될 거예요."
+          },
+          {
+            "en": "Jiho has agreed to answer my calls while I'm away.",
+            "ko": "제가 없는 동안 지호 씨가 제 전화를 받아 주기로 했어요."
+          },
+          {
+            "en": "Please let me know if this is okay.",
+            "ko": "괜찮은지 알려 주세요. (다니엘 드림)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-email-010",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 답을 골라 보세요.",
+      "question": "In the email, the word 'agreed' is closest in meaning to",
+      "choices": [
+        "said yes",
+        "forgot",
+        "asked",
+        "refused"
+      ],
+      "answer": 0,
+      "hint": "agree = 동의하다, 좋다고 하다",
+      "explanation": "agreed = 좋다고 했다 = said yes",
+      "passage": {
+        "title": "이메일: 다니엘 → 송 매니저",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Hi Ms. Song, I'm writing to ask if I can take a day off next Friday.",
+            "ko": "송 매니저님, 다음 주 금요일에 하루 쉴 수 있는지 여쭤보려고 메일 드려요."
+          },
+          {
+            "en": "My sister is getting married that day.",
+            "ko": "그날 제 여동생이 결혼해요."
+          },
+          {
+            "en": "I have already finished the sales report, so it will be ready before the deadline.",
+            "ko": "영업 보고서는 이미 끝내서 마감일 전에 준비될 거예요."
+          },
+          {
+            "en": "Jiho has agreed to answer my calls while I'm away.",
+            "ko": "제가 없는 동안 지호 씨가 제 전화를 받아 주기로 했어요."
+          },
+          {
+            "en": "Please let me know if this is okay.",
+            "ko": "괜찮은지 알려 주세요. (다니엘 드림)"
+          }
+        ]
+      }
+    }
+  ]
+}

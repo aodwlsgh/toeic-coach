@@ -8,7 +8,7 @@ export type Goal = 600 | 900
 
 export const GOALS: Record<Goal, { label: string; short: string; desc: string }> = {
   600: { label: '토익 600~700', short: '토익 600', desc: '영어 뼈대부터 토익 입문까지 (1~5단계)' },
-  900: { label: '토익 800~900', short: '토익 900', desc: '고급 문법과 도전 모의고사까지 (1~6단계)' },
+  900: { label: '토익 800~900', short: '토익 900', desc: '고급 문법·어휘·독해와 도전 모의고사까지 (1~7단계)' },
 }
 
 export const GOAL_IDS: Goal[] = [600, 900]
