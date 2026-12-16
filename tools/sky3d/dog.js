@@ -7,7 +7,7 @@
 // 그래서 달콩이용 모자·안경을 dogPosedAccessory로 같은 방법으로 올리면 쮸리 머리에 딱 맞는다.
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { addFur, book, faceTo, gloss, HEAD, limb, NECK_Y, onHead, POSES, scallop, smooth, sphere } from './otter.js'
+import { addFur, book, faceTo, gloss, HEAD, limb, NECK_Y, onHead, POSES, smooth, sphere } from './otter.js'
 
 const D = {
   red: '#8a4a2c', // 붉은 살구색 곱슬 털
@@ -17,6 +17,27 @@ const D = {
   nose: '#3a2420', // 짙은 갈색 코
   eye: '#160b06',
   velvet: '#8c0f1b',
+  bone: '#f4e6c8', // 뼈다귀 (따뜻한 크림색)
+}
+
+/** 쮸리의 장난감 뼈다귀: 가운데 막대 + 양 끝에 동그란 혹 두 개씩. 가로 길이 약 1.1 */
+export function bone() {
+  const g = new THREE.Group()
+  const mat = new THREE.MeshPhysicalMaterial({ color: D.bone, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: new THREE.Color('#fff6e4') })
+  const shaft = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.66, 8, 20), mat)
+  shaft.rotation.z = Math.PI / 2
+  shaft.castShadow = true
+  g.add(shaft)
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      const k = new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 20), mat)
+      k.position.set(sx * 0.44, sy * 0.12, 0)
+      k.scale.set(1, 1, 0.92)
+      k.castShadow = true
+      g.add(k)
+    }
+  }
+  return g
 }
 
 /* ---------- 촘촘한 곱슬 털 ---------- */
@@ -308,13 +329,13 @@ export function dog(mood = 'normal', poseName = 'front', faceYaw = 0) {
   torso(g)
   neck(g)
 
-  // 앞다리 + 조개 (자세마다 다르게). 조개는 앞발 사이 바닥에 세워 둔다
+  // 앞다리 + 뼈다귀 (자세마다 다르게). 뼈다귀는 앞발 앞 바닥에 가로로 눕혀 둔다
   const arms = mood === 'sad' && pose.arms === 'point' ? 'hold' : pose.arms
-  const sh = scallop()
-  sh.scale.setScalar(0.85)
+  const sh = bone()
+  sh.scale.setScalar(1.05)
   const shellOnGround = () => {
-    sh.position.set(0, 0.36, 0.92)
-    sh.rotation.set(-0.2, 0, 0)
+    sh.position.set(0, 0.2, 1.18)
+    sh.rotation.set(-1.25, 0, 0.08)
   }
   if (arms === 'hold') {
     frontLeg(g, -1)
@@ -341,11 +362,12 @@ export function dog(mood = 'normal', poseName = 'front', faceYaw = 0) {
     frontLeg(g, 1, [0.5, by - 0.1, bz + 0.06])
     sh.visible = false
   } else {
-    // 만세! 두 앞발을 높이 들고 (뒷다리로 앉아서 조르는 자세) 조개를 번쩍
+    // 만세! 두 앞발을 높이 들고 (뒷다리로 앉아서 조르는 자세) 두 발로 뼈다귀를 번쩍
     frontLeg(g, -1, [-0.74, 2.62, 0.72])
     frontLeg(g, 1, [0.74, 2.62, 0.72])
-    sh.position.set(0.95, 2.86, 0.8)
-    sh.rotation.set(-0.1, -0.3, -0.45)
+    sh.position.set(0, 2.5, 0.9)
+    sh.scale.setScalar(1.25)
+    sh.rotation.set(0, 0, 0)
   }
   g.add(sh)
 

@@ -18,6 +18,7 @@
   - 모자·안경은 보이지 않는 달콩이(깊이만 있는 가림막)와 함께 찍어서, 머리 뒤로 가는 부분이 알맞게 가려진다.
   - 새 아이템을 만들면 src/game/shop.ts 의 ITEMS 에 같은 id 를 넣는다(acc-<id>.webp 가 있어야 테스트 통과).
 - 쮸리(스탠다드 푸들)는 dog.js 안에 있다: dog(mood, pose) = 긴 다리·긴 목·머리 위 곱슬 뭉치·길쭉한 주둥이, dogBow() = 목의 빨간 벨벳 리본.
+  - 조개 대신 bone()(크림색 뼈다귀)을 쓴다.
   - 머리는 달콩이와 같은 좌표로 만든 뒤 dogHeadPivot(목 끝, 크기 0.68)으로 옮긴다. 몸이 달라서 아이템은 쮸리 전용으로 따로 찍는다: dogPosedAccessory → acc-dog-<자세>-<아이템>.
   - 그림 이름: dog-<자세>-<표정>, 리본은 dog-bow-<자세> (앱은 목 아이템이 없을 때만 리본을 겹친다).
 - 앱 아이콘: `node scripts/make-icons.ts` (프로젝트 폴더에서) → otter-happy.webp 로 public/ 아이콘을 다시 만든다.
