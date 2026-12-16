@@ -16,7 +16,7 @@ import {
   wordDict,
 } from './content'
 import type { CourseWord } from './content/course'
-import { buildCourseQuiz, courseProgress, dueCourseWords, markSeen, newWordsToday } from './game/course'
+import { buildCourseQuiz, courseProgress, dueCourseWords, learnedToday, markSeen, nextNewWords } from './game/course'
 import CourseCard from './components/CourseCard'
 import CourseLearnScreen from './screens/CourseLearnScreen'
 import MockCard from './components/MockCard'
@@ -46,7 +46,8 @@ import { buildWeakPractice, firstTries, lessonStats, REPORT_MIN_TOTAL, typeStats
 import WeakReport from './components/WeakReport'
 import ShopScreen from './screens/ShopScreen'
 import { buyItem, currentLook, shellBalance, toggleEquip } from './game/shop'
-import { DalkongLookContext } from './components/dalkong-look'
+import { CoachCharacterContext, DalkongLookContext } from './components/dalkong-look'
+import { characterOf, coachSay, type Character } from './game/character'
 import { stageSummaries } from './game/stats'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
@@ -326,6 +327,7 @@ export default function App() {
     [save.words, commit],
   )
   const look = useMemo(() => currentLook(save), [save])
+  const character = characterOf(save)
   const openShop = (from: Tab) => setScreen({ name: 'shop', from })
   const openWords = () => {
     setNoteView('words')
@@ -361,7 +363,7 @@ export default function App() {
   const dueCount = useMemo(() => dueQuestions(pool, qHistory, today).length, [pool, qHistory, today])
   const difficulty = useMemo(() => difficultyFor(save.history), [save.history])
   // 단어 코스: 오늘 새 단어, 다시 풀 단어, 단계별 진도
-  const courseNew = useMemo(() => newWordsToday(courseWords, save, today), [save, today])
+  const courseNew = useMemo(() => nextNewWords(courseWords, save), [save])
   const courseDue = useMemo(() => dueCourseWords(courseWords, save, today), [save, today])
   const courseLevels = useMemo(() => courseProgress(wordCourse.levels, save), [save])
   // 지금까지 배운 단어(시작한 레슨의 정답 문장 속 단어) 중 아직 안 담은 것
@@ -410,6 +412,10 @@ export default function App() {
     if (voice) settings.voice = voice
     else delete settings.voice
     commit({ ...cur, settings })
+  }
+  const chooseCharacter = (c: Character) => {
+    const cur = saveRef.current
+    commit({ ...cur, settings: { ...cur.settings, character: c } })
   }
   const toggleLeague = () => {
     const cur = saveRef.current
@@ -461,7 +467,7 @@ export default function App() {
     play('course', () => buildCourseQuiz(wordDict, saveRef.current, todayKey(), fresh, courseWords))
   const startCourseLearn = () => {
     unlockSpeech()
-    const words = newWordsToday(courseWords, saveRef.current, todayKey())
+    const words = nextNewWords(courseWords, saveRef.current)
     if (words.length > 0) setScreen({ name: 'course-learn', words })
   }
   const addAllLearned = () => {
@@ -523,13 +529,16 @@ export default function App() {
   if (showWelcome) {
     return (
       <DalkongLookContext.Provider value={look}>
-        <WelcomeScreen sync={sync} />
+        <CoachCharacterContext.Provider value={character}>
+          <WelcomeScreen sync={sync} />
+        </CoachCharacterContext.Provider>
       </DalkongLookContext.Provider>
     )
   }
 
   return (
     <DalkongLookContext.Provider value={look}>
+    <CoachCharacterContext.Provider value={character}>
     <WordBankContext.Provider value={wordBank}>
       {sync.choice && (
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="어느 기록으로 이어 갈지 고르기">
@@ -573,7 +582,7 @@ export default function App() {
                 questSize={questSize}
                 dueCount={dueCount}
                 difficulty={difficulty}
-                greeting={coachMessage}
+                greeting={{ ...coachMessage, small: coachSay(coachMessage.small, character), big: coachSay(coachMessage.big, character) }}
                 installed={isInstalled()}
                 onStartQuest={startQuest}
                 onStartRecovery={startRecovery}
@@ -648,6 +657,7 @@ export default function App() {
                 course={
                   <CourseCard
                     newCount={courseNew.length}
+                    learnedToday={learnedToday(save, today)}
                     dueCount={courseDue.length}
                     paused={save.bookmarks.course ? { answered: save.bookmarks.course.answeredCount, total: save.bookmarks.course.total } : null}
                     progress={courseLevels}
@@ -690,6 +700,7 @@ export default function App() {
                 onReset={resetAll}
                 sync={sync}
                 onToggleLeague={toggleLeague}
+                onChooseCharacter={chooseCharacter}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />
@@ -754,7 +765,7 @@ export default function App() {
           reward={screen.reward}
           correct={screen.correct}
           total={screen.total}
-          message={screen.message}
+          message={coachSay(screen.message, character)}
           onHome={() => goHome(returnTab(screen.kind))}
         />
       )}
@@ -767,6 +778,7 @@ export default function App() {
       )}
       {sheetWord && <WordSheet surface={sheetWord} onClose={() => setSheetWord(null)} />}
     </WordBankContext.Provider>
+    </CoachCharacterContext.Provider>
     </DalkongLookContext.Provider>
   )
 }

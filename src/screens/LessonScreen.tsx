@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import ChoiceAnswer from '../components/ChoiceAnswer'
 import CoachBubble from '../components/CoachBubble'
@@ -47,6 +48,7 @@ export default function LessonScreen(props: Props) {
   const turn = session.answeredCount - (session.phase === 'feedback' ? 1 : 0)
   const question = currentQuestion(session)
   const [coachLine, setCoachLine] = useState('')
+  const me = useCoach()
 
   if (!question) return null
   const cardsLesson = lessonOf(question.id)
@@ -127,7 +129,7 @@ export default function LessonScreen(props: Props) {
         key={`${turn}-${question.id}`}
         question={question}
         session={session}
-        coachLine={coachLine}
+        coachLine={me.say(coachLine)}
         isRetry={session.queue[0].retry > 0}
         onCheck={check}
         onNext={next}

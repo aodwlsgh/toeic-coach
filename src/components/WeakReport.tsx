@@ -1,4 +1,5 @@
 import type { Lesson } from '../content/types'
+import { useCoach } from './dalkong-look'
 import { REPORT_MIN_TOTAL, strongAreas, weakAreas, WEAK_PRACTICE_SIZE, type AreaStat } from '../game/weakness'
 import type { SaveData } from '../storage/save'
 import Dalkong from './Dalkong'
@@ -18,12 +19,13 @@ const pct = (r: number) => `${Math.round(r * 100)}%`
 
 /** 리뷰 탭: 약점 리포트 */
 export default function WeakReport({ save, totalAnswers, lessonStats, typeStats, findLesson, onPractice, onOpenCards }: Props) {
+  const coach = useCoach()
   if (totalAnswers < REPORT_MIN_TOTAL) {
     return (
       <section className="setting-card weak-card">
         <h2>약점 리포트</h2>
         <p className="small-note weak-wait">
-          문제를 {REPORT_MIN_TOTAL}개 이상 풀면 달콩이가 약한 곳을 찾아 줘요. (지금 {totalAnswers}개)
+          문제를 {REPORT_MIN_TOTAL}개 이상 풀면 {coach.name}가 약한 곳을 찾아 줘요. (지금 {totalAnswers}개)
         </p>
         <div className="xp-bar">
           <div className="xp-fill" style={{ width: `${(totalAnswers / REPORT_MIN_TOTAL) * 100}%` }} />

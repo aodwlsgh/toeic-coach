@@ -1,4 +1,6 @@
 import MicTest from '../components/MicTest'
+import { useCoach } from '../components/dalkong-look'
+import { CHARACTER_IDS, CHARACTERS, type Character } from '../game/character'
 import Icon, { type IconName } from '../components/Icon'
 import { useEffect, useState } from 'react'
 import BackupPanel from '../components/BackupPanel'
@@ -24,6 +26,8 @@ type Props = {
   onChooseVoice: (voice: string | undefined) => void
   /** 친구 랭킹 참여 켜기/끄기 */
   onToggleLeague: () => void
+  /** 코치 캐릭터 고르기 (달콩이 / 쮸리) */
+  onChooseCharacter: (c: Character) => void
   onBackedUp: (next: SaveData) => void
   onRestore: (data: SaveData) => void
   canUndoRestore: boolean
@@ -34,7 +38,8 @@ type Props = {
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onToggleLeague, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onToggleLeague, onChooseCharacter, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
+  const coach = useCoach()
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
   const rate = firstTries.length ? Math.round((firstTries.filter((r) => r.ok).length / firstTries.length) * 100) : 0
@@ -61,8 +66,22 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onT
         </div>
       </section>
 
+      <section className="setting-card character-card" aria-label="코치 캐릭터 고르기">
+        <h2>코치 캐릭터</h2>
+        <div className="character-grid">
+          {CHARACTER_IDS.map((id) => (
+            <button key={id} type="button" className={`character-option ${coach.id === id ? 'is-on' : ''}`} aria-pressed={coach.id === id} onClick={() => onChooseCharacter(id)}>
+              <Dalkong size={96} mood="happy" character={id} />
+              <b>{CHARACTERS[id].name}</b>
+              <small>{CHARACTERS[id].desc}</small>
+            </button>
+          ))}
+        </div>
+        <p className="setting-help">꾸미기 아이템은 두 캐릭터가 함께 써요.</p>
+      </section>
+
       <button className="big-button shop-open" onClick={onOpenShop}>
-        <Icon name="shell" /> 조개 상점, 달콩이 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
+        <Icon name="shell" /> 조개 상점, {coach.name} 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
       </button>
 
       <section className="stat-grid" aria-label="내 기록">

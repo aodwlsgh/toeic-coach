@@ -5107,3 +5107,37 @@ select {
   word-break: break-all;
   font-weight: 800;
 }
+
+/* ── 마이 탭: 코치 캐릭터 고르기 (달콩이 / 쮸리) ── */
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.character-option {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: calc(16px * var(--round));
+  background: var(--surface);
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.character-option b {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.character-option small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.character-option.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}

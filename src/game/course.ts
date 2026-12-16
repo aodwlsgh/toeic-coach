@@ -1,4 +1,4 @@
-// 단어 코스: 매일 새 단어 10개 배우기 + 잊을 때쯤 다시 풀기(간격 반복).
+// 단어 코스: 새 단어를 10개씩 배우기 (하루 제한 없음) + 잊을 때쯤 다시 풀기(간격 반복).
 // - 배운 단어는 save.course.seen 에 "처음 배운 날"과 함께 적는다.
 // - 확인 퀴즈는 단어장과 같은 문제 id(word:apple)를 써서, 외운 정도(복습 칸)를 단어장과 함께 쓴다.
 import type { CourseLevel, CourseWord } from '../content/course.ts'
@@ -8,8 +8,8 @@ import type { SaveData } from '../storage/save.ts'
 import { MASTERED_BOX } from './review.ts'
 import { timesQuizzed, wordCards } from './words.ts'
 
-/** 하루에 새로 배우는 단어 수 */
-export const COURSE_NEW_PER_DAY = 10
+/** 한 번에 새로 배우는 단어 수 (다 배우면 바로 다음 10개가 열린다. 하루 제한 없음) */
+export const COURSE_BATCH = 10
 /** 확인 퀴즈 한 판에 나오는 복습 단어 최대 수 (새 단어와 합쳐서) */
 export const COURSE_QUIZ_MAX = 20
 
@@ -24,16 +24,14 @@ export function learnedToday(save: SaveData, today: string): number {
   return Object.values(courseSeen(save)).filter((d) => d === today).length
 }
 
-/** 오늘 새로 배울 단어 (코스 순서대로, 하루 10개까지) */
-export function newWordsToday(words: CourseWord[], save: SaveData, today: string): CourseWord[] {
-  const left = Math.max(0, COURSE_NEW_PER_DAY - learnedToday(save, today))
-  if (left === 0) return []
+/** 다음에 배울 새 단어 10개 (코스 순서대로). 2026-12-16 사용자 선택 C: 하루 제한 없음 */
+export function nextNewWords(words: CourseWord[], save: SaveData): CourseWord[] {
   const seen = courseSeen(save)
   const out: CourseWord[] = []
   for (const w of words) {
     if (seen[w.w]) continue
     out.push(w)
-    if (out.length === left) break
+    if (out.length === COURSE_BATCH) break
   }
   return out
 }

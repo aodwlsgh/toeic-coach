@@ -14,7 +14,7 @@ const C = {
 
 /** 털결: 짧은 선을 잔뜩 그린 그림을 울퉁불퉁 지도(bump)로 써서 털 느낌을 낸다 */
 let FUR_BUMP = null
-function furBump() {
+export function furBump() {
   if (FUR_BUMP) return FUR_BUMP
   const c = document.createElement('canvas')
   c.width = c.height = 512
@@ -51,7 +51,7 @@ const creamM = () => {
 
 /* ---------- 복슬복슬 털: 얇은 껍질 여러 겹을 겹쳐 털 가닥을 만든다 (shell fur) ---------- */
 const FUR_LAYERS = 18
-const FUR_DENSITY = 70 // 1칸(월드 단위)에 털 가닥 수
+export const FUR_DENSITY = 70 // 1칸(월드 단위)에 털 가닥 수
 function shellMat(base, h, len, den, face) {
   const m = base.clone()
   m.bumpMap = null
@@ -85,7 +85,7 @@ function shellMat(base, h, len, den, face) {
   return m
 }
 /** 털 재질을 쓴 모든 덩어리에 털 껍질을 씌운다 */
-function addFur(root) {
+export function addFur(root, density = FUR_DENSITY) {
   const list = []
   root.traverse((m) => m.isMesh && m.material.userData && m.material.userData.fur && !m.userData.shell && list.push(m))
   for (const m of list) {
@@ -98,7 +98,7 @@ function addFur(root) {
     root0.color = base.color.clone().multiplyScalar(0.7) // 털 뿌리 쪽은 그늘져서 어둡다
     m.material = root0
     for (let i = 1; i <= FUR_LAYERS; i++) {
-      const sh = new THREE.Mesh(m.geometry, shellMat(base, i / FUR_LAYERS, len, FUR_DENSITY * sc, m.userData.face ? 1 : 0))
+      const sh = new THREE.Mesh(m.geometry, shellMat(base, i / FUR_LAYERS, len, density * sc, m.userData.face ? 1 : 0))
       sh.userData.shell = true
       sh.castShadow = false
       sh.receiveShadow = true
@@ -106,9 +106,9 @@ function addFur(root) {
     }
   }
 }
-const gloss = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ...extra })
+export const gloss = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, ...extra })
 
-const HEAD = { c: new THREE.Vector3(0, 2.86, 0.05), r: new THREE.Vector3(1.38, 1.2, 1.24) }
+export const HEAD = { c: new THREE.Vector3(0, 2.86, 0.05), r: new THREE.Vector3(1.38, 1.2, 1.24) }
 const TOPY = HEAD.c.y + HEAD.r.y
 
 /** 머리 겉면의 한 점(x, y 위치)과 그 방향 */
@@ -120,11 +120,11 @@ export function onHead(x, y, lift = 0) {
   const n = new THREE.Vector3(dx / HEAD.r.x, dy / HEAD.r.y, dz / HEAD.r.z).normalize()
   return { p: p.add(n.clone().multiplyScalar(lift)), n }
 }
-function faceTo(mesh, n) {
+export function faceTo(mesh, n) {
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n)
 }
 
-function sphere(g, r, mat, pos, scale = [1, 1, 1], seg = 48) {
+export function sphere(g, r, mat, pos, scale = [1, 1, 1], seg = 48) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.7)), mat)
   m.position.copy(pos instanceof THREE.Vector3 ? pos : new THREE.Vector3(...pos))
   m.scale.set(...scale)
@@ -133,7 +133,7 @@ function sphere(g, r, mat, pos, scale = [1, 1, 1], seg = 48) {
   return m
 }
 
-function scallop() {
+export function scallop() {
   const g = new THREE.Group()
   const s = new THREE.Shape()
   const R = 0.5
@@ -181,7 +181,7 @@ export const POSES = {
 const NECK = new THREE.Vector3(0, 2.05, 0.05)
 const HEAD_SCALE = 0.88 // 머리를 조금 작게 (몸이 길쭉한 수달 비율)
 const NECK_LIFT = 0.55
-function headPivot(inner, pose) {
+export function headPivot(inner, pose) {
   const pivot = new THREE.Group()
   pivot.position.copy(NECK)
   pivot.position.y += NECK_LIFT
@@ -191,7 +191,7 @@ function headPivot(inner, pose) {
   pivot.rotation.set(pose.head[0], pose.head[1], pose.head[2], 'YXZ')
   return pivot
 }
-function limb(g, mat, a, b, r) {
+export function limb(g, mat, a, b, r) {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b)
   const d = B.clone().sub(A)
   const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length() - r), 8, 24), mat)
@@ -215,12 +215,12 @@ export function posedAccessory(item, poseName = 'front', faceYaw = 0) {
   return g
 }
 
-function smooth(e0, e1, x) {
+export function smooth(e0, e1, x) {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
   return t * t * (3 - 2 * t)
 }
 /** 몸통 겉면에서 (x, y) 위치의 앞쪽 z 값 (pearBody와 같은 식) */
-function bodyZ(x, y) {
+export function bodyZ(x, y) {
   const uy = Math.max(-1, Math.min(1, (y - 1.38) / 1.34))
   const widen = 1 + 0.2 * (1 - smooth(-0.9, 0.45, uy))
   const ux = x / (1.02 * widen)
@@ -482,7 +482,7 @@ export function otter(mood = 'normal', poseName = 'front', faceYaw = 0) {
 }
 
 /** 펼친 책: 주황 표지 + 글줄이 보이는 흰 종이 두 쪽 */
-function book() {
+export function book() {
   const g = new THREE.Group()
   const coverM = new THREE.MeshPhysicalMaterial({ color: '#f08a3c', roughness: 0.5, clearcoat: 0.3 })
   const c = document.createElement('canvas')
@@ -516,7 +516,7 @@ function book() {
 }
 
 /** 목 둘레: 높이 y에서 몸(또는 턱)의 가로·앞뒤 반지름 */
-function neckRing(y) {
+export function neckRing(y) {
   const uy = Math.max(-1, Math.min(1, (y - 1.38) / 1.34))
   const widen = 1 + 0.2 * (1 - smooth(-0.9, 0.45, uy))
   const k = Math.sqrt(Math.max(0, 1 - uy * uy))
@@ -617,7 +617,7 @@ function passBand() {
 }
 
 /** 목에 거는 아이템은 머리가 아니라 몸에 붙는다 (userData.body) */
-const NECK_Y = 2.3
+export const NECK_Y = 2.3
 /** 빨간 나비넥타이 */
 function bowTie() {
   const g = new THREE.Group()

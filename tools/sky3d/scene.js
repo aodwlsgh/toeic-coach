@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { otter, posedAccessory, ACCESSORIES, BACKGROUNDS } from './otter.js'
+import { dog, dogBow } from './dog.js'
 
 const SS = 3 // 크게 찍어서 줄이기 (계단 현상 없애기)
 
@@ -687,7 +688,7 @@ function renderSquare(scene, cam, size) {
   x.drawImage(renderer.domElement, 0, 0, size, size)
   return out
 }
-function portrait(layer, { shadow = false, occluder = null, noEars = false, contact = false } = {}) {
+function portrait(layer, { shadow = false, occluder = null, noEars = false, contact = false, maker = otter } = {}) {
   const scene = new THREE.Scene()
   scene.environment = ENV
   scene.environmentIntensity = 0.3
@@ -700,7 +701,7 @@ function portrait(layer, { shadow = false, occluder = null, noEars = false, cont
   }
   if (occluder && contact) {
     // 아이템이 털 위에 드리우는 옅은 그림자 (모자·헤드폰을 진짜로 쓴 것처럼 보이게)
-    const recv = otter('normal', occluder, P.az)
+    const recv = maker('normal', occluder, P.az)
     const shadowM = new THREE.ShadowMaterial({ opacity: 0.16 })
     recv.traverse((m) => {
       if (m.userData.shell || (noEars && m.userData.ear)) m.visible = false
@@ -713,7 +714,7 @@ function portrait(layer, { shadow = false, occluder = null, noEars = false, cont
     scene.add(recv)
   }
   if (occluder) {
-    const o = otter('normal', occluder, P.az)
+    const o = maker('normal', occluder, P.az)
     const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false })
     o.traverse((m) => {
       if (m.userData.shell || (noEars && m.userData.ear)) m.visible = false // 털 껍질은 가림막에서 뺀다 (모자가 털에 묻히지 않게). 헤드폰은 귀를 덮으니 귀도 뺀다
@@ -786,6 +787,9 @@ const POSE_MOODS = { front: ['normal', 'happy', 'sad'], point: ['normal', 'happy
 for (const [pose, moods] of Object.entries(POSE_MOODS)) {
   for (const mood of moods) assets[`otter-${pose}-${mood}`] = () => portrait(otter(mood, pose, P.az), { shadow: true })
   for (const [id, make] of Object.entries(ACCESSORIES)) assets[`acc-${pose}-${id}`] = () => portrait(posedAccessory(make(), pose, P.az), { occluder: pose, noEars: id === 'hat-phones', contact: id.startsWith('hat-') || id.startsWith('neck-') })
+  // 쮸리 (강아지): 몸·표정 + 목의 빨간 리본 (목 아이템을 안 했을 때만 앱이 겹쳐 그린다)
+  for (const mood of moods) assets[`dog-${pose}-${mood}`] = () => portrait(dog(mood, pose, P.az), { shadow: true })
+  assets[`dog-bow-${pose}`] = () => portrait(posedAccessory(dogBow(), pose, P.az), { occluder: pose, contact: true, maker: dog })
 }
 for (const [id, make] of Object.entries(BACKGROUNDS)) assets[`acc-${id}`] = () => background(make())
 window.assets = assets

@@ -1,4 +1,5 @@
 import Dalkong from '../components/Dalkong'
+import { useCoach } from '../components/dalkong-look'
 import { addDays } from '../game/stats'
 import { boxCounts, MASTERED_BOX, type ReviewCard } from '../game/review'
 import type { SaveData } from '../storage/save'
@@ -25,6 +26,7 @@ const BOX_LABELS = ['1일', '3일', '7일', '14일', '30일']
 
 /** 리뷰 테스트: 복습 날이 된 문제 풀기 + 기억 상자 */
 export default function ReviewScreen({ save, today, dueCount, cards, onStartReview, speakCount, onStartSpeak, report, course, mock }: Props) {
+  const coach = useCoach()
   const bm = save.bookmarks.review
   const counts = boxCounts(cards)
   const upcoming = [...cards.values()].filter((c) => c.due !== null && c.due > today).map((c) => c.due!)
@@ -68,7 +70,7 @@ export default function ReviewScreen({ save, today, dueCount, cards, onStartRevi
       <section className="mission-card speak-entry">
         <p className="mission-label">따라 말하기</p>
         <h2>배운 문장 5개 소리 내어 말하기</h2>
-        <p className="mission-sub">마이크를 누르고 말하면 달콩이가 알아들은 단어를 초록색으로 보여 줘요. 하트는 줄지 않아요.</p>
+        <p className="mission-sub">마이크를 누르고 말하면 {coach.name}가 알아들은 단어를 초록색으로 보여 줘요. 하트는 줄지 않아요.</p>
         {speakCount > 0 ? (
           <button className="big-button" onClick={onStartSpeak}>
             말하기 시작 <span aria-hidden="true">›</span>

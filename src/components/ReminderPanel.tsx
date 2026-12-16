@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCoach } from './dalkong-look'
 import { SyncError } from '../sync/client'
 import {
   DEFAULT_HOUR,
@@ -16,6 +17,7 @@ import type { SyncApi } from '../sync/useSync'
 
 /** 마이 탭: 오늘 공부를 안 했으면 정한 시간에 알림 받기 */
 export default function ReminderPanel({ sync, installed }: { sync: SyncApi; installed: boolean }) {
+  const coach = useCoach()
   const [reminder, setReminder] = useState<Reminder | null>(() => loadReminder(window.localStorage))
   const [hour, setHour] = useState(reminder?.hour ?? DEFAULT_HOUR)
   const [busy, setBusy] = useState(false)
@@ -87,7 +89,7 @@ export default function ReminderPanel({ sync, installed }: { sync: SyncApi; inst
           <p className="small-note">
             {reminder
               ? `매일 ${hourLabel(reminder.hour)}에 알려 줄게요. 그날 공부를 했으면 보내지 않아요.`
-              : '오늘 공부를 안 했으면 정한 시간에 달콩이가 알려 줘요. 하루 한 번만 와요.'}
+              : `오늘 공부를 안 했으면 정한 시간에 ${coach.name}가 알려 줘요. 하루 한 번만 와요.`}
           </p>
           <label className="field">
             <span>알림 시간</span>

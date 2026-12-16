@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import CoachBubble from '../components/CoachBubble'
 import Dalkong from '../components/Dalkong'
@@ -41,6 +42,7 @@ function displayWords(sentence: string, words: string[]): string[] {
 }
 
 export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
+  const me = useCoach()
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState<Phase>({ k: 'ready' })
   const [best, setBest] = useState<number[]>([])
@@ -171,7 +173,7 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
         )}
         {phase.k === 'scored' && (
           <p className="speak-heard">
-            달콩이가 들은 말: <b lang="en">“{phase.score.heard}”</b> · {Math.round(phase.score.ratio * 100)}%
+            {me.name}가 들은 말: <b lang="en">“{phase.score.heard}”</b> · {Math.round(phase.score.ratio * 100)}%
           </p>
         )}
         {phase.k === 'recorded' && <audio className="speak-audio" src={phase.url} controls />}

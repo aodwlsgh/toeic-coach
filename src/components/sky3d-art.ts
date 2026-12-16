@@ -41,10 +41,17 @@ export type Mood = 'normal' | 'happy' | 'sad'
  */
 export type Pose = 'front' | 'point' | 'shop' | 'cheer' | 'read'
 
-/** 그 자세·표정의 달콩이 그림. 그 자세에 없는 표정이면 같은 자세의 기쁜 얼굴 → 정면 순서로 찾는다 */
-export function otterArt(pose: Pose, mood: Mood): SkyName {
-  for (const name of [`otter-${pose}-${mood}`, `otter-${pose}-happy`, `otter-front-${mood}`]) if (name in table) return name as SkyName
+/** 그 자세·표정의 코치 그림 (달콩이 otter / 쮸리 dog). 그 자세에 없는 표정이면 같은 자세의 기쁜 얼굴 → 정면 순서로 찾는다 */
+export function otterArt(pose: Pose, mood: Mood, character: 'otter' | 'dog' = 'otter'): SkyName {
+  const k = character
+  for (const name of [`${k}-${pose}-${mood}`, `${k}-${pose}-happy`, `${k}-front-${mood}`, `${k}-front-normal`]) if (name in table) return name as SkyName
   return 'otter-front-normal' as SkyName
+}
+
+/** 쮸리의 빨간 리본 그림 (목 아이템을 하지 않았을 때 겹쳐 그린다) */
+export function dogBowArt(pose: Pose): SkyName | undefined {
+  const name = `dog-bow-${pose}`
+  return name in table ? (name as SkyName) : undefined
 }
 
 /** 꾸미기 아이템의 3D 그림 이름. 모자·안경·목은 자세마다 따로, 배경은 하나. 그림이 없는 id면 undefined */

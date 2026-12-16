@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCoach } from './dalkong-look'
 import Icon from './Icon'
 import type { CardExample, ConceptCard, Lesson, PartTag } from '../content/types'
 import { speak, speechSupported } from '../sound/speech'
@@ -72,6 +73,7 @@ export default function ConceptCards({ lesson, mode, onDone, onQuit }: Props) {
 }
 
 function CardView({ card }: { card: ConceptCard }) {
+  const coach = useCoach()
   const used = new Set<PartTag>([
     ...(card.chips ?? []).flatMap((c) => (c.tag ? [c.tag] : [])),
     ...(card.examples ?? []).flatMap((e) => (e.marks ?? []).map((m) => m.tag)),
@@ -160,7 +162,7 @@ function CardView({ card }: { card: ConceptCard }) {
         </p>
       )}
 
-      {card.tip && <p className="concept-tip">{card.tip}</p>}
+      {card.tip && <p className="concept-tip">{coach.say(card.tip)}</p>}
     </article>
   )
 }

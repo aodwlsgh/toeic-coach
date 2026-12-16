@@ -1,0 +1,25 @@
+// 코치 캐릭터 고르기: 달콩이(수달, 기본) 또는 쮸리(강아지).
+// 쮸리를 고르면 그림이 바뀌고, 코치가 하는 말 속의 "달콩이"도 "쮸리"로 바뀐다.
+// (두 이름 모두 받침이 없어서 "~가/~는/~를/~랑"을 그대로 쓸 수 있다)
+import type { SaveData } from '../storage/save.ts'
+
+export type Character = 'otter' | 'dog'
+
+export const CHARACTERS: Record<Character, { name: string; emoji: string; desc: string }> = {
+  otter: { name: '달콩이', emoji: '🦦', desc: '조개를 꼭 쥔 아기 수달' },
+  dog: { name: '쮸리', emoji: '🐶', desc: '빨간 리본을 단 곱슬 강아지' },
+}
+
+export const CHARACTER_IDS = Object.keys(CHARACTERS) as Character[]
+
+/** 지금 고른 코치 (고르지 않았으면 달콩이) */
+export function characterOf(save: SaveData): Character {
+  return save.settings.character === 'dog' ? 'dog' : 'otter'
+}
+
+/** 코치가 하는 말 속의 이름·이모지를 고른 캐릭터에 맞게 바꾼다 */
+export function coachSay(text: string, character: Character): string {
+  if (character === 'otter') return text
+  const c = CHARACTERS[character]
+  return text.replaceAll('달콩이', c.name).replaceAll('🦦', c.emoji)
+}

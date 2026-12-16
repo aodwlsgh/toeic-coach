@@ -3,7 +3,7 @@ import type { CourseLevel, CourseWord } from '../content/course.ts'
 import type { WordDict } from '../content/words.ts'
 import { createEmptySave, type SaveData } from '../storage/save.ts'
 import { mergeSaves } from '../sync/merge.ts'
-import { buildCourseQuiz, COURSE_NEW_PER_DAY, courseProgress, dueCourseWords, learnedToday, markSeen, newWordsToday } from './course.ts'
+import { buildCourseQuiz, COURSE_BATCH, courseProgress, dueCourseWords, learnedToday, markSeen, nextNewWords } from './course.ts'
 
 const names = ['apple', 'banana', 'cherry', 'grape', 'lemon', 'mango', 'melon', 'peach', 'pear', 'plum', 'kiwi', 'lime', 'fig', 'date']
 const kos = ['사과', '바나나', '체리', '포도', '레몬', '망고', '멜론', '복숭아', '배 (과일)', '자두', '키위', '라임', '무화과', '대추']
@@ -21,19 +21,20 @@ function answered(save: SaveData, w: string, ok: boolean, at: string): SaveData 
 describe('단어 코스', () => {
   const now = new Date('2026-12-14T10:00:00')
 
-  it('하루에 새 단어 10개를 코스 순서대로 준다', () => {
+  it('새 단어 10개를 코스 순서대로 준다', () => {
     const save = createEmptySave(now)
-    const fresh = newWordsToday(words, save, '2026-12-14')
-    expect(fresh.map((w) => w.w)).toEqual(names.slice(0, COURSE_NEW_PER_DAY))
+    expect(nextNewWords(words, save).map((w) => w.w)).toEqual(names.slice(0, COURSE_BATCH))
   })
 
-  it('오늘 이미 배운 만큼은 빼고, 다 배우면 내일 다시 열린다', () => {
+  it('하루 제한 없음: 10개를 배우면 같은 날 바로 다음 단어가 열린다', () => {
     let save = markSeen(createEmptySave(now), names.slice(0, 4), '2026-12-14')
     expect(learnedToday(save, '2026-12-14')).toBe(4)
-    expect(newWordsToday(words, save, '2026-12-14').map((w) => w.w)).toEqual(names.slice(4, 10))
+    expect(nextNewWords(words, save).map((w) => w.w)).toEqual(names.slice(4, 4 + COURSE_BATCH).filter(Boolean))
     save = markSeen(save, names.slice(4, 10), '2026-12-14')
-    expect(newWordsToday(words, save, '2026-12-14')).toEqual([])
-    expect(newWordsToday(words, save, '2026-12-15').map((w) => w.w)).toEqual(names.slice(10))
+    expect(learnedToday(save, '2026-12-14')).toBe(10)
+    expect(nextNewWords(words, save).map((w) => w.w)).toEqual(names.slice(10, 20))
+    save = markSeen(save, names, '2026-12-14')
+    expect(nextNewWords(words, save)).toEqual([])
   })
 
   it('처음 배운 날은 바뀌지 않는다', () => {
