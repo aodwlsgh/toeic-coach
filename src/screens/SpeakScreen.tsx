@@ -109,7 +109,7 @@ export default function SpeakScreen({ sentences, onClose, onComplete }: Props) {
           <p className="speak-reward">
             +{reward.xp} XP{reward.first ? ' (오늘 첫 말하기 보너스!)' : ''}
             {reward.levelAfter > reward.levelBefore && <><br />레벨 업! Lv.{reward.levelAfter}</>}
-            {reward.shells > 0 && <><br />모은 조개 +{reward.shells}</>}
+            {reward.shells > 0 && <><br />모은 {me.coin} +{reward.shells}</>}
             <br />오늘 공부한 날로 인정!
           </p>
         ) : (

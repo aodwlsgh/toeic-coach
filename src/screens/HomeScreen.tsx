@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCoach } from '../components/dalkong-look'
 import Dalkong from '../components/Dalkong'
 import Icon, { type IconName } from '../components/Icon'
 import type { Tab } from '../components/TabBar'
@@ -44,6 +45,7 @@ const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일']
 /** 홈 탭: 인사 → 오늘의 퀘스트 → 로드맵 → 이번 주 기록 → 바로가기 */
 export default function HomeScreen(props: Props) {
   const { save, greeting } = props
+  const { coin } = useCoach()
   const noHearts = save.hearts === 0
   const questDone = save.daily.questDone
   const mood = noHearts ? 'sad' : questDone ? 'happy' : 'normal'
@@ -60,7 +62,7 @@ export default function HomeScreen(props: Props) {
             </button>
           )}
         </div>
-        <button className="hero-art" onClick={props.onOpenShop} aria-label={`조개 상점 열기 (조개 ${props.shells}개)`}>
+        <button className="hero-art" onClick={props.onOpenShop} aria-label={`${coin} 상점 열기 (${coin} ${props.shells}개)`}>
           <Dalkong size={112} mood={mood} className="mascot" withBg />
           <span className="hero-shells">
             <Icon name="shell" /> {props.shells}

@@ -5,9 +5,11 @@ import type { SaveData } from '../storage/save.ts'
 
 export type Character = 'otter' | 'dog'
 
-export const CHARACTERS: Record<Character, { name: string; emoji: string; desc: string }> = {
-  otter: { name: '달콩이', emoji: '🦦', desc: '조개를 꼭 쥔 아기 수달' },
-  dog: { name: '쮸리', emoji: '🐶', desc: '빨간 리본을 단 스탠다드 푸들' },
+// coin: 공부해서 모으는 것의 이름 (달콩이는 조개, 쮸리는 뼈다귀). 숫자는 같고 이름과 그림만 다르다.
+// (조개·뼈다귀 둘 다 받침이 없어서 "~를/~가"를 그대로 쓸 수 있다)
+export const CHARACTERS: Record<Character, { name: string; emoji: string; desc: string; coin: string; coinEmoji: string }> = {
+  otter: { name: '달콩이', emoji: '🦦', desc: '조개를 꼭 쥔 아기 수달', coin: '조개', coinEmoji: '🐚' },
+  dog: { name: '쮸리', emoji: '🐶', desc: '뼈다귀를 좋아하는 스탠다드 푸들', coin: '뼈다귀', coinEmoji: '🦴' },
 }
 
 export const CHARACTER_IDS = Object.keys(CHARACTERS) as Character[]
@@ -17,9 +19,9 @@ export function characterOf(save: SaveData): Character {
   return save.settings.character === 'dog' ? 'dog' : 'otter'
 }
 
-/** 코치가 하는 말 속의 이름·이모지를 고른 캐릭터에 맞게 바꾼다 */
+/** 코치가 하는 말 속의 이름·이모지·조개를 고른 캐릭터에 맞게 바꾼다 */
 export function coachSay(text: string, character: Character): string {
   if (character === 'otter') return text
   const c = CHARACTERS[character]
-  return text.replaceAll('달콩이', c.name).replaceAll('🦦', c.emoji)
+  return text.replaceAll('달콩이', c.name).replaceAll('🦦', c.emoji).replaceAll('조개', c.coin).replaceAll('🐚', c.coinEmoji)
 }

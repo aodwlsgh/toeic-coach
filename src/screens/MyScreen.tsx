@@ -81,7 +81,7 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onT
       </section>
 
       <button className="big-button shop-open" onClick={onOpenShop}>
-        <Icon name="shell" /> 조개 상점, {coach.name} 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
+        <Icon name="shell" /> {coach.coin} 상점, {coach.name} 꾸미기 <span className="shop-open-count">{shellBalance(save)}개</span>
       </button>
 
       <section className="stat-grid" aria-label="내 기록">

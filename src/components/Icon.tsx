@@ -1,6 +1,9 @@
 // 앱 전체에서 쓰는 아이콘 한 벌 (그림 문자 이모지 대신 직접 그린 선 그림).
 // 모두 24×24 칸에 그렸고, 글자 크기(1em)에 맞춰 커지고 작아진다.
 // 채운 아이콘(flame, heart, ice, bolt, star, shell)은 고유 색이 있고, 나머지는 글자 색을 따른다.
+// shell(조개)은 코치가 쮸리일 때 저절로 뼈다귀 그림으로 바뀐다 (모으는 것의 이름이 뼈다귀라서).
+import { useContext } from 'react'
+import { CoachCharacterContext } from './dalkong-look'
 
 export type IconName =
   | 'flame'
@@ -94,8 +97,23 @@ type Props = {
 }
 
 export default function Icon({ name, size = 1, dim, className = '' }: Props) {
+  const coach = useContext(CoachCharacterContext)
   const filled = FILLED[name]
   const style = { width: `${size}em`, height: `${size}em` }
+  if (name === 'shell' && coach === 'dog') {
+    return (
+      <svg className={`icon ${className}`} style={style} viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="rotate(-35 12 12)" fill={dim ? '#c3cad5' : '#dca35a'}>
+          <rect x="6" y="10" width="12" height="4" rx="2" />
+          <circle cx="5.6" cy="9.7" r="2.9" />
+          <circle cx="5.6" cy="14.3" r="2.9" />
+          <circle cx="18.4" cy="9.7" r="2.9" />
+          <circle cx="18.4" cy="14.3" r="2.9" />
+        </g>
+        <path d="M8.5 13.2 15.2 8.6" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" opacity="0.6" fill="none" />
+      </svg>
+    )
+  }
   if (filled) {
     return (
       <svg className={`icon ${className}`} style={style} viewBox="0 0 24 24" aria-hidden="true">

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCoach } from './dalkong-look'
 
 const WORD = '처음부터'
 
@@ -17,6 +18,7 @@ type Props = {
  */
 export default function ResetPanel({ onReset, canUndo, onUndo }: Props) {
   const [typed, setTyped] = useState('')
+  const { coin } = useCoach()
   const [done, setDone] = useState(false)
   const ready = typed.trim() === WORD
 
@@ -35,7 +37,7 @@ export default function ResetPanel({ onReset, canUndo, onUndo }: Props) {
           <h2>기록 지우고 처음부터</h2>
         </summary>
         <p className="small-note">
-          레벨, 경험치, 연속 학습일, 오답노트, 단어장, 조개, 레슨 기록이 <b>모두</b> 지워져요. 설정(효과음, 목소리)은 그대로예요.
+          레벨, 경험치, 연속 학습일, 오답노트, 단어장, {coin}, 레슨 기록이 <b>모두</b> 지워져요. 설정(효과음, 목소리)은 그대로예요.
         </p>
         <p className="reset-tip">지우기 전에 위의 <b>기록 백업</b>에서 백업 코드를 먼저 만들어 두세요.</p>
         <label className="reset-label">

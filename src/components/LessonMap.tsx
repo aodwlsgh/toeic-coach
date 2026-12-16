@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { useCoach } from './dalkong-look'
 import Icon from './Icon'
 import type { Curriculum, Lesson } from '../content/types'
 import { starsFor } from '../game/stars'
@@ -83,6 +84,7 @@ function decorations(n: number) {
 /** 학습 지도: 한 단계를 하늘 섬 길로 보여 준다. 아래 START에서 위 선물 섬·성까지 올라간다 */
 export default function LessonMap({ stage, lessons, save, unlocked, placed, currentId, onStartLesson, onOpenCards, focusLesson }: Props) {
   const ref = useRef<HTMLElement>(null)
+  const { coin } = useCoach()
 
   // 섬 목록 (아래 → 위 순서): 유닛 순서대로 레슨
   const items = stage.units.flatMap((unit, u) =>
@@ -153,7 +155,7 @@ export default function LessonMap({ stage, lessons, save, unlocked, placed, curr
         </IslandWithTop>
         <div className="sky-card sky-goal-card" style={{ marginTop: (CARD_BELOW - (1 - goalIsl.ay)) * goalIsl.h }}>
           <b>{stage.title} 완료 선물</b>
-          <span>{gotGift ? '선물을 받았어요' : '경험치 200, 조개 50, 보호권 1'}</span>
+          <span>{gotGift ? '선물을 받았어요' : `경험치 200, ${coin} 50, 보호권 1`}</span>
         </div>
       </div>
 

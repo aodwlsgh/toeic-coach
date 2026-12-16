@@ -17,7 +17,7 @@ const D = {
   nose: '#3a2420', // 짙은 갈색 코
   eye: '#160b06',
   velvet: '#8c0f1b',
-  bone: '#f4e6c8', // 뼈다귀 (따뜻한 크림색)
+  bone: '#efd6a6', // 뼈다귀 (따뜻한 크림색)
 }
 
 /** 쮸리의 장난감 뼈다귀: 가운데 막대 + 양 끝에 동그란 혹 두 개씩. 가로 길이 약 1.1 */
@@ -320,6 +320,9 @@ function muzzleAndFace(H, mood) {
 }
 
 /* ---------- 쮸리 ---------- */
+/** 뼈다귀를 입에 무는 자세 */
+const BITE_POSES = new Set(['shop'])
+
 /** 쮸리 몸 + 얼굴. mood: normal | happy | sad (리본은 dogBow로 따로 찍는다) */
 export function dog(mood = 'normal', poseName = 'front', faceYaw = 0) {
   const pose = POSES[poseName]
@@ -369,7 +372,6 @@ export function dog(mood = 'normal', poseName = 'front', faceYaw = 0) {
     sh.scale.setScalar(1.25)
     sh.rotation.set(0, 0, 0)
   }
-  g.add(sh)
 
   // 머리
   const H = new THREE.Group()
@@ -377,6 +379,13 @@ export function dog(mood = 'normal', poseName = 'front', faceYaw = 0) {
   topknot(H)
   for (const s of [-1, 1]) poodleEar(H, s)
   muzzleAndFace(H, mood)
+  // 상점 자세: 뼈다귀를 입에 가로로 꼭 물고 뽐내기 (머리 좌표 안에 넣어서 고개와 함께 움직인다)
+  if (BITE_POSES.has(poseName)) {
+    sh.position.set(0, 2.1, 1.98)
+    sh.rotation.set(0, 0, 0.06)
+    sh.scale.setScalar(1.4)
+    H.add(sh)
+  } else g.add(sh)
   g.add(dogHeadPivot(H, pose))
 
   addFur(g, 58)

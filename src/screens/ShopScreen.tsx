@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import Dalkong from '../components/Dalkong'
 import { currentLook, SHOP_ITEMS, shellBalance, shopState, SLOT_LABEL, XP_PER_SHELL, type ItemSlot, type ShopItem } from '../game/shop'
@@ -18,6 +19,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
   const [slot, setSlot] = useState<ItemSlot>('hat')
   const [picked, setPicked] = useState<string | null>(null)
   const balance = shellBalance(save)
+  const { coin } = useCoach()
   const shop = shopState(save)
   const worn = currentLook(save)
   const item = picked ? SHOP_ITEMS.find((i) => i.id === picked) ?? null : null
@@ -28,15 +30,15 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
     <main className="screen shop-screen">
       <header className="shop-head">
         <button className="icon-button" onClick={onClose} aria-label="상점 닫기"><Icon name="close" /></button>
-        <h1>조개 상점</h1>
-        <span className="shell-chip" aria-label={`가진 조개 ${balance}개`}>
+        <h1>{coin} 상점</h1>
+        <span className="shell-chip" aria-label={`가진 ${coin} ${balance}개`}>
           <Icon name="shell" /> {balance}
         </span>
       </header>
 
       <section className="shop-stage">
         <Dalkong size={170} mood="happy" pose="shop" withBg look={preview} />
-        <p className="small-note">문제를 맞혀 {XP_PER_SHELL} XP를 모을 때마다 조개 1개! 진짜 돈은 쓰지 않아요.</p>
+        <p className="small-note">문제를 맞혀 {XP_PER_SHELL} XP를 모을 때마다 {coin} 1개! 진짜 돈은 쓰지 않아요.</p>
       </section>
 
       {item && <ItemAction item={item} save={save} balance={balance} onBuy={onBuy} onToggle={onToggle} />}
@@ -83,6 +85,7 @@ export default function ShopScreen({ save, onBuy, onToggle, onClose }: Props) {
 
 function ItemAction({ item, save, balance, onBuy, onToggle }: { item: ShopItem; save: SaveData; balance: number; onBuy: (id: string) => void; onToggle: (id: string) => void }) {
   const shop = shopState(save)
+  const { coin } = useCoach()
   const owned = shop.owned.includes(item.id)
   const on = currentLook(save)[item.slot] === item.id
   return (
@@ -101,14 +104,14 @@ function ItemAction({ item, save, balance, onBuy, onToggle }: { item: ShopItem; 
         <button
           className="big-button"
           onClick={() => {
-            if (window.confirm(`조개 ${item.price}개로 '${item.name}'을(를) 살까요?`)) onBuy(item.id)
+            if (window.confirm(`${coin} ${item.price}개로 '${item.name}'을(를) 살까요?`)) onBuy(item.id)
           }}
         >
           <Icon name="shell" /> {item.price}개로 사기
         </button>
       ) : (
         <button className="big-button" disabled>
-          조개 {item.price - balance}개 더 모으면 살 수 있어요
+          {coin} {item.price - balance}개 더 모으면 살 수 있어요
         </button>
       )}
     </div>

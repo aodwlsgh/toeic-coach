@@ -1,4 +1,5 @@
 import Confetti from '../components/Confetti'
+import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import Dalkong from '../components/Dalkong'
 import type { Reward, SessionKind } from '../game/progress'
@@ -36,6 +37,7 @@ const BAND_STEPS = [
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {
   const levelUp = reward.levelAfter > reward.levelBefore
+  const { coin } = useCoach()
   const extended = reward.streakEvents.find((e) => e.kind === 'extended')
   const freezeEarned = reward.streakEvents.some((e) => e.kind === 'freeze-earned')
 
@@ -147,7 +149,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
           <span className="stage-clear-medal"><Icon name="trophy" /></span>
           <strong>{c.title} 완료!</strong>
           <span>
-            선물: 경험치 +{c.xp}, 조개 +{c.shells}
+            선물: 경험치 +{c.xp}, {coin} +{c.shells}
             {c.freeze ? ', 보호권 +1' : ''}
           </span>
         </div>
@@ -168,7 +170,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
         )}
         {reward.shells > 0 && (
           <li>
-            <span><Icon name="shell" /> 모은 조개</span>
+            <span><Icon name="shell" /> 모은 {coin}</span>
             <strong>+{reward.shells}</strong>
           </li>
         )}
