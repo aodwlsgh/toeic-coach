@@ -1768,6 +1768,908 @@
      }
     }
    ]
+  },
+  {
+   "id": "mockc2",
+   "title": "도전 모의고사 2회",
+   "hard": true,
+   "questions": [
+    {
+     "id": "mockc2-01",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "The chairs have been arranged in a circle.",
+     "translation": "의자들이 동그랗게 놓여 있어요.",
+     "choices": [
+      "🧍 의자를 옮기는 남자",
+      "🪑 동그랗게 놓인 의자들",
+      "📚 책장에 꽂힌 책들",
+      "🛋️ 소파에 앉은 사람들"
+     ],
+     "answer": 1,
+     "hint": "have been arranged = 놓여 있다 (이미 그렇게 된 상태)",
+     "explanation": "핵심: arranged in a circle = 동그랗게 놓여 있는. 의자를 옮기는 사람은 나오지 않아요."
+    },
+    {
+     "id": "mockc2-02",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "A worker is climbing a ladder.",
+     "translation": "작업자가 사다리를 오르고 있어요.",
+     "choices": [
+      "🪜 사다리를 오르는 작업자",
+      "🔨 벽에 못을 박는 작업자",
+      "🚧 길을 막은 표지판",
+      "🧰 공구 상자를 여는 사람"
+     ],
+     "answer": 0,
+     "hint": "climbing = 오르는 중",
+     "explanation": "핵심: climbing a ladder = 사다리를 오르는 중"
+    },
+    {
+     "id": "mockc2-03",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "Some plants have been placed near the window.",
+     "translation": "화분 몇 개가 창가에 놓여 있어요.",
+     "choices": [
+      "🪟 창문을 닦는 사람",
+      "🌧️ 창밖에 내리는 비",
+      "🪴 창가에 놓인 화분들",
+      "💐 꽃을 사는 손님"
+     ],
+     "answer": 2,
+     "hint": "have been placed = 놓여 있다",
+     "explanation": "핵심: plants ~ placed near the window = 창가에 놓인 화분. window만 듣고 창문 닦는 사람을 고르면 함정!"
+    },
+    {
+     "id": "mockc2-04",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "A woman is pouring water into a glass.",
+     "translation": "한 여자가 컵에 물을 따르고 있어요.",
+     "choices": [
+      "🍽️ 접시를 닦는 여자",
+      "📖 책을 읽는 여자",
+      "☕ 커피를 마시는 여자",
+      "🥛 컵에 물을 따르는 여자"
+     ],
+     "answer": 3,
+     "hint": "pouring = 따르는 중",
+     "explanation": "핵심: pouring water into a glass = 컵에 물을 따르는 중"
+    },
+    {
+     "id": "mockc2-05",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Where should I put these boxes?",
+     "translation": "이 상자들 어디에 둘까요?",
+     "choices": [
+      "Next to the copy machine.",
+      "Yes, they are heavy.",
+      "About ten minutes."
+     ],
+     "answer": 0,
+     "hint": "Where = 어디. 장소를 골라요.",
+     "explanation": "Where에는 장소(복사기 옆)로 대답해요. Where 질문에 Yes로 대답할 수 없어요.",
+     "respond": true
+    },
+    {
+     "id": "mockc2-06",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "How often do you check your email?",
+     "translation": "이메일을 얼마나 자주 확인해요?",
+     "choices": [
+      "At the post office.",
+      "Several times a day.",
+      "I sent it already."
+     ],
+     "answer": 1,
+     "hint": "How often = 얼마나 자주. 횟수를 골라요.",
+     "explanation": "How often에는 횟수(하루에 여러 번)로 대답해요. email을 듣고 sent를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc2-07",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "You finished the budget report, didn't you?",
+     "translation": "예산 보고서 다 끝냈죠, 그렇죠?",
+     "choices": [
+      "It was very expensive.",
+      "In the meeting room.",
+      "I am still working on it."
+     ],
+     "answer": 2,
+     "hint": "끝냈는지 묻고 있어요. 끝냈다/아직이다로 대답해요.",
+     "explanation": "\"아직 하고 있어요(I am still working on it)\"가 알맞아요. budget(예산)을 듣고 expensive를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc2-08",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Why don't we have lunch outside today?",
+     "translation": "오늘 밖에서 점심 먹는 게 어때요?",
+     "choices": [
+      "That sounds like a good idea.",
+      "Because it was late.",
+      "No, I did not have it."
+     ],
+     "answer": 0,
+     "hint": "Why don't we ~? = 우리 ~하는 게 어때요? (이유를 묻는 게 아니에요)",
+     "explanation": "Why don't we ~?는 제안이에요. 그래서 Because로 대답하면 함정! \"좋은 생각이에요\"가 알맞아요.",
+     "respond": true
+    },
+    {
+     "id": "mockc2-09",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Which printer is working?",
+     "translation": "어느 프린터가 작동해요?",
+     "choices": [
+      "Yes, he works here.",
+      "The one by the door.",
+      "Print two copies, please."
+     ],
+     "answer": 1,
+     "hint": "Which = 어느 것. 물건 하나를 골라 대답해요.",
+     "explanation": "Which에는 \"문 옆에 있는 거요(The one by the door)\"처럼 하나를 골라 대답해요.",
+     "respond": true
+    },
+    {
+     "id": "mockc2-10",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Has the client called back yet?",
+     "translation": "고객이 아직 다시 전화 안 했어요?",
+     "choices": [
+      "Call me later.",
+      "On the second floor.",
+      "Not yet, but I will let you know."
+     ],
+     "answer": 2,
+     "hint": "전화했는지 묻고 있어요. 했다/아직이다로 대답해요.",
+     "explanation": "\"아직이요, 오면 알려 드릴게요\"가 알맞아요. called를 듣고 Call me later를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc2-11",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The manager asked us to submit our reports ___ Friday.",
+     "translation": "매니저가 금요일까지 보고서를 내라고 했어요.",
+     "choices": [
+      "by",
+      "until",
+      "since",
+      "during"
+     ],
+     "answer": 0,
+     "hint": "보고서를 내는 건 한 번에 끝나는 일이에요. \"금요일까지 (끝내기)\"",
+     "explanation": "submit ~ by Friday. 마감(그때까지 한 번 끝내기)은 by! until은 \"그때까지 계속\"이에요."
+    },
+    {
+     "id": "mockc2-12",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "This year's sales are much ___ than last year's.",
+     "translation": "올해 매출은 작년보다 훨씬 높아요.",
+     "choices": [
+      "high",
+      "higher",
+      "highest",
+      "highly"
+     ],
+     "answer": 1,
+     "hint": "빈칸 뒤에 than(~보다)이 있어요.",
+     "explanation": "much higher than ~. than 앞에는 비교하는 모양(-er)!"
+    },
+    {
+     "id": "mockc2-13",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The package ___ to your office yesterday.",
+     "translation": "그 소포는 어제 사무실로 배달됐어요.",
+     "choices": [
+      "delivered",
+      "was delivered",
+      "will be delivered",
+      "is delivering"
+     ],
+     "answer": 1,
+     "hint": "소포는 스스로 배달하지 않아요. 그리고 yesterday(어제)!",
+     "explanation": "The package was delivered yesterday. 배달\"되다\" + 과거 = was delivered"
+    },
+    {
+     "id": "mockc2-14",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Ms. Park, ___ team won the award, will give a speech.",
+     "translation": "팀이 상을 받은 박 씨가 연설을 할 거예요.",
+     "choices": [
+      "who",
+      "whose",
+      "which",
+      "whom"
+     ],
+     "answer": 1,
+     "hint": "빈칸 뒤 team은 박 씨\"의\" 팀이에요.",
+     "explanation": "Ms. Park, whose team won ~. \"~의\"를 이어 주는 말은 whose!"
+    },
+    {
+     "id": "mockc2-15",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "All employees must wear their ID cards ___ they are in the building.",
+     "translation": "모든 직원은 건물 안에 있는 동안 사원증을 달아야 해요.",
+     "choices": [
+      "while",
+      "during",
+      "because of",
+      "despite"
+     ],
+     "answer": 0,
+     "hint": "빈칸 뒤에 they are ~ (주어 + 동사)가 있어요. 뜻은 \"~하는 동안\".",
+     "explanation": "while they are in the building. 주어 + 동사 앞의 \"~하는 동안\" = while. during은 뒤에 명사만 와요."
+    },
+    {
+     "id": "mockc2-16",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The meeting has been ___ until next week.",
+     "translation": "회의가 다음 주로 미뤄졌어요.",
+     "choices": [
+      "postponed",
+      "attended",
+      "submitted",
+      "confirmed"
+     ],
+     "answer": 0,
+     "hint": "until next week = 다음 주까지. 무엇을 다음 주로 옮겼을까요?",
+     "explanation": "postponed until next week = 다음 주로 미뤄진. postpone = 미루다"
+    },
+    {
+     "id": "mockc2-17",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What job is being advertised?",
+     "choices": [
+      "A store manager.",
+      "A delivery driver.",
+      "A cashier.",
+      "A cook."
+     ],
+     "answer": 2,
+     "hint": "첫 문장에 어떤 사람을 구하는지 나와요.",
+     "explanation": "Green Market is looking for a part-time cashier. 계산원(cashier)을 구해요. 마지막 줄의 store manager는 이력서를 받는 사람이에요.",
+     "passage": {
+      "title": "광고: 직원 구함",
+      "picture": "🛒",
+      "lines": [
+       {
+        "en": "Green Market is looking for a part-time cashier.",
+        "ko": "그린 마켓에서 시간제 계산원을 구해요."
+       },
+       {
+        "en": "Anyone who is at least eighteen years old can apply.",
+        "ko": "18살 이상이면 누구나 지원할 수 있어요."
+       },
+       {
+        "en": "Experience is helpful but not required.",
+        "ko": "경험이 있으면 좋지만 꼭 필요하지는 않아요."
+       },
+       {
+        "en": "Please send your resume to the store manager by June 20.",
+        "ko": "6월 20일까지 점장에게 이력서를 보내 주세요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc2-18",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What is true about the job?",
+     "choices": [
+      "It is a full-time job.",
+      "Experience is not necessary.",
+      "Applicants must be over twenty.",
+      "It starts on June 20."
+     ],
+     "answer": 1,
+     "hint": "not required = 꼭 필요하지 않다",
+     "explanation": "Experience is helpful but not required. = 경험이 꼭 필요하지는 않아요(not necessary). part-time이라서 full-time은 틀려요.",
+     "passage": {
+      "title": "광고: 직원 구함",
+      "picture": "🛒",
+      "lines": [
+       {
+        "en": "Green Market is looking for a part-time cashier.",
+        "ko": "그린 마켓에서 시간제 계산원을 구해요."
+       },
+       {
+        "en": "Anyone who is at least eighteen years old can apply.",
+        "ko": "18살 이상이면 누구나 지원할 수 있어요."
+       },
+       {
+        "en": "Experience is helpful but not required.",
+        "ko": "경험이 있으면 좋지만 꼭 필요하지는 않아요."
+       },
+       {
+        "en": "Please send your resume to the store manager by June 20.",
+        "ko": "6월 20일까지 점장에게 이력서를 보내 주세요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc2-19",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "Why did the writer send the message?",
+     "choices": [
+      "To cancel the meeting.",
+      "To ask for a ride.",
+      "To order new slides.",
+      "To explain a delay."
+     ],
+     "answer": 3,
+     "hint": "첫 문장에 이유가 나와요.",
+     "explanation": "my train is running about thirty minutes late = 늦는다고 알리려는 문자예요. 회의를 취소하는 게 아니라 먼저 시작해 달라고 했어요.",
+     "passage": {
+      "title": "문자: 동료 → 지호",
+      "picture": "💬",
+      "lines": [
+       {
+        "en": "Hi Jiho, my train is running about thirty minutes late.",
+        "ko": "안녕 지호, 내 기차가 30분쯤 늦어지고 있어요."
+       },
+       {
+        "en": "Could you start the meeting without me?",
+        "ko": "나 없이 회의를 시작해 줄 수 있어요?"
+       },
+       {
+        "en": "The slides are in the shared folder on my computer.",
+        "ko": "발표 자료는 내 컴퓨터의 공유 폴더에 있어요."
+       },
+       {
+        "en": "I will join you as soon as I arrive.",
+        "ko": "도착하자마자 같이할게요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc2-20",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "Where are the slides?",
+     "choices": [
+      "On the train.",
+      "On Jiho's desk.",
+      "In a shared folder.",
+      "In the writer's bag."
+     ],
+     "answer": 2,
+     "hint": "slides가 나오는 문장을 보세요.",
+     "explanation": "The slides are in the shared folder on my computer. 공유 폴더에 있어요.",
+     "passage": {
+      "title": "문자: 동료 → 지호",
+      "picture": "💬",
+      "lines": [
+       {
+        "en": "Hi Jiho, my train is running about thirty minutes late.",
+        "ko": "안녕 지호, 내 기차가 30분쯤 늦어지고 있어요."
+       },
+       {
+        "en": "Could you start the meeting without me?",
+        "ko": "나 없이 회의를 시작해 줄 수 있어요?"
+       },
+       {
+        "en": "The slides are in the shared folder on my computer.",
+        "ko": "발표 자료는 내 컴퓨터의 공유 폴더에 있어요."
+       },
+       {
+        "en": "I will join you as soon as I arrive.",
+        "ko": "도착하자마자 같이할게요."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mockc3",
+   "title": "도전 모의고사 3회",
+   "hard": true,
+   "questions": [
+    {
+     "id": "mockc3-01",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "The tables are being cleaned.",
+     "translation": "테이블을 닦고 있어요.",
+     "choices": [
+      "🍽️ 테이블 위에 차려진 음식",
+      "🧽 테이블을 닦고 있는 모습",
+      "🪑 테이블 위에 올려진 의자",
+      "🚪 문을 여는 직원"
+     ],
+     "answer": 1,
+     "hint": "are being cleaned = 지금 닦이는 중",
+     "explanation": "핵심: are being cleaned = 지금 닦고 있는 중. tables만 듣고 음식이나 의자를 고르면 함정!"
+    },
+    {
+     "id": "mockc3-02",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "A man is typing on a keyboard.",
+     "translation": "한 남자가 키보드를 치고 있어요.",
+     "choices": [
+      "📞 전화를 거는 남자",
+      "🖨️ 종이를 복사하는 남자",
+      "📦 상자를 여는 남자",
+      "⌨️ 키보드를 치는 남자"
+     ],
+     "answer": 3,
+     "hint": "typing = 타자를 치는 중",
+     "explanation": "핵심: typing on a keyboard = 키보드를 치는 중"
+    },
+    {
+     "id": "mockc3-03",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "Some boxes have been loaded onto a truck.",
+     "translation": "상자 몇 개가 트럭에 실려 있어요.",
+     "choices": [
+      "🚚 트럭에 실린 상자들",
+      "🛻 트럭을 고치는 사람",
+      "🧍 상자를 버리는 사람",
+      "🅿️ 텅 빈 주차장"
+     ],
+     "answer": 0,
+     "hint": "have been loaded = 실려 있다 (이미 그렇게 된 상태)",
+     "explanation": "핵심: loaded onto a truck = 트럭에 실려 있는"
+    },
+    {
+     "id": "mockc3-04",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "Passengers are getting on a bus.",
+     "translation": "승객들이 버스에 타고 있어요.",
+     "choices": [
+      "🚕 택시에서 내리는 사람",
+      "🚶 길을 걷는 사람들",
+      "🚌 버스에 타는 사람들",
+      "✈️ 하늘을 나는 비행기"
+     ],
+     "answer": 2,
+     "hint": "getting on = 타는 중",
+     "explanation": "핵심: getting on a bus = 버스에 타는 중. 내리는 건 getting off예요."
+    },
+    {
+     "id": "mockc3-05",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "What time does the workshop begin?",
+     "translation": "워크숍은 몇 시에 시작해요?",
+     "choices": [
+      "In the main hall.",
+      "At nine thirty.",
+      "It was very useful."
+     ],
+     "answer": 1,
+     "hint": "What time = 몇 시. 시간을 골라요.",
+     "explanation": "What time에는 시간(9시 30분)으로 대답해요.",
+     "respond": true
+    },
+    {
+     "id": "mockc3-06",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Who will pick up the client at the airport?",
+     "translation": "누가 공항에서 고객을 데려와요?",
+     "choices": [
+      "By taxi.",
+      "Late this afternoon.",
+      "Mr. Kim offered to do it."
+     ],
+     "answer": 2,
+     "hint": "Who = 누구. 사람을 골라요.",
+     "explanation": "Who에는 사람(김 씨가 하겠다고 했어요)으로 대답해요. airport를 듣고 By taxi를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc3-07",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Could you help me move this desk?",
+     "translation": "이 책상 옮기는 것 좀 도와줄래요?",
+     "choices": [
+      "Sure, where should it go?",
+      "It is a new desk.",
+      "I moved last year."
+     ],
+     "answer": 0,
+     "hint": "Could you ~? = ~해 줄래요? (부탁)",
+     "explanation": "부탁에는 \"그럼요, 어디로 옮길까요?\"가 자연스러워요. move를 듣고 I moved를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc3-08",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Is the training on Monday or Tuesday?",
+     "translation": "교육이 월요일이에요, 화요일이에요?",
+     "choices": [
+      "Yes, it is.",
+      "I trained very hard.",
+      "It will be on Tuesday."
+     ],
+     "answer": 2,
+     "hint": "A or B 질문에는 둘 중 하나를 골라 대답해요.",
+     "explanation": "A or B 질문에는 Yes/No로 대답하지 않아요. \"화요일이에요\"가 알맞아요.",
+     "respond": true
+    },
+    {
+     "id": "mockc3-09",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "How much does the ticket cost?",
+     "translation": "표가 얼마예요?",
+     "choices": [
+      "Fifteen dollars.",
+      "Two hours long.",
+      "At the front desk."
+     ],
+     "answer": 0,
+     "hint": "How much = 얼마. 가격을 골라요.",
+     "explanation": "How much에는 가격(15달러)으로 대답해요.",
+     "respond": true
+    },
+    {
+     "id": "mockc3-10",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Why is the office so quiet today?",
+     "translation": "오늘 사무실이 왜 이렇게 조용해요?",
+     "choices": [
+      "Please turn it down.",
+      "Most people are on vacation.",
+      "Since this morning."
+     ],
+     "answer": 1,
+     "hint": "Why = 왜. 이유를 골라요.",
+     "explanation": "Why에는 이유(대부분 휴가 중이라서)로 대답해요. quiet(조용한)을 듣고 turn it down(소리 줄이기)을 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc3-11",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Mr. Choi has worked here ___ 2019.",
+     "translation": "최 씨는 2019년부터 여기서 일했어요.",
+     "choices": [
+      "for",
+      "since",
+      "during",
+      "at"
+     ],
+     "answer": 1,
+     "hint": "2019는 시작한 때예요. \"~부터 (지금까지)\"",
+     "explanation": "has worked here since 2019. 시작한 때 앞에는 since! for는 기간(for five years) 앞에 써요."
+    },
+    {
+     "id": "mockc3-12",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The instructions were explained very ___.",
+     "translation": "설명서 내용이 아주 분명하게 설명됐어요.",
+     "choices": [
+      "clear",
+      "clearly",
+      "clearer",
+      "clearness"
+     ],
+     "answer": 1,
+     "hint": "explained(설명됐다)를 꾸며요.",
+     "explanation": "were explained very clearly. 동사를 꾸미는 부사 clearly!"
+    },
+    {
+     "id": "mockc3-13",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "If you ___ any questions, please call me.",
+     "translation": "질문이 있으면 저에게 전화 주세요.",
+     "choices": [
+      "have",
+      "has",
+      "having",
+      "to have"
+     ],
+     "answer": 0,
+     "hint": "주어는 you예요. If 뒤에는 주어 + 동사가 와요.",
+     "explanation": "If you have any questions ~. you 뒤에는 have! has는 he, she 뒤에 써요."
+    },
+    {
+     "id": "mockc3-14",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The hotel ___ we stayed was near the beach.",
+     "translation": "우리가 묵었던 호텔은 해변 근처였어요.",
+     "choices": [
+      "where",
+      "which",
+      "who",
+      "what"
+     ],
+     "answer": 0,
+     "hint": "\"우리가 묵었던 (곳)\" = 장소를 이어 줘요. 빈칸 뒤 we stayed 는 문장이 다 갖춰져 있어요.",
+     "explanation": "The hotel where we stayed ~. 장소 + 완전한 문장 = where. which를 쓰려면 in which가 돼야 해요."
+    },
+    {
+     "id": "mockc3-15",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Ms. Lee is responsible ___ training new employees.",
+     "translation": "이 씨는 신입 직원 교육을 맡고 있어요.",
+     "choices": [
+      "to",
+      "of",
+      "for",
+      "with"
+     ],
+     "answer": 2,
+     "hint": "be responsible ___ = ~을 책임지다 (짝꿍 표현)",
+     "explanation": "be responsible for ~ = ~을 맡다, 책임지다. 짝꿍처럼 외워요!"
+    },
+    {
+     "id": "mockc3-16",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Both the manager ___ her assistant attended the meeting.",
+     "translation": "매니저와 비서 둘 다 회의에 참석했어요.",
+     "choices": [
+      "or",
+      "nor",
+      "but",
+      "and"
+     ],
+     "answer": 3,
+     "hint": "Both A ___ B = A와 B 둘 다",
+     "explanation": "Both A and B = A와 B 둘 다. Both는 and와 짝꿍이에요."
+    },
+    {
+     "id": "mockc3-17",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What did the customer buy?",
+     "choices": [
+      "Office chairs.",
+      "Printers.",
+      "Some paper.",
+      "A desk."
+     ],
+     "answer": 1,
+     "hint": "Your ~ will be shipped 문장을 보세요.",
+     "explanation": "Your two printers will be shipped tomorrow. 프린터를 샀어요.",
+     "passage": {
+      "title": "이메일: 주문 안내",
+      "picture": "📦",
+      "lines": [
+       {
+        "en": "Thank you for your order from Bright Office Supplies.",
+        "ko": "브라이트 사무용품에서 주문해 주셔서 고마워요."
+       },
+       {
+        "en": "Your two printers will be shipped tomorrow.",
+        "ko": "주문하신 프린터 두 대는 내일 보내 드려요."
+       },
+       {
+        "en": "Delivery usually takes three to five days.",
+        "ko": "배송은 보통 3~5일 걸려요."
+       },
+       {
+        "en": "If an item is damaged, please contact us within seven days for a full refund.",
+        "ko": "물건이 망가져 있으면 7일 안에 연락 주세요. 전액 환불해 드려요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc3-18",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What should the customer do if an item is damaged?",
+     "choices": [
+      "Return it to a store.",
+      "Wait five days.",
+      "Send a photo by mail.",
+      "Contact the company within a week."
+     ],
+     "answer": 3,
+     "hint": "damaged가 나오는 문장을 보세요. seven days = a week",
+     "explanation": "please contact us within seven days. 7일 = 일주일(a week) 안에 연락하면 돼요. 글과 다른 말(a week)로 바꿔 쓴 보기가 정답인 경우가 많아요!",
+     "passage": {
+      "title": "이메일: 주문 안내",
+      "picture": "📦",
+      "lines": [
+       {
+        "en": "Thank you for your order from Bright Office Supplies.",
+        "ko": "브라이트 사무용품에서 주문해 주셔서 고마워요."
+       },
+       {
+        "en": "Your two printers will be shipped tomorrow.",
+        "ko": "주문하신 프린터 두 대는 내일 보내 드려요."
+       },
+       {
+        "en": "Delivery usually takes three to five days.",
+        "ko": "배송은 보통 3~5일 걸려요."
+       },
+       {
+        "en": "If an item is damaged, please contact us within seven days for a full refund.",
+        "ko": "물건이 망가져 있으면 7일 안에 연락 주세요. 전액 환불해 드려요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc3-19",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What is mentioned about the class?",
+     "choices": [
+      "It costs twenty dollars.",
+      "It is for experienced photographers.",
+      "It has a limited number of seats.",
+      "It is held every Saturday."
+     ],
+     "answer": 2,
+     "hint": "Only twenty people ~ 문장을 보세요.",
+     "explanation": "Only twenty people can join = 자리가 정해져 있어요(limited). twenty는 가격이 아니라 사람 수! 수업은 무료(free)예요.",
+     "passage": {
+      "title": "공지: 도서관 사진 수업",
+      "picture": "📷",
+      "lines": [
+       {
+        "en": "The city library will hold a free photography class this Saturday.",
+        "ko": "시립 도서관에서 이번 토요일에 무료 사진 수업을 열어요."
+       },
+       {
+        "en": "The class is for beginners and will last two hours.",
+        "ko": "수업은 초보자를 위한 것이고 두 시간 동안 해요."
+       },
+       {
+        "en": "Only twenty people can join the class.",
+        "ko": "스무 명만 수업에 참여할 수 있어요."
+       },
+       {
+        "en": "Please sign up at the front desk.",
+        "ko": "안내 데스크에서 신청해 주세요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc3-20",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "How can people join the class?",
+     "choices": [
+      "By calling the library.",
+      "By sending an email.",
+      "By signing up at the front desk.",
+      "By visiting the website."
+     ],
+     "answer": 2,
+     "hint": "Please ~ 문장을 보세요.",
+     "explanation": "Please sign up at the front desk. 안내 데스크에서 신청해요.",
+     "passage": {
+      "title": "공지: 도서관 사진 수업",
+      "picture": "📷",
+      "lines": [
+       {
+        "en": "The city library will hold a free photography class this Saturday.",
+        "ko": "시립 도서관에서 이번 토요일에 무료 사진 수업을 열어요."
+       },
+       {
+        "en": "The class is for beginners and will last two hours.",
+        "ko": "수업은 초보자를 위한 것이고 두 시간 동안 해요."
+       },
+       {
+        "en": "Only twenty people can join the class.",
+        "ko": "스무 명만 수업에 참여할 수 있어요."
+       },
+       {
+        "en": "Please sign up at the front desk.",
+        "ko": "안내 데스크에서 신청해 주세요."
+       }
+      ]
+     }
+    }
+   ]
   }
  ]
 }
