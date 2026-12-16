@@ -5,6 +5,7 @@ Mina
 Monday
 Saturday
 Sunday
+Sundays
 Mr
 Ms
 Kim

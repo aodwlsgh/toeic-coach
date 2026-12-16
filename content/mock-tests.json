@@ -1317,6 +1317,457 @@
      }
     }
    ]
+  },
+  {
+   "id": "mockc1",
+   "title": "도전 모의고사 1회",
+   "hard": true,
+   "questions": [
+    {
+     "id": "mockc1-01",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "The documents have been stacked on a shelf.",
+     "translation": "서류들이 선반 위에 쌓여 있어요.",
+     "choices": [
+      "📚 선반 위에 쌓인 서류",
+      "🗑️ 바닥에 버려진 종이",
+      "🖨️ 프린터에 종이를 넣는 사람",
+      "📦 상자를 나르는 사람"
+     ],
+     "answer": 0,
+     "hint": "have been stacked = 쌓여 있다 (이미 그렇게 된 상태)",
+     "explanation": "핵심: have been stacked on a shelf = 선반 위에 쌓여 있다"
+    },
+    {
+     "id": "mockc1-02",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "A woman is adjusting a microphone.",
+     "translation": "한 여자가 마이크를 조절하고 있어요.",
+     "choices": [
+      "🎸 기타를 치는 여자",
+      "🎤 마이크를 만지는 여자",
+      "📞 전화를 받는 여자",
+      "💻 노트북을 닫는 여자"
+     ],
+     "answer": 1,
+     "hint": "adjusting = 조절하는 중",
+     "explanation": "핵심: adjusting a microphone = 마이크를 조절하는 중"
+    },
+    {
+     "id": "mockc1-03",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "A man is reaching for a box on a shelf.",
+     "translation": "한 남자가 선반 위 상자로 손을 뻗고 있어요.",
+     "choices": [
+      "🚚 트럭을 운전하는 남자",
+      "🧹 바닥을 쓰는 남자",
+      "🙋 선반 위 상자로 손을 뻗는 남자",
+      "📦 상자를 테이프로 붙이는 남자"
+     ],
+     "answer": 2,
+     "hint": "reaching for = ~로 손을 뻗는 중",
+     "explanation": "핵심: reaching for a box = 상자로 손을 뻗는 중"
+    },
+    {
+     "id": "mockc1-04",
+     "part": "p1",
+     "type": "listen",
+     "level": 3,
+     "prompt": "듣고 알맞은 그림을 골라 보세요. (Part 1 사진 묘사)",
+     "audio": "Some cars are parked along the street.",
+     "translation": "차 몇 대가 길을 따라 세워져 있어요.",
+     "choices": [
+      "🚶 길을 건너는 사람들",
+      "🚌 버스를 기다리는 사람들",
+      "🚲 자전거를 타는 사람",
+      "🚗 길가에 줄지어 세워진 차"
+     ],
+     "answer": 3,
+     "hint": "are parked = 세워져 있다",
+     "explanation": "핵심: parked along the street = 길을 따라 세워져 있는"
+    },
+    {
+     "id": "mockc1-05",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "When will the new manager start?",
+     "translation": "새 매니저는 언제 일을 시작해요?",
+     "choices": [
+      "At the main office.",
+      "Probably next Monday.",
+      "Yes, he is new."
+     ],
+     "answer": 1,
+     "hint": "When = 언제. 때를 골라요.",
+     "explanation": "When에는 때(next Monday = 다음 주 월요일)로 대답해요. \"Yes\"로 시작하는 대답은 함정이에요.",
+     "respond": true
+    },
+    {
+     "id": "mockc1-06",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Why was the meeting canceled?",
+     "translation": "회의가 왜 취소됐어요?",
+     "choices": [
+      "The manager is sick.",
+      "In room 3.",
+      "This afternoon."
+     ],
+     "answer": 0,
+     "hint": "Why = 왜. 이유를 골라요.",
+     "explanation": "Why에는 이유(매니저가 아파서)로 대답해요.",
+     "respond": true
+    },
+    {
+     "id": "mockc1-07",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Would you like me to send the file now?",
+     "translation": "지금 파일을 보내 드릴까요?",
+     "choices": [
+      "It is a large room.",
+      "I sent it to him yesterday.",
+      "Yes, that would be great."
+     ],
+     "answer": 2,
+     "hint": "Would you like me to ~? = 제가 ~해 드릴까요?",
+     "explanation": "도와주겠다는 말에는 \"네, 그러면 좋겠어요(Yes, that would be great)\"가 자연스러워요.",
+     "respond": true
+    },
+    {
+     "id": "mockc1-08",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Who is in charge of the event?",
+     "translation": "행사 담당자가 누구예요?",
+     "choices": [
+      "It costs ten dollars.",
+      "Ms. Lee from sales.",
+      "Next Friday evening."
+     ],
+     "answer": 1,
+     "hint": "Who = 누구. 사람을 골라요.",
+     "explanation": "Who에는 사람(영업팀 이 씨)으로 대답해요. in charge of = ~ 담당인",
+     "respond": true
+    },
+    {
+     "id": "mockc1-09",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Isn't the store open on Sundays?",
+     "translation": "그 가게 일요일에 열지 않나요?",
+     "choices": [
+      "I bought some shoes.",
+      "It is near the station.",
+      "Only in the afternoon."
+     ],
+     "answer": 2,
+     "hint": "열어요? 안 열어요? 에 맞는 대답을 골라요.",
+     "explanation": "\"오후에만 열어요(Only in the afternoon)\"가 알맞아요. 질문에 나온 store를 듣고 shoes를 고르면 함정!",
+     "respond": true
+    },
+    {
+     "id": "mockc1-10",
+     "part": "p2",
+     "type": "listen",
+     "level": 3,
+     "prompt": "질문을 듣고 알맞은 대답을 골라 보세요. (Part 2 질문-응답)",
+     "audio": "Should we take a taxi or the subway?",
+     "translation": "택시 탈까요, 지하철 탈까요?",
+     "choices": [
+      "The subway is faster.",
+      "Yes, we should.",
+      "It was a long trip."
+     ],
+     "answer": 0,
+     "hint": "A or B 질문에는 둘 중 하나를 골라 대답해요.",
+     "explanation": "A or B 질문에는 Yes/No로 대답하지 않아요. \"지하철이 더 빨라요\"가 알맞아요.",
+     "respond": true
+    },
+    {
+     "id": "mockc1-11",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "The new software allows us to work more ___.",
+     "translation": "새 소프트웨어 덕분에 우리는 더 효율적으로 일할 수 있어요.",
+     "choices": [
+      "efficient",
+      "efficiently",
+      "efficiency",
+      "efficiencies"
+     ],
+     "answer": 1,
+     "hint": "work(일하다)를 꾸며요.",
+     "explanation": "work more efficiently. 동사를 꾸미는 부사 efficiently!"
+    },
+    {
+     "id": "mockc1-12",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Applicants ___ have experience in sales are preferred.",
+     "translation": "영업 경험이 있는 지원자를 우대해요.",
+     "choices": [
+      "who",
+      "which",
+      "whose",
+      "what"
+     ],
+     "answer": 0,
+     "hint": "Applicants(지원자)는 사람이에요.",
+     "explanation": "Applicants who have experience ~. 사람 뒤에는 who!"
+    },
+    {
+     "id": "mockc1-13",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "___ the bad weather, the flight left on time.",
+     "translation": "날씨가 나빴는데도 비행기는 제시간에 떠났어요.",
+     "choices": [
+      "Although",
+      "Despite",
+      "Because",
+      "Unless"
+     ],
+     "answer": 1,
+     "hint": "빈칸 뒤에 the bad weather(명사)만 있어요. 뜻은 \"~인데도\".",
+     "explanation": "Despite the bad weather ~. 명사 + \"~인데도\" = despite"
+    },
+    {
+     "id": "mockc1-14",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "Please let us know ___ you can attend the workshop.",
+     "translation": "워크숍에 참석할 수 있는지 알려 주세요.",
+     "choices": [
+      "whether",
+      "what",
+      "which",
+      "who"
+     ],
+     "answer": 0,
+     "hint": "\"참석할 수 있는지\" = ~인지 아닌지",
+     "explanation": "let us know whether ~ = ~인지 알려 주세요"
+    },
+    {
+     "id": "mockc1-15",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "If the report ___ by noon, we will send it to the client.",
+     "translation": "보고서가 정오까지 완성되면 고객에게 보낼 거예요.",
+     "choices": [
+      "finishes",
+      "is finished",
+      "will finish",
+      "finishing"
+     ],
+     "answer": 1,
+     "hint": "보고서는 스스로 끝내지 않아요. 그리고 If 쪽에는 will을 쓰지 않아요.",
+     "explanation": "If the report is finished by noon ~. \"완성되다\" = is finished (If 쪽은 지금 모양)"
+    },
+    {
+     "id": "mockc1-16",
+     "part": "p5",
+     "type": "blank",
+     "level": 3,
+     "prompt": "빈칸에 알맞은 말을 골라 보세요. (Part 5 문법·어휘)",
+     "sentence": "We look forward to ___ with you again.",
+     "translation": "다시 함께 일하길 기대해요.",
+     "choices": [
+      "work",
+      "worked",
+      "working",
+      "works"
+     ],
+     "answer": 2,
+     "hint": "look forward to 뒤에는 -ing!",
+     "explanation": "We look forward to working with you again. look forward to + -ing"
+    },
+    {
+     "id": "mockc1-17",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What is the purpose of the email?",
+     "choices": [
+      "To announce elevator repairs.",
+      "To invite staff to a party.",
+      "To ask for new equipment.",
+      "To change office hours."
+     ],
+     "answer": 0,
+     "hint": "첫 문장에 목적이 나와요.",
+     "explanation": "the elevators ~ will be repaired = 엘리베이터 수리를 알리려는 이메일이에요.",
+     "passage": {
+      "title": "이메일: 시설팀 → 전 직원",
+      "picture": "📧",
+      "lines": [
+       {
+        "en": "Dear all, the elevators in our office building will be repaired this Thursday.",
+        "ko": "모두에게, 우리 사무실 건물의 엘리베이터를 이번 목요일에 수리해요."
+       },
+       {
+        "en": "The work will start at nine in the morning and is expected to finish by three in the afternoon.",
+        "ko": "작업은 오전 9시에 시작해서 오후 3시까지 끝날 예정이에요."
+       },
+       {
+        "en": "During this time, please use the stairs.",
+        "ko": "그동안 계단을 이용해 주세요."
+       },
+       {
+        "en": "We are sorry for any inconvenience.",
+        "ko": "불편을 드려 죄송해요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc1-18",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "What are employees asked to do on Thursday?",
+     "choices": [
+      "Leave work early.",
+      "Use the stairs.",
+      "Work from home.",
+      "Call the repair company."
+     ],
+     "answer": 1,
+     "hint": "please ~ 문장을 보세요.",
+     "explanation": "During this time, please use the stairs. 수리하는 동안 계단을 쓰라고 했어요.",
+     "passage": {
+      "title": "이메일: 시설팀 → 전 직원",
+      "picture": "📧",
+      "lines": [
+       {
+        "en": "Dear all, the elevators in our office building will be repaired this Thursday.",
+        "ko": "모두에게, 우리 사무실 건물의 엘리베이터를 이번 목요일에 수리해요."
+       },
+       {
+        "en": "The work will start at nine in the morning and is expected to finish by three in the afternoon.",
+        "ko": "작업은 오전 9시에 시작해서 오후 3시까지 끝날 예정이에요."
+       },
+       {
+        "en": "During this time, please use the stairs.",
+        "ko": "그동안 계단을 이용해 주세요."
+       },
+       {
+        "en": "We are sorry for any inconvenience.",
+        "ko": "불편을 드려 죄송해요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc1-19",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "How long does the sale last?",
+     "choices": [
+      "One day.",
+      "Five days.",
+      "One week.",
+      "One month."
+     ],
+     "answer": 2,
+     "hint": "May 1 to May 7 = 며칠일까요?",
+     "explanation": "5월 1일부터 7일까지 = 7일 = 일주일(One week)이에요. fifth(5주년)를 보고 Five days를 고르면 함정!",
+     "passage": {
+      "title": "공지: 카페 5주년 할인",
+      "picture": "☕",
+      "lines": [
+       {
+        "en": "Sunny Day Cafe is celebrating its fifth anniversary.",
+        "ko": "써니 데이 카페가 5주년을 맞았어요."
+       },
+       {
+        "en": "From May 1 to May 7, all drinks are 20 percent off.",
+        "ko": "5월 1일부터 7일까지 모든 음료가 20% 할인돼요."
+       },
+       {
+        "en": "Customers who bring their own cups will also receive a free cookie.",
+        "ko": "자기 컵을 가져오는 손님은 쿠키도 무료로 받아요."
+       },
+       {
+        "en": "This offer is not available for online orders.",
+        "ko": "이 혜택은 온라인 주문에는 적용되지 않아요."
+       }
+      ]
+     }
+    },
+    {
+     "id": "mockc1-20",
+     "part": "p7",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 답을 골라 보세요. (Part 7 독해)",
+     "question": "How can a customer get a free cookie?",
+     "choices": [
+      "By ordering online.",
+      "By bringing a cup.",
+      "By buying five drinks.",
+      "By visiting on May 1."
+     ],
+     "answer": 1,
+     "hint": "free cookie가 나오는 문장을 보세요.",
+     "explanation": "Customers who bring their own cups ~ free cookie. 자기 컵을 가져오면 쿠키를 받아요.",
+     "passage": {
+      "title": "공지: 카페 5주년 할인",
+      "picture": "☕",
+      "lines": [
+       {
+        "en": "Sunny Day Cafe is celebrating its fifth anniversary.",
+        "ko": "써니 데이 카페가 5주년을 맞았어요."
+       },
+       {
+        "en": "From May 1 to May 7, all drinks are 20 percent off.",
+        "ko": "5월 1일부터 7일까지 모든 음료가 20% 할인돼요."
+       },
+       {
+        "en": "Customers who bring their own cups will also receive a free cookie.",
+        "ko": "자기 컵을 가져오는 손님은 쿠키도 무료로 받아요."
+       },
+       {
+        "en": "This offer is not available for online orders.",
+        "ko": "이 혜택은 온라인 주문에는 적용되지 않아요."
+       }
+      ]
+     }
+    }
+   ]
   }
  ]
 }

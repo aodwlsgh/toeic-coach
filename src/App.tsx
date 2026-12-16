@@ -49,6 +49,7 @@ import { buyItem, currentLook, shellBalance, toggleEquip } from './game/shop'
 import { CoachCharacterContext, DalkongLookContext } from './components/dalkong-look'
 import { characterOf, coachSay, type Character } from './game/character'
 import { stageSummaries } from './game/stats'
+import { curriculumFor, goalOf, mockTestsFor, type Goal } from './game/goal'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
 import StatusBar from './components/StatusBar'
@@ -355,7 +356,13 @@ export default function App() {
   }, [completed, save.history, save.bookmarks])
   const pool = useMemo(() => questionPool(completed, started, placed), [completed, started, placed])
   const questSize = Math.min(pool.length, 15)
-  const stages = useMemo(() => stageSummaries(curriculum, completed), [completed])
+  // 목표(600 / 900)에 맞는 학습 지도: 900이면 고급 단계까지
+  const goal = goalOf(save)
+  const plan = useMemo(() => curriculumFor(curriculum, goal), [goal])
+  const planLessons = useMemo(() => new Set(plan.stages.flatMap((s) => s.units.flatMap((u) => u.lessons))), [plan])
+  const goalMocks = useMemo(() => mockTestsFor(mockTests, goal), [goal])
+  const hardMocks = useMemo(() => new Set(mockTests.filter((t) => t.hard).map((t) => t.id)), [])
+  const stages = useMemo(() => stageSummaries(plan, completed), [plan, completed])
   const today = dayKey(now)
   // 일반 문제 기록 (단어장 퀴즈 기록 빼고)
   const qHistory = useMemo(() => questionHistory(save.history), [save.history])
@@ -391,8 +398,8 @@ export default function App() {
   )
   // 다음 레슨: 건너뛴 레슨은 빼고, 아직 안 끝낸 열린 레슨 중 맨 앞
   const nextLesson =
-    lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id) && !placed.has(l.id)) ??
-    lessonsInOrder.find((l) => unlocked.has(l.id) && !completed.has(l.id)) ??
+    lessonsInOrder.find((l) => planLessons.has(l.id) && unlocked.has(l.id) && !completed.has(l.id) && !placed.has(l.id)) ??
+    lessonsInOrder.find((l) => planLessons.has(l.id) && unlocked.has(l.id) && !completed.has(l.id)) ??
     null
   // 홈 로드맵에서 단계·유닛을 누르면: 학습 탭을 그 단계로 열고 그 자리로 옮긴다
   const openStageMap = (stage: string, lesson: string | null = null) => {
@@ -412,6 +419,10 @@ export default function App() {
     if (voice) settings.voice = voice
     else delete settings.voice
     commit({ ...cur, settings })
+  }
+  const chooseGoal = (g: Goal) => {
+    const cur = saveRef.current
+    commit({ ...cur, settings: { ...cur.settings, goal: g } })
   }
   const chooseCharacter = (c: Character) => {
     const cur = saveRef.current
@@ -479,7 +490,7 @@ export default function App() {
   const startPlacement = () => play('placement', () => buildPlacementTest(placementUnits), undefined, { noRetry: true })
   const startMock = () => {
     unlockSpeech()
-    const test = nextMockTest(mockTests, saveRef.current)
+    const test = nextMockTest(mockTestsFor(mockTests, goalOf(saveRef.current)), saveRef.current)
     play('mock', () => test.questions, test.id, { noRetry: true })
   }
 
@@ -610,7 +621,7 @@ export default function App() {
                 openStage={learnJump?.stage}
                 focusLesson={learnJump?.lesson}
                 save={save}
-                curriculum={curriculum}
+                curriculum={plan}
                 lessons={lessonsInOrder}
                 unlocked={unlocked}
                 placed={placed}
@@ -669,8 +680,8 @@ export default function App() {
                   <MockCard
                     paused={save.bookmarks.mock ? { answered: save.bookmarks.mock.answeredCount, total: save.bookmarks.mock.total } : null}
                     results={mockResults(save)}
-                    bandOf={(r) => bandFor(r.correct, r.total).label}
-                    nextTitle={nextMockTest(mockTests, save).title}
+                    bandOf={(r) => bandFor(r.correct, r.total, hardMocks.has(r.id)).label}
+                    nextTitle={nextMockTest(goalMocks, save).title}
                     onStart={startMock}
                   />
                 }
@@ -701,6 +712,7 @@ export default function App() {
                 sync={sync}
                 onToggleLeague={toggleLeague}
                 onChooseCharacter={chooseCharacter}
+                onChooseGoal={chooseGoal}
               />}
           </main>
           <TabBar tab={screen.tab} onChange={goHome} badges={{ review: dueCount, my: needsBackup(save, now) ? 1 : 0 }} />

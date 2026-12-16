@@ -1,0 +1,270 @@
+{
+  "id": "s6-part",
+  "title": "-ing일까 -ed일까: exciting? excited?",
+  "intro": "감정 단어와 \"~하는 / ~된\" 꾸밈말은 토익 단골이에요. -ing와 -ed를 구별해 봐요.",
+  "cards": [
+    {
+      "title": "감정 단어: 만드는 쪽? 느끼는 쪽?",
+      "picture": "🎢",
+      "body": [
+        "물건이나 일이 그런 기분을 \"만들면\" -ing: The game was exciting. (게임이 신나게 했어요)",
+        "사람이 그 기분을 \"느끼면\" -ed: We were excited. (우리가 신났어요)"
+      ],
+      "table": {
+        "head": [
+          "-ing (그렇게 만드는)",
+          "-ed (그렇게 느끼는)"
+        ],
+        "rows": [
+          [
+            "exciting (신나는)",
+            "excited (신난)"
+          ],
+          [
+            "interesting (흥미로운)",
+            "interested (관심 있는)"
+          ],
+          [
+            "boring (지루한)",
+            "bored (지루해하는)"
+          ],
+          [
+            "surprising (놀라운)",
+            "surprised (놀란)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "꾸밈말: 스스로 하나? 당하나?",
+      "picture": "📎",
+      "body": [
+        "스스로 \"~하는\" 중이면 -ing: the people waiting outside (밖에서 기다리는 사람들)",
+        "\"~된\" 것이면 -ed: the attached file (첨부된 파일)"
+      ],
+      "examples": [
+        {
+          "en": "The man waiting outside is my boss.",
+          "ko": "밖에서 기다리는 남자가 내 상사예요.",
+          "marks": [
+            {
+              "word": "man",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "Please read the attached file.",
+          "ko": "첨부된 파일을 읽어 주세요.",
+          "marks": [
+            {
+              "word": "attached",
+              "tag": "adj"
+            },
+            {
+              "word": "file",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "헷갈릴 때 꿀팁",
+      "picture": "💡",
+      "body": [
+        "사람 + was/were + 감정 단어 → 대부분 -ed",
+        "물건·일 + was/were + 감정 단어 → 대부분 -ing"
+      ],
+      "tip": "사람이 느끼면 -ed, 물건·일이 그렇게 만들면 -ing!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-part-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "bored",
+      "choices": [
+        "지루해하는",
+        "지루하게 하는",
+        "바쁜"
+      ],
+      "answer": 0,
+      "hint": "-ed는 사람이 그 기분을 \"느끼는\" 거예요.",
+      "explanation": "bored = 지루해하는. boring = 지루하게 하는(지루한)"
+    },
+    {
+      "id": "s6-part-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The movie was very ___.",
+      "translation": "영화가 아주 재미있었어요.",
+      "choices": [
+        "interesting",
+        "interested"
+      ],
+      "answer": 0,
+      "hint": "영화가 재미를 \"만들어요\".",
+      "explanation": "The movie was very interesting. 물건·일이 그렇게 만들면 -ing!"
+    },
+    {
+      "id": "s6-part-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I am ___ in music.",
+      "translation": "나는 음악에 관심이 있어요.",
+      "choices": [
+        "interesting",
+        "interested"
+      ],
+      "answer": 1,
+      "hint": "내가 관심을 \"느껴요\".",
+      "explanation": "I am interested in music. 사람이 느끼면 -ed! interested in = ~에 관심 있는"
+    },
+    {
+      "id": "s6-part-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The news was ___.",
+      "translation": "그 소식은 놀라웠어요.",
+      "choices": [
+        "surprising",
+        "surprised"
+      ],
+      "answer": 0,
+      "hint": "소식이 놀라게 \"만들어요\".",
+      "explanation": "The news was surprising. 일이 그렇게 만들면 -ing!"
+    },
+    {
+      "id": "s6-part-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The students were ___ during the long class.",
+      "translation": "학생들은 긴 수업 동안 지루해했어요.",
+      "choices": [
+        "boring",
+        "bored"
+      ],
+      "answer": 1,
+      "hint": "학생들(사람)이 지루함을 느껴요.",
+      "explanation": "The students were bored during the long class. 사람이 느끼면 -ed!"
+    },
+    {
+      "id": "s6-part-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please read the ___ file.",
+      "translation": "첨부된 파일을 읽어 주세요.",
+      "choices": [
+        "attach",
+        "attaching",
+        "attached"
+      ],
+      "answer": 2,
+      "hint": "파일은 \"첨부된\" 거예요.",
+      "explanation": "Please read the attached file. \"~된\" 것은 -ed!"
+    },
+    {
+      "id": "s6-part-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "We were excited about the trip.",
+      "translation": "우리는 여행 때문에 신났어요.",
+      "choices": [
+        "We were excited about the trip.",
+        "We were excited about the test."
+      ],
+      "answer": 0,
+      "hint": "\"트립\"이었나요, \"테스트\"였나요?",
+      "explanation": "We were excited about the trip. trip = 여행"
+    },
+    {
+      "id": "s6-part-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 게임은 정말 신났어요.",
+      "words": [
+        "The",
+        "game",
+        "was",
+        "really",
+        "exciting"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → was → really → 어떤",
+      "explanation": "The game was really exciting. 게임이 신나게 만들어서 -ing!"
+    },
+    {
+      "id": "s6-part-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The man ___ by the door is our new manager.",
+      "translation": "문 옆에 서 있는 남자가 우리 새 매니저예요.",
+      "choices": [
+        "stand",
+        "standing",
+        "stood"
+      ],
+      "answer": 1,
+      "hint": "남자가 스스로 \"서 있는\" 중이에요.",
+      "explanation": "The man standing by the door is our new manager. 스스로 하는 중이면 -ing!"
+    },
+    {
+      "id": "s6-part-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All newly ___ employees must attend the meeting.",
+      "translation": "새로 뽑힌 직원은 모두 회의에 참석해야 해요.",
+      "choices": [
+        "hire",
+        "hiring",
+        "hired"
+      ],
+      "answer": 2,
+      "hint": "직원은 \"뽑힌\" 사람이에요.",
+      "explanation": "All newly hired employees must attend the meeting. \"~된\" 사람이면 -ed!"
+    },
+    {
+      "id": "s6-part-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Customers were ___ with the fast service.",
+      "translation": "손님들은 빠른 서비스에 만족했어요.",
+      "choices": [
+        "satisfying",
+        "satisfied",
+        "satisfy"
+      ],
+      "answer": 1,
+      "hint": "손님(사람)이 만족을 느껴요.",
+      "explanation": "Customers were satisfied with the fast service. be satisfied with = ~에 만족하다"
+    },
+    {
+      "id": "s6-part-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"그 강의는 헷갈렸어요.\"",
+      "choices": [
+        "The lecture was confusing.",
+        "The lecture was confused.",
+        "The lecture was confuse."
+      ],
+      "answer": 0,
+      "hint": "강의가 헷갈리게 \"만들어요\".",
+      "explanation": "The lecture was confusing. 일이 그렇게 만들면 -ing!"
+    }
+  ]
+}

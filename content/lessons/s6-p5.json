@@ -1,0 +1,223 @@
+{
+  "id": "s6-p5",
+  "title": "6단계 정리: Part 5 실전 도전",
+  "intro": "6단계에서 배운 것을 섞어서 진짜 토익처럼 풀어 봐요. 보기는 4개예요!",
+  "cards": [
+    {
+      "title": "Part 5 푸는 순서",
+      "picture": "🔍",
+      "body": [
+        "1) 보기를 먼저 봐요. careful, carefully처럼 모양만 다르면 \"자리 문제\"예요.",
+        "2) 자리 문제는 빈칸 앞뒤 두세 단어만 봐도 답이 보여요.",
+        "3) 보기의 뜻이 서로 다르면 그때 문장 전체를 읽어요."
+      ],
+      "tip": "모르는 문제는 오래 붙잡지 말고 넘어가요. 시간 관리도 실력이에요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-p5-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The new manager speaks very ___.",
+      "translation": "새 매니저는 아주 분명하게 말해요.",
+      "choices": [
+        "clear",
+        "clearly",
+        "clearer",
+        "clearest"
+      ],
+      "answer": 1,
+      "hint": "speaks(말하다)를 꾸며요.",
+      "explanation": "The new manager speaks very clearly. 동작을 꾸미는 부사!"
+    },
+    {
+      "id": "s6-p5-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I was ___ by the news.",
+      "translation": "나는 그 소식에 놀랐어요.",
+      "choices": [
+        "surprise",
+        "surprising",
+        "surprised",
+        "surprises"
+      ],
+      "answer": 2,
+      "hint": "내가(사람) 놀람을 느꼈어요.",
+      "explanation": "I was surprised by the news. 사람이 느끼면 -ed!"
+    },
+    {
+      "id": "s6-p5-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is the woman ___ won the prize.",
+      "translation": "이분이 상을 받은 여자예요.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 0,
+      "hint": "woman(여자)은 사람이에요.",
+      "explanation": "This is the woman who won the prize. 사람 뒤에는 who!"
+    },
+    {
+      "id": "s6-p5-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We stayed inside ___ the heavy rain.",
+      "translation": "폭우 때문에 우리는 안에 있었어요.",
+      "choices": [
+        "because",
+        "because of",
+        "although",
+        "while"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the heavy rain(명사)만 있어요.",
+      "explanation": "We stayed inside because of the heavy rain. 명사 + \"~ 때문에\" = because of"
+    },
+    {
+      "id": "s6-p5-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please remain seated ___ the flight.",
+      "translation": "비행 중에는 자리에 앉아 계세요.",
+      "choices": [
+        "while",
+        "during",
+        "although",
+        "because"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the flight(명사)만 있어요. 뜻은 \"~ 동안\".",
+      "explanation": "Please remain seated during the flight. 명사 + \"~ 동안\" = during"
+    },
+    {
+      "id": "s6-p5-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She is interested in ___ abroad.",
+      "translation": "그녀는 해외에서 일하는 데 관심이 있어요.",
+      "choices": [
+        "work",
+        "to work",
+        "working",
+        "worked"
+      ],
+      "answer": 2,
+      "hint": "in은 전치사예요.",
+      "explanation": "She is interested in working abroad. 전치사 뒤에는 -ing!"
+    },
+    {
+      "id": "s6-p5-007",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Can you ask ___ the shop is open today?",
+      "translation": "오늘 가게가 여는지 물어봐 줄래요?",
+      "choices": [
+        "that",
+        "what",
+        "whether",
+        "which"
+      ],
+      "answer": 2,
+      "hint": "ask(묻다) + \"여는지\"",
+      "explanation": "Can you ask whether the shop is open today? ask + whether = ~인지 묻다"
+    },
+    {
+      "id": "s6-p5-008",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please read the ___ schedule.",
+      "translation": "수정된 일정을 읽어 주세요.",
+      "choices": [
+        "revise",
+        "revising",
+        "revised",
+        "revises"
+      ],
+      "answer": 2,
+      "hint": "일정은 \"수정된\" 거예요.",
+      "explanation": "Please read the revised schedule. \"~된\" 것이면 -ed!"
+    },
+    {
+      "id": "s6-p5-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If I ___ more time, I would learn Japanese.",
+      "translation": "시간이 더 있다면 일본어를 배울 텐데.",
+      "choices": [
+        "have",
+        "had",
+        "will have",
+        "having"
+      ],
+      "answer": 1,
+      "hint": "뒤쪽에 would가 있어요. 상상이에요.",
+      "explanation": "If I had more time, I would learn Japanese. 상상 → had + would"
+    },
+    {
+      "id": "s6-p5-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "All employees must finish ___ the form by Friday.",
+      "translation": "모든 직원은 금요일까지 양식 작성을 끝내야 해요.",
+      "choices": [
+        "complete",
+        "to complete",
+        "completing",
+        "completed"
+      ],
+      "answer": 2,
+      "hint": "finish 뒤에는 -ing!",
+      "explanation": "All employees must finish completing the form by Friday. finish -ing!"
+    },
+    {
+      "id": "s6-p5-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ the price was high, many people bought the phone.",
+      "translation": "가격이 비쌌는데도 많은 사람이 그 폰을 샀어요.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because of",
+        "During"
+      ],
+      "answer": 0,
+      "hint": "빈칸 뒤에 the price was high(문장)가 있어요. 뜻은 \"~인데도\".",
+      "explanation": "Although the price was high, many people bought the phone. 문장 + \"~인데도\" = although"
+    },
+    {
+      "id": "s6-p5-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Mr. Park, ___ office is on the third floor, will meet you.",
+      "translation": "사무실이 3층에 있는 박 씨가 당신을 만날 거예요.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 2,
+      "hint": "빈칸 뒤에 office(사무실)가 바로 와요. \"박 씨의 사무실\"",
+      "explanation": "Mr. Park, whose office is on the third floor, will meet you. whose + 명사!"
+    }
+  ]
+}

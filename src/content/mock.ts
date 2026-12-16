@@ -4,7 +4,8 @@ import type { Lesson, Question } from './types.ts'
 /** p1 사진 묘사(듣고 그림 고르기) / p2 질문-응답 / p5 문법·어휘 빈칸 / p7 독해 */
 export type MockPart = 'p1' | 'p2' | 'p5' | 'p7'
 export type MockQuestion = Question & { part: MockPart }
-export type MockTest = { id: string; title: string; questions: MockQuestion[] }
+/** hard: 토익 800~900 목표용 도전 모의고사 (점수 눈금이 다르다) */
+export type MockTest = { id: string; title: string; hard?: boolean; questions: MockQuestion[] }
 export type MockTests = { tests: MockTest[] }
 
 export const LISTENING_PARTS: MockPart[] = ['p1', 'p2']

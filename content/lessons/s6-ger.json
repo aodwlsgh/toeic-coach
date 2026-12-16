@@ -1,0 +1,277 @@
+{
+  "id": "s6-ger",
+  "title": "동사 뒤 모양: to buy? buying?",
+  "intro": "동사에 따라 뒤에 \"to + 동사\"가 오기도 하고 \"-ing\"가 오기도 해요. 짝꿍 동사를 외워 봐요.",
+  "cards": [
+    {
+      "title": "앞으로 할 일 느낌 → to",
+      "picture": "🎯",
+      "body": [
+        "want to (~하고 싶다), plan to (~할 계획이다), decide to (~하기로 하다), hope to (~하길 바라다)",
+        "아직 안 한 일, 앞으로 할 일과 잘 어울려요."
+      ],
+      "examples": [
+        {
+          "en": "I want to buy a new phone.",
+          "ko": "나는 새 폰을 사고 싶어요.",
+          "marks": [
+            {
+              "word": "want",
+              "tag": "verb"
+            },
+            {
+              "word": "buy",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "하는 일·하던 일 느낌 → -ing",
+      "picture": "🔁",
+      "body": [
+        "enjoy -ing (~를 즐기다), finish -ing (~를 끝내다), avoid -ing (~를 피하다), consider -ing (~를 고려하다)"
+      ],
+      "table": {
+        "head": [
+          "to + 동사",
+          "동사 + -ing"
+        ],
+        "rows": [
+          [
+            "want to (~하고 싶다)",
+            "enjoy -ing (~하는 걸 즐기다)"
+          ],
+          [
+            "plan to (~할 계획이다)",
+            "finish -ing (~하는 걸 끝내다)"
+          ],
+          [
+            "decide to (~하기로 하다)",
+            "avoid -ing (~하는 걸 피하다)"
+          ],
+          [
+            "hope to (~하길 바라다)",
+            "consider -ing (~하는 걸 고려하다)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "전치사 뒤는 언제나 -ing",
+      "picture": "💡",
+      "body": [
+        "Thank you for coming. (와 줘서 고마워요)",
+        "I look forward to meeting you. (만나길 기대해요) ← to 뒤인데도 -ing! 통째로 외워요."
+      ],
+      "examples": [
+        {
+          "en": "I'm interested in learning English.",
+          "ko": "나는 영어 배우는 데 관심이 있어요.",
+          "marks": [
+            {
+              "word": "learning",
+              "tag": "verb"
+            }
+          ]
+        }
+      ],
+      "tip": "for, in, about 같은 전치사 뒤에는 -ing! look forward to 뒤도 -ing!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-ger-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I want ___ a new phone.",
+      "translation": "나는 새 폰을 사고 싶어요.",
+      "choices": [
+        "to buy",
+        "buying"
+      ],
+      "answer": 0,
+      "hint": "want 뒤에는 to + 동사!",
+      "explanation": "I want to buy a new phone. want to = ~하고 싶다"
+    },
+    {
+      "id": "s6-ger-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "She enjoys ___ books.",
+      "translation": "그녀는 책 읽는 걸 즐겨요.",
+      "choices": [
+        "to read",
+        "reading"
+      ],
+      "answer": 1,
+      "hint": "enjoy 뒤에는 -ing!",
+      "explanation": "She enjoys reading books. enjoy -ing = ~하는 걸 즐기다"
+    },
+    {
+      "id": "s6-ger-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We finished ___ the room.",
+      "translation": "우리는 방 청소를 끝냈어요.",
+      "choices": [
+        "to clean",
+        "cleaning"
+      ],
+      "answer": 1,
+      "hint": "finish 뒤에는 -ing!",
+      "explanation": "We finished cleaning the room. finish -ing = ~하는 걸 끝내다"
+    },
+    {
+      "id": "s6-ger-004",
+      "type": "choice",
+      "level": 1,
+      "prompt": "알맞은 모양을 골라 보세요.",
+      "question": "decide(결정하다) 뒤에 오는 모양은?",
+      "choices": [
+        "to + 동사",
+        "동사 + -ing"
+      ],
+      "answer": 0,
+      "hint": "앞으로 할 일을 정하는 거예요.",
+      "explanation": "decide to = ~하기로 결정하다. 예) I decided to study English."
+    },
+    {
+      "id": "s6-ger-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Thank you for ___ me.",
+      "translation": "도와줘서 고마워요.",
+      "choices": [
+        "help",
+        "to help",
+        "helping"
+      ],
+      "answer": 2,
+      "hint": "for는 전치사예요.",
+      "explanation": "Thank you for helping me. 전치사 뒤에는 -ing!"
+    },
+    {
+      "id": "s6-ger-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "They plan ___ a new store next year.",
+      "translation": "그들은 내년에 새 가게를 열 계획이에요.",
+      "choices": [
+        "open",
+        "to open",
+        "opening"
+      ],
+      "answer": 1,
+      "hint": "plan 뒤에는 to + 동사!",
+      "explanation": "They plan to open a new store next year. plan to = ~할 계획이다"
+    },
+    {
+      "id": "s6-ger-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I look forward to meeting you.",
+      "translation": "만나길 기대하고 있어요.",
+      "choices": [
+        "I look forward to meeting you.",
+        "I look forward to seeing you."
+      ],
+      "answer": 0,
+      "hint": "\"미팅\"이었나요, \"씨잉\"이었나요?",
+      "explanation": "I look forward to meeting you. look forward to + -ing!"
+    },
+    {
+      "id": "s6-ger-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "나는 영어 배우는 데 관심이 있어요.",
+      "words": [
+        "I",
+        "am",
+        "interested",
+        "in",
+        "learning",
+        "English"
+      ],
+      "ending": ".",
+      "hint": "나는 → 관심 있다 → in → 배우는 것 → 영어",
+      "explanation": "I am interested in learning English. 전치사 in 뒤에는 -ing!"
+    },
+    {
+      "id": "s6-ger-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please avoid ___ your phone during the test.",
+      "translation": "시험 중에는 휴대폰 사용을 피해 주세요.",
+      "choices": [
+        "use",
+        "to use",
+        "using",
+        "used"
+      ],
+      "answer": 2,
+      "hint": "avoid 뒤에는 -ing!",
+      "explanation": "Please avoid using your phone during the test. avoid -ing = ~하는 걸 피하다"
+    },
+    {
+      "id": "s6-ger-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The company decided ___ more workers.",
+      "translation": "회사는 직원을 더 뽑기로 했어요.",
+      "choices": [
+        "hire",
+        "to hire",
+        "hiring",
+        "hired"
+      ],
+      "answer": 1,
+      "hint": "decide 뒤에는 to + 동사!",
+      "explanation": "The company decided to hire more workers. decide to = ~하기로 하다"
+    },
+    {
+      "id": "s6-ger-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We look forward to ___ from you.",
+      "translation": "당신의 연락을 기다릴게요.",
+      "choices": [
+        "hear",
+        "hearing",
+        "heard",
+        "hears"
+      ],
+      "answer": 1,
+      "hint": "look forward to 뒤에는 -ing!",
+      "explanation": "We look forward to hearing from you. 이메일 끝에 자주 쓰는 말이에요."
+    },
+    {
+      "id": "s6-ger-012",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Would you consider ___ the meeting to Friday?",
+      "translation": "회의를 금요일로 옮기는 걸 생각해 주시겠어요?",
+      "choices": [
+        "move",
+        "to move",
+        "moving",
+        "moved"
+      ],
+      "answer": 2,
+      "hint": "consider 뒤에는 -ing!",
+      "explanation": "Would you consider moving the meeting to Friday? consider -ing = ~하는 걸 고려하다"
+    }
+  ]
+}

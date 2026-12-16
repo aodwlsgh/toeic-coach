@@ -1,0 +1,283 @@
+{
+  "id": "s6-conj",
+  "title": "문장 잇기 ②: because? because of?",
+  "intro": "뜻은 같아도 뒤에 \"문장\"이 오는지 \"명사\"가 오는지에 따라 골라야 해요. 토익 Part 5 단골!",
+  "cards": [
+    {
+      "title": "뒤를 보면 골라져요",
+      "picture": "⚖️",
+      "body": [
+        "뒤에 주어 + 동사(문장)가 오면: because, although, while",
+        "뒤에 이름(명사)만 오면: because of, despite, during"
+      ],
+      "examples": [
+        {
+          "en": "We stayed home because it rained.",
+          "ko": "비가 와서 우리는 집에 있었어요.",
+          "marks": [
+            {
+              "word": "rained",
+              "tag": "verb"
+            }
+          ]
+        },
+        {
+          "en": "We stayed home because of the rain.",
+          "ko": "비 때문에 우리는 집에 있었어요.",
+          "marks": [
+            {
+              "word": "rain",
+              "tag": "noun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "짝꿍 표",
+      "picture": "📋",
+      "body": [
+        "뜻이 같은 짝꿍끼리 묶어서 외워요."
+      ],
+      "table": {
+        "head": [
+          "+ 문장 (주어 + 동사)",
+          "+ 명사"
+        ],
+        "rows": [
+          [
+            "because (~ 때문에)",
+            "because of (~ 때문에)"
+          ],
+          [
+            "although (~인데도)",
+            "despite (~인데도)"
+          ],
+          [
+            "while (~하는 동안)",
+            "during (~ 동안)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "despite와 during",
+      "picture": "☔",
+      "body": [
+        "Despite the rain, the event started on time. (비가 왔는데도 행사는 제시간에 시작했어요)",
+        "Please be quiet during the test. (시험 동안 조용히 해 주세요)"
+      ],
+      "examples": [
+        {
+          "en": "Although it was late, he kept working.",
+          "ko": "늦었는데도 그는 계속 일했어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "working",
+              "tag": "verb"
+            }
+          ]
+        }
+      ],
+      "tip": "빈칸 뒤에 주어 + 동사가 있으면 because / although / while, 명사만 있으면 because of / despite / during!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-conj-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "despite",
+      "choices": [
+        "~인데도, ~에도 불구하고",
+        "~ 때문에",
+        "~하는 동안"
+      ],
+      "answer": 0,
+      "hint": "although와 뜻이 같아요.",
+      "explanation": "despite = ~에도 불구하고. 뒤에 명사가 와요."
+    },
+    {
+      "id": "s6-conj-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The game was canceled ___ the rain.",
+      "translation": "비 때문에 경기가 취소됐어요.",
+      "choices": [
+        "because",
+        "because of"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the rain(명사)만 있어요.",
+      "explanation": "The game was canceled because of the rain. 명사 앞에는 because of!"
+    },
+    {
+      "id": "s6-conj-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I was late ___ the bus didn't come.",
+      "translation": "버스가 안 와서 늦었어요.",
+      "choices": [
+        "because",
+        "because of"
+      ],
+      "answer": 0,
+      "hint": "빈칸 뒤에 the bus didn't come(문장)이 있어요.",
+      "explanation": "I was late because the bus didn't come. 문장 앞에는 because!"
+    },
+    {
+      "id": "s6-conj-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I listened to music ___ the flight.",
+      "translation": "나는 비행하는 동안 음악을 들었어요.",
+      "choices": [
+        "while",
+        "during"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the flight(명사)만 있어요.",
+      "explanation": "I listened to music during the flight. 명사 앞에는 during!"
+    },
+    {
+      "id": "s6-conj-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ it was raining, we played soccer.",
+      "translation": "비가 오고 있었는데도 우리는 축구를 했어요.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because of"
+      ],
+      "answer": 0,
+      "hint": "빈칸 뒤에 it was raining(문장)이 있어요.",
+      "explanation": "Although it was raining, we played soccer. 문장 앞에는 although!"
+    },
+    {
+      "id": "s6-conj-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ the noise, he slept well.",
+      "translation": "시끄러웠는데도 그는 잘 잤어요.",
+      "choices": [
+        "Although",
+        "Despite",
+        "While"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the noise(명사)만 있어요.",
+      "explanation": "Despite the noise, he slept well. 명사 앞에는 despite!"
+    },
+    {
+      "id": "s6-conj-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "The meeting was delayed because of the storm.",
+      "translation": "폭풍 때문에 회의가 미뤄졌어요.",
+      "choices": [
+        "The meeting was delayed because of the storm.",
+        "The meeting was delayed because of the train."
+      ],
+      "answer": 0,
+      "hint": "\"스톰\"이었나요, \"트레인\"이었나요?",
+      "explanation": "The meeting was delayed because of the storm. storm = 폭풍"
+    },
+    {
+      "id": "s6-conj-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "비 때문에 우리는 집에 있었어요.",
+      "words": [
+        "We",
+        "stayed",
+        "home",
+        "because",
+        "of",
+        "the",
+        "rain"
+      ],
+      "ending": ".",
+      "hint": "우리는 → 집에 있었다 → because of → 비",
+      "explanation": "We stayed home because of the rain. 명사 앞에는 because of!"
+    },
+    {
+      "id": "s6-conj-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ the long delay, all passengers stayed calm.",
+      "translation": "오래 지연됐는데도 승객들은 모두 침착했어요.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because",
+        "While"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the long delay(명사)만 있어요. 뜻은 \"~인데도\".",
+      "explanation": "Despite the long delay, all passengers stayed calm. 명사 + \"~인데도\" = despite"
+    },
+    {
+      "id": "s6-conj-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please turn off your phone ___ the presentation.",
+      "translation": "발표하는 동안 휴대폰을 꺼 주세요.",
+      "choices": [
+        "while",
+        "during",
+        "although",
+        "because"
+      ],
+      "answer": 1,
+      "hint": "빈칸 뒤에 the presentation(명사)만 있어요. 뜻은 \"~ 동안\".",
+      "explanation": "Please turn off your phone during the presentation. 명사 + \"~ 동안\" = during"
+    },
+    {
+      "id": "s6-conj-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Sales went up ___ the new ad was popular.",
+      "translation": "새 광고가 인기를 끌어서 매출이 올랐어요.",
+      "choices": [
+        "because",
+        "because of",
+        "despite",
+        "during"
+      ],
+      "answer": 0,
+      "hint": "빈칸 뒤에 the new ad was popular(문장)가 있어요.",
+      "explanation": "Sales went up because the new ad was popular. 문장 + \"~ 때문에\" = because"
+    },
+    {
+      "id": "s6-conj-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"교통 체증 때문에 회의에 늦었어요.\"",
+      "choices": [
+        "I was late for the meeting because of the traffic.",
+        "I was late for the meeting because the traffic.",
+        "I was late for the meeting despite the traffic."
+      ],
+      "answer": 0,
+      "hint": "the traffic은 명사예요. 뜻은 \"~ 때문에\".",
+      "explanation": "I was late for the meeting because of the traffic. 명사 앞에는 because of!"
+    }
+  ]
+}

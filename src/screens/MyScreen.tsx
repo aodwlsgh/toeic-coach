@@ -1,4 +1,5 @@
 import MicTest from '../components/MicTest'
+import { GOAL_IDS, GOALS, goalOf, type Goal } from '../game/goal'
 import { useCoach } from '../components/dalkong-look'
 import { CHARACTER_IDS, CHARACTERS, type Character } from '../game/character'
 import Icon, { type IconName } from '../components/Icon'
@@ -28,6 +29,7 @@ type Props = {
   onToggleLeague: () => void
   /** 코치 캐릭터 고르기 (달콩이 / 쮸리) */
   onChooseCharacter: (c: Character) => void
+  onChooseGoal: (g: Goal) => void
   onBackedUp: (next: SaveData) => void
   onRestore: (data: SaveData) => void
   canUndoRestore: boolean
@@ -38,7 +40,8 @@ type Props = {
 }
 
 /** 마이: 내 기록 + 설정 + 앱 정보 */
-export default function MyScreen({ save, installed, onToggle, onChooseVoice, onToggleLeague, onChooseCharacter, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
+export default function MyScreen({ save, installed, onToggle, onChooseVoice, onToggleLeague, onChooseCharacter, onChooseGoal, onBackedUp, onRestore, canUndoRestore, onUndoRestore, onOpenShop, onReset, sync }: Props) {
+  const goal = goalOf(save)
   const coach = useCoach()
   const lv = levelInfo(save.xp)
   const firstTries = save.history.filter((r) => !r.retry)
@@ -64,6 +67,19 @@ export default function MyScreen({ save, installed, onToggle, onChooseVoice, onT
             <div className="xp-fill" style={{ width: `${(lv.current / lv.needed) * 100}%` }} />
           </div>
         </div>
+      </section>
+
+      <section className="setting-card goal-card" aria-label="목표 점수 고르기">
+        <h2>내 목표</h2>
+        <div className="goal-grid">
+          {GOAL_IDS.map((g) => (
+            <button key={g} type="button" className={`goal-option ${goal === g ? 'is-on' : ''}`} aria-pressed={goal === g} onClick={() => onChooseGoal(g)}>
+              <b>{GOALS[g].label}</b>
+              <small>{GOALS[g].desc}</small>
+            </button>
+          ))}
+        </div>
+        <p className="setting-help">800~900을 고르면 학습 지도에 6단계(고급 문법)가 생기고, 모의고사는 어려운 도전 회차부터 봐요. 언제든 바꿀 수 있어요.</p>
       </section>
 
       <section className="setting-card character-card" aria-label="코치 캐릭터 고르기">

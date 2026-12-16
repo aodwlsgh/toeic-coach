@@ -1,0 +1,292 @@
+{
+  "id": "s6-form",
+  "title": "품사 자리 찾기: careful? carefully?",
+  "intro": "토익 Part 5에서 가장 많이 나오는 문제예요. 빈칸 앞뒤만 보고 알맞은 모양을 골라 봐요!",
+  "cards": [
+    {
+      "title": "빈칸 앞뒤를 보면 답이 보여요",
+      "picture": "🧩",
+      "body": [
+        "이름(명사) 앞에서 꾸며 주는 자리에는 형용사(careful)가 와요.",
+        "동작(동사)을 꾸며 주는 자리에는 부사(carefully)가 와요. 부사는 끝이 ly인 경우가 많아요.",
+        "a, the, your 뒤에 오고 뒤에 이름이 없으면 명사 자리예요."
+      ],
+      "examples": [
+        {
+          "en": "She is a careful driver.",
+          "ko": "그녀는 조심스러운 운전자예요.",
+          "marks": [
+            {
+              "word": "careful",
+              "tag": "adj"
+            },
+            {
+              "word": "driver",
+              "tag": "noun"
+            }
+          ]
+        },
+        {
+          "en": "She drives carefully.",
+          "ko": "그녀는 조심해서 운전해요.",
+          "marks": [
+            {
+              "word": "drives",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "단어 가족 외우기",
+      "picture": "👨‍👩‍👧",
+      "body": [
+        "뜻은 같은 가족인데 모양에 따라 자리가 달라요.",
+        "보기에 같은 가족 단어가 나오면 \"자리 문제\"예요!",
+        "이름(명사) 모양도 있어요: success(성공), decision(결정), response(답장)"
+      ],
+      "table": {
+        "head": [
+          "형용사 (이름 꾸밈)",
+          "부사 (동작 꾸밈)"
+        ],
+        "rows": [
+          [
+            "careful (조심스러운)",
+            "carefully (조심해서)"
+          ],
+          [
+            "quick (빠른)",
+            "quickly (빠르게)"
+          ],
+          [
+            "successful (성공한)",
+            "successfully (성공적으로)"
+          ],
+          [
+            "clear (분명한)",
+            "clearly (분명하게)"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "be동사 뒤는 형용사",
+      "picture": "💡",
+      "body": [
+        "is, are, was 뒤에서 \"어떤 상태인지\" 말할 때는 형용사를 써요.",
+        "The plan is success(X) → The plan is successful(O)"
+      ],
+      "examples": [
+        {
+          "en": "The plan was successful.",
+          "ko": "그 계획은 성공적이었어요.",
+          "marks": [
+            {
+              "word": "was",
+              "tag": "be"
+            },
+            {
+              "word": "successful",
+              "tag": "adj"
+            }
+          ]
+        }
+      ],
+      "tip": "보기가 같은 가족이면: 명사 앞 → 형용사, 동사 꾸밈 → 부사, a/the 뒤 → 명사!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-form-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "quickly",
+      "choices": [
+        "빠르게",
+        "빠른",
+        "빠름"
+      ],
+      "answer": 0,
+      "hint": "ly로 끝나면 동작을 꾸미는 말(부사)이 많아요.",
+      "explanation": "quickly = 빠르게. quick(빠른)에 ly를 붙였어요."
+    },
+    {
+      "id": "s6-form-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "He is a ___ driver.",
+      "translation": "그는 조심스러운 운전자예요.",
+      "choices": [
+        "careful",
+        "carefully"
+      ],
+      "answer": 0,
+      "hint": "빈칸 뒤에 driver(이름)가 있어요.",
+      "explanation": "He is a careful driver. 이름(명사) 앞에는 형용사 careful!"
+    },
+    {
+      "id": "s6-form-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please drive ___.",
+      "translation": "조심해서 운전해 주세요.",
+      "choices": [
+        "careful",
+        "carefully"
+      ],
+      "answer": 1,
+      "hint": "drive(운전하다)를 꾸며요.",
+      "explanation": "Please drive carefully. 동작을 꾸밀 때는 부사 carefully!"
+    },
+    {
+      "id": "s6-form-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The project was a big ___.",
+      "translation": "그 프로젝트는 큰 성공이었어요.",
+      "choices": [
+        "success",
+        "successful"
+      ],
+      "answer": 0,
+      "hint": "a big 뒤에 이름(명사)이 와야 해요.",
+      "explanation": "The project was a big success. a big + 명사 success"
+    },
+    {
+      "id": "s6-form-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Our new product is very ___.",
+      "translation": "우리 신제품은 매우 성공적이에요.",
+      "choices": [
+        "success",
+        "successful",
+        "successfully"
+      ],
+      "answer": 1,
+      "hint": "is very 뒤에서 상태를 말해요.",
+      "explanation": "Our new product is very successful. be동사 뒤에는 형용사!"
+    },
+    {
+      "id": "s6-form-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The team finished the work ___.",
+      "translation": "팀은 일을 빠르게 끝냈어요.",
+      "choices": [
+        "quick",
+        "quickly",
+        "quickness"
+      ],
+      "answer": 1,
+      "hint": "finished(끝냈다)를 꾸며요.",
+      "explanation": "The team finished the work quickly. 동작을 꾸미는 부사 quickly!"
+    },
+    {
+      "id": "s6-form-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "She explained the plan clearly.",
+      "translation": "그녀는 계획을 분명하게 설명했어요.",
+      "choices": [
+        "She explained the plan clearly.",
+        "She explained the plan quickly."
+      ],
+      "answer": 0,
+      "hint": "\"클리얼리\"였나요, \"퀵클리\"였나요?",
+      "explanation": "She explained the plan clearly. clearly = 분명하게"
+    },
+    {
+      "id": "s6-form-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그 회의는 매우 중요해요.",
+      "words": [
+        "The",
+        "meeting",
+        "is",
+        "very",
+        "important"
+      ],
+      "ending": ".",
+      "hint": "무엇이 → is → very → 어떤",
+      "explanation": "The meeting is very important. be동사 뒤에 형용사 important!"
+    },
+    {
+      "id": "s6-form-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We need to make a ___ by Friday.",
+      "translation": "금요일까지 결정을 내려야 해요.",
+      "choices": [
+        "decide",
+        "decision",
+        "decided",
+        "decisive"
+      ],
+      "answer": 1,
+      "hint": "make a 뒤에 이름(명사)이 와야 해요.",
+      "explanation": "We need to make a decision by Friday. make a decision = 결정을 내리다"
+    },
+    {
+      "id": "s6-form-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Ms. Kim ___ checked the report.",
+      "translation": "김 씨는 보고서를 꼼꼼히 확인했어요.",
+      "choices": [
+        "careful",
+        "carefully",
+        "care",
+        "caring"
+      ],
+      "answer": 1,
+      "hint": "checked(확인했다)를 꾸며요.",
+      "explanation": "Ms. Kim carefully checked the report. 동사 앞에서 동작을 꾸미는 부사!"
+    },
+    {
+      "id": "s6-form-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Thank you for your quick ___.",
+      "translation": "빠른 답장 감사합니다.",
+      "choices": [
+        "respond",
+        "response",
+        "responsive",
+        "responsively"
+      ],
+      "answer": 1,
+      "hint": "your quick 뒤에 이름(명사)이 와요.",
+      "explanation": "Thank you for your quick response. response = 답장, 응답 (명사)"
+    },
+    {
+      "id": "s6-form-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"그 직원들은 아주 친절하게 도와줬어요.\"",
+      "choices": [
+        "The staff helped us very kindly.",
+        "The staff helped us very kind.",
+        "The staff helped us very kindness."
+      ],
+      "answer": 0,
+      "hint": "helped(도와줬다)를 꾸미는 말을 골라요.",
+      "explanation": "The staff helped us very kindly. 동작을 꾸밀 때는 부사 kindly!"
+    }
+  ]
+}

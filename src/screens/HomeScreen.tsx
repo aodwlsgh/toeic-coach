@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { GOALS, goalOf } from '../game/goal'
 import { useCoach } from '../components/dalkong-look'
 import Dalkong from '../components/Dalkong'
 import Icon, { type IconName } from '../components/Icon'
@@ -189,7 +190,7 @@ function Steps({ total, done }: { total: number; done: number }) {
   )
 }
 
-function RoadmapCard({ stages, nextLesson, onStartLesson, onOpenStage }: Props) {
+function RoadmapCard({ save, stages, nextLesson, onStartLesson, onOpenStage }: Props) {
   const current = stages.find((s) => s.state === 'current') ?? stages[stages.length - 1]
   // 고른 단계 (처음에는 지금 단계). 동그라미를 누르면 그 단계의 유닛들이 아래에 나온다
   const [selId, setSelId] = useState<string | null>(null)
@@ -209,7 +210,7 @@ function RoadmapCard({ stages, nextLesson, onStartLesson, onOpenStage }: Props) 
   return (
     <section className="roadmap-card">
       <div className="roadmap-head">
-        <h2>토익 600 로드맵</h2>
+        <h2>{GOALS[goalOf(save)].short} 로드맵</h2>
         {sel && (
           <button className="roadmap-all" onClick={() => onOpenStage(sel.id)}>
             {sel.step} 지도 <Icon name="chevron" size={0.85} />

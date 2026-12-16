@@ -3,6 +3,7 @@ import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import Dalkong from '../components/Dalkong'
 import type { Reward, SessionKind } from '../game/progress'
+import { bandSteps } from '../game/mock'
 
 type Props = {
   kind: SessionKind
@@ -26,14 +27,6 @@ const TITLES: Record<SessionKind, string> = {
   mock: '미니 모의고사 결과',
 }
 
-/** 점수대 눈금 (낮은 쪽부터) */
-const BAND_STEPS = [
-  { low: 0, label: '~300' },
-  { low: 300, label: '300' },
-  { low: 400, label: '400' },
-  { low: 500, label: '500' },
-  { low: 600, label: '600+' },
-]
 
 export default function ResultScreen({ kind, reward, correct, total, message, onHome }: Props) {
   const levelUp = reward.levelAfter > reward.levelBefore
@@ -85,8 +78,8 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
           <p className="mock-band-label">예상 점수대</p>
           <p className="mock-band-value">{band.label}</p>
           <ol className="mock-scale" aria-hidden="true">
-            {BAND_STEPS.map((s) => (
-              <li key={s.low} className={`${s.low === band.low ? 'is-here' : ''} ${s.low >= 600 ? 'is-goal' : ''}`}>
+            {bandSteps(band.hard).steps.map((s) => (
+              <li key={s.low} className={`${s.low === band.low ? 'is-here' : ''} ${s.low >= bandSteps(band.hard).goal ? 'is-goal' : ''}`}>
                 <span className="mock-scale-bar" />
                 <span className="mock-scale-text">{s.label}</span>
               </li>

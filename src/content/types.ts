@@ -134,6 +134,8 @@ export type Curriculum = {
   stages: {
     id: string
     title: string
+    /** 이 목표 점수를 고른 사람에게만 보이는 단계 (없으면 600 = 모두에게) */
+    goal?: number
     units: { id: string; title: string; lessons: string[] }[]
   }[]
 }

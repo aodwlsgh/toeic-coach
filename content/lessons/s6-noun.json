@@ -1,0 +1,272 @@
+{
+  "id": "s6-noun",
+  "title": "문장 덩어리: that / what / whether",
+  "intro": "\"~라는 것\", \"~하는 것\", \"~인지 아닌지\"처럼 문장을 하나의 덩어리로 묶는 말을 배워요.",
+  "cards": [
+    {
+      "title": "that = ~라는 것",
+      "picture": "📦",
+      "body": [
+        "I think that he is kind. (나는 그가 친절하다고 생각해요)",
+        "that 뒤에는 빠진 것 없는 완전한 문장이 와요."
+      ],
+      "examples": [
+        {
+          "en": "I think that he is kind.",
+          "ko": "나는 그가 친절하다고 생각해요.",
+          "marks": [
+            {
+              "word": "think",
+              "tag": "verb"
+            },
+            {
+              "word": "is",
+              "tag": "be"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "what = ~하는 것",
+      "picture": "🎁",
+      "body": [
+        "This is what I want. (이게 내가 원하는 거예요)",
+        "what 뒤 문장에는 \"무엇을\"이 빠져 있어요. (I want ___)"
+      ],
+      "examples": [
+        {
+          "en": "This is what I want.",
+          "ko": "이게 내가 원하는 거예요.",
+          "marks": [
+            {
+              "word": "want",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "whether = ~인지 아닌지",
+      "picture": "❓",
+      "body": [
+        "I don't know whether he will come. (그가 올지 안 올지 모르겠어요)",
+        "ask(묻다), check(확인하다), let me know(알려 주다)와 자주 함께 와요."
+      ],
+      "table": {
+        "head": [
+          "말",
+          "뜻 (뒤에 오는 문장)"
+        ],
+        "rows": [
+          [
+            "that",
+            "~라는 것 (빠진 것 없는 문장)"
+          ],
+          [
+            "what",
+            "~하는 것 (\"무엇을\"이 빠진 문장)"
+          ],
+          [
+            "whether",
+            "~인지 아닌지 (빠진 것 없는 문장)"
+          ]
+        ]
+      },
+      "tip": "\"무엇을\"이 빠졌으면 what, \"~인지\"라는 뜻이면 whether, 그 밖에는 that!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-noun-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "whether",
+      "choices": [
+        "~인지 아닌지",
+        "~ 때문에",
+        "~하는 동안"
+      ],
+      "answer": 0,
+      "hint": "if(~인지)와 비슷한 말이에요.",
+      "explanation": "whether = ~인지 아닌지"
+    },
+    {
+      "id": "s6-noun-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I think ___ he is kind.",
+      "translation": "나는 그가 친절하다고 생각해요.",
+      "choices": [
+        "that",
+        "what"
+      ],
+      "answer": 0,
+      "hint": "he is kind는 빠진 것 없는 문장이에요.",
+      "explanation": "I think that he is kind. 완전한 문장 앞에는 that!"
+    },
+    {
+      "id": "s6-noun-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is ___ I want.",
+      "translation": "이게 내가 원하는 거예요.",
+      "choices": [
+        "that",
+        "what"
+      ],
+      "answer": 1,
+      "hint": "I want 뒤에 \"무엇을\"이 빠져 있어요.",
+      "explanation": "This is what I want. what = ~하는 것"
+    },
+    {
+      "id": "s6-noun-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I don't know ___ she will come.",
+      "translation": "그녀가 올지 안 올지 모르겠어요.",
+      "choices": [
+        "whether",
+        "what"
+      ],
+      "answer": 0,
+      "hint": "\"올지 안 올지\" = ~인지 아닌지",
+      "explanation": "I don't know whether she will come. whether = ~인지 아닌지"
+    },
+    {
+      "id": "s6-noun-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Please tell me ___ you need.",
+      "translation": "필요한 걸 말해 주세요.",
+      "choices": [
+        "that",
+        "what",
+        "whether"
+      ],
+      "answer": 1,
+      "hint": "you need 뒤에 \"무엇을\"이 빠져 있어요.",
+      "explanation": "Please tell me what you need. what = ~하는 것"
+    },
+    {
+      "id": "s6-noun-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We are happy ___ you joined our team.",
+      "translation": "당신이 우리 팀에 와서 기뻐요.",
+      "choices": [
+        "that",
+        "what",
+        "whether"
+      ],
+      "answer": 0,
+      "hint": "you joined our team은 빠진 것 없는 문장이에요.",
+      "explanation": "We are happy that you joined our team. 완전한 문장 앞에는 that!"
+    },
+    {
+      "id": "s6-noun-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "I know that you are busy.",
+      "translation": "당신이 바쁘다는 거 알아요.",
+      "choices": [
+        "I know that you are busy.",
+        "I know that you are back."
+      ],
+      "answer": 0,
+      "hint": "\"비지\"였나요, \"백\"이었나요?",
+      "explanation": "I know that you are busy. busy = 바쁜"
+    },
+    {
+      "id": "s6-noun-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "그게 내가 말한 거예요.",
+      "words": [
+        "That",
+        "is",
+        "what",
+        "I",
+        "said"
+      ],
+      "ending": ".",
+      "hint": "그게 → is → what → 내가 말한",
+      "explanation": "That is what I said. what = ~하는 것"
+    },
+    {
+      "id": "s6-noun-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The manager asked ___ the report was ready.",
+      "translation": "매니저는 보고서가 준비됐는지 물었어요.",
+      "choices": [
+        "that",
+        "what",
+        "whether",
+        "because"
+      ],
+      "answer": 2,
+      "hint": "asked(물었다) + \"준비됐는지\"",
+      "explanation": "The manager asked whether the report was ready. ask + whether = ~인지 묻다"
+    },
+    {
+      "id": "s6-noun-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "___ we need now is more time.",
+      "translation": "지금 우리에게 필요한 건 더 많은 시간이에요.",
+      "choices": [
+        "That",
+        "What",
+        "Whether",
+        "Because"
+      ],
+      "answer": 1,
+      "hint": "we need 뒤에 \"무엇을\"이 빠져 있어요.",
+      "explanation": "What we need now is more time. What we need = 우리에게 필요한 것"
+    },
+    {
+      "id": "s6-noun-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "It is clear ___ the plan will work.",
+      "translation": "그 계획이 잘될 거라는 게 분명해요.",
+      "choices": [
+        "that",
+        "what",
+        "whether",
+        "which"
+      ],
+      "answer": 0,
+      "hint": "the plan will work는 빠진 것 없는 문장이고, 뜻은 \"~라는 것\".",
+      "explanation": "It is clear that the plan will work. It is clear that ~ = ~라는 게 분명하다"
+    },
+    {
+      "id": "s6-noun-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"그가 내일 올지 모르겠어요.\"",
+      "choices": [
+        "I don't know whether he will come tomorrow.",
+        "I don't know what he will come tomorrow.",
+        "I don't know whether will he come tomorrow."
+      ],
+      "answer": 0,
+      "hint": "whether 뒤에는 \"주어 + 동사\" 순서예요.",
+      "explanation": "I don't know whether he will come tomorrow. whether + he will come"
+    }
+  ]
+}

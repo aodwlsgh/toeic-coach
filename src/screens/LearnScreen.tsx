@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { GOALS, goalOf } from '../game/goal'
 import Icon from '../components/Icon'
 import LessonMap from '../components/LessonMap'
 import Dalkong from '../components/Dalkong'
@@ -177,7 +178,7 @@ export default function LearnScreen({ onStartPlacement, placementSize, curriculu
       {picking && (
         <div className="stage-sheet-back" onClick={() => setPicking(false)}>
           <div className="stage-sheet" role="dialog" aria-label="단계 고르기" onClick={(e) => e.stopPropagation()}>
-            <h2>토익 600 로드맵</h2>
+            <h2>{GOALS[goalOf(save)].short} 로드맵</h2>
             {curriculum.stages.map((s) => {
               const sIds = s.units.flatMap((u) => u.lessons)
               const sDone = sIds.filter((id) => save.lessons[id]).length

@@ -190,6 +190,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stage6",
+      "title": "6단계 고급 문법 (800+)",
+      "goal": 900,
+      "units": [
+        {
+          "id": "s6-u1",
+          "title": "자리와 모양 고르기",
+          "lessons": [
+            "s6-form",
+            "s6-part"
+          ]
+        },
+        {
+          "id": "s6-u2",
+          "title": "문장 잇기",
+          "lessons": [
+            "s6-rel",
+            "s6-conj",
+            "s6-noun"
+          ]
+        },
+        {
+          "id": "s6-u3",
+          "title": "동사 고급",
+          "lessons": [
+            "s6-ger",
+            "s6-if"
+          ]
+        },
+        {
+          "id": "s6-u4",
+          "title": "6단계 정리",
+          "lessons": [
+            "s6-p5"
+          ]
+        }
+      ]
     }
   ]
 }

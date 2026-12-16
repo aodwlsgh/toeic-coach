@@ -58,7 +58,7 @@ export const mockTests: MockTest[] = (mockJson as MockTests).tests
 export const finishContext: FinishContext = {
   stages: stageInfos,
   placement: { units: placementUnits, warmup: warmupLessons },
-  mock: { parts: mockParts(mockTests) },
+  mock: { parts: mockParts(mockTests), hard: mockTests.filter((t) => t.hard).map((t) => t.id) },
 }
 
 /** 레슨 id로 그 레슨 찾기 + 문제 id로 그 문제가 들어 있는 레슨 찾기 */

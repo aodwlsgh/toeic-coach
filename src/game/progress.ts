@@ -49,7 +49,7 @@ export type FinishContext = {
   stages?: StageInfo[]
   placement?: { units: PlacementUnit[]; warmup: string[] }
   /** 미니 모의고사: 문제 id → 파트 */
-  mock?: { parts: Record<string, MockPart> }
+  mock?: { parts: Record<string, MockPart>; hard?: string[] }
 }
 
 /** 미니 모의고사 결과 (결과 화면용) */
@@ -183,7 +183,7 @@ export function applyCompletion(
       ...none,
       bonusXp,
       streakEvents: events,
-      mock: { result, band: bandFor(result.correct, result.total), ...(previous ? { previous } : {}) },
+      mock: { result, band: bandFor(result.correct, result.total, ctx.mock?.hard?.includes(result.id) ?? false), ...(previous ? { previous } : {}) },
     }
   }
 

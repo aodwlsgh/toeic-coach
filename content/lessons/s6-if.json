@@ -1,0 +1,273 @@
+{
+  "id": "s6-if",
+  "title": "If 문장: 만약 ~라면",
+  "intro": "\"내일 비가 오면\"처럼 진짜 일어날 수 있는 일과, \"내가 너라면\"처럼 상상하는 일을 말해 봐요.",
+  "cards": [
+    {
+      "title": "진짜 일어날 수 있는 일",
+      "picture": "🌦️",
+      "body": [
+        "If it rains tomorrow, we will stay home. (내일 비가 오면 집에 있을 거예요)",
+        "If 쪽은 앞으로의 일이라도 지금 모양(rains)을 써요. If it will rain(X)"
+      ],
+      "examples": [
+        {
+          "en": "If it rains tomorrow, we will stay home.",
+          "ko": "내일 비가 오면 우리는 집에 있을 거예요.",
+          "marks": [
+            {
+              "word": "rains",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "상상하는 일 (사실이 아닌 일)",
+      "picture": "💭",
+      "body": [
+        "If I had a car, I would drive to work. (나에게 차가 있다면 차로 출근할 텐데) → 사실은 차가 없어요.",
+        "If 쪽은 지난 일 모양(had), 뒤쪽은 would + 동사예요.",
+        "상상 속에서는 I도 was 대신 were를 써요: If I were you (내가 너라면)"
+      ],
+      "table": {
+        "head": [
+          "If 쪽",
+          "뒤쪽"
+        ],
+        "rows": [
+          [
+            "진짜 일: 지금 모양 (rains, have)",
+            "will + 동사"
+          ],
+          [
+            "상상: 지난 일 모양 (had, were)",
+            "would + 동사"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "토익 이메일 단골 문장",
+      "picture": "✉️",
+      "body": [
+        "If you have any questions, please contact us. (궁금한 점이 있으면 연락 주세요)"
+      ],
+      "examples": [
+        {
+          "en": "If you have any questions, please contact us.",
+          "ko": "궁금한 점이 있으면 연락 주세요.",
+          "marks": [
+            {
+              "word": "have",
+              "tag": "verb"
+            },
+            {
+              "word": "questions",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "If 쪽에는 will을 쓰지 않아요! 상상이면 had / were + would."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-if-001",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If it ___ tomorrow, we will stay home.",
+      "translation": "내일 비가 오면 우리는 집에 있을 거예요.",
+      "choices": [
+        "rains",
+        "will rain"
+      ],
+      "answer": 0,
+      "hint": "If 쪽에는 will을 쓰지 않아요.",
+      "explanation": "If it rains tomorrow, we will stay home. If 쪽은 지금 모양!"
+    },
+    {
+      "id": "s6-if-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If you study hard, you ___ pass the test.",
+      "translation": "열심히 공부하면 시험에 붙을 거예요.",
+      "choices": [
+        "will",
+        "would"
+      ],
+      "answer": 0,
+      "hint": "진짜 일어날 수 있는 일이에요.",
+      "explanation": "If you study hard, you will pass the test. 진짜 일어날 수 있는 일 → will"
+    },
+    {
+      "id": "s6-if-003",
+      "type": "choice",
+      "level": 1,
+      "prompt": "뜻을 골라 보세요.",
+      "question": "If I were you",
+      "choices": [
+        "내가 너라면",
+        "내가 너였을 때",
+        "네가 나라면"
+      ],
+      "answer": 0,
+      "hint": "were는 상상할 때 써요.",
+      "explanation": "If I were you = 내가 너라면 (상상)"
+    },
+    {
+      "id": "s6-if-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If I ___ a car, I would drive to work.",
+      "translation": "나에게 차가 있다면 차로 출근할 텐데.",
+      "choices": [
+        "have",
+        "had"
+      ],
+      "answer": 1,
+      "hint": "뒤쪽에 would가 있어요. 상상하는 일이에요.",
+      "explanation": "If I had a car, I would drive to work. 상상 → had + would"
+    },
+    {
+      "id": "s6-if-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If I ___ you, I would take a rest.",
+      "translation": "내가 너라면 좀 쉴 거야.",
+      "choices": [
+        "am",
+        "were",
+        "be"
+      ],
+      "answer": 1,
+      "hint": "상상 속에서는 I도 were!",
+      "explanation": "If I were you, I would take a rest. If I were you = 내가 너라면"
+    },
+    {
+      "id": "s6-if-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If you have any questions, please ___ us.",
+      "translation": "궁금한 점이 있으면 연락 주세요.",
+      "choices": [
+        "contact",
+        "contacted",
+        "contacting"
+      ],
+      "answer": 0,
+      "hint": "please 뒤에는 동사 원래 모양!",
+      "explanation": "If you have any questions, please contact us. 토익 이메일 단골 문장이에요."
+    },
+    {
+      "id": "s6-if-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "If I had time, I would help you.",
+      "translation": "시간이 있다면 도와줄 텐데.",
+      "choices": [
+        "If I had time, I would help you.",
+        "If I have time, I will help you."
+      ],
+      "answer": 0,
+      "hint": "\"해드 … 우드\"였나요, \"해브 … 윌\"이었나요?",
+      "explanation": "If I had time, I would help you. 상상 → had + would"
+    },
+    {
+      "id": "s6-if-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "날씨가 맑으면 우리는 공원에 갈 거예요.",
+      "words": [
+        "We",
+        "will",
+        "go",
+        "to",
+        "the",
+        "park",
+        "if",
+        "it",
+        "is",
+        "sunny"
+      ],
+      "ending": ".",
+      "hint": "우리는 → 갈 거다 → 공원에 → if → 맑으면",
+      "explanation": "We will go to the park if it is sunny. if 쪽은 지금 모양(is)!"
+    },
+    {
+      "id": "s6-if-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If the package ___ late, we will call you.",
+      "translation": "소포가 늦게 도착하면 연락드릴게요.",
+      "choices": [
+        "arrive",
+        "arrives",
+        "will arrive",
+        "arrived"
+      ],
+      "answer": 1,
+      "hint": "If 쪽은 지금 모양. package는 하나예요.",
+      "explanation": "If the package arrives late, we will call you. If 쪽 + 하나 → arrives"
+    },
+    {
+      "id": "s6-if-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If we ___ more staff, we could open on Sundays.",
+      "translation": "직원이 더 있다면 일요일에도 문을 열 수 있을 텐데.",
+      "choices": [
+        "have",
+        "had",
+        "will have",
+        "has"
+      ],
+      "answer": 1,
+      "hint": "뒤쪽에 could(~할 수 있을 텐데)가 있어요. 상상이에요.",
+      "explanation": "If we had more staff, we could open on Sundays. 상상 → had"
+    },
+    {
+      "id": "s6-if-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "If I were the manager, I ___ change the schedule.",
+      "translation": "내가 매니저라면 일정을 바꿀 텐데.",
+      "choices": [
+        "will",
+        "would",
+        "am",
+        "did"
+      ],
+      "answer": 1,
+      "hint": "If I were = 상상이에요.",
+      "explanation": "If I were the manager, I would change the schedule. 상상 → would"
+    },
+    {
+      "id": "s6-if-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"서두르지 않으면 버스를 놓칠 거예요.\"",
+      "choices": [
+        "If you don't hurry, you will miss the bus.",
+        "If you won't hurry, you will miss the bus.",
+        "If you didn't hurry, you will miss the bus."
+      ],
+      "answer": 0,
+      "hint": "If 쪽에는 will을 쓰지 않아요. 진짜 일어날 수 있는 일이에요.",
+      "explanation": "If you don't hurry, you will miss the bus. If 쪽은 지금 모양!"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "s6-rel",
+  "title": "문장 잇기 ①: who / which / whose",
+  "intro": "\"부산에 사는 친구\", \"어제 산 가방\"처럼 이름 뒤에 설명을 붙이는 법을 배워요.",
+  "cards": [
+    {
+      "title": "두 문장을 하나로",
+      "picture": "🔗",
+      "body": [
+        "I have a friend. She lives in Busan. (친구가 있어요. 그 친구는 부산에 살아요.)",
+        "→ I have a friend who lives in Busan. 사람 뒤에 설명을 붙일 때는 who!"
+      ],
+      "examples": [
+        {
+          "en": "I have a friend who lives in Busan.",
+          "ko": "나는 부산에 사는 친구가 있어요.",
+          "marks": [
+            {
+              "word": "friend",
+              "tag": "noun"
+            },
+            {
+              "word": "lives",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "물건·일이면 which",
+      "picture": "📦",
+      "body": [
+        "물건이나 일 뒤에 설명을 붙일 때는 which를 써요.",
+        "that은 사람, 물건 둘 다 쓸 수 있어요."
+      ],
+      "table": {
+        "head": [
+          "앞에 오는 말",
+          "쓰는 말"
+        ],
+        "rows": [
+          [
+            "사람 (friend, manager)",
+            "who / that"
+          ],
+          [
+            "물건·일 (bag, report)",
+            "which / that"
+          ],
+          [
+            "\"그 사람의, 그것의\"",
+            "whose"
+          ]
+        ]
+      },
+      "examples": [
+        {
+          "en": "This is the bag which I bought yesterday.",
+          "ko": "이게 내가 어제 산 가방이에요.",
+          "marks": [
+            {
+              "word": "bag",
+              "tag": "noun"
+            },
+            {
+              "word": "bought",
+              "tag": "verb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "whose = 그 사람의",
+      "picture": "👩‍👦",
+      "body": [
+        "whose 뒤에는 이름(명사)이 바로 와요.",
+        "I met a woman whose son is a doctor. (아들이 의사인 여자를 만났어요)"
+      ],
+      "examples": [
+        {
+          "en": "I met a woman whose son is a doctor.",
+          "ko": "나는 아들이 의사인 여자를 만났어요.",
+          "marks": [
+            {
+              "word": "son",
+              "tag": "noun"
+            }
+          ]
+        }
+      ],
+      "tip": "빈칸 앞이 사람이면 who, 물건이면 which. 빈칸 뒤에 이름이 바로 오면 whose!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s6-rel-001",
+      "type": "choice",
+      "level": 1,
+      "prompt": "알맞은 말을 골라 보세요.",
+      "question": "\"부산에 사는 친구\"처럼 사람 뒤에 설명을 붙일 때 쓰는 말은?",
+      "choices": [
+        "who",
+        "which",
+        "where"
+      ],
+      "answer": 0,
+      "hint": "사람 = who",
+      "explanation": "사람 뒤에 설명을 붙일 때는 who!"
+    },
+    {
+      "id": "s6-rel-002",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I have a friend ___ lives in Busan.",
+      "translation": "나는 부산에 사는 친구가 있어요.",
+      "choices": [
+        "who",
+        "which"
+      ],
+      "answer": 0,
+      "hint": "friend(친구)는 사람이에요.",
+      "explanation": "I have a friend who lives in Busan. 사람 뒤에는 who!"
+    },
+    {
+      "id": "s6-rel-003",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "This is the bag ___ I bought yesterday.",
+      "translation": "이게 내가 어제 산 가방이에요.",
+      "choices": [
+        "who",
+        "which"
+      ],
+      "answer": 1,
+      "hint": "bag(가방)은 물건이에요.",
+      "explanation": "This is the bag which I bought yesterday. 물건 뒤에는 which!"
+    },
+    {
+      "id": "s6-rel-004",
+      "type": "blank",
+      "level": 1,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The man ___ called you is my boss.",
+      "translation": "너한테 전화한 남자는 내 상사야.",
+      "choices": [
+        "who",
+        "which"
+      ],
+      "answer": 0,
+      "hint": "man(남자)은 사람이에요.",
+      "explanation": "The man who called you is my boss. 사람 뒤에는 who!"
+    },
+    {
+      "id": "s6-rel-005",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We need a printer ___ works fast.",
+      "translation": "빨리 작동하는 프린터가 필요해요.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "answer": 1,
+      "hint": "printer(프린터)는 물건이에요.",
+      "explanation": "We need a printer which works fast. 물건 뒤에는 which!"
+    },
+    {
+      "id": "s6-rel-006",
+      "type": "blank",
+      "level": 2,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "I met a woman ___ son is a doctor.",
+      "translation": "나는 아들이 의사인 여자를 만났어요.",
+      "choices": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "answer": 2,
+      "hint": "빈칸 뒤에 son(아들)이 바로 와요. \"그 여자의 아들\"",
+      "explanation": "I met a woman whose son is a doctor. whose + 명사 = 그 사람의 ~"
+    },
+    {
+      "id": "s6-rel-007",
+      "type": "listen",
+      "level": 2,
+      "prompt": "잘 듣고, 들린 문장을 골라 보세요.",
+      "audio": "She is the teacher who helped me.",
+      "translation": "그분은 나를 도와준 선생님이에요.",
+      "choices": [
+        "She is the teacher who helped me.",
+        "She is the teacher who called me."
+      ],
+      "answer": 0,
+      "hint": "\"헬프트\"였나요, \"콜드\"였나요?",
+      "explanation": "She is the teacher who helped me. helped = 도와줬다"
+    },
+    {
+      "id": "s6-rel-008",
+      "type": "order",
+      "level": 2,
+      "prompt": "단어를 순서대로 눌러 문장을 만들어 보세요.",
+      "translation": "이게 내가 쓴 보고서예요.",
+      "words": [
+        "This",
+        "is",
+        "the",
+        "report",
+        "which",
+        "I",
+        "wrote"
+      ],
+      "ending": ".",
+      "hint": "이게 → 보고서 → which → 내가 쓴",
+      "explanation": "This is the report which I wrote. 물건 뒤에 which + 설명"
+    },
+    {
+      "id": "s6-rel-009",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "Employees ___ want to join the trip should sign up by Friday.",
+      "translation": "여행에 가고 싶은 직원은 금요일까지 신청해야 해요.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 0,
+      "hint": "Employees(직원들)는 사람이에요.",
+      "explanation": "Employees who want to join the trip should sign up by Friday. 사람 뒤에는 who!"
+    },
+    {
+      "id": "s6-rel-010",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "We work with a company ___ products are sold in Japan.",
+      "translation": "우리는 제품이 일본에서 팔리는 회사와 일해요.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 2,
+      "hint": "빈칸 뒤에 products(제품)가 바로 와요. \"그 회사의 제품\"",
+      "explanation": "We work with a company whose products are sold in Japan. whose + 명사!"
+    },
+    {
+      "id": "s6-rel-011",
+      "type": "blank",
+      "level": 3,
+      "prompt": "빈칸에 들어갈 말을 골라 보세요.",
+      "sentence": "The hotel ___ we stayed at was very clean.",
+      "translation": "우리가 묵은 호텔은 아주 깨끗했어요.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "answer": 1,
+      "hint": "hotel(호텔)은 장소·물건이에요.",
+      "explanation": "The hotel which we stayed at was very clean. 물건·장소 뒤에는 which!"
+    },
+    {
+      "id": "s6-rel-012",
+      "type": "choice",
+      "level": 3,
+      "prompt": "알맞은 문장을 골라 보세요.",
+      "question": "\"나는 영어를 가르치는 친구가 있어요.\"",
+      "choices": [
+        "I have a friend who teaches English.",
+        "I have a friend which teaches English.",
+        "I have a friend whose teaches English."
+      ],
+      "answer": 0,
+      "hint": "친구는 사람이에요.",
+      "explanation": "I have a friend who teaches English. 사람 뒤에는 who!"
+    }
+  ]
+}
