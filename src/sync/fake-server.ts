@@ -6,6 +6,7 @@ export function createFakeServer() {
   const tokens = new Map<string, string>() // token → user id
   const rows = new Map<string, Row>()
   let n = 0
+  const stats = { refreshCalls: 0 }
   const json = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
@@ -38,8 +39,12 @@ export function createFakeServer() {
         if (!u || u.password !== body.password) return json(400, { error_code: 'invalid_credentials' })
         return json(200, issue(u.id))
       }
+      // 진짜 창고처럼: 새로고침 열쇠는 한 번 쓰면 버려진다
+      stats.refreshCalls++
       const uid = tokens.get(body.refresh_token)
-      return uid ? json(200, issue(uid)) : json(400, { error_code: 'refresh_token_not_found' })
+      if (!uid) return json(400, { error_code: 'refresh_token_not_found' })
+      tokens.delete(body.refresh_token)
+      return json(200, issue(uid))
     }
     if (url.pathname === '/auth/v1/logout') return new Response(null, { status: 204 })
 
@@ -70,5 +75,5 @@ export function createFakeServer() {
     return json(404, {})
   }) as typeof fetch
 
-  return { fetch: fetchFn, rows, users }
+  return { fetch: fetchFn, rows, users, stats }
 }

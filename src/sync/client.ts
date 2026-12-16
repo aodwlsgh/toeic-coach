@@ -21,6 +21,8 @@ export type ClientOptions = {
   emailDomain: string
   fetch?: typeof fetch
   now?: () => number
+  /** 열쇠를 새로 받은 바로 그 순간 부른다 (곧바로 폰에 저장하려고) */
+  onSession?: (session: Session) => void
 }
 
 /** 사용자에게 보여 줄 수 있는 에러 (message는 한국어) */
@@ -123,7 +125,20 @@ export function createClient(opts: ClientOptions) {
     return toSession(body, loginId)
   }
 
-  async function refresh(session: Session): Promise<Session> {
+  // 열쇠 바꾸기는 한 번에 하나만. 같은 열쇠로 동시에 부탁이 오면 같은 결과를 나눠 쓴다
+  const inflight = new Map<string, Promise<Session>>()
+  // 이미 바꾼 열쇠: 옛 열쇠 → 새 열쇠 (옛 열쇠를 들고 있던 곳도 새 열쇠를 쓰게)
+  const rotated = new Map<string, Session>()
+
+  function refresh(session: Session): Promise<Session> {
+    const waiting = inflight.get(session.refreshToken)
+    if (waiting) return waiting
+    const job = refreshOnce(session).finally(() => inflight.delete(session.refreshToken))
+    inflight.set(session.refreshToken, job)
+    return job
+  }
+
+  async function refreshOnce(session: Session): Promise<Session> {
     const res = await call('/auth/v1/token?grant_type=refresh_token', {
       method: 'POST',
       body: JSON.stringify({ refresh_token: session.refreshToken }),
@@ -133,12 +148,18 @@ export function createClient(opts: ClientOptions) {
       throw new SyncError('auth', '로그인이 끝났어요. 다시 로그인해 주세요.')
     }
     if (!res.ok) throw new SyncError('server', `로그인을 이어 가지 못했어요. (${res.status})`)
-    return toSession(body, session.loginId)
+    const next = toSession(body, session.loginId)
+    rotated.set(session.refreshToken, next)
+    // 새 열쇠를 받자마자 저장: 이 뒤에 인터넷이 끊겨도 버려진 옛 열쇠만 남는 일이 없게
+    opts.onSession?.(next)
+    return next
   }
 
   /** 곧 만료되면 새로 받아 온다 */
   async function fresh(session: Session): Promise<Session> {
-    return session.expiresAt - 60 > now() / 1000 ? session : refresh(session)
+    let s = session
+    for (let k = 0; k < 20 && rotated.has(s.refreshToken); k++) s = rotated.get(s.refreshToken)!
+    return s.expiresAt - 60 > now() / 1000 ? s : refresh(s)
   }
 
   async function signOut(session: Session): Promise<void> {

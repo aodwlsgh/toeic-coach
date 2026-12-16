@@ -75,13 +75,9 @@ import WelcomeScreen from './screens/WelcomeScreen'
 import { ChoiceBox, RecoveryCodeBox } from './components/AccountPanel'
 
 import { BEFORE_RESTORE_KEY, createEmptySave, loadSave, MAX_HEARTS, migrate, writeSave, type SaveData } from './storage/save'
+import { isInstalled } from './platform'
 import './App.css'
 
-/** iPhone 홈 화면 아이콘으로 열렸는지 확인 */
-function isInstalled(): boolean {
-  const iosStandalone = (navigator as Navigator & { standalone?: boolean }).standalone === true
-  return iosStandalone || window.matchMedia('(display-mode: standalone)').matches
-}
 
 type Screen =
   | { name: 'home'; tab: Tab }

@@ -5048,3 +5048,58 @@ select {
 .road-unit.is-locked {
   opacity: 0.6;
 }
+
+/* ── 첫 화면: 어디서 열었는지 안내 (카카오톡 안 / Safari) ── */
+.open-guide {
+  border: 2px solid var(--accent-line);
+  border-radius: 18px;
+  background: var(--accent-soft);
+  padding: 16px 16px 14px;
+  color: var(--ink);
+  text-align: left;
+}
+.open-guide.is-warn {
+  border-color: var(--bad-line);
+  background: var(--bad-bg);
+}
+.open-guide h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.open-guide p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.open-guide ol {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 4px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.open-guide-buttons {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.open-guide-buttons .big-button {
+  max-width: none;
+  min-height: 54px;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.open-guide .open-guide-done {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.open-guide-url {
+  user-select: all;
+  -webkit-user-select: all;
+  word-break: break-all;
+  font-weight: 800;
+}

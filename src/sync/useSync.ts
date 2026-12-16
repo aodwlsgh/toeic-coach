@@ -3,7 +3,7 @@
 // - 맞추는 동안 기록이 또 바뀌면 그 변화도 잃지 않게 한 번 더 합친다
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { SaveData } from '../storage/save.ts'
-import { createClient, SyncError, type RemoteSave } from './client.ts'
+import { createClient, SyncError, type RemoteSave, type Session } from './client.ts'
 import { ID_EMAIL_DOMAIN, SUPABASE_KEY, SUPABASE_URL, syncConfigured } from './config.ts'
 import { mergeSaves } from './merge.ts'
 import { disableReminder } from './push.ts'
@@ -23,12 +23,12 @@ type Options = {
 
 const DEBOUNCE_MS = 3000
 
+// 창고에서 새 로그인 열쇠를 받았다는 소식을 전하는 작은 확성기
+const sessionNews = new EventTarget()
+const announceSession = (session: Session) => sessionNews.dispatchEvent(new CustomEvent('session', { detail: session }))
+
 export function useSync({ saveRef, save, apply, replace }: Options) {
   const configured = syncConfigured()
-  const client = useMemo(
-    () => (configured ? createClient({ url: SUPABASE_URL, key: SUPABASE_KEY, emailDomain: ID_EMAIL_DOMAIN }) : null),
-    [configured],
-  )
   const [state, setState] = useState<SyncState | null>(() => (configured ? loadSyncState(window.localStorage) : null))
   const stateRef = useRef(state)
   const [status, setStatus] = useState<SyncStatus>(state ? 'ok' : 'off')
@@ -46,6 +46,29 @@ export function useSync({ saveRef, save, apply, replace }: Options) {
     setState(next)
     writeSyncState(window.localStorage, next)
   }, [])
+
+  // 로그인 열쇠를 새로 받으면 그 자리에서 바로 저장한다.
+  // (예전 열쇠는 한 번 쓰면 버려져서, 저장을 놓치면 다음에 열 때 로그인이 풀린다)
+  const adoptSession = useCallback(
+    (session: Session) => {
+      const st = stateRef.current
+      // 같은 사람의 열쇠일 때만 (그사이 로그아웃했거나 다른 아이디로 바꿨으면 무시)
+      if (st && st.session.userId === session.userId) keep({ ...st, session })
+    },
+    [keep],
+  )
+  const client = useMemo(
+    () =>
+      configured
+        ? createClient({ url: SUPABASE_URL, key: SUPABASE_KEY, emailDomain: ID_EMAIL_DOMAIN, onSession: announceSession })
+        : null,
+    [configured],
+  )
+  useEffect(() => {
+    const listen = (e: Event) => adoptSession((e as CustomEvent<Session>).detail)
+    sessionNews.addEventListener('session', listen)
+    return () => sessionNews.removeEventListener('session', listen)
+  }, [adoptSession])
 
   const fail = useCallback(
     (e: unknown) => {
