@@ -1,0 +1,412 @@
+{
+  "id": "s7-talk-biz",
+  "title": "긴 대화 듣기 (Part 3)",
+  "intro": "800점을 넘으려면 대화의 주제와 \"다음에 할 일\"을 잡아야 해요. 말을 바꾼 정답에 주의!",
+  "cards": [
+    {
+      "title": "Part 3 어려운 질문",
+      "picture": "🧠",
+      "body": [
+        "1) What are the speakers mainly discussing? = 두 사람은 주로 무엇에 대해 이야기하나요? (대화 전체의 주제)",
+        "2) What will the man most likely do next? = 남자는 다음에 무엇을 할 것 같나요? (마지막 말을 잘 들어요)",
+        "3) 정답은 대화의 말을 다른 말로 바꿔 써요. (at no extra cost → free)"
+      ],
+      "tip": "보기에 대화와 똑같은 단어가 있으면 오히려 함정일 때가 많아요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-talk-biz-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 무엇 때문에 전화했나요?",
+      "question": "What is the woman calling about?",
+      "choices": [
+        "A broken chair.",
+        "A late delivery.",
+        "A job opening.",
+        "A price increase."
+      ],
+      "answer": 1,
+      "hint": "have not arrived = 아직 안 왔다",
+      "explanation": "의자가 아직 안 왔다고 했으니 늦은 배송(late delivery) 때문이에요. chair가 나왔다고 broken chair를 고르면 함정!",
+      "talk": {
+        "title": "대화: 늦은 배송",
+        "picture": "📦",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, this is Mina from Green Office. We ordered fifty chairs last week, but they have not arrived.",
+            "ko": "안녕하세요, 그린 오피스의 미나예요. 지난주에 의자 50개를 주문했는데 아직 안 왔어요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry to hear that. Let me check your order. It looks like they were sent to your old address.",
+            "ko": "죄송해요. 주문을 확인해 볼게요. 예전 주소로 보내진 것 같아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, we moved to a new building last month. Can you send them again?",
+            "ko": "아, 저희가 지난달에 새 건물로 이사했어요. 다시 보내 줄 수 있어요?"
+          },
+          {
+            "who": "M",
+            "en": "Of course. I will send them by express delivery at no extra cost.",
+            "ko": "물론이죠. 추가 비용 없이 빠른 배송으로 보내 드릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 문제의 원인은 무엇인가요?",
+      "question": "What caused the problem?",
+      "choices": [
+        "The factory closed.",
+        "The order was canceled.",
+        "The items went to an old address.",
+        "The truck broke down."
+      ],
+      "answer": 2,
+      "hint": "It looks like ~ = ~인 것 같아요",
+      "explanation": "\"they were sent to your old address\" 예전 주소로 보내졌어요.",
+      "talk": {
+        "title": "대화: 늦은 배송",
+        "picture": "📦",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, this is Mina from Green Office. We ordered fifty chairs last week, but they have not arrived.",
+            "ko": "안녕하세요, 그린 오피스의 미나예요. 지난주에 의자 50개를 주문했는데 아직 안 왔어요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry to hear that. Let me check your order. It looks like they were sent to your old address.",
+            "ko": "죄송해요. 주문을 확인해 볼게요. 예전 주소로 보내진 것 같아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, we moved to a new building last month. Can you send them again?",
+            "ko": "아, 저희가 지난달에 새 건물로 이사했어요. 다시 보내 줄 수 있어요?"
+          },
+          {
+            "who": "M",
+            "en": "Of course. I will send them by express delivery at no extra cost.",
+            "ko": "물론이죠. 추가 비용 없이 빠른 배송으로 보내 드릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 무엇을 해 주겠다고 하나요?",
+      "question": "What does the man offer to do?",
+      "choices": [
+        "Give a full refund.",
+        "Send a new catalog.",
+        "Offer a discount next time.",
+        "Provide free express shipping."
+      ],
+      "answer": 3,
+      "hint": "at no extra cost = 추가 비용 없이 = free",
+      "explanation": "\"express delivery at no extra cost\" = 무료 빠른 배송(free express shipping). 말을 바꾼 정답이에요.",
+      "talk": {
+        "title": "대화: 늦은 배송",
+        "picture": "📦",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, this is Mina from Green Office. We ordered fifty chairs last week, but they have not arrived.",
+            "ko": "안녕하세요, 그린 오피스의 미나예요. 지난주에 의자 50개를 주문했는데 아직 안 왔어요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry to hear that. Let me check your order. It looks like they were sent to your old address.",
+            "ko": "죄송해요. 주문을 확인해 볼게요. 예전 주소로 보내진 것 같아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, we moved to a new building last month. Can you send them again?",
+            "ko": "아, 저희가 지난달에 새 건물로 이사했어요. 다시 보내 줄 수 있어요?"
+          },
+          {
+            "who": "M",
+            "en": "Of course. I will send them by express delivery at no extra cost.",
+            "ko": "물론이죠. 추가 비용 없이 빠른 배송으로 보내 드릴게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 두 사람은 주로 무엇에 대해 이야기하나요?",
+      "question": "What are the speakers mainly discussing?",
+      "choices": [
+        "Hiring new staff.",
+        "Planning a conference.",
+        "Buying office supplies.",
+        "Writing a report."
+      ],
+      "answer": 0,
+      "hint": "resumes(이력서), candidates(후보자), interview(면접)",
+      "explanation": "이력서와 면접 이야기이니 직원 뽑기(hiring)예요. conference는 여자가 가는 곳일 뿐이에요.",
+      "talk": {
+        "title": "대화: 면접 일정",
+        "picture": "🧑‍💼",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Sara, have you looked at the resumes for the marketing position?",
+            "ko": "사라, 마케팅 자리 이력서들 봤어요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I have. Two candidates have a lot of experience, so I want to interview them first.",
+            "ko": "네, 봤어요. 두 후보자가 경험이 많아서 그 사람들을 먼저 면접하고 싶어요."
+          },
+          {
+            "who": "M",
+            "en": "Good idea. Can you set up the interviews for next Tuesday?",
+            "ko": "좋은 생각이에요. 면접을 다음 주 화요일로 잡아 줄래요?"
+          },
+          {
+            "who": "W",
+            "en": "I will be at a conference then. How about Wednesday?",
+            "ko": "그때는 제가 학회에 가 있어요. 수요일은 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That is fine with me.",
+            "ko": "저는 괜찮아요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 왜 수요일을 제안하나요?",
+      "question": "Why does the woman suggest Wednesday?",
+      "choices": [
+        "The office is closed on Tuesday.",
+        "She will be at a conference on Tuesday.",
+        "The candidates are busy.",
+        "She has a doctor's appointment."
+      ],
+      "answer": 1,
+      "hint": "then = 그때 (화요일)",
+      "explanation": "\"I will be at a conference then.\" 화요일에 학회에 가요.",
+      "talk": {
+        "title": "대화: 면접 일정",
+        "picture": "🧑‍💼",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Sara, have you looked at the resumes for the marketing position?",
+            "ko": "사라, 마케팅 자리 이력서들 봤어요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I have. Two candidates have a lot of experience, so I want to interview them first.",
+            "ko": "네, 봤어요. 두 후보자가 경험이 많아서 그 사람들을 먼저 면접하고 싶어요."
+          },
+          {
+            "who": "M",
+            "en": "Good idea. Can you set up the interviews for next Tuesday?",
+            "ko": "좋은 생각이에요. 면접을 다음 주 화요일로 잡아 줄래요?"
+          },
+          {
+            "who": "W",
+            "en": "I will be at a conference then. How about Wednesday?",
+            "ko": "그때는 제가 학회에 가 있어요. 수요일은 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That is fine with me.",
+            "ko": "저는 괜찮아요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 두 후보자에 대해 뭐라고 하나요?",
+      "question": "What does the woman say about two candidates?",
+      "choices": [
+        "They live far away.",
+        "They applied late.",
+        "They have a lot of experience.",
+        "They speak three languages."
+      ],
+      "answer": 2,
+      "hint": "Two candidates ~ 문장을 들어 보세요.",
+      "explanation": "\"Two candidates have a lot of experience\" 경험이 많아요.",
+      "talk": {
+        "title": "대화: 면접 일정",
+        "picture": "🧑‍💼",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Sara, have you looked at the resumes for the marketing position?",
+            "ko": "사라, 마케팅 자리 이력서들 봤어요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I have. Two candidates have a lot of experience, so I want to interview them first.",
+            "ko": "네, 봤어요. 두 후보자가 경험이 많아서 그 사람들을 먼저 면접하고 싶어요."
+          },
+          {
+            "who": "M",
+            "en": "Good idea. Can you set up the interviews for next Tuesday?",
+            "ko": "좋은 생각이에요. 면접을 다음 주 화요일로 잡아 줄래요?"
+          },
+          {
+            "who": "W",
+            "en": "I will be at a conference then. How about Wednesday?",
+            "ko": "그때는 제가 학회에 가 있어요. 수요일은 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That is fine with me.",
+            "ko": "저는 괜찮아요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 회사에서 무엇이 바뀌나요?",
+      "question": "What is changing at the company?",
+      "choices": [
+        "The office hours.",
+        "The accounting software.",
+        "The manager.",
+        "The parking rules."
+      ],
+      "answer": 1,
+      "hint": "여자의 첫 말을 들어 보세요.",
+      "explanation": "\"the company is changing our accounting software\" 회계 프로그램이 바뀌어요.",
+      "talk": {
+        "title": "대화: 새 프로그램 교육",
+        "picture": "💻",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Did you hear that the company is changing our accounting software?",
+            "ko": "회사가 회계 프로그램을 바꾼다는 얘기 들었어요?"
+          },
+          {
+            "who": "M",
+            "en": "Yes. I heard the training session is on Friday afternoon.",
+            "ko": "네. 교육은 금요일 오후라고 들었어요."
+          },
+          {
+            "who": "W",
+            "en": "I have a client meeting then. Do you know if there is another session?",
+            "ko": "그때 저는 고객 회의가 있어요. 다른 교육 시간이 있는지 알아요?"
+          },
+          {
+            "who": "M",
+            "en": "I think there is one on Monday morning. You should email the support team to check.",
+            "ko": "월요일 오전에 하나 있는 것 같아요. 지원팀에 이메일로 확인해 보세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 왜 금요일 교육에 못 가나요?",
+      "question": "Why will the woman miss the Friday session?",
+      "choices": [
+        "She will be on vacation.",
+        "She is sick.",
+        "She has to leave early.",
+        "She has a client meeting."
+      ],
+      "answer": 3,
+      "hint": "then = 그때 (금요일 오후)",
+      "explanation": "\"I have a client meeting then.\" 고객 회의가 있어요.",
+      "talk": {
+        "title": "대화: 새 프로그램 교육",
+        "picture": "💻",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Did you hear that the company is changing our accounting software?",
+            "ko": "회사가 회계 프로그램을 바꾼다는 얘기 들었어요?"
+          },
+          {
+            "who": "M",
+            "en": "Yes. I heard the training session is on Friday afternoon.",
+            "ko": "네. 교육은 금요일 오후라고 들었어요."
+          },
+          {
+            "who": "W",
+            "en": "I have a client meeting then. Do you know if there is another session?",
+            "ko": "그때 저는 고객 회의가 있어요. 다른 교육 시간이 있는지 알아요?"
+          },
+          {
+            "who": "M",
+            "en": "I think there is one on Monday morning. You should email the support team to check.",
+            "ko": "월요일 오전에 하나 있는 것 같아요. 지원팀에 이메일로 확인해 보세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-biz-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 무엇을 하라고 하나요?",
+      "question": "What does the man suggest?",
+      "choices": [
+        "Contacting the support team.",
+        "Buying a new computer.",
+        "Reading a manual.",
+        "Taking a day off."
+      ],
+      "answer": 0,
+      "hint": "You should ~ = ~해 보세요 (제안)",
+      "explanation": "\"You should email the support team\" = 지원팀에 연락하기(contacting). email을 contact로 바꿔 썼어요.",
+      "talk": {
+        "title": "대화: 새 프로그램 교육",
+        "picture": "💻",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Did you hear that the company is changing our accounting software?",
+            "ko": "회사가 회계 프로그램을 바꾼다는 얘기 들었어요?"
+          },
+          {
+            "who": "M",
+            "en": "Yes. I heard the training session is on Friday afternoon.",
+            "ko": "네. 교육은 금요일 오후라고 들었어요."
+          },
+          {
+            "who": "W",
+            "en": "I have a client meeting then. Do you know if there is another session?",
+            "ko": "그때 저는 고객 회의가 있어요. 다른 교육 시간이 있는지 알아요?"
+          },
+          {
+            "who": "M",
+            "en": "I think there is one on Monday morning. You should email the support team to check.",
+            "ko": "월요일 오전에 하나 있는 것 같아요. 지원팀에 이메일로 확인해 보세요."
+          }
+        ]
+      }
+    }
+  ]
+}

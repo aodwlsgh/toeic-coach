@@ -25,10 +25,10 @@ export const lessonsInOrder: Lesson[] = curriculum.stages.flatMap((s) =>
 )
 
 /**
- * 열려 있는 레슨: 이미 끝낸 레슨 + 진단 테스트로 건너뛸 수 있게 된 레슨 + 그 밖의 레슨 중 맨 앞의 하나
+ * 열려 있는 레슨: 이미 끝낸 레슨 + 진단 테스트로 건너뛸 수 있게 된 레슨 + 하던 중인 레슨 + 그 밖의 레슨 중 맨 앞의 하나
  */
-export function unlockedLessonIds(completed: Set<string>, placed: Set<string> = new Set()): Set<string> {
-  return openLessons(new Set([...completed, ...placed]), lessonsInOrder)
+export function unlockedLessonIds(completed: Set<string>, placed: Set<string> = new Set(), inProgress: Set<string> = new Set()): Set<string> {
+  return openLessons(new Set([...completed, ...placed]), lessonsInOrder, inProgress)
 }
 
 /** 단계마다 들어 있는 레슨 (단계 완료 선물 계산용) */

@@ -96,7 +96,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
             </strong>
           </li>
           <li>
-            <span><Icon name="speaker" /> 듣기 (Part 1, 2)</span>
+            <span><Icon name="speaker" /> 듣기 (Part 1~4)</span>
             <strong>{result.listening.correct} / {result.listening.total}</strong>
           </li>
           <li>
@@ -114,7 +114,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
             </li>
           )}
         </ul>
-        <p className="placement-note">쉬운 20문제로 잰 대략적인 눈금이에요. 진짜 토익은 200문제, 약 2시간이라 점수가 다를 수 있어요.</p>
+        <p className="placement-note">짧은 모의고사로 잰 대략적인 눈금이에요. 진짜 토익은 200문제, 약 2시간이라 점수가 다를 수 있어요.</p>
         <div className="result-coach">
           <Dalkong size={90} mood="happy" pose="point" className="mascot" />
           <div className="coach-bubble">{message}</div>

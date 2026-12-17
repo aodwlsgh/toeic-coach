@@ -1,0 +1,397 @@
+{
+  "id": "s4-talk-office",
+  "title": "대화 듣기 ②: 회사에서",
+  "intro": "회사에서 나누는 짧은 대화예요. 무엇이 문제인지, 언제인지, 어디인지 잘 들어 봐요!",
+  "cards": [
+    {
+      "title": "Part 3 대화 듣는 법",
+      "picture": "🎧",
+      "body": [
+        "1) 소리가 나오기 전에 질문을 먼저 읽어요. (Where = 어디, Why = 왜, What = 무엇)",
+        "2) 남자(남)와 여자(여)가 번갈아 말해요. 누가 한 말인지 잘 들어요.",
+        "3) 답은 대화에 나온 말을 조금 바꿔서 쓰는 경우가 많아요."
+      ],
+      "tip": "한 번에 다 못 알아들어도 괜찮아요. 🔊를 다시 누르거나 🐢로 천천히 들어요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-talk-office-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자의 문제는 무엇인가요?",
+      "question": "What is the man's problem?",
+      "choices": [
+        "He lost his key.",
+        "The printer is not working.",
+        "He is late for work.",
+        "The elevator is slow."
+      ],
+      "answer": 1,
+      "hint": "남자의 첫 말을 들어 보세요.",
+      "explanation": "\"the printer ~ is not working\" = 프린터가 작동하지 않아요. elevator는 번호가 있는 곳일 뿐이에요.",
+      "talk": {
+        "title": "대화: 고장 난 프린터",
+        "picture": "🖨️",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, the printer on our floor is not working.",
+            "ko": "저기요, 우리 층 프린터가 작동하지 않아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, really? Did you call the repair center?",
+            "ko": "아, 정말요? 수리 센터에 전화했어요?"
+          },
+          {
+            "who": "M",
+            "en": "Not yet. Do you know the number?",
+            "ko": "아직이요. 번호 아세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, it is on the notice board next to the elevator.",
+            "ko": "네, 엘리베이터 옆 게시판에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 어디에 전화해야 하나요?",
+      "question": "Who should the man call?",
+      "choices": [
+        "His manager.",
+        "A taxi company.",
+        "The front desk.",
+        "The repair center."
+      ],
+      "answer": 3,
+      "hint": "여자가 무엇을 물어봤나요?",
+      "explanation": "\"Did you call the repair center?\" 수리 센터에 전화해야 해요.",
+      "talk": {
+        "title": "대화: 고장 난 프린터",
+        "picture": "🖨️",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, the printer on our floor is not working.",
+            "ko": "저기요, 우리 층 프린터가 작동하지 않아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, really? Did you call the repair center?",
+            "ko": "아, 정말요? 수리 센터에 전화했어요?"
+          },
+          {
+            "who": "M",
+            "en": "Not yet. Do you know the number?",
+            "ko": "아직이요. 번호 아세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, it is on the notice board next to the elevator.",
+            "ko": "네, 엘리베이터 옆 게시판에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 전화번호는 어디에 있나요?",
+      "question": "Where is the phone number?",
+      "choices": [
+        "On the notice board.",
+        "On the printer.",
+        "In an email.",
+        "On the man's desk."
+      ],
+      "answer": 0,
+      "hint": "여자의 마지막 말을 들어 보세요.",
+      "explanation": "\"it is on the notice board next to the elevator\" 게시판에 있어요.",
+      "talk": {
+        "title": "대화: 고장 난 프린터",
+        "picture": "🖨️",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, the printer on our floor is not working.",
+            "ko": "저기요, 우리 층 프린터가 작동하지 않아요."
+          },
+          {
+            "who": "W",
+            "en": "Oh, really? Did you call the repair center?",
+            "ko": "아, 정말요? 수리 센터에 전화했어요?"
+          },
+          {
+            "who": "M",
+            "en": "Not yet. Do you know the number?",
+            "ko": "아직이요. 번호 아세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, it is on the notice board next to the elevator.",
+            "ko": "네, 엘리베이터 옆 게시판에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 회의는 무슨 요일인가요?",
+      "question": "When will the meeting be?",
+      "choices": [
+        "On Monday.",
+        "On Wednesday.",
+        "On Thursday.",
+        "On Friday."
+      ],
+      "answer": 2,
+      "hint": "move ~ to Thursday = 목요일로 옮기다",
+      "explanation": "\"Can we move our meeting to Thursday?\" 목요일이에요. Wednesday는 남자가 바쁜 날!",
+      "talk": {
+        "title": "대화: 회의 날짜 바꾸기",
+        "picture": "📅",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, Tom. Can we move our meeting to Thursday?",
+            "ko": "안녕하세요, 톰. 회의를 목요일로 옮겨도 될까요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. I am busy on Wednesday anyway.",
+            "ko": "그럼요. 어차피 저도 수요일에 바빠요."
+          },
+          {
+            "who": "W",
+            "en": "Great. How about ten in the morning?",
+            "ko": "좋아요. 오전 10시 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That works for me. I will book the small meeting room.",
+            "ko": "저는 좋아요. 제가 작은 회의실을 예약할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 회의는 몇 시인가요?",
+      "question": "What time is the meeting?",
+      "choices": [
+        "At eight in the morning.",
+        "At ten in the morning.",
+        "At two in the afternoon.",
+        "At four in the afternoon."
+      ],
+      "answer": 1,
+      "hint": "How about ~? = ~는 어때요?",
+      "explanation": "\"How about ten in the morning?\" 오전 10시예요.",
+      "talk": {
+        "title": "대화: 회의 날짜 바꾸기",
+        "picture": "📅",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, Tom. Can we move our meeting to Thursday?",
+            "ko": "안녕하세요, 톰. 회의를 목요일로 옮겨도 될까요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. I am busy on Wednesday anyway.",
+            "ko": "그럼요. 어차피 저도 수요일에 바빠요."
+          },
+          {
+            "who": "W",
+            "en": "Great. How about ten in the morning?",
+            "ko": "좋아요. 오전 10시 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That works for me. I will book the small meeting room.",
+            "ko": "저는 좋아요. 제가 작은 회의실을 예약할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 무엇을 할 건가요?",
+      "question": "What will the man do?",
+      "choices": [
+        "Call a client.",
+        "Buy lunch.",
+        "Send a report.",
+        "Book a room."
+      ],
+      "answer": 3,
+      "hint": "I will ~ = 제가 ~할게요",
+      "explanation": "\"I will book the small meeting room.\" 회의실을 예약할 거예요.",
+      "talk": {
+        "title": "대화: 회의 날짜 바꾸기",
+        "picture": "📅",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, Tom. Can we move our meeting to Thursday?",
+            "ko": "안녕하세요, 톰. 회의를 목요일로 옮겨도 될까요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. I am busy on Wednesday anyway.",
+            "ko": "그럼요. 어차피 저도 수요일에 바빠요."
+          },
+          {
+            "who": "W",
+            "en": "Great. How about ten in the morning?",
+            "ko": "좋아요. 오전 10시 어때요?"
+          },
+          {
+            "who": "M",
+            "en": "That works for me. I will book the small meeting room.",
+            "ko": "저는 좋아요. 제가 작은 회의실을 예약할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 누구인가요?",
+      "question": "Who most likely is the man?",
+      "choices": [
+        "A customer.",
+        "A new employee.",
+        "A delivery driver.",
+        "A manager."
+      ],
+      "answer": 1,
+      "hint": "I am new here. = 저는 여기 새로 왔어요.",
+      "explanation": "\"I am new here\" + 영업부를 찾으니 새 직원이에요.",
+      "talk": {
+        "title": "대화: 첫 출근",
+        "picture": "🆕",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, I am new here. Where is the sales department?",
+            "ko": "실례합니다, 저는 새로 왔는데요. 영업부가 어디예요?"
+          },
+          {
+            "who": "W",
+            "en": "It is on the third floor. You can take the elevator over there.",
+            "ko": "3층이에요. 저쪽 엘리베이터를 타면 돼요."
+          },
+          {
+            "who": "M",
+            "en": "Thank you. Is the cafeteria on the same floor?",
+            "ko": "고마워요. 구내식당도 같은 층에 있어요?"
+          },
+          {
+            "who": "W",
+            "en": "No, the cafeteria is on the first floor.",
+            "ko": "아니요, 구내식당은 1층에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 영업부는 몇 층인가요?",
+      "question": "Where is the sales department?",
+      "choices": [
+        "On the first floor.",
+        "On the second floor.",
+        "On the third floor.",
+        "On the fourth floor."
+      ],
+      "answer": 2,
+      "hint": "sales department = 영업부",
+      "explanation": "\"It is on the third floor.\" 3층이에요. first floor는 구내식당!",
+      "talk": {
+        "title": "대화: 첫 출근",
+        "picture": "🆕",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, I am new here. Where is the sales department?",
+            "ko": "실례합니다, 저는 새로 왔는데요. 영업부가 어디예요?"
+          },
+          {
+            "who": "W",
+            "en": "It is on the third floor. You can take the elevator over there.",
+            "ko": "3층이에요. 저쪽 엘리베이터를 타면 돼요."
+          },
+          {
+            "who": "M",
+            "en": "Thank you. Is the cafeteria on the same floor?",
+            "ko": "고마워요. 구내식당도 같은 층에 있어요?"
+          },
+          {
+            "who": "W",
+            "en": "No, the cafeteria is on the first floor.",
+            "ko": "아니요, 구내식당은 1층에 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-office-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 구내식당은 몇 층인가요?",
+      "question": "Where is the cafeteria?",
+      "choices": [
+        "On the first floor.",
+        "On the second floor.",
+        "On the third floor.",
+        "On the fourth floor."
+      ],
+      "answer": 0,
+      "hint": "cafeteria = 구내식당",
+      "explanation": "\"the cafeteria is on the first floor\" 1층이에요.",
+      "talk": {
+        "title": "대화: 첫 출근",
+        "picture": "🆕",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Excuse me, I am new here. Where is the sales department?",
+            "ko": "실례합니다, 저는 새로 왔는데요. 영업부가 어디예요?"
+          },
+          {
+            "who": "W",
+            "en": "It is on the third floor. You can take the elevator over there.",
+            "ko": "3층이에요. 저쪽 엘리베이터를 타면 돼요."
+          },
+          {
+            "who": "M",
+            "en": "Thank you. Is the cafeteria on the same floor?",
+            "ko": "고마워요. 구내식당도 같은 층에 있어요?"
+          },
+          {
+            "who": "W",
+            "en": "No, the cafeteria is on the first floor.",
+            "ko": "아니요, 구내식당은 1층에 있어요."
+          }
+        ]
+      }
+    }
+  ]
+}

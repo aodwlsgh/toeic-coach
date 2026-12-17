@@ -25,6 +25,8 @@ export type ChoiceQuestion = QuestionBase & {
   answer: number
   /** 독해 문제: 문제 위에 보여 줄 짧은 글 (이메일, 공지문 등). 이야기와 같은 모양 */
   passage?: Story
+  /** 듣기 문제 (토익 Part 3 대화, Part 4 안내 방송): 들려준 뒤 영어 질문에 답한다. 글자는 답을 확인한 뒤 보여 준다 */
+  talk?: Talk
 }
 
 /** 빈칸 채우기: 문장 속 ___ 자리에 들어갈 말을 고른다 */
@@ -100,6 +102,15 @@ export type ConceptCard = {
   examples?: CardExample[]
   /** 💡 꿀팁 한 줄 */
   tip?: string
+}
+
+/** 듣기 대화/안내 방송 한 줄. who: M = 남자, W = 여자 (안내 방송은 한 사람이라 없어도 됨) */
+export type TalkLine = { who?: 'M' | 'W'; en: string; ko: string }
+/** 듣기 대화(Part 3) 또는 안내 방송·발표(Part 4) */
+export type Talk = {
+  title: string
+  picture: string
+  lines: TalkLine[]
 }
 
 /** 짧은 이야기: 한 줄씩 영어 + 한국어 뜻 */

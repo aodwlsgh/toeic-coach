@@ -75,6 +75,15 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
       checkChoices(where, q.choices, q.answer, isEnglishChoices(q.choices), dictionary, problems)
       if (!HANGUL.test(q.question)) checkEnglish(where, 'question', q.question, dictionary, problems)
       if (q.passage !== undefined) checkStory(`${where} 지문`, q.passage, dictionary, problems)
+      if (q.talk !== undefined) {
+        checkStory(`${where} 듣기`, q.talk, dictionary, problems)
+        // 대화는 남자/여자가 번갈아 말한다 (두 사람 모두 나와야 하고, who는 M 또는 W)
+        const whos = (q.talk.lines ?? []).map((l) => l.who)
+        if (whos.some((w) => w !== undefined && w !== 'M' && w !== 'W')) problems.push({ where, message: '듣기: who는 M(남자) 또는 W(여자)여야 함' })
+        if (whos.some((w) => w !== undefined) && (whos.includes(undefined) || !whos.includes('M') || !whos.includes('W'))) problems.push({ where, message: '듣기 대화: 모든 줄에 who가 있어야 하고, 남자와 여자가 모두 나와야 함' })
+        if (q.passage !== undefined) problems.push({ where, message: '듣기(talk)와 독해 지문(passage)을 한 문제에 같이 쓸 수 없음' })
+        if (HANGUL.test(q.question)) problems.push({ where, message: '듣기 문제의 질문은 영어로 (토익처럼)' })
+      }
       break
     case 'blank': {
       checkText(where, 'sentence', q.sentence, problems)
@@ -267,7 +276,7 @@ export function validateWordDict(dict: WordDict, lessons: Lesson[]): Problem[] {
       const t = answerSpeech(q)
       if (t) texts.push(t)
       if (q.type === 'listen' && q.respond) texts.push(q.audio)
-      if (q.type === 'choice') for (const line of q.passage?.lines ?? []) texts.push(line.en)
+      if (q.type === 'choice') for (const line of [...(q.passage?.lines ?? []), ...(q.talk?.lines ?? [])]) texts.push(line.en)
     }
     for (const c of lesson.cards ?? []) {
       for (const e of c.examples ?? []) if (!e.wrong) texts.push(e.en)

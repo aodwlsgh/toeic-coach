@@ -157,6 +157,15 @@
             "s4-part2",
             "s4-story-test"
           ]
+        },
+        {
+          "id": "s4-u3",
+          "title": "짧은 대화·안내 방송 듣기 (Part 3·4)",
+          "lessons": [
+            "s4-talk-shop",
+            "s4-talk-office",
+            "s4-announce"
+          ]
         }
       ]
     },
@@ -259,6 +268,14 @@
             "s7-email",
             "s7-ad",
             "s7-double"
+          ]
+        },
+        {
+          "id": "s7-u4",
+          "title": "긴 대화·발표 듣기 (Part 3·4)",
+          "lessons": [
+            "s7-talk-biz",
+            "s7-talk-speech"
           ]
         }
       ]

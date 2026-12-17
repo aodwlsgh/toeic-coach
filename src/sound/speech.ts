@@ -63,6 +63,31 @@ export function voiceKey(v: VoiceInfo): string {
 }
 
 /** 읽기 전에 글자 다듬기: 빈칸(___)은 "blank"라고 읽지 않도록 잠깐 쉬기 */
+/** 이름으로 짐작한 목소리 성별 (모르면 null). 폰은 성별을 알려 주지 않아서 잘 알려진 이름으로 짐작한다 */
+const MALE_NAMES = /\b(aaron|arthur|daniel|evan|gordon|lee|nathan|oliver|rishi|tom|alex|david|mark|guy|ryan|christopher|eric|andrew|brian|roger|steffan|james|george|thomas|male)\b/i
+const FEMALE_NAMES = /\b(samantha|ava|allison|susan|zoe|nicky|karen|moira|tessa|fiona|kate|serena|martha|catherine|victoria|veena|zira|aria|jenny|hazel|emma|michelle|libby|sonia|female)\b/i
+export function voiceGender(v: VoiceInfo): 'M' | 'W' | null {
+  if (FEMALE_NAMES.test(v.name)) return 'W'
+  if (MALE_NAMES.test(v.name)) return 'M'
+  return null
+}
+
+export type SpeakerVoice<V> = { voice: V | null; pitch: number }
+
+/**
+ * 대화 듣기용 목소리 나누기: 고른 목소리는 그 성별 쪽을 맡고, 다른 성별은 가장 좋은 영어 목소리를 찾는다.
+ * 못 찾으면 같은 목소리로 높낮이(pitch)만 바꿔 두 사람을 구분한다.
+ */
+export function speakerVoices<V extends VoiceInfo>(voices: readonly V[], main: V | null): { M: SpeakerVoice<V>; W: SpeakerVoice<V> } {
+  const mainGender: 'M' | 'W' = (main && voiceGender(main)) ?? 'W'
+  const other: 'M' | 'W' = mainGender === 'M' ? 'W' : 'M'
+  const candidates = englishVoiceList(voices).filter((v) => voiceGender(v) === other && (!main || voiceKey(v) !== voiceKey(main)))
+  const otherVoice = candidates[0] ?? null
+  const mainPart: SpeakerVoice<V> = { voice: main, pitch: 1 }
+  const otherPart: SpeakerVoice<V> = otherVoice ? { voice: otherVoice, pitch: 1 } : { voice: main, pitch: other === 'M' ? 0.75 : 1.3 }
+  return mainGender === 'M' ? { M: mainPart, W: otherPart } : { M: otherPart, W: mainPart }
+}
+
 export function speakableText(text: string): string {
   return text.replace(/_{2,}/g, ', ').replace(/\s+/g, ' ').trim()
 }
@@ -133,6 +158,27 @@ export function speak(text: string, opts: { slow?: boolean; voice?: SpeechSynthe
   u.rate = (opts.slow ?? prefs.slow) ? RATE.slow : RATE.normal
   u.pitch = 1
   s.speak(u)
+  return true
+}
+
+/** 대화·안내 방송 읽기: 줄마다 이어서 읽고, 남자(M)/여자(W)는 다른 목소리로. 소리를 낼 수 없으면 false */
+export function speakLines(lines: readonly { who?: 'M' | 'W'; en: string }[], opts: { slow?: boolean } = {}): boolean {
+  const s = synth()
+  if (!s || !speechSupported() || lines.length === 0) return false
+  s.cancel()
+  const main = currentVoice()
+  const parts = speakerVoices(s.getVoices(), main)
+  for (const line of lines) {
+    const clean = speakableText(line.en)
+    if (!clean) continue
+    const part = line.who ? parts[line.who] : { voice: main, pitch: 1 }
+    const u = new SpeechSynthesisUtterance(clean)
+    if (part.voice) u.voice = part.voice
+    u.lang = part.voice?.lang ?? 'en-US'
+    u.rate = (opts.slow ?? prefs.slow) ? RATE.slow : RATE.normal
+    u.pitch = part.pitch
+    s.speak(u)
+  }
   return true
 }
 

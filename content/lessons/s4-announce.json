@@ -1,0 +1,361 @@
+{
+  "id": "s4-announce",
+  "title": "안내 방송 듣기 (Part 4)",
+  "intro": "마트, 공항, 건물에서 나오는 안내 방송이에요. 이번에는 한 사람이 말해요!",
+  "cards": [
+    {
+      "title": "Part 4 안내 방송 듣는 법",
+      "picture": "📢",
+      "body": [
+        "1) 첫 문장에서 \"어디에서 하는 방송인지\" 알 수 있어요. (마트, 공항, 사무실…)",
+        "2) 시간, 숫자, 장소는 질문에 자주 나와요. 귀를 쫑긋!",
+        "3) Please ~ 문장은 \"듣는 사람이 해야 할 일\"이에요."
+      ],
+      "tip": "Attention, please. = 잠시 안내 말씀드리겠습니다. 방송이 시작된다는 신호예요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-announce-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 어디에서 나오는 방송인가요?",
+      "question": "Where is this announcement being made?",
+      "choices": [
+        "At an airport.",
+        "At a school.",
+        "At a supermarket.",
+        "At a hospital."
+      ],
+      "answer": 2,
+      "hint": "shoppers(쇼핑객), fruit(과일)가 들려요.",
+      "explanation": "쇼핑객에게 과일 할인을 알리니 마트(supermarket)예요.",
+      "talk": {
+        "title": "안내 방송: 마트",
+        "picture": "🛒",
+        "lines": [
+          {
+            "en": "Attention, shoppers.",
+            "ko": "쇼핑객 여러분, 안내 말씀드립니다."
+          },
+          {
+            "en": "All fruit is twenty percent off today only.",
+            "ko": "오늘 하루만 모든 과일이 20% 할인돼요."
+          },
+          {
+            "en": "The sale ends at eight tonight.",
+            "ko": "할인은 오늘 밤 8시에 끝나요."
+          },
+          {
+            "en": "Please visit our fruit section near the main entrance.",
+            "ko": "정문 근처 과일 코너로 오세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 무엇을 할인하나요?",
+      "question": "What is on sale?",
+      "choices": [
+        "Fruit.",
+        "Clothes.",
+        "Shoes.",
+        "Books."
+      ],
+      "answer": 0,
+      "hint": "~ percent off = ~% 할인",
+      "explanation": "\"All fruit is twenty percent off\" 과일이 할인돼요.",
+      "talk": {
+        "title": "안내 방송: 마트",
+        "picture": "🛒",
+        "lines": [
+          {
+            "en": "Attention, shoppers.",
+            "ko": "쇼핑객 여러분, 안내 말씀드립니다."
+          },
+          {
+            "en": "All fruit is twenty percent off today only.",
+            "ko": "오늘 하루만 모든 과일이 20% 할인돼요."
+          },
+          {
+            "en": "The sale ends at eight tonight.",
+            "ko": "할인은 오늘 밤 8시에 끝나요."
+          },
+          {
+            "en": "Please visit our fruit section near the main entrance.",
+            "ko": "정문 근처 과일 코너로 오세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 할인은 언제 끝나나요?",
+      "question": "When does the sale end?",
+      "choices": [
+        "At six tonight.",
+        "At seven tonight.",
+        "At eight tonight.",
+        "At nine tonight."
+      ],
+      "answer": 2,
+      "hint": "ends at ~ = ~에 끝나요",
+      "explanation": "\"The sale ends at eight tonight.\" 밤 8시예요.",
+      "talk": {
+        "title": "안내 방송: 마트",
+        "picture": "🛒",
+        "lines": [
+          {
+            "en": "Attention, shoppers.",
+            "ko": "쇼핑객 여러분, 안내 말씀드립니다."
+          },
+          {
+            "en": "All fruit is twenty percent off today only.",
+            "ko": "오늘 하루만 모든 과일이 20% 할인돼요."
+          },
+          {
+            "en": "The sale ends at eight tonight.",
+            "ko": "할인은 오늘 밤 8시에 끝나요."
+          },
+          {
+            "en": "Please visit our fruit section near the main entrance.",
+            "ko": "정문 근처 과일 코너로 오세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 비행기는 어디로 가나요?",
+      "question": "Where is the flight going?",
+      "choices": [
+        "To Busan.",
+        "To Jeju.",
+        "To Seoul.",
+        "To Japan."
+      ],
+      "answer": 1,
+      "hint": "Flight ~ to 장소 = 장소로 가는 비행기",
+      "explanation": "\"Flight 302 to Jeju\" 제주로 가요.",
+      "talk": {
+        "title": "안내 방송: 공항",
+        "picture": "✈️",
+        "lines": [
+          {
+            "en": "Good afternoon, passengers.",
+            "ko": "승객 여러분, 안녕하세요."
+          },
+          {
+            "en": "Flight 302 to Jeju is delayed because of bad weather.",
+            "ko": "제주행 302편이 나쁜 날씨 때문에 늦어지고 있어요."
+          },
+          {
+            "en": "The new departure time is three thirty.",
+            "ko": "새 출발 시간은 3시 30분이에요."
+          },
+          {
+            "en": "We are sorry for the delay.",
+            "ko": "늦어져서 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 왜 늦어지나요?",
+      "question": "Why is the flight delayed?",
+      "choices": [
+        "The pilot is sick.",
+        "There is heavy traffic.",
+        "A machine is broken.",
+        "The weather is bad."
+      ],
+      "answer": 3,
+      "hint": "because of ~ = ~ 때문에",
+      "explanation": "\"because of bad weather\" 날씨가 나빠서예요.",
+      "talk": {
+        "title": "안내 방송: 공항",
+        "picture": "✈️",
+        "lines": [
+          {
+            "en": "Good afternoon, passengers.",
+            "ko": "승객 여러분, 안녕하세요."
+          },
+          {
+            "en": "Flight 302 to Jeju is delayed because of bad weather.",
+            "ko": "제주행 302편이 나쁜 날씨 때문에 늦어지고 있어요."
+          },
+          {
+            "en": "The new departure time is three thirty.",
+            "ko": "새 출발 시간은 3시 30분이에요."
+          },
+          {
+            "en": "We are sorry for the delay.",
+            "ko": "늦어져서 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 새 출발 시간은?",
+      "question": "What is the new departure time?",
+      "choices": [
+        "Two thirty.",
+        "Three.",
+        "Three thirty.",
+        "Four thirty."
+      ],
+      "answer": 2,
+      "hint": "departure time = 출발 시간",
+      "explanation": "\"The new departure time is three thirty.\" 3시 30분이에요.",
+      "talk": {
+        "title": "안내 방송: 공항",
+        "picture": "✈️",
+        "lines": [
+          {
+            "en": "Good afternoon, passengers.",
+            "ko": "승객 여러분, 안녕하세요."
+          },
+          {
+            "en": "Flight 302 to Jeju is delayed because of bad weather.",
+            "ko": "제주행 302편이 나쁜 날씨 때문에 늦어지고 있어요."
+          },
+          {
+            "en": "The new departure time is three thirty.",
+            "ko": "새 출발 시간은 3시 30분이에요."
+          },
+          {
+            "en": "We are sorry for the delay.",
+            "ko": "늦어져서 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 말하는 사람은 누구인가요?",
+      "question": "Who is speaking?",
+      "choices": [
+        "A bus driver.",
+        "The building manager.",
+        "A doctor.",
+        "A teacher."
+      ],
+      "answer": 1,
+      "hint": "This is a message from ~ = ~가 알려 드려요",
+      "explanation": "\"a message from the building manager\" 건물 관리인이에요.",
+      "talk": {
+        "title": "안내 방송: 건물 공지",
+        "picture": "🏢",
+        "lines": [
+          {
+            "en": "Hello, everyone. This is a message from the building manager.",
+            "ko": "여러분, 안녕하세요. 건물 관리인이 알려 드려요."
+          },
+          {
+            "en": "The water will be turned off tomorrow from nine to noon.",
+            "ko": "내일 9시부터 정오까지 물이 끊겨요."
+          },
+          {
+            "en": "Workers need to repair some pipes.",
+            "ko": "작업자들이 수도관을 고쳐야 해요."
+          },
+          {
+            "en": "Please do not use the kitchen during this time.",
+            "ko": "이 시간에는 탕비실을 쓰지 말아 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 내일 무슨 일이 있나요?",
+      "question": "What will happen tomorrow?",
+      "choices": [
+        "The office will close.",
+        "A party will start.",
+        "The water will be turned off.",
+        "The elevator will stop."
+      ],
+      "answer": 2,
+      "hint": "will be turned off = 꺼진다, 끊긴다",
+      "explanation": "\"The water will be turned off tomorrow\" 내일 물이 끊겨요.",
+      "talk": {
+        "title": "안내 방송: 건물 공지",
+        "picture": "🏢",
+        "lines": [
+          {
+            "en": "Hello, everyone. This is a message from the building manager.",
+            "ko": "여러분, 안녕하세요. 건물 관리인이 알려 드려요."
+          },
+          {
+            "en": "The water will be turned off tomorrow from nine to noon.",
+            "ko": "내일 9시부터 정오까지 물이 끊겨요."
+          },
+          {
+            "en": "Workers need to repair some pipes.",
+            "ko": "작업자들이 수도관을 고쳐야 해요."
+          },
+          {
+            "en": "Please do not use the kitchen during this time.",
+            "ko": "이 시간에는 탕비실을 쓰지 말아 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-announce-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 왜 물이 끊기나요?",
+      "question": "Why will the water be turned off?",
+      "choices": [
+        "To clean the windows.",
+        "To paint the walls.",
+        "To move some desks.",
+        "To repair some pipes."
+      ],
+      "answer": 3,
+      "hint": "Workers need to ~ = 작업자들이 ~해야 해요",
+      "explanation": "\"Workers need to repair some pipes.\" 수도관을 고치려고요.",
+      "talk": {
+        "title": "안내 방송: 건물 공지",
+        "picture": "🏢",
+        "lines": [
+          {
+            "en": "Hello, everyone. This is a message from the building manager.",
+            "ko": "여러분, 안녕하세요. 건물 관리인이 알려 드려요."
+          },
+          {
+            "en": "The water will be turned off tomorrow from nine to noon.",
+            "ko": "내일 9시부터 정오까지 물이 끊겨요."
+          },
+          {
+            "en": "Workers need to repair some pipes.",
+            "ko": "작업자들이 수도관을 고쳐야 해요."
+          },
+          {
+            "en": "Please do not use the kitchen during this time.",
+            "ko": "이 시간에는 탕비실을 쓰지 말아 주세요."
+          }
+        ]
+      }
+    }
+  ]
+}

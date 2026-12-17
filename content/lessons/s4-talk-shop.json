@@ -1,0 +1,412 @@
+{
+  "id": "s4-talk-shop",
+  "title": "대화 듣기 ①: 가게와 식당",
+  "intro": "이제 두 사람의 대화를 듣고 답을 찾아요. 남자와 여자 목소리가 번갈아 나와요!",
+  "cards": [
+    {
+      "title": "Part 3 대화 듣는 법",
+      "picture": "🎧",
+      "body": [
+        "1) 소리가 나오기 전에 질문을 먼저 읽어요. (Where = 어디, Why = 왜, What = 무엇)",
+        "2) 남자(남)와 여자(여)가 번갈아 말해요. 누가 한 말인지 잘 들어요.",
+        "3) 답은 대화에 나온 말을 조금 바꿔서 쓰는 경우가 많아요."
+      ],
+      "tip": "한 번에 다 못 알아들어도 괜찮아요. 🔊를 다시 누르거나 🐢로 천천히 들어요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s4-talk-shop-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 두 사람은 어디에 있나요?",
+      "question": "Where are the speakers?",
+      "choices": [
+        "At a bank.",
+        "At a clothing store.",
+        "At a post office.",
+        "At a restaurant."
+      ],
+      "answer": 1,
+      "hint": "shirt(셔츠), size(사이즈)가 들려요.",
+      "explanation": "셔츠를 바꾸러 왔으니 옷 가게(clothing store)예요.",
+      "talk": {
+        "title": "대화: 옷 가게에서",
+        "picture": "👕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, I bought this shirt here yesterday, but it is too small.",
+            "ko": "안녕하세요, 어제 여기서 이 셔츠를 샀는데 너무 작아요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry about that. Would you like a larger size?",
+            "ko": "죄송해요. 더 큰 사이즈로 드릴까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, please. Do you have it in blue?",
+            "ko": "네, 그렇게 해 주세요. 파란색 있나요?"
+          },
+          {
+            "who": "M",
+            "en": "Let me check. Yes, we have one large blue shirt left.",
+            "ko": "확인해 볼게요. 네, 큰 사이즈 파란 셔츠가 하나 남아 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자의 문제는 무엇인가요?",
+      "question": "What is the woman's problem?",
+      "choices": [
+        "The store is closed.",
+        "The price is wrong.",
+        "The shirt is too small.",
+        "The shirt is dirty."
+      ],
+      "answer": 2,
+      "hint": "여자의 첫 말을 들어 보세요.",
+      "explanation": "\"it is too small\" = 셔츠가 너무 작아요.",
+      "talk": {
+        "title": "대화: 옷 가게에서",
+        "picture": "👕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, I bought this shirt here yesterday, but it is too small.",
+            "ko": "안녕하세요, 어제 여기서 이 셔츠를 샀는데 너무 작아요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry about that. Would you like a larger size?",
+            "ko": "죄송해요. 더 큰 사이즈로 드릴까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, please. Do you have it in blue?",
+            "ko": "네, 그렇게 해 주세요. 파란색 있나요?"
+          },
+          {
+            "who": "M",
+            "en": "Let me check. Yes, we have one large blue shirt left.",
+            "ko": "확인해 볼게요. 네, 큰 사이즈 파란 셔츠가 하나 남아 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 무슨 색을 원하나요?",
+      "question": "What color does the woman want?",
+      "choices": [
+        "Red.",
+        "Blue.",
+        "White.",
+        "Black."
+      ],
+      "answer": 1,
+      "hint": "Do you have it in ~? = ~색 있나요?",
+      "explanation": "\"Do you have it in blue?\" 파란색을 원해요.",
+      "talk": {
+        "title": "대화: 옷 가게에서",
+        "picture": "👕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Hi, I bought this shirt here yesterday, but it is too small.",
+            "ko": "안녕하세요, 어제 여기서 이 셔츠를 샀는데 너무 작아요."
+          },
+          {
+            "who": "M",
+            "en": "I am sorry about that. Would you like a larger size?",
+            "ko": "죄송해요. 더 큰 사이즈로 드릴까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, please. Do you have it in blue?",
+            "ko": "네, 그렇게 해 주세요. 파란색 있나요?"
+          },
+          {
+            "who": "M",
+            "en": "Let me check. Yes, we have one large blue shirt left.",
+            "ko": "확인해 볼게요. 네, 큰 사이즈 파란 셔츠가 하나 남아 있어요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 남자는 왜 전화했나요?",
+      "question": "Why is the man calling?",
+      "choices": [
+        "To order a pizza.",
+        "To ask for a job.",
+        "To cancel a meeting.",
+        "To make a reservation."
+      ],
+      "answer": 3,
+      "hint": "남자의 첫 말에 이유가 있어요.",
+      "explanation": "\"I would like to make a reservation\" = 예약하려고 전화했어요.",
+      "talk": {
+        "title": "대화: 식당 예약 전화",
+        "picture": "📞",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Hello, I would like to make a reservation for dinner tonight.",
+            "ko": "안녕하세요, 오늘 저녁 식사를 예약하고 싶어요."
+          },
+          {
+            "who": "W",
+            "en": "Sure. How many people will be in your group?",
+            "ko": "네. 일행이 몇 분이세요?"
+          },
+          {
+            "who": "M",
+            "en": "Four people. Can we come at seven?",
+            "ko": "네 명이에요. 7시에 가도 될까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, we have a table at seven. May I have your name, please?",
+            "ko": "네, 7시에 자리가 있어요. 성함을 알려 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "It is Kim. Thank you.",
+            "ko": "김이에요. 고마워요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 몇 명이 오나요?",
+      "question": "How many people are coming?",
+      "choices": [
+        "Two.",
+        "Three.",
+        "Four.",
+        "Five."
+      ],
+      "answer": 2,
+      "hint": "How many people = 몇 명",
+      "explanation": "\"Four people.\" 네 명이에요. seven(7시)과 헷갈리지 않게!",
+      "talk": {
+        "title": "대화: 식당 예약 전화",
+        "picture": "📞",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Hello, I would like to make a reservation for dinner tonight.",
+            "ko": "안녕하세요, 오늘 저녁 식사를 예약하고 싶어요."
+          },
+          {
+            "who": "W",
+            "en": "Sure. How many people will be in your group?",
+            "ko": "네. 일행이 몇 분이세요?"
+          },
+          {
+            "who": "M",
+            "en": "Four people. Can we come at seven?",
+            "ko": "네 명이에요. 7시에 가도 될까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, we have a table at seven. May I have your name, please?",
+            "ko": "네, 7시에 자리가 있어요. 성함을 알려 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "It is Kim. Thank you.",
+            "ko": "김이에요. 고마워요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 무엇을 물어보나요?",
+      "question": "What does the woman ask for?",
+      "choices": [
+        "The man's name.",
+        "The man's address.",
+        "A credit card.",
+        "A phone number."
+      ],
+      "answer": 0,
+      "hint": "May I have your ~? = ~를 알려 주시겠어요?",
+      "explanation": "\"May I have your name?\" 이름을 물어봤어요.",
+      "talk": {
+        "title": "대화: 식당 예약 전화",
+        "picture": "📞",
+        "lines": [
+          {
+            "who": "M",
+            "en": "Hello, I would like to make a reservation for dinner tonight.",
+            "ko": "안녕하세요, 오늘 저녁 식사를 예약하고 싶어요."
+          },
+          {
+            "who": "W",
+            "en": "Sure. How many people will be in your group?",
+            "ko": "네. 일행이 몇 분이세요?"
+          },
+          {
+            "who": "M",
+            "en": "Four people. Can we come at seven?",
+            "ko": "네 명이에요. 7시에 가도 될까요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, we have a table at seven. May I have your name, please?",
+            "ko": "네, 7시에 자리가 있어요. 성함을 알려 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "It is Kim. Thank you.",
+            "ko": "김이에요. 고마워요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자가 처음에 주문한 것은?",
+      "question": "What does the woman order first?",
+      "choices": [
+        "A small tea.",
+        "A sandwich.",
+        "A large coffee.",
+        "A piece of cake."
+      ],
+      "answer": 2,
+      "hint": "여자의 첫 말을 들어 보세요.",
+      "explanation": "\"Can I get a large coffee?\" 큰 커피를 먼저 주문했어요.",
+      "talk": {
+        "title": "대화: 카페에서",
+        "picture": "☕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Can I get a large coffee, please?",
+            "ko": "큰 커피 한 잔 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. Would you like anything else?",
+            "ko": "네. 더 필요한 거 있으세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I will also have a chocolate cookie.",
+            "ko": "네, 초콜릿 쿠키도 하나 주세요."
+          },
+          {
+            "who": "M",
+            "en": "That will be six dollars. You can pay at the counter.",
+            "ko": "6달러예요. 계산대에서 계산하시면 돼요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 얼마를 내나요?",
+      "question": "How much will the woman pay?",
+      "choices": [
+        "Four dollars.",
+        "Six dollars.",
+        "Eight dollars.",
+        "Ten dollars."
+      ],
+      "answer": 1,
+      "hint": "That will be ~ = 모두 ~예요 (가격)",
+      "explanation": "\"That will be six dollars.\" 6달러예요.",
+      "talk": {
+        "title": "대화: 카페에서",
+        "picture": "☕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Can I get a large coffee, please?",
+            "ko": "큰 커피 한 잔 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. Would you like anything else?",
+            "ko": "네. 더 필요한 거 있으세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I will also have a chocolate cookie.",
+            "ko": "네, 초콜릿 쿠키도 하나 주세요."
+          },
+          {
+            "who": "M",
+            "en": "That will be six dollars. You can pay at the counter.",
+            "ko": "6달러예요. 계산대에서 계산하시면 돼요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4-talk-shop-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "대화를 듣고 답을 골라 보세요. 질문: 여자는 어디에서 계산하나요?",
+      "question": "Where should the woman pay?",
+      "choices": [
+        "At the door.",
+        "Online.",
+        "At her table.",
+        "At the counter."
+      ],
+      "answer": 3,
+      "hint": "pay at ~ = ~에서 계산하다",
+      "explanation": "\"You can pay at the counter.\" 계산대에서 내요.",
+      "talk": {
+        "title": "대화: 카페에서",
+        "picture": "☕",
+        "lines": [
+          {
+            "who": "W",
+            "en": "Can I get a large coffee, please?",
+            "ko": "큰 커피 한 잔 주시겠어요?"
+          },
+          {
+            "who": "M",
+            "en": "Sure. Would you like anything else?",
+            "ko": "네. 더 필요한 거 있으세요?"
+          },
+          {
+            "who": "W",
+            "en": "Yes, I will also have a chocolate cookie.",
+            "ko": "네, 초콜릿 쿠키도 하나 주세요."
+          },
+          {
+            "who": "M",
+            "en": "That will be six dollars. You can pay at the counter.",
+            "ko": "6달러예요. 계산대에서 계산하시면 돼요."
+          }
+        ]
+      }
+    }
+  ]
+}

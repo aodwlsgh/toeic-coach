@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCoach } from '../components/dalkong-look'
 import Icon from '../components/Icon'
 import ChoiceAnswer from '../components/ChoiceAnswer'
@@ -8,10 +8,10 @@ import StoryReader from '../components/StoryReader'
 import OrderAnswer from '../components/OrderAnswer'
 import SpeakButton from '../components/SpeakButton'
 import TappableText from '../components/WordTap'
-import type { CoachLines, Lesson, Question, Story } from '../content/types'
+import type { CoachLines, Lesson, Question, Story, Talk } from '../content/types'
 import { usesHearts as kindUsesHearts, type SessionKind } from '../game/progress'
 import { playSfx } from '../sound/sfx'
-import { speak, speechSupported } from '../sound/speech'
+import { speak, speakLines, speechSupported } from '../sound/speech'
 import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleOrder, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
 
@@ -38,6 +38,13 @@ type Props = {
 
 export default function LessonScreen(props: Props) {
   const { kind, initialSession, coach, hearts, sound, autoSpeak, onAnswered, onFinish, onQuit, onHeartsOut, lesson, lessonOf } = props
+  // 이 레슨에서 마지막으로 자동 재생한 대화 (같은 대화의 다음 문제에서는 다시 틀지 않는다)
+  const lastTalk = useRef<string | null>(null)
+  const firstTimeTalk = (key: string) => {
+    if (lastTalk.current === key) return false
+    lastTalk.current = key
+    return true
+  }
   const [session, setSession] = useState(initialSession)
   // 설명 카드: 레슨을 처음 시작할 때(아직 한 문제도 안 풀었을 때) 자동으로 보여 준다
   const [cards, setCards] = useState<{ lesson: Lesson; mode: 'start' | 'peek' } | null>(() =>
@@ -128,6 +135,7 @@ export default function LessonScreen(props: Props) {
       <QuestionTurn
         key={`${turn}-${question.id}`}
         question={question}
+        firstTimeTalk={firstTimeTalk}
         session={session}
         coachLine={me.say(coachLine)}
         isRetry={session.queue[0].retry > 0}
@@ -155,10 +163,12 @@ type TurnProps = {
   isRetry: boolean
   onCheck: (answer: UserAnswer) => void
   onNext: () => void
+  /** 이 대화를 처음 보여 주는지 (처음일 때만 자동 재생) */
+  firstTimeTalk: (key: string) => boolean
 }
 
 /** 문제 하나를 푸는 화면 (문제가 바뀌면 새로 만들어져서 고른 답이 초기화된다) */
-function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }: TurnProps) {
+function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext, firstTimeTalk }: TurnProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const [picked, setPicked] = useState<number[]>([])
   const bank = useMemo(
@@ -201,8 +211,9 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext }
         {question.type === 'choice' && question.passage && (
           <PassageCard key={question.passage.title} passage={question.passage} reveal={feedback} />
         )}
+        {question.type === 'choice' && question.talk && <TalkCard key={talkKey(question.talk)} talk={question.talk} reveal={feedback} firstTime={firstTimeTalk} />}
         {question.type === 'choice' && (
-          <p className={`question-main ${question.passage ? 'is-reading' : ''}`}>
+          <p className={`question-main ${question.passage || question.talk ? 'is-reading' : ''}`}>
             {question.question}
             {questionSpeech(question) && <SpeakButton text={question.question} className="inline" />}
           </p>
@@ -306,6 +317,77 @@ function PassageCard({ passage, reveal }: { passage: Story; reveal: boolean }) {
           )}
         </p>
       ))}
+      {reveal && (
+        <button type="button" className="text-button passage-toggle" onClick={() => setShowKo((v) => !v)}>
+          {showKo ? '뜻 숨기기' : '한국어 뜻 보기'}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** 같은 대화인지 알아보는 이름표 (같은 대화의 문제들 사이에서는 다시 자동으로 틀지 않으려고) */
+function talkKey(talk: Talk): string {
+  return `${talk.title}|${talk.lines[0]?.en ?? ''}`
+}
+
+/**
+ * 대화(Part 3)·안내 방송(Part 4) 듣기: 같은 대화의 문제들 동안 처음에 한 번만 자동으로 들려준다.
+ * 글자는 답을 확인한 뒤에 보여 준다 (토익처럼 듣고 풀기). 남자/여자는 다른 목소리로.
+ */
+function TalkCard({ talk, reveal, firstTime }: { talk: Talk; reveal: boolean; firstTime: (key: string) => boolean }) {
+  const supported = speechSupported()
+  const [showText, setShowText] = useState(!supported)
+  const [showKo, setShowKo] = useState(false)
+  const key = talkKey(talk)
+  useEffect(() => {
+    // 같은 대화(key)를 이미 틀었으면 다시 틀지 않는다 (🔊로 언제든 다시 들을 수 있음)
+    if (supported && firstTime(key)) speakLines(talk.lines)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, supported])
+  const who = (w?: 'M' | 'W') => (w === 'M' ? '남' : w === 'W' ? '여' : null)
+  const visible = showText || reveal
+
+  return (
+    <div className="passage talk">
+      <p className="passage-head">
+        <span className="passage-picture" aria-hidden>
+          {talk.picture}
+        </span>
+        <span className="passage-title">{talk.title}</span>
+      </p>
+      {supported ? (
+        <div className="listen-buttons talk-buttons">
+          <button type="button" className="listen-main talk-main" onClick={() => speakLines(talk.lines)} aria-label="다시 듣기">
+            <Icon name="speaker" />
+          </button>
+          <button type="button" className="listen-slow" onClick={() => speakLines(talk.lines, { slow: true })} aria-label="천천히 듣기">
+            <Icon name="slow" />
+          </button>
+        </div>
+      ) : (
+        <p className="listen-note">이 폰에서는 영어 목소리를 찾지 못했어요. 글자를 보고 풀어 주세요.</p>
+      )}
+      {visible ? (
+        talk.lines.map((line, i) => (
+          <p key={i} className="passage-line talk-line" lang="en">
+            {who(line.who) && <b className="talk-who">{who(line.who)}</b>}
+            {reveal ? <TappableText text={line.en} /> : line.en}
+            {reveal && showKo && (
+              <span className="passage-ko" lang="ko">
+                {line.ko}
+              </span>
+            )}
+          </p>
+        ))
+      ) : (
+        <p className="talk-note">
+          질문을 먼저 읽고 들으면 답이 잘 들려요.{' '}
+          <button type="button" className="text-button listen-peek" onClick={() => setShowText(true)}>
+            글자로 보기
+          </button>
+        </p>
+      )}
       {reveal && (
         <button type="button" className="text-button passage-toggle" onClick={() => setShowKo((v) => !v)}>
           {showKo ? '뜻 숨기기' : '한국어 뜻 보기'}

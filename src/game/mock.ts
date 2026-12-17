@@ -1,5 +1,5 @@
 // 미니 모의고사: 회차 고르기, 채점, 예상 점수대.
-// 예상 점수대는 쉬운 20문제로 잰 "대략적인 눈금"이다. 진짜 토익 점수 계산법은 공개되어 있지 않다.
+// 예상 점수대는 짧은 모의고사(24문제)로 잰 "대략적인 눈금"이다. 진짜 토익 점수 계산법은 공개되어 있지 않다.
 import { LISTENING_PARTS, type MockPart, type MockTest } from '../content/mock.ts'
 import type { MockResult, SaveData } from '../storage/save.ts'
 

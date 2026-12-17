@@ -185,6 +185,170 @@
      "respond": true
     },
     {
+     "id": "mock1-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "Why is the man calling?",
+     "choices": [
+      "He lost his wallet.",
+      "His food has not arrived.",
+      "He wants a job.",
+      "He wants a refund."
+     ],
+     "answer": 1,
+     "hint": "남자의 첫 말을 들어 보세요.",
+     "explanation": "\"it has not arrived yet\" 피자(음식)가 아직 안 왔어요.",
+     "talk": {
+      "title": "대화: 피자 배달",
+      "picture": "🍕",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Hi, I ordered a pizza an hour ago, but it has not arrived yet.",
+        "ko": "안녕하세요, 한 시간 전에 피자를 주문했는데 아직 안 왔어요."
+       },
+       {
+        "who": "W",
+        "en": "I am sorry. Can you tell me your address?",
+        "ko": "죄송해요. 주소를 알려 주시겠어요?"
+       },
+       {
+        "who": "M",
+        "en": "It is 25 Park Street.",
+        "ko": "파크 스트리트 25번지예요."
+       },
+       {
+        "who": "W",
+        "en": "Thank you. The driver will be there in ten minutes.",
+        "ko": "고마워요. 배달 기사가 10분 안에 도착할 거예요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock1-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "When will the driver arrive?",
+     "choices": [
+      "In five minutes.",
+      "In thirty minutes.",
+      "In one hour.",
+      "In ten minutes."
+     ],
+     "answer": 3,
+     "hint": "in ~ minutes = ~분 후에",
+     "explanation": "\"in ten minutes\" 10분 뒤예요. an hour ago는 주문한 때예요.",
+     "talk": {
+      "title": "대화: 피자 배달",
+      "picture": "🍕",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Hi, I ordered a pizza an hour ago, but it has not arrived yet.",
+        "ko": "안녕하세요, 한 시간 전에 피자를 주문했는데 아직 안 왔어요."
+       },
+       {
+        "who": "W",
+        "en": "I am sorry. Can you tell me your address?",
+        "ko": "죄송해요. 주소를 알려 주시겠어요?"
+       },
+       {
+        "who": "M",
+        "en": "It is 25 Park Street.",
+        "ko": "파크 스트리트 25번지예요."
+       },
+       {
+        "who": "W",
+        "en": "Thank you. The driver will be there in ten minutes.",
+        "ko": "고마워요. 배달 기사가 10분 안에 도착할 거예요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock1-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "Where is the train going?",
+     "choices": [
+      "To Busan.",
+      "To Seoul.",
+      "To Jeju.",
+      "To Japan."
+     ],
+     "answer": 0,
+     "hint": "train to ~ = ~로 가는 기차",
+     "explanation": "\"The next train to Busan\" 부산으로 가요.",
+     "talk": {
+      "title": "안내 방송: 기차역",
+      "picture": "🚆",
+      "lines": [
+       {
+        "en": "Attention, please.",
+        "ko": "안내 말씀드립니다."
+       },
+       {
+        "en": "The next train to Busan will arrive in five minutes.",
+        "ko": "부산행 다음 기차가 5분 뒤에 도착해요."
+       },
+       {
+        "en": "Please stand behind the yellow line.",
+        "ko": "노란 선 뒤에 서 주세요."
+       },
+       {
+        "en": "Thank you for using our train service.",
+        "ko": "저희 기차를 이용해 주셔서 고마워요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mock1-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What should the listeners do?",
+     "choices": [
+      "Buy a ticket.",
+      "Wait outside.",
+      "Stand behind a line.",
+      "Call a taxi."
+     ],
+     "answer": 2,
+     "hint": "Please ~ 문장을 들어 보세요.",
+     "explanation": "\"Please stand behind the yellow line.\" 노란 선 뒤에 서요.",
+     "talk": {
+      "title": "안내 방송: 기차역",
+      "picture": "🚆",
+      "lines": [
+       {
+        "en": "Attention, please.",
+        "ko": "안내 말씀드립니다."
+       },
+       {
+        "en": "The next train to Busan will arrive in five minutes.",
+        "ko": "부산행 다음 기차가 5분 뒤에 도착해요."
+       },
+       {
+        "en": "Please stand behind the yellow line.",
+        "ko": "노란 선 뒤에 서 주세요."
+       },
+       {
+        "en": "Thank you for using our train service.",
+        "ko": "저희 기차를 이용해 주셔서 고마워요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
      "id": "mock1-11",
      "part": "p5",
      "type": "blank",
@@ -627,6 +791,170 @@
      "respond": true
     },
     {
+     "id": "mock2-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What did the woman forget?",
+     "choices": [
+      "Her book.",
+      "Her library card.",
+      "Her bag.",
+      "Her phone."
+     ],
+     "answer": 1,
+     "hint": "forgot = 잊어버렸다 (forget의 과거)",
+     "explanation": "\"I forgot my library card\" 도서관 카드를 깜빡했어요.",
+     "talk": {
+      "title": "대화: 도서관",
+      "picture": "📚",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Excuse me, I want to borrow this book, but I forgot my library card.",
+        "ko": "저기요, 이 책을 빌리고 싶은데 도서관 카드를 깜빡했어요."
+       },
+       {
+        "who": "M",
+        "en": "That is okay. Can I see your student card?",
+        "ko": "괜찮아요. 학생증을 보여 주시겠어요?"
+       },
+       {
+        "who": "W",
+        "en": "Sure. Here it is.",
+        "ko": "네. 여기 있어요."
+       },
+       {
+        "who": "M",
+        "en": "Thank you. You can keep the book for two weeks.",
+        "ko": "고마워요. 책은 2주 동안 빌릴 수 있어요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock2-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "How long can the woman keep the book?",
+     "choices": [
+      "One week.",
+      "Three weeks.",
+      "Two weeks.",
+      "One month."
+     ],
+     "answer": 2,
+     "hint": "for two weeks = 2주 동안",
+     "explanation": "\"You can keep the book for two weeks.\" 2주예요.",
+     "talk": {
+      "title": "대화: 도서관",
+      "picture": "📚",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Excuse me, I want to borrow this book, but I forgot my library card.",
+        "ko": "저기요, 이 책을 빌리고 싶은데 도서관 카드를 깜빡했어요."
+       },
+       {
+        "who": "M",
+        "en": "That is okay. Can I see your student card?",
+        "ko": "괜찮아요. 학생증을 보여 주시겠어요?"
+       },
+       {
+        "who": "W",
+        "en": "Sure. Here it is.",
+        "ko": "네. 여기 있어요."
+       },
+       {
+        "who": "M",
+        "en": "Thank you. You can keep the book for two weeks.",
+        "ko": "고마워요. 책은 2주 동안 빌릴 수 있어요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock2-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What will the weather be like this afternoon?",
+     "choices": [
+      "Sunny.",
+      "Snowy.",
+      "Windy.",
+      "Rainy."
+     ],
+     "answer": 3,
+     "hint": "in the afternoon = 오후에",
+     "explanation": "\"it will rain in the afternoon\" 오후에는 비가 와요. sunny는 오전, windy는 내일이에요.",
+     "talk": {
+      "title": "방송: 날씨 예보",
+      "picture": "🌦️",
+      "lines": [
+       {
+        "en": "Good morning. Here is the weather for today.",
+        "ko": "좋은 아침이에요. 오늘의 날씨예요."
+       },
+       {
+        "en": "It will be sunny in the morning, but it will rain in the afternoon.",
+        "ko": "오전에는 맑지만 오후에는 비가 와요."
+       },
+       {
+        "en": "Please take an umbrella with you.",
+        "ko": "우산을 꼭 챙기세요."
+       },
+       {
+        "en": "Tomorrow will be cold and windy.",
+        "ko": "내일은 춥고 바람이 많이 불어요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mock2-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What does the speaker suggest?",
+     "choices": [
+      "Taking an umbrella.",
+      "Wearing a coat.",
+      "Staying home.",
+      "Drinking water."
+     ],
+     "answer": 0,
+     "hint": "Please ~ 문장을 들어 보세요.",
+     "explanation": "\"Please take an umbrella with you.\" 우산을 챙기라고 해요.",
+     "talk": {
+      "title": "방송: 날씨 예보",
+      "picture": "🌦️",
+      "lines": [
+       {
+        "en": "Good morning. Here is the weather for today.",
+        "ko": "좋은 아침이에요. 오늘의 날씨예요."
+       },
+       {
+        "en": "It will be sunny in the morning, but it will rain in the afternoon.",
+        "ko": "오전에는 맑지만 오후에는 비가 와요."
+       },
+       {
+        "en": "Please take an umbrella with you.",
+        "ko": "우산을 꼭 챙기세요."
+       },
+       {
+        "en": "Tomorrow will be cold and windy.",
+        "ko": "내일은 춥고 바람이 많이 불어요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
      "id": "mock2-11",
      "part": "p5",
      "type": "blank",
@@ -1059,6 +1387,170 @@
      "hint": "Where = 어디. 장소를 골라요.",
      "explanation": "Where에는 장소로 대답해요. Where 질문에는 Yes/No로 대답하지 않아요.",
      "respond": true
+    },
+    {
+     "id": "mock3-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "How much does the gym cost each month?",
+     "choices": [
+      "Twenty dollars.",
+      "Thirty dollars.",
+      "Forty dollars.",
+      "Fifty dollars."
+     ],
+     "answer": 2,
+     "hint": "a month = 한 달에",
+     "explanation": "\"It is forty dollars a month.\" 한 달에 40달러예요.",
+     "talk": {
+      "title": "대화: 헬스장",
+      "picture": "🏋️",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Hi, I would like to join this gym. How much is it?",
+        "ko": "안녕하세요, 이 헬스장에 등록하고 싶어요. 얼마예요?"
+       },
+       {
+        "who": "W",
+        "en": "It is forty dollars a month. If you pay for a full year, you get two months free.",
+        "ko": "한 달에 40달러예요. 1년치를 내면 두 달은 무료예요."
+       },
+       {
+        "who": "M",
+        "en": "That sounds good. Can I start today?",
+        "ko": "좋네요. 오늘 시작할 수 있어요?"
+       },
+       {
+        "who": "W",
+        "en": "Sure. Please fill out this form first.",
+        "ko": "그럼요. 먼저 이 신청서를 작성해 주세요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock3-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What does the woman ask the man to do?",
+     "choices": [
+      "Pay in cash.",
+      "Fill out a form.",
+      "Come back tomorrow.",
+      "Show his card."
+     ],
+     "answer": 1,
+     "hint": "Please ~ 문장을 들어 보세요.",
+     "explanation": "\"Please fill out this form first.\" 신청서를 써 달라고 해요.",
+     "talk": {
+      "title": "대화: 헬스장",
+      "picture": "🏋️",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Hi, I would like to join this gym. How much is it?",
+        "ko": "안녕하세요, 이 헬스장에 등록하고 싶어요. 얼마예요?"
+       },
+       {
+        "who": "W",
+        "en": "It is forty dollars a month. If you pay for a full year, you get two months free.",
+        "ko": "한 달에 40달러예요. 1년치를 내면 두 달은 무료예요."
+       },
+       {
+        "who": "M",
+        "en": "That sounds good. Can I start today?",
+        "ko": "좋네요. 오늘 시작할 수 있어요?"
+       },
+       {
+        "who": "W",
+        "en": "Sure. Please fill out this form first.",
+        "ko": "그럼요. 먼저 이 신청서를 작성해 주세요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mock3-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What are visitors not allowed to do?",
+     "choices": [
+      "Eat lunch.",
+      "Talk quietly.",
+      "Use the elevator.",
+      "Take pictures."
+     ],
+     "answer": 3,
+     "hint": "is not allowed = ~하면 안 돼요",
+     "explanation": "\"Taking pictures is not allowed\" 사진을 찍으면 안 돼요.",
+     "talk": {
+      "title": "안내 방송: 미술관",
+      "picture": "🖼️",
+      "lines": [
+       {
+        "en": "Welcome to the City Art Museum.",
+        "ko": "시립 미술관에 오신 걸 환영해요."
+       },
+       {
+        "en": "The museum is open from ten in the morning to six in the evening.",
+        "ko": "미술관은 오전 10시부터 저녁 6시까지 열어요."
+       },
+       {
+        "en": "Taking pictures is not allowed in the museum.",
+        "ko": "미술관 안에서는 사진을 찍을 수 없어요."
+       },
+       {
+        "en": "The gift shop is on the first floor next to the exit.",
+        "ko": "기념품 가게는 1층 출구 옆에 있어요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mock3-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "Where is the gift shop?",
+     "choices": [
+      "Next to the exit.",
+      "On the second floor.",
+      "Near the cafe.",
+      "Outside the building."
+     ],
+     "answer": 0,
+     "hint": "gift shop = 기념품 가게",
+     "explanation": "\"on the first floor next to the exit\" 출구 옆이에요.",
+     "talk": {
+      "title": "안내 방송: 미술관",
+      "picture": "🖼️",
+      "lines": [
+       {
+        "en": "Welcome to the City Art Museum.",
+        "ko": "시립 미술관에 오신 걸 환영해요."
+       },
+       {
+        "en": "The museum is open from ten in the morning to six in the evening.",
+        "ko": "미술관은 오전 10시부터 저녁 6시까지 열어요."
+       },
+       {
+        "en": "Taking pictures is not allowed in the museum.",
+        "ko": "미술관 안에서는 사진을 찍을 수 없어요."
+       },
+       {
+        "en": "The gift shop is on the first floor next to the exit.",
+        "ko": "기념품 가게는 1층 출구 옆에 있어요."
+       }
+      ]
+     },
+     "part": "p4"
     },
     {
      "id": "mock3-11",
@@ -1502,6 +1994,170 @@
      "hint": "A or B 질문에는 둘 중 하나를 골라 대답해요.",
      "explanation": "A or B 질문에는 Yes/No로 대답하지 않아요. \"지하철이 더 빨라요\"가 알맞아요.",
      "respond": true
+    },
+    {
+     "id": "mockc1-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What problem does the woman mention?",
+     "choices": [
+      "A shipment is damaged.",
+      "An invoice is higher than expected.",
+      "A supplier closed its business.",
+      "An order was canceled."
+     ],
+     "answer": 1,
+     "hint": "여자의 첫 말을 들어 보세요.",
+     "explanation": "\"the invoice ~ is higher than we expected\" 청구서 금액이 예상보다 많아요.",
+     "talk": {
+      "title": "대화: 청구서",
+      "picture": "🧾",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Hi, Mark. I just noticed that the invoice from our supplier is higher than we expected.",
+        "ko": "마크, 방금 보니 공급업체 청구서가 예상보다 많이 나왔어요."
+       },
+       {
+        "who": "M",
+        "en": "Really? Did they include the cost of shipping?",
+        "ko": "정말요? 배송비를 포함했나요?"
+       },
+       {
+        "who": "W",
+        "en": "Yes, and they also added a fee for the rush order.",
+        "ko": "네, 그리고 급한 주문이라고 수수료도 붙였어요."
+       },
+       {
+        "who": "M",
+        "en": "I see. I will call them and ask if they can remove the extra fee.",
+        "ko": "그렇군요. 제가 전화해서 추가 수수료를 빼 줄 수 있는지 물어볼게요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc1-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What will the man most likely do next?",
+     "choices": [
+      "Pay the invoice.",
+      "Place a new order.",
+      "Visit the warehouse.",
+      "Contact the supplier."
+     ],
+     "answer": 3,
+     "hint": "I will ~ = 제가 ~할게요 (다음에 할 일)",
+     "explanation": "\"I will call them\" = 공급업체에 연락할(contact) 거예요. call을 contact로 바꿔 썼어요.",
+     "talk": {
+      "title": "대화: 청구서",
+      "picture": "🧾",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Hi, Mark. I just noticed that the invoice from our supplier is higher than we expected.",
+        "ko": "마크, 방금 보니 공급업체 청구서가 예상보다 많이 나왔어요."
+       },
+       {
+        "who": "M",
+        "en": "Really? Did they include the cost of shipping?",
+        "ko": "정말요? 배송비를 포함했나요?"
+       },
+       {
+        "who": "W",
+        "en": "Yes, and they also added a fee for the rush order.",
+        "ko": "네, 그리고 급한 주문이라고 수수료도 붙였어요."
+       },
+       {
+        "who": "M",
+        "en": "I see. I will call them and ask if they can remove the extra fee.",
+        "ko": "그렇군요. 제가 전화해서 추가 수수료를 빼 줄 수 있는지 물어볼게요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc1-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "Why is the speaker calling?",
+     "choices": [
+      "To report a schedule change.",
+      "To sell a vacation package.",
+      "To confirm a hotel booking.",
+      "To ask for a payment."
+     ],
+     "answer": 0,
+     "hint": "has been changed = 바뀌었다",
+     "explanation": "항공편 시간이 바뀌었다고 알리는 전화예요 (schedule change).",
+     "talk": {
+      "title": "음성 메시지: 여행사",
+      "picture": "📞",
+      "lines": [
+       {
+        "en": "Hello, this is Karen from Blue Sky Travel calling for Mr. Choi.",
+        "ko": "안녕하세요, 블루 스카이 여행사의 캐런이에요. 최 선생님께 전화드려요."
+       },
+       {
+        "en": "Your flight to London on June 5 has been changed to an earlier time.",
+        "ko": "6월 5일 런던행 항공편이 더 이른 시간으로 바뀌었어요."
+       },
+       {
+        "en": "It will now leave at eight in the morning instead of eleven.",
+        "ko": "이제 11시가 아니라 오전 8시에 출발해요."
+       },
+       {
+        "en": "Please call me back to confirm, or visit our website to choose a different flight.",
+        "ko": "확인 전화를 주시거나, 웹사이트에서 다른 항공편을 골라 주세요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mockc1-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What is the listener asked to do?",
+     "choices": [
+      "Arrive at the airport early.",
+      "Print a ticket.",
+      "Return the call.",
+      "Pay an extra fee."
+     ],
+     "answer": 2,
+     "hint": "call me back = 다시 전화 주세요",
+     "explanation": "\"Please call me back\" = 다시 전화하기(return the call). 말을 바꾼 정답이에요.",
+     "talk": {
+      "title": "음성 메시지: 여행사",
+      "picture": "📞",
+      "lines": [
+       {
+        "en": "Hello, this is Karen from Blue Sky Travel calling for Mr. Choi.",
+        "ko": "안녕하세요, 블루 스카이 여행사의 캐런이에요. 최 선생님께 전화드려요."
+       },
+       {
+        "en": "Your flight to London on June 5 has been changed to an earlier time.",
+        "ko": "6월 5일 런던행 항공편이 더 이른 시간으로 바뀌었어요."
+       },
+       {
+        "en": "It will now leave at eight in the morning instead of eleven.",
+        "ko": "이제 11시가 아니라 오전 8시에 출발해요."
+       },
+       {
+        "en": "Please call me back to confirm, or visit our website to choose a different flight.",
+        "ko": "확인 전화를 주시거나, 웹사이트에서 다른 항공편을 골라 주세요."
+       }
+      ]
+     },
+     "part": "p4"
     },
     {
      "id": "mockc1-11",
@@ -1955,6 +2611,170 @@
      "respond": true
     },
     {
+     "id": "mockc2-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What arrived this morning?",
+     "choices": [
+      "Office chairs.",
+      "Printer paper.",
+      "New laptops.",
+      "A technician."
+     ],
+     "answer": 2,
+     "hint": "arrived this morning = 오늘 아침에 왔다",
+     "explanation": "\"the new laptops ~ arrived this morning\" 새 노트북이 왔어요.",
+     "talk": {
+      "title": "대화: 새 노트북",
+      "picture": "🖥️",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Jessica, the new laptops for the design team arrived this morning.",
+        "ko": "제시카, 디자인팀 새 노트북이 오늘 아침에 왔어요."
+       },
+       {
+        "who": "W",
+        "en": "Great. Have they been set up yet?",
+        "ko": "잘됐네요. 설치는 다 됐어요?"
+       },
+       {
+        "who": "M",
+        "en": "Not yet. The technician is busy today, so he will do it tomorrow.",
+        "ko": "아직이요. 기술자가 오늘 바빠서 내일 할 거예요."
+       },
+       {
+        "who": "W",
+        "en": "Then I will tell the design team to keep using their old computers until tomorrow.",
+        "ko": "그럼 디자인팀에 내일까지 예전 컴퓨터를 계속 쓰라고 말할게요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc2-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What will the woman do?",
+     "choices": [
+      "Set up the laptops herself.",
+      "Inform the design team.",
+      "Return the laptops.",
+      "Call the technician."
+     ],
+     "answer": 1,
+     "hint": "여자의 마지막 말 I will ~ 을 들어 보세요.",
+     "explanation": "\"I will tell the design team\" = 디자인팀에 알리기(inform). 말을 바꾼 정답이에요.",
+     "talk": {
+      "title": "대화: 새 노트북",
+      "picture": "🖥️",
+      "lines": [
+       {
+        "who": "M",
+        "en": "Jessica, the new laptops for the design team arrived this morning.",
+        "ko": "제시카, 디자인팀 새 노트북이 오늘 아침에 왔어요."
+       },
+       {
+        "who": "W",
+        "en": "Great. Have they been set up yet?",
+        "ko": "잘됐네요. 설치는 다 됐어요?"
+       },
+       {
+        "who": "M",
+        "en": "Not yet. The technician is busy today, so he will do it tomorrow.",
+        "ko": "아직이요. 기술자가 오늘 바빠서 내일 할 거예요."
+       },
+       {
+        "who": "W",
+        "en": "Then I will tell the design team to keep using their old computers until tomorrow.",
+        "ko": "그럼 디자인팀에 내일까지 예전 컴퓨터를 계속 쓰라고 말할게요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc2-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "Where most likely are the listeners?",
+     "choices": [
+      "At a supermarket.",
+      "At a restaurant.",
+      "At a museum.",
+      "At a factory."
+     ],
+     "answer": 3,
+     "hint": "첫 문장을 들어 보세요.",
+     "explanation": "\"visiting our chocolate factory\" 공장에 있어요.",
+     "talk": {
+      "title": "안내: 초콜릿 공장 견학",
+      "picture": "🏭",
+      "lines": [
+       {
+        "en": "Thank you for visiting our chocolate factory today.",
+        "ko": "오늘 저희 초콜릿 공장에 와 주셔서 고마워요."
+       },
+       {
+        "en": "Before we start the tour, please put on the hair caps in the box by the door.",
+        "ko": "견학을 시작하기 전에 문 옆 상자에 있는 머리 망을 써 주세요."
+       },
+       {
+        "en": "For safety reasons, do not touch any of the machines.",
+        "ko": "안전을 위해 기계는 만지지 마세요."
+       },
+       {
+        "en": "At the end of the tour, everyone will receive a free box of chocolates.",
+        "ko": "견학이 끝나면 모두 초콜릿 한 상자를 무료로 받아요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mockc2-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What will the listeners receive at the end?",
+     "choices": [
+      "A free gift.",
+      "A discount coupon.",
+      "A map.",
+      "A hair cap."
+     ],
+     "answer": 0,
+     "hint": "At the end of the tour ~ 문장을 들어 보세요.",
+     "explanation": "\"a free box of chocolates\" = 무료 선물(a free gift). hair cap은 처음에 쓰는 거예요.",
+     "talk": {
+      "title": "안내: 초콜릿 공장 견학",
+      "picture": "🏭",
+      "lines": [
+       {
+        "en": "Thank you for visiting our chocolate factory today.",
+        "ko": "오늘 저희 초콜릿 공장에 와 주셔서 고마워요."
+       },
+       {
+        "en": "Before we start the tour, please put on the hair caps in the box by the door.",
+        "ko": "견학을 시작하기 전에 문 옆 상자에 있는 머리 망을 써 주세요."
+       },
+       {
+        "en": "For safety reasons, do not touch any of the machines.",
+        "ko": "안전을 위해 기계는 만지지 마세요."
+       },
+       {
+        "en": "At the end of the tour, everyone will receive a free box of chocolates.",
+        "ko": "견학이 끝나면 모두 초콜릿 한 상자를 무료로 받아요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
      "id": "mockc2-11",
      "part": "p5",
      "type": "blank",
@@ -2404,6 +3224,170 @@
      "hint": "Why = 왜. 이유를 골라요.",
      "explanation": "Why에는 이유(대부분 휴가 중이라서)로 대답해요. quiet(조용한)을 듣고 turn it down(소리 줄이기)을 고르면 함정!",
      "respond": true
+    },
+    {
+     "id": "mockc3-21",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "What is the woman interested in?",
+     "choices": [
+      "Buying a car.",
+      "Renting an apartment.",
+      "Finding a job.",
+      "Booking a hotel."
+     ],
+     "answer": 1,
+     "hint": "apartment for rent = 임대 아파트",
+     "explanation": "\"the apartment for rent\" 아파트를 빌리고 싶어요. drive를 듣고 car를 고르면 함정!",
+     "talk": {
+      "title": "대화: 아파트 보러 가기",
+      "picture": "🏠",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Hi, I am calling about the apartment for rent on Pine Street. Is it still available?",
+        "ko": "안녕하세요, 파인 스트리트 임대 아파트 때문에 전화했어요. 아직 나와 있나요?"
+       },
+       {
+        "who": "M",
+        "en": "Yes, it is. Would you like to see it this week?",
+        "ko": "네, 있어요. 이번 주에 보러 오실래요?"
+       },
+       {
+        "who": "W",
+        "en": "I work during the day. Could I come by on Saturday morning?",
+        "ko": "저는 낮에 일해요. 토요일 오전에 들러도 될까요?"
+       },
+       {
+        "who": "M",
+        "en": "Saturday morning is fine. The building has a parking lot, so you can drive here.",
+        "ko": "토요일 오전 괜찮아요. 건물에 주차장이 있으니 차로 오셔도 돼요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc3-22",
+     "type": "choice",
+     "level": 3,
+     "prompt": "대화를 듣고 질문에 답해 보세요. (Part 3 대화)",
+     "question": "When will the woman visit?",
+     "choices": [
+      "On Friday evening.",
+      "This afternoon.",
+      "Next Monday.",
+      "On Saturday morning."
+     ],
+     "answer": 3,
+     "hint": "come by = 들르다",
+     "explanation": "\"Could I come by on Saturday morning?\" 토요일 오전이에요.",
+     "talk": {
+      "title": "대화: 아파트 보러 가기",
+      "picture": "🏠",
+      "lines": [
+       {
+        "who": "W",
+        "en": "Hi, I am calling about the apartment for rent on Pine Street. Is it still available?",
+        "ko": "안녕하세요, 파인 스트리트 임대 아파트 때문에 전화했어요. 아직 나와 있나요?"
+       },
+       {
+        "who": "M",
+        "en": "Yes, it is. Would you like to see it this week?",
+        "ko": "네, 있어요. 이번 주에 보러 오실래요?"
+       },
+       {
+        "who": "W",
+        "en": "I work during the day. Could I come by on Saturday morning?",
+        "ko": "저는 낮에 일해요. 토요일 오전에 들러도 될까요?"
+       },
+       {
+        "who": "M",
+        "en": "Saturday morning is fine. The building has a parking lot, so you can drive here.",
+        "ko": "토요일 오전 괜찮아요. 건물에 주차장이 있으니 차로 오셔도 돼요."
+       }
+      ]
+     },
+     "part": "p3"
+    },
+    {
+     "id": "mockc3-23",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What is the purpose of the event?",
+     "choices": [
+      "To open a new bank.",
+      "To welcome new clients.",
+      "To honor employees.",
+      "To announce a merger."
+     ],
+     "answer": 2,
+     "hint": "present awards to ~ = ~에게 상을 주다",
+     "explanation": "직원들에게 상을 주는 자리 = 직원들을 기리는(honor) 행사예요. Star Bank는 후원사일 뿐이에요.",
+     "talk": {
+      "title": "발표: 시상식 저녁",
+      "picture": "🏆",
+      "lines": [
+       {
+        "en": "Good evening, and thank you for coming to the awards dinner tonight.",
+        "ko": "안녕하세요, 오늘 시상식 저녁에 와 주셔서 고마워요."
+       },
+       {
+        "en": "Before we begin, I would like to thank our sponsor, Star Bank.",
+        "ko": "시작하기 전에 후원사인 스타 은행에 감사드려요."
+       },
+       {
+        "en": "Tonight, we will present awards to five employees for their outstanding work.",
+        "ko": "오늘 밤 뛰어난 성과를 낸 직원 다섯 명에게 상을 줄 거예요."
+       },
+       {
+        "en": "After the awards, dinner will be served in the main hall.",
+        "ko": "시상이 끝나면 큰 홀에서 저녁 식사를 드려요."
+       }
+      ]
+     },
+     "part": "p4"
+    },
+    {
+     "id": "mockc3-24",
+     "type": "choice",
+     "level": 3,
+     "prompt": "안내 방송을 듣고 질문에 답해 보세요. (Part 4 안내 방송)",
+     "question": "What will happen after the awards?",
+     "choices": [
+      "Dinner will be served.",
+      "A speech will be given.",
+      "Photos will be taken.",
+      "The sponsor will leave."
+     ],
+     "answer": 0,
+     "hint": "After the awards ~ 문장을 들어 보세요.",
+     "explanation": "\"After the awards, dinner will be served\" 저녁 식사를 해요.",
+     "talk": {
+      "title": "발표: 시상식 저녁",
+      "picture": "🏆",
+      "lines": [
+       {
+        "en": "Good evening, and thank you for coming to the awards dinner tonight.",
+        "ko": "안녕하세요, 오늘 시상식 저녁에 와 주셔서 고마워요."
+       },
+       {
+        "en": "Before we begin, I would like to thank our sponsor, Star Bank.",
+        "ko": "시작하기 전에 후원사인 스타 은행에 감사드려요."
+       },
+       {
+        "en": "Tonight, we will present awards to five employees for their outstanding work.",
+        "ko": "오늘 밤 뛰어난 성과를 낸 직원 다섯 명에게 상을 줄 거예요."
+       },
+       {
+        "en": "After the awards, dinner will be served in the main hall.",
+        "ko": "시상이 끝나면 큰 홀에서 저녁 식사를 드려요."
+       }
+      ]
+     },
+     "part": "p4"
     },
     {
      "id": "mockc3-11",

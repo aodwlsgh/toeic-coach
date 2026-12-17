@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { englishVoiceList, pickVoice, speakableText } from './speech.ts'
+import { englishVoiceList, pickVoice, speakableText, speakerVoices, voiceGender } from './speech.ts'
 
 const v = (name: string, lang: string, localService = true) => ({ name, lang, localService })
 
@@ -33,4 +33,33 @@ describe('고품질 목소리 / 직접 고른 목소리', () => {
 describe('읽을 글자 다듬기', () => {
   it('빈칸은 쉬기로', () => expect(speakableText('I ___ a student.')).toBe('I , a student.'))
   it('빈칸 여러 개 띄어쓰기 정리', () => expect(speakableText('  Hello   world ')).toBe('Hello world'))
+})
+
+describe('대화 듣기: 남자/여자 목소리 나누기', () => {
+  const v = (name: string, lang = 'en-US') => ({ name, lang, localService: true, voiceURI: name })
+  it('이름으로 성별을 짐작한다', () => {
+    expect(voiceGender(v('Samantha'))).toBe('W')
+    expect(voiceGender(v('Daniel', 'en-GB'))).toBe('M')
+    expect(voiceGender(v('Google UK English Male', 'en-GB'))).toBe('M')
+    expect(voiceGender(v('Unknown voice'))).toBeNull()
+  })
+  it('고른 목소리가 여자면 여자 역, 남자 역은 다른 남자 목소리', () => {
+    const voices = [v('Samantha'), v('Daniel', 'en-GB'), v('Fred')]
+    const r = speakerVoices(voices, voices[0])
+    expect(r.W.voice?.name).toBe('Samantha')
+    expect(r.M.voice?.name).toBe('Daniel')
+  })
+  it('고른 목소리가 남자면 남자 역', () => {
+    const voices = [v('Samantha'), v('Daniel', 'en-GB')]
+    const r = speakerVoices(voices, voices[1])
+    expect(r.M.voice?.name).toBe('Daniel')
+    expect(r.W.voice?.name).toBe('Samantha')
+  })
+  it('다른 성별 목소리가 없으면 같은 목소리로 높낮이만 바꾼다', () => {
+    const voices = [v('Samantha')]
+    const r = speakerVoices(voices, voices[0])
+    expect(r.M.voice?.name).toBe('Samantha')
+    expect(r.M.pitch).toBeLessThan(1)
+    expect(r.W.pitch).toBe(1)
+  })
 })

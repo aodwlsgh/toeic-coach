@@ -12,6 +12,10 @@ describe('레슨 열림 규칙', () => {
     const withNew = [L('new'), ...order]
     expect([...unlockedLessonIds(new Set(['a', 'b']), withNew)].sort()).toEqual(['a', 'b', 'new'])
   })
+  it('앞에 새 레슨이 끼어들어도 하던 중인 레슨(책갈피)은 계속 열림', () => {
+    const withNew = [L('new'), ...order]
+    expect([...unlockedLessonIds(new Set(['a', 'b']), withNew, new Set(['c']))].sort()).toEqual(['a', 'b', 'c', 'new'])
+  })
 })
 
 describe('퀘스트에 쓸 레슨 (시작해 본 레슨만)', () => {

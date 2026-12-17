@@ -342,7 +342,9 @@ export default function App() {
   const completed = useMemo(() => new Set(Object.keys(save.lessons)), [save.lessons])
   // 수준 진단 테스트로 건너뛸 수 있게 열린 레슨
   const placed = useMemo(() => new Set(save.placement?.lessons ?? []), [save.placement])
-  const unlocked = useMemo(() => unlockedLessonIds(completed, placed), [completed, placed])
+  // 하던 중인 레슨(책갈피가 있는 레슨)은 앞쪽에 새 레슨이 생겨도 계속 열어 둔다
+  const inProgress = useMemo(() => new Set(Object.keys(save.bookmarks).filter((k) => k.startsWith('lesson:')).map((k) => k.slice('lesson:'.length))), [save.bookmarks])
+  const unlocked = useMemo(() => unlockedLessonIds(completed, placed, inProgress), [completed, placed, inProgress])
   // 시작해 본 레슨: 끝냈거나, 문제를 풀어 봤거나, 책갈피가 있는 레슨 (퀘스트에는 이 레슨들 문제만 나온다)
   const started = useMemo(() => {
     const ids = new Set(completed)

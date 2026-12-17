@@ -2998,6 +2998,33 @@ button.hero-art {
 .passage-toggle {
   margin-top: 2px;
 }
+/* ── 듣기 대화·안내 방송 (Part 3·4): 듣기 버튼 + 답을 확인하면 글자 ── */
+.talk .talk-buttons {
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+.talk .talk-main {
+  width: 84px;
+  height: 84px;
+  font-size: 2.3rem;
+}
+.talk-note {
+  margin: 0;
+  text-align: center;
+  color: var(--muted-strong);
+  font-size: 0.95rem;
+}
+.talk-who {
+  display: inline-block;
+  min-width: 1.9em;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
 .question-main.is-reading {
   font-size: 1.3rem;
   line-height: 1.4;

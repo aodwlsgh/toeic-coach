@@ -1,0 +1,397 @@
+{
+  "id": "s7-talk-speech",
+  "title": "발표·광고 듣기 (Part 4)",
+  "intro": "회사 발표, 라디오 광고, 관광 안내를 들어요. 듣는 사람이 누구인지, 순서가 어떻게 되는지 잡아 봐요!",
+  "cards": [
+    {
+      "title": "Part 4 발표·광고 듣기",
+      "picture": "🎤",
+      "body": [
+        "1) Who are the listeners? = 듣는 사람이 누구인지 첫 부분에 힌트가 있어요.",
+        "2) 광고는 \"무엇을 파는지 → 특별 혜택 → 연락 방법\" 순서로 나와요.",
+        "3) 순서를 묻는 질문(first, after lunch)은 차례대로 메모하듯 들어요."
+      ],
+      "tip": "여러 번 들으면서 글자로 확인하면 듣기 실력이 쑥쑥 늘어요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-talk-speech-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 듣는 사람은 누구인가요?",
+      "question": "Who most likely are the listeners?",
+      "choices": [
+        "Bank customers.",
+        "Job applicants.",
+        "New employees.",
+        "Store managers."
+      ],
+      "answer": 2,
+      "hint": "your first day = 여러분의 첫날",
+      "explanation": "\"welcome to your first day at Bright Bank\" 첫 출근한 새 직원들이에요. Bank를 듣고 고객을 고르면 함정!",
+      "talk": {
+        "title": "발표: 신입 직원 환영",
+        "picture": "🎤",
+        "lines": [
+          {
+            "en": "Good morning, everyone, and welcome to your first day at Bright Bank.",
+            "ko": "여러분, 좋은 아침이에요. 브라이트 은행에서의 첫날을 환영해요."
+          },
+          {
+            "en": "My name is Daniel, and I am the head of the training team.",
+            "ko": "저는 교육팀장 다니엘이에요."
+          },
+          {
+            "en": "This morning, you will learn about our customer service rules.",
+            "ko": "오늘 오전에는 우리의 고객 서비스 규칙을 배울 거예요."
+          },
+          {
+            "en": "After lunch, each of you will meet your supervisor.",
+            "ko": "점심 후에는 각자 상사를 만날 거예요."
+          },
+          {
+            "en": "Please make sure to wear your name card at all times.",
+            "ko": "이름표는 항상 꼭 달고 있어 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 점심 후에는 무엇을 하나요?",
+      "question": "What will the listeners do after lunch?",
+      "choices": [
+        "Meet their supervisors.",
+        "Learn service rules.",
+        "Visit a branch.",
+        "Take a test."
+      ],
+      "answer": 0,
+      "hint": "After lunch ~ 문장을 들어 보세요.",
+      "explanation": "\"After lunch, each of you will meet your supervisor.\" 서비스 규칙은 오전에 배워요.",
+      "talk": {
+        "title": "발표: 신입 직원 환영",
+        "picture": "🎤",
+        "lines": [
+          {
+            "en": "Good morning, everyone, and welcome to your first day at Bright Bank.",
+            "ko": "여러분, 좋은 아침이에요. 브라이트 은행에서의 첫날을 환영해요."
+          },
+          {
+            "en": "My name is Daniel, and I am the head of the training team.",
+            "ko": "저는 교육팀장 다니엘이에요."
+          },
+          {
+            "en": "This morning, you will learn about our customer service rules.",
+            "ko": "오늘 오전에는 우리의 고객 서비스 규칙을 배울 거예요."
+          },
+          {
+            "en": "After lunch, each of you will meet your supervisor.",
+            "ko": "점심 후에는 각자 상사를 만날 거예요."
+          },
+          {
+            "en": "Please make sure to wear your name card at all times.",
+            "ko": "이름표는 항상 꼭 달고 있어 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 듣는 사람은 무엇을 해야 하나요?",
+      "question": "What are the listeners asked to do?",
+      "choices": [
+        "Turn off their phones.",
+        "Fill out a form.",
+        "Arrive early.",
+        "Wear a name card."
+      ],
+      "answer": 3,
+      "hint": "Please make sure to ~ = 꼭 ~해 주세요",
+      "explanation": "\"Please make sure to wear your name card\" 이름표를 달아야 해요.",
+      "talk": {
+        "title": "발표: 신입 직원 환영",
+        "picture": "🎤",
+        "lines": [
+          {
+            "en": "Good morning, everyone, and welcome to your first day at Bright Bank.",
+            "ko": "여러분, 좋은 아침이에요. 브라이트 은행에서의 첫날을 환영해요."
+          },
+          {
+            "en": "My name is Daniel, and I am the head of the training team.",
+            "ko": "저는 교육팀장 다니엘이에요."
+          },
+          {
+            "en": "This morning, you will learn about our customer service rules.",
+            "ko": "오늘 오전에는 우리의 고객 서비스 규칙을 배울 거예요."
+          },
+          {
+            "en": "After lunch, each of you will meet your supervisor.",
+            "ko": "점심 후에는 각자 상사를 만날 거예요."
+          },
+          {
+            "en": "Please make sure to wear your name card at all times.",
+            "ko": "이름표는 항상 꼭 달고 있어 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 무엇을 광고하나요?",
+      "question": "What is being advertised?",
+      "choices": [
+        "A moving company.",
+        "A furniture store.",
+        "A bank.",
+        "A hotel."
+      ],
+      "answer": 1,
+      "hint": "sofas, tables = 가구",
+      "explanation": "소파와 테이블을 파는 가구점(furniture store)이에요. moving(이사)을 듣고 이삿짐 회사를 고르면 함정!",
+      "talk": {
+        "title": "광고: 가구점 세일",
+        "picture": "🛋️",
+        "lines": [
+          {
+            "en": "Are you moving to a new home?",
+            "ko": "새집으로 이사하세요?"
+          },
+          {
+            "en": "Come to Home Style Furniture this weekend for our biggest sale of the year.",
+            "ko": "이번 주말 홈 스타일 가구점의 올해 가장 큰 세일에 오세요."
+          },
+          {
+            "en": "All sofas and tables are forty percent off.",
+            "ko": "모든 소파와 테이블이 40% 할인이에요."
+          },
+          {
+            "en": "We also offer free delivery on orders over five hundred dollars.",
+            "ko": "500달러가 넘는 주문은 무료로 배송해 드려요."
+          },
+          {
+            "en": "Visit our store on Main Street or shop on our website.",
+            "ko": "메인 스트리트 매장에 오시거나 웹사이트에서 쇼핑하세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 무료 배송을 받으려면?",
+      "question": "How can customers get free delivery?",
+      "choices": [
+        "By visiting on Sunday.",
+        "By ordering online.",
+        "By spending over five hundred dollars.",
+        "By buying two sofas."
+      ],
+      "answer": 2,
+      "hint": "free delivery on orders over ~ = ~가 넘는 주문은 무료 배송",
+      "explanation": "500달러가 넘게 사면 무료 배송이에요.",
+      "talk": {
+        "title": "광고: 가구점 세일",
+        "picture": "🛋️",
+        "lines": [
+          {
+            "en": "Are you moving to a new home?",
+            "ko": "새집으로 이사하세요?"
+          },
+          {
+            "en": "Come to Home Style Furniture this weekend for our biggest sale of the year.",
+            "ko": "이번 주말 홈 스타일 가구점의 올해 가장 큰 세일에 오세요."
+          },
+          {
+            "en": "All sofas and tables are forty percent off.",
+            "ko": "모든 소파와 테이블이 40% 할인이에요."
+          },
+          {
+            "en": "We also offer free delivery on orders over five hundred dollars.",
+            "ko": "500달러가 넘는 주문은 무료로 배송해 드려요."
+          },
+          {
+            "en": "Visit our store on Main Street or shop on our website.",
+            "ko": "메인 스트리트 매장에 오시거나 웹사이트에서 쇼핑하세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 세일에 대해 무엇이라고 하나요?",
+      "question": "What does the speaker say about the sale?",
+      "choices": [
+        "It lasts one month.",
+        "It is only for members.",
+        "It starts next week.",
+        "It is the biggest sale of the year."
+      ],
+      "answer": 3,
+      "hint": "our biggest sale of the year = 올해 가장 큰 세일",
+      "explanation": "\"our biggest sale of the year\" 올해 가장 큰 세일이에요. this weekend(이번 주말)이라서 한 달이 아니에요.",
+      "talk": {
+        "title": "광고: 가구점 세일",
+        "picture": "🛋️",
+        "lines": [
+          {
+            "en": "Are you moving to a new home?",
+            "ko": "새집으로 이사하세요?"
+          },
+          {
+            "en": "Come to Home Style Furniture this weekend for our biggest sale of the year.",
+            "ko": "이번 주말 홈 스타일 가구점의 올해 가장 큰 세일에 오세요."
+          },
+          {
+            "en": "All sofas and tables are forty percent off.",
+            "ko": "모든 소파와 테이블이 40% 할인이에요."
+          },
+          {
+            "en": "We also offer free delivery on orders over five hundred dollars.",
+            "ko": "500달러가 넘는 주문은 무료로 배송해 드려요."
+          },
+          {
+            "en": "Visit our store on Main Street or shop on our website.",
+            "ko": "메인 스트리트 매장에 오시거나 웹사이트에서 쇼핑하세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 버스는 어디에서 출발하나요?",
+      "question": "Where will the bus leave from?",
+      "choices": [
+        "The hotel lobby.",
+        "The old market.",
+        "The train station.",
+        "The airport."
+      ],
+      "answer": 0,
+      "hint": "leave from ~ = ~에서 출발하다",
+      "explanation": "\"leave from the hotel lobby\" 호텔 로비에서 출발해요.",
+      "talk": {
+        "title": "안내: 시내 관광",
+        "picture": "🚌",
+        "lines": [
+          {
+            "en": "Welcome to the Seaside Hotel city tour.",
+            "ko": "씨사이드 호텔 시내 관광에 오신 걸 환영해요."
+          },
+          {
+            "en": "Our bus will leave from the hotel lobby at nine thirty.",
+            "ko": "버스는 9시 30분에 호텔 로비에서 출발해요."
+          },
+          {
+            "en": "First, we will visit the old market, and then we will have lunch by the river.",
+            "ko": "먼저 옛 시장에 들르고, 그다음 강가에서 점심을 먹어요."
+          },
+          {
+            "en": "The tour will return to the hotel around four.",
+            "ko": "관광은 4시쯤 호텔로 돌아와요."
+          },
+          {
+            "en": "If you have any questions, please talk to me at any time.",
+            "ko": "궁금한 게 있으면 언제든 저에게 말해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 먼저 무엇을 하나요?",
+      "question": "What will the listeners do first?",
+      "choices": [
+        "Have lunch.",
+        "Visit a market.",
+        "Take a boat.",
+        "Go shopping."
+      ],
+      "answer": 1,
+      "hint": "First, ~ = 먼저 ~",
+      "explanation": "\"First, we will visit the old market\" 먼저 시장에 가요. 점심은 그다음이에요.",
+      "talk": {
+        "title": "안내: 시내 관광",
+        "picture": "🚌",
+        "lines": [
+          {
+            "en": "Welcome to the Seaside Hotel city tour.",
+            "ko": "씨사이드 호텔 시내 관광에 오신 걸 환영해요."
+          },
+          {
+            "en": "Our bus will leave from the hotel lobby at nine thirty.",
+            "ko": "버스는 9시 30분에 호텔 로비에서 출발해요."
+          },
+          {
+            "en": "First, we will visit the old market, and then we will have lunch by the river.",
+            "ko": "먼저 옛 시장에 들르고, 그다음 강가에서 점심을 먹어요."
+          },
+          {
+            "en": "The tour will return to the hotel around four.",
+            "ko": "관광은 4시쯤 호텔로 돌아와요."
+          },
+          {
+            "en": "If you have any questions, please talk to me at any time.",
+            "ko": "궁금한 게 있으면 언제든 저에게 말해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-talk-speech-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "안내 방송을 듣고 답을 골라 보세요. 질문: 관광은 언제 돌아오나요?",
+      "question": "When will the tour return?",
+      "choices": [
+        "Around noon.",
+        "Around two.",
+        "Around four.",
+        "Around six."
+      ],
+      "answer": 2,
+      "hint": "return ~ around ~ = ~쯤 돌아오다",
+      "explanation": "\"return to the hotel around four\" 4시쯤이에요.",
+      "talk": {
+        "title": "안내: 시내 관광",
+        "picture": "🚌",
+        "lines": [
+          {
+            "en": "Welcome to the Seaside Hotel city tour.",
+            "ko": "씨사이드 호텔 시내 관광에 오신 걸 환영해요."
+          },
+          {
+            "en": "Our bus will leave from the hotel lobby at nine thirty.",
+            "ko": "버스는 9시 30분에 호텔 로비에서 출발해요."
+          },
+          {
+            "en": "First, we will visit the old market, and then we will have lunch by the river.",
+            "ko": "먼저 옛 시장에 들르고, 그다음 강가에서 점심을 먹어요."
+          },
+          {
+            "en": "The tour will return to the hotel around four.",
+            "ko": "관광은 4시쯤 호텔로 돌아와요."
+          },
+          {
+            "en": "If you have any questions, please talk to me at any time.",
+            "ko": "궁금한 게 있으면 언제든 저에게 말해 주세요."
+          }
+        ]
+      }
+    }
+  ]
+}
