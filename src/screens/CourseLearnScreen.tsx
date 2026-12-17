@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useEffect, useState } from 'react'
 import CoachBubble from '../components/CoachBubble'
 import Icon from '../components/Icon'
@@ -65,7 +66,7 @@ export default function CourseLearnScreen({ words, autoSpeak, onSeen, onClose, o
       <section className="course-word-card" key={w.w}>
         <p className="course-pos">{POS_LABEL[w.pos]}</p>
         <div className="course-word-row">
-          <h1 className="course-word" lang="en">
+          <h1 className="course-word" lang="en" style={{ '--len': w.w.length } as CSSProperties}>
             {displayWord(w.w)}
           </h1>
           {speechSupported() && (

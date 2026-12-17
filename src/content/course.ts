@@ -12,7 +12,14 @@ export type CourseWord = {
   exKo: string
 }
 
-export type CourseLevel = { id: string; title: string; desc: string; words: CourseWord[] }
+export type CourseLevel = {
+  id: string
+  title: string
+  desc: string
+  /** 이 목표(900)를 골랐을 때만 보이는 단계 (없으면 모두에게) */
+  goal?: number
+  words: CourseWord[]
+}
 export type WordCourse = { levels: CourseLevel[] }
 
 /** 단어 사전 + 코스 단어 (사전에 이미 있는 단어는 사전 뜻을 그대로 둔다) */

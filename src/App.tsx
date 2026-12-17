@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   coach,
-  courseWords,
   curriculum,
   finishContext,
   lessonOfQuestion,
@@ -49,7 +48,7 @@ import { buyItem, currentLook, shellBalance, toggleEquip } from './game/shop'
 import { CoachCharacterContext, DalkongLookContext } from './components/dalkong-look'
 import { characterOf, coachSay, type Character } from './game/character'
 import { stageSummaries } from './game/stats'
-import { curriculumFor, goalOf, mockTestsFor, type Goal } from './game/goal'
+import { courseLevelsFor, curriculumFor, goalOf, mockTestsFor, type Goal } from './game/goal'
 import type { StreakEvent } from './game/streak'
 import HeartsOutScreen from './screens/HeartsOutScreen'
 import StatusBar from './components/StatusBar'
@@ -370,9 +369,13 @@ export default function App() {
   const dueCount = useMemo(() => dueQuestions(pool, qHistory, today).length, [pool, qHistory, today])
   const difficulty = useMemo(() => difficultyFor(save.history), [save.history])
   // 단어 코스: 오늘 새 단어, 다시 풀 단어, 단계별 진도
-  const courseNew = useMemo(() => nextNewWords(courseWords, save), [save])
-  const courseDue = useMemo(() => dueCourseWords(courseWords, save, today), [save, today])
-  const courseLevels = useMemo(() => courseProgress(wordCourse.levels, save), [save])
+  // 목표가 900이면 '토익 800+ 단어' 단계까지
+  const goalCourse = useMemo(() => courseLevelsFor(wordCourse.levels, goal), [goal])
+  const goalCourseWords = useMemo(() => goalCourse.flatMap((l) => l.words), [goalCourse])
+  const advancedWordCount = useMemo(() => courseLevelsFor(wordCourse.levels, 900).reduce((n, l) => n + l.words.length, 0) - courseLevelsFor(wordCourse.levels, 600).reduce((n, l) => n + l.words.length, 0), [])
+  const courseNew = useMemo(() => nextNewWords(goalCourseWords, save), [goalCourseWords, save])
+  const courseDue = useMemo(() => dueCourseWords(goalCourseWords, save, today), [goalCourseWords, save, today])
+  const courseLevels = useMemo(() => courseProgress(goalCourse, save), [goalCourse, save])
   // 지금까지 배운 단어(시작한 레슨의 정답 문장 속 단어) 중 아직 안 담은 것
   const unsavedLearned = useMemo(() => {
     const heads = new Set<string>()
@@ -475,10 +478,10 @@ export default function App() {
   const startWeak = (lesson: Lesson) => play('weak', () => buildWeakPractice(lesson.questions, saveRef.current.history), lesson.id)
   const startWords = () => play('words', () => buildWordQuiz(wordDict, saveRef.current, todayKey()))
   const startCourseQuiz = (fresh: string[] = []) =>
-    play('course', () => buildCourseQuiz(wordDict, saveRef.current, todayKey(), fresh, courseWords))
+    play('course', () => buildCourseQuiz(wordDict, saveRef.current, todayKey(), fresh, goalCourseWords))
   const startCourseLearn = () => {
     unlockSpeech()
-    const words = nextNewWords(courseWords, saveRef.current)
+    const words = nextNewWords(goalCourseWords, saveRef.current)
     if (words.length > 0) setScreen({ name: 'course-learn', words })
   }
   const addAllLearned = () => {
@@ -672,6 +675,7 @@ export default function App() {
                     dueCount={courseDue.length}
                     paused={save.bookmarks.course ? { answered: save.bookmarks.course.answeredCount, total: save.bookmarks.course.total } : null}
                     progress={courseLevels}
+                    moreHint={goal === 600 && advancedWordCount > 0 ? `마이 탭에서 목표를 토익 800~900으로 바꾸면 고급 단어 ${advancedWordCount}개가 더 열려요.` : undefined}
                     onLearn={startCourseLearn}
                     onQuiz={() => startCourseQuiz()}
                   />

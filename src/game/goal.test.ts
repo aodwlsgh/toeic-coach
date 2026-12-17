@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createEmptySave } from '../storage/save.ts'
 import type { MockTest } from '../content/mock.ts'
 import type { Curriculum } from '../content/types.ts'
-import { curriculumFor, goalOf, mockTestsFor } from './goal.ts'
+import { courseLevelsFor, curriculumFor, goalOf, mockTestsFor } from './goal.ts'
 import { bandFor, bandSteps } from './mock.ts'
 
 const cur: Curriculum = {
@@ -22,6 +22,11 @@ describe('목표 고르기', () => {
   it('600이면 고급 단계가 안 보이고, 900이면 보인다', () => {
     expect(curriculumFor(cur, 600).stages.map((s) => s.id)).toEqual(['stage1'])
     expect(curriculumFor(cur, 900).stages.map((s) => s.id)).toEqual(['stage1', 'stage6'])
+  })
+  it('600이면 토익 800+ 단어 코스가 안 보이고, 900이면 보인다', () => {
+    const levels = [{ id: 'toeic', title: 't', desc: '', words: [] }, { id: 'toeic800', title: 't8', desc: '', goal: 900, words: [] }]
+    expect(courseLevelsFor(levels, 600).map((l) => l.id)).toEqual(['toeic'])
+    expect(courseLevelsFor(levels, 900).map((l) => l.id)).toEqual(['toeic', 'toeic800'])
   })
   it('900이면 도전 모의고사를 먼저, 600이면 기본 회차만', () => {
     const tests = [t('mock1'), t('mock2'), t('mockc1', true)]

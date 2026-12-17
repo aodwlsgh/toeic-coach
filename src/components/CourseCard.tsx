@@ -10,12 +10,14 @@ type Props = {
   /** 멈춘 확인 퀴즈 (있으면 이어 풀기만 보여 준다) */
   paused: { answered: number; total: number } | null
   progress: CourseLevelProgress[]
+  /** 코스를 다 배웠을 때 보여 줄 안내 (예: 목표를 바꾸면 단어가 더 열린다) */
+  moreHint?: string
   onLearn: () => void
   onQuiz: () => void
 }
 
 /** 리뷰 탭 맨 위: 단어 코스 (새 단어 10개씩, 하루 제한 없음 + 복습) */
-export default function CourseCard({ newCount, learnedToday, dueCount, paused, progress, onLearn, onQuiz }: Props) {
+export default function CourseCard({ newCount, learnedToday, dueCount, paused, progress, moreHint, onLearn, onQuiz }: Props) {
   const seen = progress.reduce((n, p) => n + p.seen, 0)
   const total = progress.reduce((n, p) => n + p.total, 0)
   const done = !paused && newCount === 0 && dueCount === 0
@@ -75,6 +77,7 @@ export default function CourseCard({ newCount, learnedToday, dueCount, paused, p
             </li>
           ))}
         </ul>
+        {newCount === 0 && moreHint && <p className="small-note course-more">{moreHint}</p>}
         <p className="small-note course-legend">
           <span className="legend-dot is-seen" aria-hidden="true" /> 배움 <span className="legend-dot is-mastered" aria-hidden="true" /> 다 외움(30일 복습까지 통과)
         </p>

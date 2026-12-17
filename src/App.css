@@ -4539,6 +4539,10 @@ select {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.course-more {
+  margin: 10px 0 0;
+  color: var(--ink);
+}
 .course-legend {
   margin: 8px 0 0;
   display: flex;
@@ -4592,6 +4596,10 @@ select {
   line-height: 1.1;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+}
+/* 긴 단어(representative 등)는 글자 크기를 화면 너비와 글자 수에 맞춰 줄여 한 줄에 (작은 아이폰에서 중간에 끊기지 않게) */
+.course-word {
+  font-size: min(2.6rem, calc((min(100vw, 480px) - 130px) / (var(--len, 6) * 0.68)));
 }
 .course-meaning {
   margin: 6px 0 0;
@@ -4654,7 +4662,7 @@ select {
     padding: 14px 16px 14px;
   }
   .course-word {
-    font-size: 2.1rem;
+    font-size: min(2.1rem, calc((min(100vw, 480px) - 130px) / (var(--len, 6) * 0.68)));
   }
   .course-meaning {
     font-size: 1.1rem;
