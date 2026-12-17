@@ -76,6 +76,26 @@ describe('듣고 고르기 + 읽어 줄 영어', () => {
   })
 })
 
+describe('글 빈칸 채우기 (Part 6)', () => {
+  const passage = (blankLine: string) => ({
+    title: '이메일', picture: '📧',
+    lines: [{ en: 'Dear Mina,', ko: '미나에게,' }, { en: blankLine, ko: '-' }, { en: 'Thank you.', ko: '고마워요.' }],
+  })
+  it('빈칸에 정답을 넣은 문장을 읽어 준다', () => {
+    const q: ChoiceQuestion = { ...choice, question: '빈칸에 들어갈 말은?', choices: ['meet', 'meeting'], answer: 1, passage: passage('The ___ is at three.') }
+    expect(answerSpeech(q)).toBe('The meeting is at three.')
+    expect(questionSpeech(q)).toBeNull()
+  })
+  it('문장 넣기: 줄 전체가 빈칸이면 정답 문장이 그대로', () => {
+    const q: ChoiceQuestion = { ...choice, question: '빈칸에 들어갈 문장은?', choices: ['We are open.', 'See you soon.'], answer: 0, passage: passage('___') }
+    expect(answerSpeech(q)).toBe('We are open.')
+  })
+  it('빈칸 없는 독해는 그대로 영어 질문을 읽어 준다', () => {
+    const q: ChoiceQuestion = { ...choice, question: 'Who is the email for?', choices: ['Mina', 'Jiho'], answer: 0, passage: passage('We will meet at three.') }
+    expect(answerSpeech(q)).toBe('Who is the email for?')
+  })
+})
+
 describe('shuffleOrder (보기 순서 섞기)', () => {
   it('0~n-1 번호를 하나씩 빠짐없이 돌려준다', () => {
     let seed = 7

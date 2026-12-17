@@ -100,7 +100,7 @@ export default function ResultScreen({ kind, reward, correct, total, message, on
             <strong>{result.listening.correct} / {result.listening.total}</strong>
           </li>
           <li>
-            <span><Icon name="book" /> 읽기 (Part 5, 7)</span>
+            <span><Icon name="book" /> 읽기 (Part 5~7)</span>
             <strong>{result.reading.correct} / {result.reading.total}</strong>
           </li>
           <li>

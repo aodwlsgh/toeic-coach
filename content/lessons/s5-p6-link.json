@@ -1,0 +1,398 @@
+{
+  "id": "s5-p6-link",
+  "title": "글 빈칸 ②: 이어 주는 말",
+  "intro": "문장과 문장을 이어 주는 말(However, So, Also…)을 골라요.",
+  "cards": [
+    {
+      "title": "문장을 이어 주는 말",
+      "picture": "🔗",
+      "body": [
+        "However = 하지만 (앞과 반대되는 이야기)",
+        "So = 그래서 (앞 이야기의 결과)",
+        "Also = 또한 (같은 편 이야기 하나 더)",
+        "because = 왜냐하면 (이유) / If = 만약 ~하면 (조건)"
+      ],
+      "tip": "빈칸 앞 문장과 뒤 문장이 \"반대\"인지 \"결과\"인지 \"더하기\"인지 먼저 따져 봐요."
+    }
+  ],
+  "questions": [
+    {
+      "id": "s5-p6-link-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "However",
+        "So",
+        "Also",
+        "For example"
+      ],
+      "answer": 0,
+      "hint": "오늘 보내려고 했는데… 책상이 망가졌어요.",
+      "explanation": "계획과 반대되는 일이 생겼으니 However(하지만, 그런데)예요.",
+      "passage": {
+        "title": "이메일: 주문한 책상",
+        "picture": "📦",
+        "lines": [
+          {
+            "en": "Thank you for your order of two desks.",
+            "ko": "책상 두 개를 주문해 주셔서 고마워요."
+          },
+          {
+            "en": "We planned to send them today.",
+            "ko": "오늘 보내 드릴 계획이었어요."
+          },
+          {
+            "en": "___, one desk was damaged in our warehouse.",
+            "ko": "그런데 창고에서 책상 하나가 망가졌어요."
+          },
+          {
+            "en": "So we will send a new one next Monday.",
+            "ko": "그래서 다음 주 월요일에 새것을 보내 드릴게요."
+          },
+          {
+            "en": "We are very sorry for the delay.",
+            "ko": "늦어져서 정말 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "Because",
+        "Before",
+        "If",
+        "So"
+      ],
+      "answer": 3,
+      "hint": "책상이 망가진 \"결과\" 무엇을 하나요?",
+      "explanation": "망가졌다 → 그래서 새것을 보낸다. 결과를 이어 주는 So예요.",
+      "passage": {
+        "title": "이메일: 주문한 책상",
+        "picture": "📦",
+        "lines": [
+          {
+            "en": "Thank you for your order of two desks.",
+            "ko": "책상 두 개를 주문해 주셔서 고마워요."
+          },
+          {
+            "en": "We planned to send them today.",
+            "ko": "오늘 보내 드릴 계획이었어요."
+          },
+          {
+            "en": "However, one desk was damaged in our warehouse.",
+            "ko": "그런데 창고에서 책상 하나가 망가졌어요."
+          },
+          {
+            "en": "___ we will send a new one next Monday.",
+            "ko": "그래서 다음 주 월요일에 새것을 보내 드릴게요."
+          },
+          {
+            "en": "We are very sorry for the delay.",
+            "ko": "늦어져서 정말 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "delayed",
+        "delay",
+        "delaying",
+        "to delay"
+      ],
+      "answer": 1,
+      "hint": "the 뒤에는 명사가 와요.",
+      "explanation": "the delay = 늦어짐(지연). 토익 단골 단어예요.",
+      "passage": {
+        "title": "이메일: 주문한 책상",
+        "picture": "📦",
+        "lines": [
+          {
+            "en": "Thank you for your order of two desks.",
+            "ko": "책상 두 개를 주문해 주셔서 고마워요."
+          },
+          {
+            "en": "We planned to send them today.",
+            "ko": "오늘 보내 드릴 계획이었어요."
+          },
+          {
+            "en": "However, one desk was damaged in our warehouse.",
+            "ko": "그런데 창고에서 책상 하나가 망가졌어요."
+          },
+          {
+            "en": "So we will send a new one next Monday.",
+            "ko": "그래서 다음 주 월요일에 새것을 보내 드릴게요."
+          },
+          {
+            "en": "We are very sorry for the ___.",
+            "ko": "늦어져서 정말 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "However",
+        "Also",
+        "Instead",
+        "Because"
+      ],
+      "answer": 1,
+      "hint": "음식, 음악, 게임에 좋은 소식이 \"하나 더\" 있어요.",
+      "explanation": "좋은 점을 하나 더 더하니 Also(또한)예요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "🧺",
+        "lines": [
+          {
+            "en": "Our company picnic will be held on May 20.",
+            "ko": "회사 소풍이 5월 20일에 열려요."
+          },
+          {
+            "en": "There will be food, music, and games.",
+            "ko": "음식, 음악, 게임이 있을 거예요."
+          },
+          {
+            "en": "___, every employee can bring one family member.",
+            "ko": "또한 직원마다 가족 한 명을 데려올 수 있어요."
+          },
+          {
+            "en": "If it rains, the picnic will be moved to May 27.",
+            "ko": "비가 오면 소풍은 5월 27일로 옮겨요."
+          },
+          {
+            "en": "Please sign up by May 10.",
+            "ko": "5월 10일까지 신청해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "Because",
+        "Although",
+        "Until",
+        "If"
+      ],
+      "answer": 3,
+      "hint": "비가 올지 안 올지 아직 몰라요.",
+      "explanation": "만약 ~하면 = If. 비가 올지 모르니 조건이에요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "🧺",
+        "lines": [
+          {
+            "en": "Our company picnic will be held on May 20.",
+            "ko": "회사 소풍이 5월 20일에 열려요."
+          },
+          {
+            "en": "There will be food, music, and games.",
+            "ko": "음식, 음악, 게임이 있을 거예요."
+          },
+          {
+            "en": "Also, every employee can bring one family member.",
+            "ko": "또한 직원마다 가족 한 명을 데려올 수 있어요."
+          },
+          {
+            "en": "___ it rains, the picnic will be moved to May 27.",
+            "ko": "비가 오면 소풍은 5월 27일로 옮겨요."
+          },
+          {
+            "en": "Please sign up by May 10.",
+            "ko": "5월 10일까지 신청해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "by",
+        "in",
+        "at",
+        "to"
+      ],
+      "answer": 0,
+      "hint": "신청 마감 날짜 앞에 오는 말이에요.",
+      "explanation": "by + 날짜 = ~까지 (마감). 토익에 정말 자주 나와요.",
+      "passage": {
+        "title": "공지: 회사 소풍",
+        "picture": "🧺",
+        "lines": [
+          {
+            "en": "Our company picnic will be held on May 20.",
+            "ko": "회사 소풍이 5월 20일에 열려요."
+          },
+          {
+            "en": "There will be food, music, and games.",
+            "ko": "음식, 음악, 게임이 있을 거예요."
+          },
+          {
+            "en": "Also, every employee can bring one family member.",
+            "ko": "또한 직원마다 가족 한 명을 데려올 수 있어요."
+          },
+          {
+            "en": "If it rains, the picnic will be moved to May 27.",
+            "ko": "비가 오면 소풍은 5월 27일로 옮겨요."
+          },
+          {
+            "en": "Please sign up ___ May 10.",
+            "ko": "5월 10일까지 신청해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "answer": 2,
+      "hint": "일찍 가야 하는 \"이유\"가 뒤에 나와요.",
+      "explanation": "이유를 말할 때는 because(왜냐하면)예요.",
+      "passage": {
+        "title": "메모: 동료에게",
+        "picture": "📝",
+        "lines": [
+          {
+            "en": "Hi, Jiho.",
+            "ko": "지호 씨, 안녕하세요."
+          },
+          {
+            "en": "I have to leave early today ___ I have a doctor's appointment.",
+            "ko": "병원 예약이 있어서 오늘 일찍 가야 해요."
+          },
+          {
+            "en": "Could you send the report to Ms. Park for me?",
+            "ko": "저 대신 박 선생님께 보고서를 보내 주실 수 있어요?"
+          },
+          {
+            "en": "It is on my desk, next to the computer.",
+            "ko": "제 책상 위, 컴퓨터 옆에 있어요."
+          },
+          {
+            "en": "Thanks a lot.",
+            "ko": "정말 고마워요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "sent",
+        "sending",
+        "send",
+        "sends"
+      ],
+      "answer": 2,
+      "hint": "Could you 뒤에는 어떤 모양이 올까요?",
+      "explanation": "Could you + 동사 원래 모양 = ~해 주실 수 있어요?",
+      "passage": {
+        "title": "메모: 동료에게",
+        "picture": "📝",
+        "lines": [
+          {
+            "en": "Hi, Jiho.",
+            "ko": "지호 씨, 안녕하세요."
+          },
+          {
+            "en": "I have to leave early today because I have a doctor's appointment.",
+            "ko": "병원 예약이 있어서 오늘 일찍 가야 해요."
+          },
+          {
+            "en": "Could you ___ the report to Ms. Park for me?",
+            "ko": "저 대신 박 선생님께 보고서를 보내 주실 수 있어요?"
+          },
+          {
+            "en": "It is on my desk, next to the computer.",
+            "ko": "제 책상 위, 컴퓨터 옆에 있어요."
+          },
+          {
+            "en": "Thanks a lot.",
+            "ko": "정말 고마워요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5-p6-link-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "next to",
+        "between",
+        "among",
+        "during"
+      ],
+      "answer": 0,
+      "hint": "컴퓨터는 하나뿐이에요.",
+      "explanation": "next to = ~ 옆에. between은 둘 사이, among은 여럿 사이, during은 시간이에요.",
+      "passage": {
+        "title": "메모: 동료에게",
+        "picture": "📝",
+        "lines": [
+          {
+            "en": "Hi, Jiho.",
+            "ko": "지호 씨, 안녕하세요."
+          },
+          {
+            "en": "I have to leave early today because I have a doctor's appointment.",
+            "ko": "병원 예약이 있어서 오늘 일찍 가야 해요."
+          },
+          {
+            "en": "Could you send the report to Ms. Park for me?",
+            "ko": "저 대신 박 선생님께 보고서를 보내 주실 수 있어요?"
+          },
+          {
+            "en": "It is on my desk, ___ the computer.",
+            "ko": "제 책상 위, 컴퓨터 옆에 있어요."
+          },
+          {
+            "en": "Thanks a lot.",
+            "ko": "정말 고마워요."
+          }
+        ]
+      }
+    }
+  ]
+}

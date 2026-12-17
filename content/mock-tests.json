@@ -457,6 +457,84 @@
      "explanation": "The store is closed on Sunday. 요일 앞에는 on!"
     },
     {
+     "id": "mock1-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "happily",
+      "happy",
+      "happiness",
+      "happen"
+     ],
+     "answer": 1,
+     "hint": "I am 뒤에는 기분을 나타내는 말이 와요.",
+     "explanation": "I am happy = 나는 기뻐요. be동사 뒤에는 형용사가 와요.",
+     "passage": {
+      "title": "이메일: 새 직원 소개",
+      "picture": "👋",
+      "lines": [
+       {
+        "en": "Hello, everyone.",
+        "ko": "여러분, 안녕하세요."
+       },
+       {
+        "en": "I am ___ to introduce our new designer, Sora Kim.",
+        "ko": "새 디자이너 김소라 씨를 소개하게 되어 기뻐요."
+       },
+       {
+        "en": "She will start working with us on Monday.",
+        "ko": "월요일부터 함께 일하기 시작해요."
+       },
+       {
+        "en": "Please say hello when you see her.",
+        "ko": "보시면 인사해 주세요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mock1-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "starts",
+      "start",
+      "started",
+      "starting"
+     ],
+     "answer": 1,
+     "hint": "will 뒤에는 어떤 모양이 올까요?",
+     "explanation": "will + 동사 원래 모양 = start.",
+     "passage": {
+      "title": "이메일: 새 직원 소개",
+      "picture": "👋",
+      "lines": [
+       {
+        "en": "Hello, everyone.",
+        "ko": "여러분, 안녕하세요."
+       },
+       {
+        "en": "I am happy to introduce our new designer, Sora Kim.",
+        "ko": "새 디자이너 김소라 씨를 소개하게 되어 기뻐요."
+       },
+       {
+        "en": "She will ___ working with us on Monday.",
+        "ko": "월요일부터 함께 일하기 시작해요."
+       },
+       {
+        "en": "Please say hello when you see her.",
+        "ko": "보시면 인사해 주세요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
      "id": "mock1-17",
      "part": "p7",
      "type": "choice",
@@ -1063,6 +1141,84 @@
      "explanation": "I will send you the file tomorrow. will(~할 것이다)은 앞으로의 일이라 tomorrow가 어울려요."
     },
     {
+     "id": "mock2-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "it",
+      "itself",
+      "they",
+      "its"
+     ],
+     "answer": 3,
+     "hint": "hours(시간) 앞에 \"도서관의\"라는 말이 필요해요.",
+     "explanation": "its = 그것의 (도서관의). it은 \"그것\"이라 명사 앞에 못 와요.",
+     "passage": {
+      "title": "공지: 도서관 시간 변경",
+      "picture": "📚",
+      "lines": [
+       {
+        "en": "The city library will change ___ hours next month.",
+        "ko": "시립 도서관이 다음 달에 여는 시간을 바꿔요."
+       },
+       {
+        "en": "It will open at nine and close at eight.",
+        "ko": "9시에 열고 8시에 닫아요."
+       },
+       {
+        "en": "The library will also be closed on Sundays.",
+        "ko": "도서관은 또 일요일마다 문을 닫아요."
+       },
+       {
+        "en": "Thank you for your understanding.",
+        "ko": "이해해 주셔서 고마워요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mock2-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "also",
+      "very",
+      "much",
+      "many"
+     ],
+     "answer": 0,
+     "hint": "바뀌는 것이 \"하나 더\" 있어요.",
+     "explanation": "also = 또한. 여는 시간에 이어 바뀌는 것을 하나 더 알려 줘요.",
+     "passage": {
+      "title": "공지: 도서관 시간 변경",
+      "picture": "📚",
+      "lines": [
+       {
+        "en": "The city library will change its hours next month.",
+        "ko": "시립 도서관이 다음 달에 여는 시간을 바꿔요."
+       },
+       {
+        "en": "It will open at nine and close at eight.",
+        "ko": "9시에 열고 8시에 닫아요."
+       },
+       {
+        "en": "The library will ___ be closed on Sundays.",
+        "ko": "도서관은 또 일요일마다 문을 닫아요."
+       },
+       {
+        "en": "Thank you for your understanding.",
+        "ko": "이해해 주셔서 고마워요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
      "id": "mock2-17",
      "part": "p7",
      "type": "choice",
@@ -1659,6 +1815,84 @@
      "answer": 0,
      "hint": "~부터 ~까지",
      "explanation": "The library is open from nine to six. from A to B = A부터 B까지."
+    },
+    {
+     "id": "mock3-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "ship",
+      "ships",
+      "shipped",
+      "shipment"
+     ],
+     "answer": 2,
+     "hint": "was 뒤에서 물건이 \"보내진\" 모양이에요.",
+     "explanation": "물건은 보내지는 쪽이라 was shipped (수동태)예요.",
+     "passage": {
+      "title": "이메일: 주문 배송",
+      "picture": "🛒",
+      "lines": [
+       {
+        "en": "Thank you for shopping at Blue Shop.",
+        "ko": "블루 숍에서 쇼핑해 주셔서 고마워요."
+       },
+       {
+        "en": "Your order was ___ this morning.",
+        "ko": "주문하신 물건이 오늘 아침에 보내졌어요."
+       },
+       {
+        "en": "It will arrive in two or three days.",
+        "ko": "2~3일 뒤에 도착할 거예요."
+       },
+       {
+        "en": "If you have any questions, please call us.",
+        "ko": "궁금한 게 있으면 전화 주세요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mock3-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "Because",
+      "So",
+      "If",
+      "But"
+     ],
+     "answer": 2,
+     "hint": "궁금한 게 \"있으면\" 전화하래요.",
+     "explanation": "If = 만약 ~하면. any questions(어떤 질문이든)와 잘 어울려요.",
+     "passage": {
+      "title": "이메일: 주문 배송",
+      "picture": "🛒",
+      "lines": [
+       {
+        "en": "Thank you for shopping at Blue Shop.",
+        "ko": "블루 숍에서 쇼핑해 주셔서 고마워요."
+       },
+       {
+        "en": "Your order was shipped this morning.",
+        "ko": "주문하신 물건이 오늘 아침에 보내졌어요."
+       },
+       {
+        "en": "It will arrive in two or three days.",
+        "ko": "2~3일 뒤에 도착할 거예요."
+       },
+       {
+        "en": "___ you have any questions, please call us.",
+        "ko": "궁금한 게 있으면 전화 주세요."
+       }
+      ]
+     },
+     "part": "p6"
     },
     {
      "id": "mock3-17",
@@ -2266,6 +2500,84 @@
      "answer": 2,
      "hint": "look forward to 뒤에는 -ing!",
      "explanation": "We look forward to working with you again. look forward to + -ing"
+    },
+    {
+     "id": "mockc1-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 문장은?",
+     "choices": [
+      "Some of the receipts are missing.",
+      "Your flight has been delayed by two hours.",
+      "We have hired three new accountants.",
+      "The hotel offers free breakfast."
+     ],
+     "answer": 0,
+     "hint": "뒤 문장의 them(그것들)이 무엇인지 찾아보세요.",
+     "explanation": "\"그것들을 보내 주세요\"의 them = 빠진 영수증(receipts). 그래서 처리를 못 한다는 이유도 돼요.",
+     "passage": {
+      "title": "이메일: 출장비 보고서",
+      "picture": "🧾",
+      "lines": [
+       {
+        "en": "Thank you for submitting your travel expense report.",
+        "ko": "출장비 보고서를 내 주셔서 고마워요."
+       },
+       {
+        "en": "Unfortunately, we cannot process it yet.",
+        "ko": "안타깝게도 아직 처리할 수 없어요."
+       },
+       {
+        "en": "___",
+        "ko": "영수증 몇 장이 빠져 있어요."
+       },
+       {
+        "en": "Please send them to the accounting team by Friday.",
+        "ko": "금요일까지 회계팀에 보내 주세요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mockc1-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "Fortunately",
+      "Therefore",
+      "For example",
+      "Unfortunately"
+     ],
+     "answer": 3,
+     "hint": "처리를 \"못\" 한다는 나쁜 소식이에요.",
+     "explanation": "Unfortunately = 안타깝게도. 나쁜 소식 앞에 써요.",
+     "passage": {
+      "title": "이메일: 출장비 보고서",
+      "picture": "🧾",
+      "lines": [
+       {
+        "en": "Thank you for submitting your travel expense report.",
+        "ko": "출장비 보고서를 내 주셔서 고마워요."
+       },
+       {
+        "en": "___, we cannot process it yet.",
+        "ko": "안타깝게도 아직 처리할 수 없어요."
+       },
+       {
+        "en": "Some of the receipts are missing.",
+        "ko": "영수증 몇 장이 빠져 있어요."
+       },
+       {
+        "en": "Please send them to the accounting team by Friday.",
+        "ko": "금요일까지 회계팀에 보내 주세요."
+       }
+      ]
+     },
+     "part": "p6"
     },
     {
      "id": "mockc1-17",
@@ -2883,6 +3195,84 @@
      "explanation": "postponed until next week = 다음 주로 미뤄진. postpone = 미루다"
     },
     {
+     "id": "mockc2-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 문장은?",
+     "choices": [
+      "The upgrade was canceled last month.",
+      "As a result, employees will not be able to use their email on Saturday.",
+      "Please return your laptop to the store.",
+      "Our new office has a large kitchen."
+     ],
+     "answer": 1,
+     "hint": "업그레이드를 하면 그 \"결과\" 무슨 일이 생길까요?",
+     "explanation": "업그레이드 때문에(As a result) 토요일에 이메일을 못 써요. 업그레이드가 취소됐다는 말은 앞 문장과 맞지 않아요.",
+     "passage": {
+      "title": "공지: 회사 컴퓨터 업그레이드",
+      "picture": "💻",
+      "lines": [
+       {
+        "en": "Our computer system will be upgraded this weekend.",
+        "ko": "이번 주말에 회사 컴퓨터 시스템을 업그레이드해요."
+       },
+       {
+        "en": "___",
+        "ko": "그래서 토요일에는 직원들이 이메일을 쓸 수 없어요."
+       },
+       {
+        "en": "The system is expected to be ready by Sunday evening.",
+        "ko": "시스템은 일요일 저녁까지 준비될 예정이에요."
+       },
+       {
+        "en": "We appreciate your patience.",
+        "ko": "기다려 주셔서 감사해요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mockc2-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "patient",
+      "patience",
+      "patiently",
+      "impatient"
+     ],
+     "answer": 1,
+     "hint": "your 뒤에는 명사가 와요.",
+     "explanation": "your patience = 당신의 인내(기다려 줌). patient는 \"참을성 있는\"이라는 형용사예요.",
+     "passage": {
+      "title": "공지: 회사 컴퓨터 업그레이드",
+      "picture": "💻",
+      "lines": [
+       {
+        "en": "Our computer system will be upgraded this weekend.",
+        "ko": "이번 주말에 회사 컴퓨터 시스템을 업그레이드해요."
+       },
+       {
+        "en": "As a result, employees will not be able to use their email on Saturday.",
+        "ko": "그래서 토요일에는 직원들이 이메일을 쓸 수 없어요."
+       },
+       {
+        "en": "The system is expected to be ready by Sunday evening.",
+        "ko": "시스템은 일요일 저녁까지 준비될 예정이에요."
+       },
+       {
+        "en": "We appreciate your ___.",
+        "ko": "기다려 주셔서 감사해요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
      "id": "mockc2-17",
      "part": "p7",
      "type": "choice",
@@ -3496,6 +3886,84 @@
      "answer": 3,
      "hint": "Both A ___ B = A와 B 둘 다",
      "explanation": "Both A and B = A와 B 둘 다. Both는 and와 짝꿍이에요."
+    },
+    {
+     "id": "mockc3-25",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 문장은?",
+     "choices": [
+      "Many customers enjoy hiking in the mountains.",
+      "The concert tickets are sold out.",
+      "Please return the form by Friday.",
+      "It will also offer services on weekends."
+     ],
+     "answer": 3,
+     "hint": "뒤 문장 \"평일에 일하는 손님에게 도움이 된다\"의 This는 무엇일까요?",
+     "explanation": "평일에 일하는 사람에게 도움이 되는 것 = 주말에도 문을 여는 것. This가 가리키는 문장이에요.",
+     "passage": {
+      "title": "소식: 새 은행 지점",
+      "picture": "🏦",
+      "lines": [
+       {
+        "en": "Sun Bank will open a new branch in Busan next month.",
+        "ko": "선 은행이 다음 달 부산에 새 지점을 열어요."
+       },
+       {
+        "en": "The new branch will be larger than any of its other locations.",
+        "ko": "새 지점은 다른 어느 지점보다 더 커요."
+       },
+       {
+        "en": "___",
+        "ko": "주말에도 업무를 봐요."
+       },
+       {
+        "en": "This will help customers who work during the week.",
+        "ko": "이것은 평일에 일하는 손님들에게 도움이 될 거예요."
+       }
+      ]
+     },
+     "part": "p6"
+    },
+    {
+     "id": "mockc3-26",
+     "type": "choice",
+     "level": 3,
+     "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요. (Part 6 글 빈칸)",
+     "question": "빈칸에 들어갈 말은?",
+     "choices": [
+      "larger",
+      "large",
+      "largest",
+      "largely"
+     ],
+     "answer": 0,
+     "hint": "than(~보다)을 보세요.",
+     "explanation": "than이 있으면 비교 -er 모양 larger예요.",
+     "passage": {
+      "title": "소식: 새 은행 지점",
+      "picture": "🏦",
+      "lines": [
+       {
+        "en": "Sun Bank will open a new branch in Busan next month.",
+        "ko": "선 은행이 다음 달 부산에 새 지점을 열어요."
+       },
+       {
+        "en": "The new branch will be ___ than any of its other locations.",
+        "ko": "새 지점은 다른 어느 지점보다 더 커요."
+       },
+       {
+        "en": "It will also offer services on weekends.",
+        "ko": "주말에도 업무를 봐요."
+       },
+       {
+        "en": "This will help customers who work during the week.",
+        "ko": "이것은 평일에 일하는 손님들에게 도움이 될 거예요."
+       }
+      ]
+     },
+     "part": "p6"
     },
     {
      "id": "mockc3-17",

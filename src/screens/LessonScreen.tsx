@@ -14,6 +14,7 @@ import { playSfx } from '../sound/sfx'
 import { speak, speakLines, speechSupported } from '../sound/speech'
 import { answerSpeech, correctAnswerText, pick, questionSpeech, shuffleOrder, shuffleWords, type UserAnswer } from '../engine/grade'
 import { currentQuestion, goNext, progress, submitAnswer, type AnswerRecord, type SessionState } from '../engine/session'
+import { BLANK, fillBlank, passageBlankLine } from '../content/passage.ts'
 
 type Props = {
   kind: SessionKind
@@ -209,7 +210,13 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext, 
 
       <section className="question">
         {question.type === 'choice' && question.passage && (
-          <PassageCard key={question.passage.title} passage={question.passage} reveal={feedback} />
+          <PassageCard
+            key={question.passage.title}
+            passage={question.passage}
+            reveal={feedback}
+            fill={selected !== null ? question.choices[selected] : null}
+            answer={question.choices[question.answer]}
+          />
         )}
         {question.type === 'choice' && question.talk && <TalkCard key={talkKey(question.talk)} talk={question.talk} reveal={feedback} firstTime={firstTimeTalk} />}
         {question.type === 'choice' && (
@@ -295,9 +302,12 @@ function QuestionTurn({ question, session, coachLine, isRetry, onCheck, onNext, 
  * 독해 지문 (이메일, 공지문). 🔊로 전체 듣기.
  * 답을 확인하기 전에는 단어 뜻을 볼 수 없고, 확인한 뒤에는 단어 누르기 + 👀 한국어 뜻 보기.
  */
-function PassageCard({ passage, reveal }: { passage: Story; reveal: boolean }) {
+function PassageCard({ passage, reveal, fill, answer }: { passage: Story; reveal: boolean; fill: string | null; answer: string }) {
   const [showKo, setShowKo] = useState(false)
-  const whole = passage.lines.map((l) => l.en).join(' ')
+  // 글 빈칸 채우기 (Part 6): 빈칸에는 고른 보기가, 답을 확인한 뒤에는 정답이 들어간다
+  const blankAt = passageBlankLine(passage)
+  const lineText = (en: string) => (en.includes(BLANK) ? fillBlank(en, reveal ? answer : '…') : en)
+  const whole = passage.lines.map((l) => lineText(l.en)).join(' ')
   return (
     <div className="passage">
       <p className="passage-head">
@@ -308,8 +318,23 @@ function PassageCard({ passage, reveal }: { passage: Story; reveal: boolean }) {
         <SpeakButton text={whole} className="inline" />
       </p>
       {passage.lines.map((line, i) => (
-        <p key={i} className="passage-line" lang="en">
-          {reveal ? <TappableText text={line.en} /> : line.en}
+        <p key={i} className={`passage-line ${i === blankAt ? 'has-blank' : ''} ${i === blankAt && reveal ? 'is-filled' : ''}`} lang="en">
+          {i === blankAt && !reveal ? (
+            line.en.split(BLANK).map((part, k) =>
+              k === 0 ? (
+                part
+              ) : (
+                <span key={k}>
+                  <span className={`blank ${line.en === BLANK ? 'is-sentence' : ''}`}>{fill ?? '    '}</span>
+                  {part}
+                </span>
+              ),
+            )
+          ) : reveal ? (
+            <TappableText text={lineText(line.en)} />
+          ) : (
+            line.en
+          )}
           {reveal && showKo && (
             <span className="passage-ko" lang="ko">
               {line.ko}

@@ -1,0 +1,385 @@
+{
+  "id": "s7-p6-insert",
+  "title": "글 빈칸 ③: 알맞은 문장 넣기",
+  "intro": "이번엔 단어가 아니라 문장 하나를 통째로 골라 넣어요. 800점을 넘으려면 꼭 필요해요!",
+  "cards": [
+    {
+      "title": "알맞은 문장 넣기",
+      "picture": "🧩",
+      "body": [
+        "1) 빈칸 바로 앞 문장과 바로 뒤 문장을 꼭 읽어요.",
+        "2) 뒤 문장의 they, it, them, this가 무엇을 가리키는지 찾아요. 그게 빈칸 문장에 나와야 해요.",
+        "3) 글의 주제(면접, 점검, 할인…)와 상관없는 문장은 바로 지워요."
+      ],
+      "tip": "토익 Part 6에는 글마다 문장 넣기 문제가 하나씩 나와요. 800점을 넘으려면 꼭 잡아야 해요!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-p6-insert-001",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요.",
+      "question": "빈칸에 들어갈 문장은?",
+      "choices": [
+        "The position has already been filled.",
+        "Thank you for your recent purchase.",
+        "Our store is closed on weekends.",
+        "Please let us know if this time works for you."
+      ],
+      "answer": 3,
+      "hint": "바로 앞 문장은 면접 날짜와 시간이에요.",
+      "explanation": "면접 시간을 알려 준 뒤 \"이 시간이 괜찮은지 알려 달라\"가 자연스러워요. 이미 사람을 뽑았다는 말은 면접 초대와 맞지 않아요.",
+      "passage": {
+        "title": "이메일: 면접 안내",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Thank you for applying for the marketing manager position.",
+            "ko": "마케팅 매니저 자리에 지원해 주셔서 고마워요."
+          },
+          {
+            "en": "We were impressed by your experience.",
+            "ko": "당신의 경력이 인상 깊었어요."
+          },
+          {
+            "en": "We would like to invite you to an interview on March 3 at two in the afternoon.",
+            "ko": "3월 3일 2시 면접에 초대하고 싶어요."
+          },
+          {
+            "en": "___",
+            "ko": "이 시간이 괜찮은지 알려 주세요."
+          },
+          {
+            "en": "We look forward to meeting you.",
+            "ko": "만나 뵙기를 기대할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-002",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "impressive",
+        "impressed",
+        "impressing",
+        "impression"
+      ],
+      "answer": 1,
+      "hint": "be ~ by = ~에 의해 ~되다",
+      "explanation": "우리가 감동을 \"받은\" 거라 were impressed by (수동태)예요. impressive는 \"인상적인\"이라는 뜻의 형용사라 by와 쓰지 않아요.",
+      "passage": {
+        "title": "이메일: 면접 안내",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Thank you for applying for the marketing manager position.",
+            "ko": "마케팅 매니저 자리에 지원해 주셔서 고마워요."
+          },
+          {
+            "en": "We were ___ by your experience.",
+            "ko": "당신의 경력이 인상 깊었어요."
+          },
+          {
+            "en": "We would like to invite you to an interview on March 3 at two in the afternoon.",
+            "ko": "3월 3일 2시 면접에 초대하고 싶어요."
+          },
+          {
+            "en": "Please let us know if this time works for you.",
+            "ko": "이 시간이 괜찮은지 알려 주세요."
+          },
+          {
+            "en": "We look forward to meeting you.",
+            "ko": "만나 뵙기를 기대할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-003",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "inviting",
+        "invite",
+        "invitation",
+        "invited"
+      ],
+      "answer": 1,
+      "hint": "would like to 뒤에는 어떤 모양이 올까요?",
+      "explanation": "would like to + 동사 원래 모양 = ~하고 싶어요. invitation은 명사예요.",
+      "passage": {
+        "title": "이메일: 면접 안내",
+        "picture": "💼",
+        "lines": [
+          {
+            "en": "Thank you for applying for the marketing manager position.",
+            "ko": "마케팅 매니저 자리에 지원해 주셔서 고마워요."
+          },
+          {
+            "en": "We were impressed by your experience.",
+            "ko": "당신의 경력이 인상 깊었어요."
+          },
+          {
+            "en": "We would like to ___ you to an interview on March 3 at two in the afternoon.",
+            "ko": "3월 3일 2시 면접에 초대하고 싶어요."
+          },
+          {
+            "en": "Please let us know if this time works for you.",
+            "ko": "이 시간이 괜찮은지 알려 주세요."
+          },
+          {
+            "en": "We look forward to meeting you.",
+            "ko": "만나 뵙기를 기대할게요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-004",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요.",
+      "question": "빈칸에 들어갈 문장은?",
+      "choices": [
+        "Our new cafe opens on the first floor.",
+        "Please send your resume by email.",
+        "Thank you for shopping with us.",
+        "They will not be available from nine to eleven in the morning."
+      ],
+      "answer": 3,
+      "hint": "뒤 문장의 during this time(이 시간 동안)은 언제일까요?",
+      "explanation": "\"이 시간에는 계단을 쓰세요\"의 이 시간 = 9시~11시. 엘리베이터를 못 쓰는 시간을 알려 주는 문장이 들어가야 해요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "🛗",
+        "lines": [
+          {
+            "en": "The elevators in our building will be inspected next Tuesday.",
+            "ko": "다음 주 화요일에 건물 엘리베이터를 점검해요."
+          },
+          {
+            "en": "___",
+            "ko": "오전 9시부터 11시까지 엘리베이터를 쓸 수 없어요."
+          },
+          {
+            "en": "Please use the stairs during this time.",
+            "ko": "이 시간에는 계단을 이용해 주세요."
+          },
+          {
+            "en": "We apologize for the inconvenience.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-005",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "inspected",
+        "inspect",
+        "inspects",
+        "inspection"
+      ],
+      "answer": 0,
+      "hint": "will be 뒤에 엘리베이터가 \"점검을 받는\" 모양이에요.",
+      "explanation": "엘리베이터는 점검을 받는 쪽이라 will be inspected (수동태)예요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "🛗",
+        "lines": [
+          {
+            "en": "The elevators in our building will be ___ next Tuesday.",
+            "ko": "다음 주 화요일에 건물 엘리베이터를 점검해요."
+          },
+          {
+            "en": "They will not be available from nine to eleven in the morning.",
+            "ko": "오전 9시부터 11시까지 엘리베이터를 쓸 수 없어요."
+          },
+          {
+            "en": "Please use the stairs during this time.",
+            "ko": "이 시간에는 계단을 이용해 주세요."
+          },
+          {
+            "en": "We apologize for the inconvenience.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-006",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "inconvenient",
+        "convenient",
+        "inconvenience",
+        "conveniently"
+      ],
+      "answer": 2,
+      "hint": "the 뒤에는 명사가 와요.",
+      "explanation": "the inconvenience = 불편. 공지문 마지막에 자주 나오는 인사예요.",
+      "passage": {
+        "title": "공지: 엘리베이터 점검",
+        "picture": "🛗",
+        "lines": [
+          {
+            "en": "The elevators in our building will be inspected next Tuesday.",
+            "ko": "다음 주 화요일에 건물 엘리베이터를 점검해요."
+          },
+          {
+            "en": "They will not be available from nine to eleven in the morning.",
+            "ko": "오전 9시부터 11시까지 엘리베이터를 쓸 수 없어요."
+          },
+          {
+            "en": "Please use the stairs during this time.",
+            "ko": "이 시간에는 계단을 이용해 주세요."
+          },
+          {
+            "en": "We apologize for the ___.",
+            "ko": "불편을 드려 죄송해요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-007",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 문장을 골라 보세요.",
+      "question": "빈칸에 들어갈 문장은?",
+      "choices": [
+        "Unfortunately, the store will close next month.",
+        "We are looking for new delivery drivers.",
+        "To get the discount, simply show your membership card at the counter.",
+        "The fruit was delivered by a large truck."
+      ],
+      "answer": 2,
+      "hint": "앞 문장은 할인 소식이에요. 할인을 \"어떻게\" 받을까요?",
+      "explanation": "할인 소식 다음에 할인 받는 방법이 와야 자연스러워요. 가게가 문을 닫는다는 말은 할인 소식과 맞지 않아요.",
+      "passage": {
+        "title": "안내: 회원 혜택",
+        "picture": "💳",
+        "lines": [
+          {
+            "en": "Thank you for being a member of Fresh Market.",
+            "ko": "프레시 마켓 회원이 되어 주셔서 고마워요."
+          },
+          {
+            "en": "Starting next month, members will receive a discount on all fruit.",
+            "ko": "다음 달부터 회원은 모든 과일을 할인받아요."
+          },
+          {
+            "en": "___",
+            "ko": "할인을 받으려면 계산대에서 회원 카드만 보여 주세요."
+          },
+          {
+            "en": "In addition, members can join our free cooking class every Saturday.",
+            "ko": "그리고 회원은 매주 토요일 무료 요리 수업에도 참여할 수 있어요."
+          },
+          {
+            "en": "We hope to see you soon.",
+            "ko": "곧 뵙기를 바라요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-008",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "In addition",
+        "However",
+        "Instead",
+        "Otherwise"
+      ],
+      "answer": 0,
+      "hint": "할인에 이어 좋은 점이 \"하나 더\" 나와요.",
+      "explanation": "In addition = 게다가, 또한. 혜택을 하나 더 더하는 말이에요.",
+      "passage": {
+        "title": "안내: 회원 혜택",
+        "picture": "💳",
+        "lines": [
+          {
+            "en": "Thank you for being a member of Fresh Market.",
+            "ko": "프레시 마켓 회원이 되어 주셔서 고마워요."
+          },
+          {
+            "en": "Starting next month, members will receive a discount on all fruit.",
+            "ko": "다음 달부터 회원은 모든 과일을 할인받아요."
+          },
+          {
+            "en": "To get the discount, simply show your membership card at the counter.",
+            "ko": "할인을 받으려면 계산대에서 회원 카드만 보여 주세요."
+          },
+          {
+            "en": "___, members can join our free cooking class every Saturday.",
+            "ko": "그리고 회원은 매주 토요일 무료 요리 수업에도 참여할 수 있어요."
+          },
+          {
+            "en": "We hope to see you soon.",
+            "ko": "곧 뵙기를 바라요."
+          }
+        ]
+      }
+    },
+    {
+      "id": "s7-p6-insert-009",
+      "type": "choice",
+      "level": 3,
+      "prompt": "글을 읽고 빈칸에 알맞은 말을 골라 보세요.",
+      "question": "빈칸에 들어갈 말은?",
+      "choices": [
+        "received",
+        "receiving",
+        "receipt",
+        "receive"
+      ],
+      "answer": 3,
+      "hint": "will 뒤에는 어떤 모양이 올까요?",
+      "explanation": "will + 동사 원래 모양. receipt는 \"영수증\"이라는 명사예요.",
+      "passage": {
+        "title": "안내: 회원 혜택",
+        "picture": "💳",
+        "lines": [
+          {
+            "en": "Thank you for being a member of Fresh Market.",
+            "ko": "프레시 마켓 회원이 되어 주셔서 고마워요."
+          },
+          {
+            "en": "Starting next month, members will ___ a discount on all fruit.",
+            "ko": "다음 달부터 회원은 모든 과일을 할인받아요."
+          },
+          {
+            "en": "To get the discount, simply show your membership card at the counter.",
+            "ko": "할인을 받으려면 계산대에서 회원 카드만 보여 주세요."
+          },
+          {
+            "en": "In addition, members can join our free cooking class every Saturday.",
+            "ko": "그리고 회원은 매주 토요일 무료 요리 수업에도 참여할 수 있어요."
+          },
+          {
+            "en": "We hope to see you soon.",
+            "ko": "곧 뵙기를 바라요."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -2990,6 +2990,27 @@ button.hero-art {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+/* Part 6 글 빈칸: 빈칸이 있는 줄은 살짝 칠해서 찾기 쉽게, 답을 확인하면 정답이 들어간 줄을 초록으로 */
+.passage-line.has-blank {
+  margin-inline: -8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--accent-soft, #fff4e6);
+}
+.passage-line.is-filled {
+  background: #e8f6ec;
+}
+.passage-line .blank {
+  min-width: 4em;
+  border-bottom-width: 3px;
+  line-height: 1.3;
+}
+.passage-line .blank.is-sentence {
+  display: block;
+  min-width: 0;
+  min-height: 1.5em;
+  margin: 0;
+}
 .passage-ko {
   display: block;
   font-size: 0.92rem;

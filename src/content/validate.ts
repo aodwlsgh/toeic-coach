@@ -3,6 +3,7 @@
 import { answerSpeech } from '../engine/grade.ts'
 import { checkDict, missingWords, type WordDict } from './words.ts'
 import type { CoachLines, ConceptCard, Curriculum, Lesson, Question, Story } from './types.ts'
+import { BLANK, passageBlankLine } from './passage.ts'
 
 export type Problem = { where: string; message: string }
 
@@ -74,7 +75,21 @@ function checkQuestion(q: Question, dictionary: Set<string>, problems: Problem[]
       checkText(where, 'question', q.question, problems)
       checkChoices(where, q.choices, q.answer, isEnglishChoices(q.choices), dictionary, problems)
       if (!HANGUL.test(q.question)) checkEnglish(where, 'question', q.question, dictionary, problems)
-      if (q.passage !== undefined) checkStory(`${where} 지문`, q.passage, dictionary, problems)
+      if (q.passage !== undefined) {
+        checkStory(`${where} 지문`, q.passage, dictionary, problems, true)
+        // 글 빈칸 채우기 (Part 6): 빈칸(___)은 글 전체에 딱 하나
+        const lines = q.passage.lines ?? []
+        const blanks = lines.reduce((n, l) => n + (l.en?.match(/___/g) ?? []).length, 0)
+        if (blanks > 1) problems.push({ where, message: `지문에 빈칸(___)이 ${blanks}개 있음. 하나만 있어야 함` })
+        if (lines.some((l) => /_{4,}/.test(l.en ?? ''))) problems.push({ where, message: '빈칸은 밑줄 3개(___)로만 표시해야 함' })
+        if (blanks === 1) {
+          const line = lines[passageBlankLine(q.passage)].en
+          if (!isEnglishChoices(q.choices)) problems.push({ where, message: '글 빈칸 채우기: 보기는 영어여야 함' })
+          if (line === BLANK && !q.choices.every((c) => /^[A-Z].*[.?!]$/.test(c))) problems.push({ where, message: '문장 넣기: 보기가 모두 대문자로 시작하고 . ? ! 로 끝나는 문장이어야 함' })
+          if (line !== BLANK && line.startsWith(BLANK) && !q.choices.every((c) => /^[A-Z]/.test(c))) problems.push({ where, message: '글 빈칸이 문장 맨 앞이면 보기가 모두 대문자로 시작해야 함' })
+          if (line !== BLANK && q.choices.some((c) => /[.?!]$/.test(c))) problems.push({ where, message: '글 빈칸 보기 끝에 문장 부호가 있음' })
+        }
+      }
       if (q.talk !== undefined) {
         checkStory(`${where} 듣기`, q.talk, dictionary, problems)
         // 대화는 남자/여자가 번갈아 말한다 (두 사람 모두 나와야 하고, who는 M 또는 W)
@@ -182,7 +197,7 @@ function checkCard(where: string, card: ConceptCard, dictionary: Set<string>, pr
 }
 
 /** 이야기 검사: 줄이 있는지, 영어 문장 모양(대문자 시작, 끝 부호), 오타, 한국어 뜻 */
-function checkStory(where: string, story: Story, dictionary: Set<string>, problems: Problem[]) {
+function checkStory(where: string, story: Story, dictionary: Set<string>, problems: Problem[], allowBlank = false) {
   checkText(where, 'story.title', story.title, problems)
   checkText(where, 'story.picture', story.picture, problems)
   if (!Array.isArray(story.lines) || story.lines.length === 0) {
@@ -195,8 +210,10 @@ function checkStory(where: string, story: Story, dictionary: Set<string>, proble
     checkText(where, `${at} ko`, line.ko, problems)
     if (typeof line.en !== 'string') return
     checkEnglish(where, `${at} en`, line.en, dictionary, problems)
-    if (!/^[A-Z]/.test(line.en)) problems.push({ where, message: `${at}: 대문자로 시작하지 않음` })
+    if (allowBlank && line.en === BLANK) return // 문장 넣기 빈칸: 줄 전체가 빈칸
+    if (!/^[A-Z]/.test(line.en) && !(allowBlank && line.en.startsWith(BLANK))) problems.push({ where, message: `${at}: 대문자로 시작하지 않음` })
     if (!/[.?!]$/.test(line.en)) problems.push({ where, message: `${at}: 문장 끝에 . ? ! 가 없음` })
+    if (!allowBlank && line.en.includes('_')) problems.push({ where, message: `${at}: 밑줄(_)이 있음` })
   })
 }
 

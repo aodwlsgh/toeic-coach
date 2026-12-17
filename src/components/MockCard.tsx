@@ -1,4 +1,5 @@
 import type { MockResult } from '../storage/save'
+import { MOCK_SIZE } from '../content/mock.ts'
 
 type Props = {
   /** 멈춘 모의고사 (있으면 이어 풀기) */
@@ -11,7 +12,7 @@ type Props = {
   onStart: () => void
 }
 
-/** 리뷰 탭: 미니 모의고사 (토익 모양 20문제 + 예상 점수대) */
+/** 리뷰 탭: 미니 모의고사 (토익 모양 26문제 + 예상 점수대) */
 export default function MockCard({ paused, results, bandOf, nextTitle, onStart }: Props) {
   const last = results.at(-1)
   const recent = results.slice(-5)
@@ -36,7 +37,7 @@ export default function MockCard({ paused, results, bandOf, nextTitle, onStart }
       ) : (
         <>
           <h2>지금 실력 재 보기</h2>
-          <p className="mission-sub">토익 모양 20문제 · 약 10분. 듣기 10 + 읽기 10문제로 예상 점수대를 알려 줘요. 하트는 줄지 않아요.</p>
+          <p className="mission-sub">토익 모양 {MOCK_SIZE.total}문제 · 약 {Math.round(MOCK_SIZE.total / 2)}분. 듣기 {MOCK_SIZE.listening} + 읽기 {MOCK_SIZE.total - MOCK_SIZE.listening}문제로 예상 점수대를 알려 줘요. 하트는 줄지 않아요.</p>
         </>
       )}
 

@@ -191,6 +191,14 @@
           ]
         },
         {
+          "id": "s5-u4",
+          "title": "글 빈칸 채우기 (Part 6)",
+          "lessons": [
+            "s5-p6-mail",
+            "s5-p6-link"
+          ]
+        },
+        {
           "id": "s5-u3",
           "title": "5단계 정리",
           "lessons": [
@@ -276,6 +284,13 @@
           "lessons": [
             "s7-talk-biz",
             "s7-talk-speech"
+          ]
+        },
+        {
+          "id": "s7-u5",
+          "title": "알맞은 문장 넣기 (Part 6)",
+          "lessons": [
+            "s7-p6-insert"
           ]
         }
       ]

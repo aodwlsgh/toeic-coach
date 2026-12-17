@@ -1,4 +1,5 @@
 import type { Question } from '../content/types.ts'
+import { fillBlank, passageBlankLine } from '../content/passage.ts'
 
 /** 사용자가 고른 답 */
 export type UserAnswer = { kind: 'choice'; index: number } | { kind: 'order'; words: string[] }
@@ -39,6 +40,10 @@ const HANGUL = /[ㄱ-ㆎ가-힣]/
 export function answerSpeech(question: Question): string | null {
   switch (question.type) {
     case 'choice':
+      // 글 빈칸 채우기 (Part 6): 빈칸에 정답을 넣은 문장을 읽어 준다
+      if (question.passage && passageBlankLine(question.passage) >= 0) {
+        return fillBlank(question.passage.lines[passageBlankLine(question.passage)].en, question.choices[question.answer])
+      }
       if (!HANGUL.test(question.question)) return question.question
       return HANGUL.test(question.choices[question.answer]) ? null : question.choices[question.answer]
     case 'blank':
